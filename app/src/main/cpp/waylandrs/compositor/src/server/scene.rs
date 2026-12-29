@@ -25,7 +25,9 @@ pub struct SceneState {
     /// The last layer copy (plain blit or effects pass) can use an idle tick until its Android deadline.
     pub layer_copy_surface: Option<Sid>,
     pub idle_until_ns: i64,
-    /// Last vsync tick number (monotonic per-Comp counter) that already presented a layer copy frame.
+    /// Last vsync tick id that already presented a zero-copy buffer (at most 1 per refresh).
+    pub last_zc_vsync_id: i64,
+    /// Last vsync tick id that already presented a layer copy frame.
     pub last_copy_vsync_id: i64,
     /// One-shot diagnostic: why zero-copy was bypassed on the fullscreen layer candidate.
     zc_skip_logged: bool,
@@ -433,6 +435,9 @@ fn idle_blit_stays_inside_the_current_timeline() {
 pub fn commit_latch(comp: &mut Comp, sid: Sid) {
     let Some(key) = latch_buffer(comp, sid) else { return };
     let mut id = comp.last_vsync.vsync_id;
+    if id > 0 && comp.scene_state.last_zc_vsync_id == id {
+        return;
+    }
     if cfg::switches().newest_frame {
         if !comp.latch.on_commit(sid) {
             return;
@@ -476,6 +481,9 @@ fn latch_buffer(comp: &mut Comp, sid: Sid) -> Option<surface::BufKey> {
 fn latch_now(comp: &mut Comp, sid: Sid, key: surface::BufKey, vsync_id: i64) {
     let (w, h) = (comp.scene_w, comp.scene_h);
     if ahb::present(comp, key, Some(sid), w, h, vsync_id) == 0 {
+        if vsync_id > 0 {
+            comp.scene_state.last_zc_vsync_id = vsync_id;
+        }
         if let Some(s) = comp.surfaces.get_mut(&sid) {
             s.dmabuf_shown = true;
             s.drawn = true;
@@ -673,9 +681,12 @@ pub fn render_scene(comp: &mut Comp) {
                     waits = ls;
                     r = 0;
                 } else {
+                    let was_on_layer = ahb::on_layer(comp, k);
                     let id = comp.last_vsync.vsync_id;
                     r = ahb::present(comp, k, ls, w, h, id);
-                    if r != 0 {
+                    if r == 0 && !was_on_layer && id > 0 {
+                        comp.scene_state.last_zc_vsync_id = id;
+                    } else if r != 0 {
                         zc_why = Some("ahb::present returned -1");
                     }
                 }

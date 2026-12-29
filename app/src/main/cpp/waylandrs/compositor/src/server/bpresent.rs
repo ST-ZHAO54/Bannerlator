@@ -285,7 +285,7 @@ fn idle_window_open(comp: &Comp, chain: u32) -> bool {
 /// When the compositor has GPU semaphore import, an early layer blit/pass waits on the
 /// client's acquire fence on the GPU instead of skipping until CPU-side Signaled.
 pub fn render_idle_mailbox(comp: &mut Comp) {
-    if !comp.dirty || comp.scene_state.idle_until_ns == 0 {
+    if !comp.dirty || comp.scene_state.idle_until_ns == 0 || comp.scene_state.zc_surface.is_some() {
         return;
     }
     let Some(sid) = comp.scene_state.layer_copy_surface else {
@@ -327,29 +327,33 @@ pub fn render_idle_mailbox(comp: &mut Comp) {
 }
 
 /// Mailbox / immediate: the newest present wins; with latch-when-ready it waits for its fence first.
-/// Inside an open idle window with GPU semaphore wait support, latch immediately so the layer blit/pass
-/// can wait on the client's acquire fence on the GPU and still hit the current refresh deadline.
+/// For paths that forward the client's acquire fence asynchronously (zero-copy directly to
+/// SurfaceFlinger, or layer copy via Vulkan `acq_sem`), bypass the CPU `waiting` stall so GPU render
+/// jitter doesn't cluster two frames into one refresh, and enforce at most one submit per refresh
+/// using the 1-slot bounded `hold` (preventing both compositor overwrites and SurfaceFlinger
+/// double-submit drops while keeping extra latency strictly capped at 1 refresh).
 fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
     let early = idle_window_open(comp, chain);
     let gpu_early = early && comp.present.has_gpu_wait();
-    // Bounded 1-slot hold for layer-copy mailbox games: if the surface already has an unshown
-    // frame latched for the current refresh and GPU acquire waits are supported, hold at most one
-    // follow-up frame for the next refresh instead of overwriting the unshown frame (avoiding the
-    // 0 -> 0 -> 2 jump). If a second follow-up arrives, it replaces the held one so latency stays
-    // capped at 1 refresh.
     let sid = comp.bp.chains.get(&chain).and_then(|c| c.sid);
     let surface_has_unshown = sid
         .and_then(|s| comp.surfaces.get(&s))
         .is_some_and(|s| !s.dmabuf_shown && s.dmabuf.is_some());
-    let is_layer_copy_chain = sid.is_some() && sid == comp.scene_state.layer_copy_surface;
-    if is_layer_copy_chain && comp.present.has_gpu_wait() && surface_has_unshown {
+    let is_zc_chain = sid.is_some() && sid == comp.scene_state.zc_surface && comp.zero_copy;
+    let is_layer_copy_chain = sid.is_some() && sid == comp.scene_state.layer_copy_surface && comp.present.has_gpu_wait();
+    let async_gpu_chain = is_zc_chain || is_layer_copy_chain;
+    let has_hold = comp.bp.chains.get(&chain).is_some_and(|c| c.hold.is_some());
+    let zc_already_sent_this_vsync = is_zc_chain
+        && comp.last_vsync.vsync_id > 0
+        && comp.scene_state.last_zc_vsync_id == comp.last_vsync.vsync_id;
+    if has_hold || (async_gpu_chain && (surface_has_unshown || zc_already_sent_this_vsync)) {
         let prev = comp.bp.chains.get_mut(&chain).and_then(|c| c.hold.replace(q));
         if let Some(p) = prev {
             discard_queued(comp, chain, p, true);
         }
         return;
     }
-    let ready = (!cfg::switches().latch_ready && (!early || gpu_early)) || gpu_early || fence_ready(&q.fence);
+    let ready = async_gpu_chain || (!cfg::switches().latch_ready && (!early || gpu_early)) || gpu_early || fence_ready(&q.fence);
     if ready {
         if let Some(w) = comp.bp.chains.get_mut(&chain).and_then(|c| c.waiting.take()) {
             unwatch(comp, chain, &w);

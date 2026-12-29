@@ -15146,9 +15146,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // Task Manager bug.
         setupTmCallbacks();
 
-        // Screen Effects / SGSR / HDR are GL EffectComposer features; the Vulkan renderer has no
-        // post-process pipeline, so bail out here — AFTER the renderer-independent setup above.
-        if (!(renderer instanceof GLRenderer)) return;
+        // Screen Effects / SGSR / HDR are GL EffectComposer features; the Vulkan renderer (and
+        // Wayland, whose idle X renderer may still be a GLRenderer) must bail out here so they do
+        // not overwrite Wayland's ds.onDebandApply callback set by initWaylandEffects().
+        if (waylandMode || !(renderer instanceof GLRenderer)) return;
         GLRenderer glRenderer = (GLRenderer) renderer;
 
         // Screen Effects state
