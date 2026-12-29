@@ -25,6 +25,10 @@ pub struct SceneState {
     /// The last layer copy (plain blit or effects pass) can use an idle tick until its Android deadline.
     pub layer_copy_surface: Option<Sid>,
     pub idle_until_ns: i64,
+    /// Last vsync tick number (monotonic per-Comp counter) that already presented a layer copy frame.
+    pub last_copy_vsync_id: i64,
+    /// One-shot diagnostic: why zero-copy was bypassed on the fullscreen layer candidate.
+    zc_skip_logged: bool,
     pub occluded: u32,
 }
 
@@ -658,24 +662,39 @@ pub fn render_scene(comp: &mut Comp) {
         if li.is_some() || ls.is_some() {
             comp.present.apply_window_request();
             let mut r = -1;
+            let mut zc_why: Option<&'static str> = None;
             let ls_key = ls.and_then(|s| comp.surfaces.get(&s)).and_then(|s| s.dmabuf);
-            if !(fx_on && li.is_some()) {
-                if let Some(k) = ls_key.filter(|k| ahb::has_ahb(comp, *k)) {
-                    // A fast game's newest frame waits for the deadline of this refresh (latch_due); the
-                    // frame before it stays on the layer until then.
-                    if zc_was == ls && comp.reactor.armed(Tmr::Latch) && !ahb::on_layer(comp, k) && !fx_on && !framegen {
-                        waits = ls;
-                        r = 0;
-                    } else {
-                        let id = comp.last_vsync.vsync_id;
-                        r = ahb::present(comp, k, ls, w, h, id);
-                    }
-                    if r == 0 {
-                        comp.scene_state.zc_surface = ls;
+            if fx_on && li.is_some() {
+                zc_why = Some("fx_on (an effect/scaling/color pass is active)");
+            } else if let Some(k) = ls_key.filter(|k| ahb::has_ahb(comp, *k)) {
+                // A fast game's newest frame waits for the deadline of this refresh (latch_due); the
+                // frame before it stays on the layer until then.
+                if zc_was == ls && comp.reactor.armed(Tmr::Latch) && !ahb::on_layer(comp, k) && !fx_on && !framegen {
+                    waits = ls;
+                    r = 0;
+                } else {
+                    let id = comp.last_vsync.vsync_id;
+                    r = ahb::present(comp, k, ls, w, h, id);
+                    if r != 0 {
+                        zc_why = Some("ahb::present returned -1");
                     }
                 }
+                if r == 0 {
+                    comp.scene_state.zc_surface = ls;
+                }
+            } else if ls_key.is_none() {
+                zc_why = Some("surface has no dmabuf");
+            } else {
+                zc_why = Some("buffer has no AHardwareBuffer record (ahb::has_ahb=false)");
             }
             if r != 0 {
+                if !comp.scene_state.zc_skip_logged {
+                    if let Some(why) = zc_why {
+                        comp.scene_state.zc_skip_logged = true;
+                        slog!("layer", "zero-copy bypassed -> layer copy: {} (scene {}x{}, over {}, comp.zero_copy={})",
+                              why, w, h, over, comp.zero_copy);
+                    }
+                }
                 if let Some(i) = li {
                     let acq = client_acquire_dup(comp, ls);
                     r = if fx_on {
@@ -688,6 +707,7 @@ pub fn render_scene(comp: &mut Comp) {
                         move_feedback_to_tx(comp, ls);
                         if !framegen && over == 0 {
                             comp.scene_state.layer_copy_surface = ls;
+                            comp.scene_state.last_copy_vsync_id = comp.last_vsync.vsync_id;
                         }
                     }
                 }

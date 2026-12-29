@@ -59,6 +59,10 @@ pub struct Chain {
     fifo: VecDeque<Queued>,
     /// Mailbox: the newest present waiting for its acquire fence (latch-when-ready).
     waiting: Option<Queued>,
+    /// Mailbox (1-slot bounded hold): when an unshown frame is already latched for the current
+    /// refresh, keep at most 1 next frame here so a single jittered double-arrival does not cause a
+    /// freeze+2-frame jump, while excess frames (>1 pending) still drop to keep latency bounded.
+    hold: Option<Queued>,
     logged: bool,
     /// set_color: the description of the presents that follow (None = SDR).
     color: Option<Arc<BannerColor>>,
@@ -328,6 +332,23 @@ pub fn render_idle_mailbox(comp: &mut Comp) {
 fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
     let early = idle_window_open(comp, chain);
     let gpu_early = early && comp.present.has_gpu_wait();
+    // Bounded 1-slot hold for layer-copy mailbox games: if the surface already has an unshown
+    // frame latched for the current refresh and GPU acquire waits are supported, hold at most one
+    // follow-up frame for the next refresh instead of overwriting the unshown frame (avoiding the
+    // 0 -> 0 -> 2 jump). If a second follow-up arrives, it replaces the held one so latency stays
+    // capped at 1 refresh.
+    let sid = comp.bp.chains.get(&chain).and_then(|c| c.sid);
+    let surface_has_unshown = sid
+        .and_then(|s| comp.surfaces.get(&s))
+        .is_some_and(|s| !s.dmabuf_shown && s.dmabuf.is_some());
+    let is_layer_copy_chain = sid.is_some() && sid == comp.scene_state.layer_copy_surface;
+    if is_layer_copy_chain && comp.present.has_gpu_wait() && surface_has_unshown {
+        let prev = comp.bp.chains.get_mut(&chain).and_then(|c| c.hold.replace(q));
+        if let Some(p) = prev {
+            discard_queued(comp, chain, p, true);
+        }
+        return;
+    }
     let ready = (!cfg::switches().latch_ready && (!early || gpu_early)) || gpu_early || fence_ready(&q.fence);
     if ready {
         if let Some(w) = comp.bp.chains.get_mut(&chain).and_then(|c| c.waiting.take()) {
@@ -391,9 +412,18 @@ pub fn on_vsync(comp: &mut Comp, v: &Vsync) {
                 let (dh, dl) = bwl_common::time::split(deadline.max(0) as u64);
                 c.res.vsync(nh, nl, dh, dl, interval.clamp(0, u32::MAX as i64) as u32);
             }
-            match c.fifo.front() {
-                Some(q) if q.desired_ns as i64 <= next && (!cfg::switches().latch_ready || fence_ready(&q.fence)) => c.fifo.pop_front(),
-                _ => None,
+            if c.mode == MODE_FIFO {
+                match c.fifo.front() {
+                    Some(q) if q.desired_ns as i64 <= next && (!cfg::switches().latch_ready || fence_ready(&q.fence)) => c.fifo.pop_front(),
+                    _ => None,
+                }
+            } else {
+                // Pop the 1-slot held mailbox frame for this refresh once the previous frame has been shown.
+                let shown = c.sid
+                    .and_then(|sid| comp.surfaces.get(&sid))
+                    .map(|s| s.dmabuf_shown || s.dmabuf.is_none())
+                    .unwrap_or(true);
+                if shown { c.hold.take() } else { None }
             }
         };
         if let Some(q) = take {
@@ -439,11 +469,11 @@ pub fn on_vsync(comp: &mut Comp, v: &Vsync) {
 pub fn surface_gone(comp: &mut Comp, sid: Sid) {
     let gone: Vec<u32> = comp.bp.chains.iter().filter(|(_, c)| c.sid == Some(sid)).map(|(k, _)| *k).collect();
     for k in gone {
-        let (fifo, waiting) = match comp.bp.chains.get_mut(&k) {
+        let (fifo, waiting, hold) = match comp.bp.chains.get_mut(&k) {
             Some(c) => {
                 c.sid = None;
                 c.res.retired(banner_present_swapchain_v1::RetireReason::ReasonLost);
-                (std::mem::take(&mut c.fifo), c.waiting.take())
+                (std::mem::take(&mut c.fifo), c.waiting.take(), c.hold.take())
             }
             None => continue,
         };
@@ -452,6 +482,9 @@ pub fn surface_gone(comp: &mut Comp, sid: Sid) {
         if let Some(w) = waiting {
             unwatch(comp, k, &w);
             discard_queued(comp, k, w, false);
+        }
+        if let Some(h) = hold {
+            discard_queued(comp, k, h, false);
         }
         for q in fifo {
             discard_queued(comp, k, q, false);
@@ -487,7 +520,7 @@ impl Dispatch<BannerPresentManagerV1, ()> for Comp {
                     x.present_chain = Some(key);
                 }
             }
-            comp.bp.chains.insert(key, Chain { res, sid, images: Vec::new(), pace: false, mode: MODE_FIFO, fifo: VecDeque::new(), waiting: None, logged: false,
+            comp.bp.chains.insert(key, Chain { res, sid, images: Vec::new(), pace: false, mode: MODE_FIFO, fifo: VecDeque::new(), waiting: None, hold: None, logged: false,
                                                color: None, configured: None, last_latch_ns: 0, replaced_unready: 0, starved_ns: 0, starved_logged: false });
         }
     }
@@ -600,6 +633,9 @@ impl Dispatch<BannerPresentSwapchainV1, u32> for Comp {
         if let Some(mut w) = comp.bp.chains.get_mut(key).and_then(|c| c.waiting.take()) {
             unwatch(comp, *key, &w);
             hand_over_frames(comp, &mut w);
+        }
+        if let Some(mut h) = comp.bp.chains.get_mut(key).and_then(|c| c.hold.take()) {
+            hand_over_frames(comp, &mut h);
         }
         let Some(mut c) = comp.bp.chains.remove(key) else { return };
         // The client may present on its next swapchain only after these are answered.
