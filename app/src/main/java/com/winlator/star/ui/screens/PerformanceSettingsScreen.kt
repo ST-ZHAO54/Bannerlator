@@ -61,6 +61,7 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
     val sustained by PerformanceSettings.sustainedPerfMode.collectAsState()
     val priority by PerformanceSettings.perfPriorityBoost.collectAsState()
     val bigCores by PerformanceSettings.preferBigCores.collectAsState()
+    val threadHints by PerformanceSettings.gameThreadHints.collectAsState()
     val rootState by PerformanceSettings.rootState.collectAsState()
     val harnessProven by PerformanceSettings.harnessProven.collectAsState()
     // "Auto deep-clean on launch" (Tier 2) global default — persisted via the same root-default store.
@@ -84,54 +85,55 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    "Performance",
+                    "性能设置",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, "Close", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Close, "关闭", tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
 
             Text(
-                "Global defaults apply to every game unless a game sets its own override " +
-                    "(in the game's settings or from the in-game menu).",
+                "全局默认设置会应用到所有游戏，除非某个游戏在单独设置或游戏内菜单里覆盖了该选项。",
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
             )
 
             // ── Non-root global defaults (always editable) ──
-            PerfCard(title = "Global defaults") {
-                PerfToggle("Sustained Performance Mode", sustained,
-                    onInfo = { info = "Sustained Performance Mode" to PerfCopy.SUSTAINED }) { PerformanceSettings.setSustainedPerfMode(it) }
-                PerfToggle("Thread Priority Boost", priority,
-                    onInfo = { info = "Thread Priority Boost" to PerfCopy.PRIORITY }) { PerformanceSettings.setPerfPriorityBoost(it) }
-                PerfToggle("Prefer Big Cores", bigCores,
-                    onInfo = { info = "Prefer Big Cores" to PerfCopy.BIG_CORES }) { PerformanceSettings.setPreferBigCores(it) }
+            PerfCard(title = "全局默认（无需 Root）") {
+                PerfToggle("持续性能模式 (Sustained Performance)", sustained,
+                    onInfo = { info = "持续性能模式" to PerfCopy.SUSTAINED }) { PerformanceSettings.setSustainedPerfMode(it) }
+                PerfToggle("线程优先级提升 (Thread Priority Boost)", priority,
+                    onInfo = { info = "线程优先级提升" to PerfCopy.PRIORITY }) { PerformanceSettings.setPerfPriorityBoost(it) }
+                PerfToggle("优先大核 (Prefer Big Cores)", bigCores,
+                    onInfo = { info = "优先大核" to PerfCopy.BIG_CORES }) { PerformanceSettings.setPreferBigCores(it) }
+                PerfToggle("游戏线程性能提示 (Game Thread Hints)", threadHints,
+                    onInfo = { info = "游戏线程性能提示" to PerfCopy.THREAD_HINTS }) { PerformanceSettings.setGameThreadHints(it) }
                 // GPU pin lives here (not in the root card) because it now has a non-root path on
                 // Adreno. It still upgrades itself to the stronger sysfs pin when root is granted.
-                RootToggle(PerfRootApplier.KEY_GPU_CLOCK_LOCK, "Lock GPU to max clock", granted, harnessProven,
-                    onInfo = { info = "Lock GPU to max clock" to PerfCopy.GPU_CLOCK })
+                RootToggle(PerfRootApplier.KEY_GPU_CLOCK_LOCK, "锁定 GPU 最高频率", granted, harnessProven,
+                    onInfo = { info = "锁定 GPU 最高频率" to PerfCopy.GPU_CLOCK })
                 if (!granted && !PerfGpuTurbo.isSupported) {
-                    Text("Lock GPU to max clock needs an Adreno (Qualcomm) GPU, or root on other GPUs.",
+                    Text("免 Root 锁定 GPU 最高频率仅支持高通 Adreno GPU，其他 GPU 需要 Root。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                 }
             }
 
             // ── Root tier ──
-            PerfCard(title = "Root performance controls") {
-                Text("Root status: " + rootStateLabel(rootState),
+            PerfCard(title = "Root 性能控制") {
+                Text("Root 状态：" + rootStateLabel(rootState),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
 
                 when (rootState) {
                     RootManager.RootState.UNAVAILABLE -> {
-                        Text("No root manager detected (Magisk / KernelSU / APatch). Root controls stay disabled.",
+                        Text("未检测到 Root 管理器（Magisk / KernelSU / APatch），Root 选项保持禁用。",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                     }
                     RootManager.RootState.GRANTED -> { /* toggles below are enabled */ }
                     else -> {
                         // AVAILABLE_NOT_GRANTED or DENIED -> offer (or re-offer) the grant.
-                        val label = if (rootState == RootManager.RootState.DENIED) "Grant Root (retry)" else "Grant Root"
+                        val label = if (rootState == RootManager.RootState.DENIED) "授权 Root（重试）" else "授权 Root"
                         Button(onClick = { showRootDisclaimer = true }, modifier = Modifier.fillMaxWidth()) {
                             Text(label, color = MaterialTheme.colorScheme.onPrimary)
                         }
@@ -139,19 +141,19 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
                 }
 
                 Spacer(Modifier.height(2.dp))
-                RootToggle(PerfRootApplier.KEY_CPU_GOVERNOR, "CPU governor → performance", granted, harnessProven,
-                    onInfo = { info = "CPU governor → performance" to PerfCopy.CPU_GOV })
-                RootToggle(PerfRootApplier.KEY_CPU_FREQ_LOCK, "Lock CPU frequency to max", granted, harnessProven,
-                    onInfo = { info = "Lock CPU frequency to max" to PerfCopy.CPU_FREQ })
-                RootToggle(PerfRootApplier.KEY_CORES_ONLINE, "Keep all cores online", granted, harnessProven,
-                    onInfo = { info = "Keep all cores online" to PerfCopy.CORES_ONLINE })
-                RootToggle(PerfRootApplier.KEY_THERMAL_DISABLE, "Disable thermal throttling", granted, harnessProven,
-                    onInfo = { info = "Disable thermal throttling" to PerfCopy.THERMAL })
-                RootToggle(PerfRootApplier.KEY_FAN_MAX, "Fan to maximum", granted, harnessProven,
-                    onInfo = { info = "Fan to maximum" to PerfCopy.FAN })
+                RootToggle(PerfRootApplier.KEY_CPU_GOVERNOR, "CPU 调速器 → performance", granted, harnessProven,
+                    onInfo = { info = "CPU 调速器 → performance" to PerfCopy.CPU_GOV })
+                RootToggle(PerfRootApplier.KEY_CPU_FREQ_LOCK, "锁定 CPU 最高频率", granted, harnessProven,
+                    onInfo = { info = "锁定 CPU 最高频率" to PerfCopy.CPU_FREQ })
+                RootToggle(PerfRootApplier.KEY_CORES_ONLINE, "保持所有核心在线", granted, harnessProven,
+                    onInfo = { info = "保持所有核心在线" to PerfCopy.CORES_ONLINE })
+                RootToggle(PerfRootApplier.KEY_THERMAL_DISABLE, "禁用温控降频", granted, harnessProven,
+                    onInfo = { info = "禁用温控降频" to PerfCopy.THERMAL })
+                RootToggle(PerfRootApplier.KEY_FAN_MAX, "风扇全速运行", granted, harnessProven,
+                    onInfo = { info = "风扇全速运行" to PerfCopy.FAN })
 
                 if (granted && !harnessProven) {
-                    Text("Thermal / fan controls are locked until safety-revert is verified on this device.",
+                    Text("在当前设备上完成安全回退验证前，温控/风扇选项保持锁定。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                 }
 
@@ -308,9 +310,12 @@ private fun InfoButton(onClick: () -> Unit) {
 }
 
 private object PerfCopy {
-    const val SUSTAINED = "Keeps clock speeds steady instead of spiking and dropping, so long sessions stay smoother. Safe, no root."
-    const val PRIORITY = "Gives the game's rendering higher priority than other apps for more CPU time. Safe, no root."
-    const val BIG_CORES = "Pins the game to your fastest CPU cores instead of the efficiency cores. Safe, no root."
+    const val SUSTAINED = "保持频率稳定，避免忽高忽低，长时间游玩更平稳。安全，无需 Root。"
+    const val PRIORITY = "提高游戏渲染线程优先级，获得更多 CPU 时间。安全，无需 Root。"
+    const val BIG_CORES = "将游戏线程优先绑定到性能大核，避免落到能效核。安全，无需 Root。"
+    const val THREAD_HINTS =
+        "通过 Android ADPF 性能提示接口，要求系统保持游戏最忙线程的 CPU 频率，防止轻载游戏（如实况足球）在突然拉镜头时因降频微卡顿。" +
+        "支持骁龙 8 Elite / 8 Elite Gen 5（SM8750/SM8750P/CQ8725S/SM8850），无需 Root；省电模式或高温下自动停止。"
     const val CPU_GOV = "Forces the CPU to run fast instead of ramping on demand. Faster, more heat and battery. (Root)"
     const val CPU_FREQ = "Pins the CPU at max clock so it never slows down. Top performance, highest heat/battery. (Root)"
     const val CORES_ONLINE = "Stops cores being put to sleep, keeping every core available. (Root)"
@@ -352,6 +357,7 @@ private fun explainAllBody(): String = buildString {
     append("• Sustained Performance Mode\n${PerfCopy.SUSTAINED}\n\n")
     append("• Thread Priority Boost\n${PerfCopy.PRIORITY}\n\n")
     append("• Prefer Big Cores\n${PerfCopy.BIG_CORES}\n\n")
+    append("• 游戏线程性能提示 (Game Thread Hints)\n${PerfCopy.THREAD_HINTS}\n\n")
     append("• Lock GPU to max clock\n${PerfCopy.GPU_CLOCK}\n\n")
     append("\nRequires root\n\n")
     append("• CPU governor → performance\n${PerfCopy.CPU_GOV}\n\n")

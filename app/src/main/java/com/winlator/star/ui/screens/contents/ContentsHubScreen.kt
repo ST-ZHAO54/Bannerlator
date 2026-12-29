@@ -139,9 +139,9 @@ private val InstalledGreen = Color(0xFF37C26B)
 private val SavedBlue = Color(0xFF3D9BFF)
 
 private enum class HubTab(val label: String, val railLabel: String) {
-    DOWNLOAD("Download Components", "Download"),
-    INSTALLED("Installed", "Installed"),
-    MY_FILES("My Files", "My Files"),
+    DOWNLOAD("下载组件", "下载"),
+    INSTALLED("已安装", "已安装"),
+    MY_FILES("本地文件", "文件"),
     LINUX("Linux Runtime", "Linux"),
 }
 

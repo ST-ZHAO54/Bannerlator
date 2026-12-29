@@ -82,7 +82,7 @@ fun AppearanceScreen() {
     ) {
         // PocketDeck: Interface Style picker removed; Classic theme is locked.
         // ── Preset themes ────────────────────────────────────────────────
-        SectionLabel("Theme Presets")
+        SectionLabel("主题预设")
 
         val rows = themePresets.chunked(4)
         rows.forEach { row ->
@@ -108,9 +108,9 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Custom accent picker ─────────────────────────────────────────
-        SectionLabel("Custom Accent Color")
+        SectionLabel("自定义强调色")
         Text(
-            text = "Selecting a color below switches to Custom preset",
+            text = "在下方选色会自动切换到自定义预设",
             color = OnSurfaceVariant,
             fontSize = 12.sp
         )
@@ -124,26 +124,26 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Side menu ────────────────────────────────────────────────────
-        SectionLabel("Side Menu")
+        SectionLabel("侧边栏")
         val showStores by AppThemeState.showStores.collectAsState()
         val showInternal by AppThemeState.showInternalStorage.collectAsState()
         val showSd by AppThemeState.showSdStorage.collectAsState()
 
         DrawerToggleRow(
-            title = "Show game stores",
-            subtitle = "The GOG, Epic, Amazon and Steam shortcuts in the drawer",
+            title = "显示游戏商店",
+            subtitle = "在侧边栏显示 GOG、Epic、Amazon 和 Steam 快捷入口",
             checked = showStores,
             onCheckedChange = { AppThemeState.setShowStores(it) },
         )
         DrawerToggleRow(
-            title = "Show internal storage",
-            subtitle = "The storage bar at the bottom of the drawer",
+            title = "显示内部存储",
+            subtitle = "在侧边栏底部显示存储空间条",
             checked = showInternal,
             onCheckedChange = { AppThemeState.setShowInternalStorage(it) },
         )
         DrawerToggleRow(
-            title = "Show SD card storage",
-            subtitle = "Only appears when a card is in the device",
+            title = "显示 SD 卡存储",
+            subtitle = "仅在插入 SD 卡时显示",
             checked = showSd,
             onCheckedChange = { AppThemeState.setShowSdStorage(it) },
         )
@@ -152,18 +152,18 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── App orientation ──────────────────────────────────────────────
-        SectionLabel("App Orientation")
+        SectionLabel("应用屏幕方向")
         Text(
-            text = "Applies to the app's own screens only — games keep their own orientation.",
+            text = "仅作用于应用自身界面，游戏保持各自方向设置。",
             color = OnSurfaceVariant,
             fontSize = 12.sp,
         )
         Spacer(Modifier.height(6.dp))
         var orientationMode by remember { mutableStateOf(AppOrientation.mode(context)) }
         val orientationOptions = listOf(
-            AppOrientation.AUTO to "Auto",
-            AppOrientation.PORTRAIT to "Portrait",
-            AppOrientation.LANDSCAPE to "Landscape",
+            AppOrientation.AUTO to "自动",
+            AppOrientation.PORTRAIT to "竖屏",
+            AppOrientation.LANDSCAPE to "横屏",
         )
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             orientationOptions.forEachIndexed { index, (mode, label) ->
@@ -179,7 +179,7 @@ fun AppearanceScreen() {
             }
         }
         Text(
-            text = "Auto follows device rotation (default).",
+            text = "自动模式跟随设备旋转（默认）。",
             color = OnSurfaceVariant,
             fontSize = 11.sp,
             modifier = Modifier.padding(top = 4.dp),
@@ -189,9 +189,9 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Interface scale ──────────────────────────────────────────────
-        SectionLabel("Interface Scale")
+        SectionLabel("界面缩放")
         Text(
-            text = "Scales the app's own UI — games keep their own size.",
+            text = "仅缩放应用自身界面，游戏分辨率不受影响。",
             color = OnSurfaceVariant,
             fontSize = 12.sp,
         )
@@ -199,12 +199,12 @@ fun AppearanceScreen() {
         val uiScale by AppThemeState.uiScale.collectAsState()
         val fontScale by AppThemeState.fontScale.collectAsState()
         ScaleSlider(
-            label = "UI Scale",
+            label = "界面比例",
             value = uiScale,
             onValueChange = { AppThemeState.setUiScale(it) },
         )
         ScaleSlider(
-            label = "Font Size",
+            label = "字体大小",
             value = fontScale,
             onValueChange = { AppThemeState.setFontScale(it) },
         )

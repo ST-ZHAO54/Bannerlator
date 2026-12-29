@@ -109,13 +109,13 @@ fun AppDrawerContent(
 
         DrawerAccountHeader(account = account, onMyAccount = onMyAccount)
 
-        DrawerSectionHeader("Library")
+        DrawerSectionHeader("游戏库")
         DrawerItem(Screen.Games,         currentRoute, onNavigate)
         DrawerItem(Screen.Containers,    currentRoute, onNavigate)
         DrawerItem(Screen.FileManager,   currentRoute, onNavigate)
         DrawerItem(Screen.SaveManager,   currentRoute, onNavigate)
 
-        DrawerSectionHeader("System", showDivider = true)
+        DrawerSectionHeader("系统", showDivider = true)
         DrawerItem(Screen.Settings,      currentRoute, onNavigate)
         DrawerItem(Screen.Appearance,    currentRoute, onNavigate)
         DrawerItem(Screen.InputControls, currentRoute, onNavigate)
@@ -125,7 +125,7 @@ fun AppDrawerContent(
         // leaves no orphaned divider behind.
         val showStores by AppThemeState.showStores.collectAsState()
         if (showStores) {
-            DrawerSectionHeader("Stores", note = "· unchanged", showDivider = true)
+            DrawerSectionHeader("商店", note = "· 原生入口", showDivider = true)
             Screen.storeItems.forEach { screen ->
                 DrawerStoreItem(screen, onLaunchStore)
             }
@@ -137,12 +137,12 @@ fun AppDrawerContent(
         )
 
         DrawerIconItem(
-            label = "About",
+            label = "关于",
             icon = Icons.Filled.Info,
             onClick = onAbout,
         )
         DrawerIconItem(
-            label = "Help and Support",
+            label = "帮助与支持",
             icon = Icons.Filled.HelpOutline,
             onClick = { showHelp = true },
         )
