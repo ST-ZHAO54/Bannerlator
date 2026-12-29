@@ -22,8 +22,8 @@ pub struct SceneState {
     fg_skip_said: Option<bool>,
     /// The surface whose AHB was put on the layer by the last scene (commit latch target).
     pub zc_surface: Option<Sid>,
-    /// The last plain layer blit can use an idle tick until its Android deadline.
-    pub blit_surface: Option<Sid>,
+    /// The last layer copy (plain blit or effects pass) can use an idle tick until its Android deadline.
+    pub layer_copy_surface: Option<Sid>,
     pub idle_until_ns: i64,
     pub occluded: u32,
 }
@@ -504,9 +504,20 @@ fn render_copy(comp: &mut Comp, framegen: bool, gated: &mut bool, route: i32, w:
     Some(r)
 }
 
+fn client_acquire_dup(comp: &Comp, sid: Option<Sid>) -> Option<std::os::fd::OwnedFd> {
+    use std::os::fd::AsRawFd;
+    let key = sid.and_then(|s| comp.surfaces.get(&s)).and_then(|s| s.dmabuf)?;
+    let fd = comp.bufs.dmabufs.get(&key)?.acquire.as_ref()?;
+    if bwl_common::fence::state(fd.as_raw_fd()) == bwl_common::fence::State::Pending {
+        bwl_common::fence::dup(fd.as_raw_fd())
+    } else {
+        None
+    }
+}
+
 pub fn render_scene(comp: &mut Comp) {
     comp.scene_state.idle_until_ns = 0;
-    comp.scene_state.blit_surface = None;
+    comp.scene_state.layer_copy_surface = None;
     let t_scene = bwl_common::time::now_ns() as i64;
     let mut copy = false;
     surface::retire_frames(comp, false);
@@ -666,16 +677,17 @@ pub fn render_scene(comp: &mut Comp) {
             }
             if r != 0 {
                 if let Some(i) = li {
+                    let acq = client_acquire_dup(comp, ls);
                     r = if fx_on {
-                        comp.present.layer_present_pass(&dl[i..i + 1], w, h)
+                        comp.present.layer_present_pass(&dl[i..i + 1], w, h, acq)
                     } else {
                         let c = ls.and_then(|s| color::color_of(comp, s));
-                        comp.present.layer_present_blit(dl[i].img, w, h, c.as_deref())
+                        comp.present.layer_present_blit(dl[i].img, w, h, c.as_deref(), acq)
                     };
                     if r == 0 {
                         move_feedback_to_tx(comp, ls);
-                        if !fx_on && over == 0 {
-                            comp.scene_state.blit_surface = ls;
+                        if !framegen && over == 0 {
+                            comp.scene_state.layer_copy_surface = ls;
                         }
                     }
                 }

@@ -155,6 +155,7 @@ pub struct Slot {
     acqs: [vk::Semaphore; MAX_PRESENTS],
     rnds: [vk::Semaphore; MAX_PRESENTS],
     wait_sem: vk::Semaphore,
+    acq_sem: vk::Semaphore,
     fence: vk::Fence,
     busy: bool,
     sync: Sync,
@@ -318,6 +319,7 @@ impl Presenter {
             };
             slots.push(Slot {
                 cmds: c, acqs: [mk(), mk(), mk(), mk()], rnds: [mk(), mk(), mk(), mk()], wait_sem: if d.sem_fd.is_some() { mk() } else { vk::Semaphore::null() },
+                acq_sem: if d.sem_fd.is_some() { mk() } else { vk::Semaphore::null() },
                 fence, busy: false, sync: Sync::Done, fd: None, seq: 0, fx_serial: 0, submit_ns: 0, imgs: Vec::new(), owned: [None; 4],
             });
         }
@@ -1600,10 +1602,17 @@ impl Presenter {
 
     // ------------------------------------------------------------------ ring-based layer copies
 
-    /// Import a release fence as a GPU wait on the slot's semaphore (else wait for it on the CPU, 100 ms).
-    fn take_wait_fd(&mut self, i: usize, fd: Option<OwnedFd>) -> Result<bool, ()> {
+    pub fn has_gpu_wait(&self) -> bool {
+        self.dev().and_then(|d| d.sem_fd.as_ref()).is_some()
+    }
+
+    /// Import a sync_file fence as a GPU wait on `sem` (else wait for it on the CPU, 100 ms).
+    fn take_wait_fd(&mut self, i: usize, fd: Option<OwnedFd>, is_acq: bool) -> Result<bool, ()> {
         let Some(fd) = fd else { return Ok(false) };
-        let sem = self.ring.slots[i].wait_sem;
+        if bwl_common::fence::state(fd.as_raw_fd()) != bwl_common::fence::State::Pending {
+            return Ok(false);
+        }
+        let sem = if is_acq { self.ring.slots[i].acq_sem } else { self.ring.slots[i].wait_sem };
         if let (Some(sf), true) = (self.dev().and_then(|d| d.sem_fd.clone()), sem != vk::Semaphore::null()) {
             let raw = fd.as_raw_fd();
             let info = vk::ImportSemaphoreFdInfoKHR::default().semaphore(sem).flags(vk::SemaphoreImportFlags::TEMPORARY)
@@ -1611,12 +1620,15 @@ impl Presenter {
             // SAFETY: on success the driver owns the fd.
             if unsafe { sf.import_semaphore_fd(&info) }.is_ok() {
                 std::mem::forget(fd);
-                self.perf.gpu_release_waits += 1;
+                if !is_acq {
+                    self.perf.gpu_release_waits += 1;
+                }
                 return Ok(true);
             }
             if !self.layers.gpu_wait_failed_logged {
                 self.layers.gpu_wait_failed_logged = true;
-                slog!("perf", "layer buffers: importing a release fence as a GPU wait failed; waiting for it on the CPU");
+                slog!("perf", "layer buffers: importing a {} fence as a GPU wait failed; waiting for it on the CPU",
+                      if is_acq { "client acquire" } else { "release" });
             }
         }
         if bwl_common::fence::wait(fd.as_raw_fd(), 100) { Ok(false) } else { Err(()) }
@@ -1625,8 +1637,8 @@ impl Presenter {
     /// Copy `src` 1:1 into a layer pool buffer through a ring slot. Returns the acquire fence for
     /// SurfaceFlinger (None = the copy was waited for on the CPU, Classic). The frame is registered in
     /// the ring (last_frame_seq) so the source buffer stays held until the copy retires.
-    pub(crate) fn layer_blit(&mut self, src: ImgId, dst: ImgId, wait: Option<OwnedFd>) -> Result<Option<OwnedFd>, ()> {
-        self.copy_into(dst, wait, |p, dev, cmd, qfam| {
+    pub(crate) fn layer_blit(&mut self, src: ImgId, dst: ImgId, wait: Option<OwnedFd>, client_acquire: Option<OwnedFd>) -> Result<Option<OwnedFd>, ()> {
+        self.copy_into(dst, wait, client_acquire, |p, dev, cmd, qfam| {
             let (Some(s), Some(dd)) = (p.img(src), p.img(dst)) else { return None };
             let (simg, sw, sh, sforeign, sgen, dimg, dw, dh) = (s.image, s.w, s.h, s.foreign, s.in_general, dd.image, dd.w, dd.h);
             let sb = if sforeign {
@@ -1657,7 +1669,9 @@ impl Presenter {
 
     /// The compositor pass of the given draws (effects; or the HDR picture when target.hdr), its result
     /// copied into a layer pool buffer. An HDR target whose composition is unavailable fails (Err).
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn layer_pass(&mut self, draws: &[Draw], scene_w: i32, scene_h: i32, target: PassTarget<'_>, rw_rh: &mut (i32, i32),
+                             client_acquire: Option<OwnedFd>,
                              dst_for: &mut dyn FnMut(&mut Presenter, i32, i32) -> Option<(ImgId, Option<OwnedFd>)>) -> Result<Option<OwnedFd>, ()> {
         if !self.update_map_for_layers(scene_w, scene_h) {
             return Err(());
@@ -1705,10 +1719,11 @@ impl Presenter {
             dev.cmd_blit_image(cmd, res, layout, dimg.0, vk::ImageLayout::TRANSFER_DST_OPTIMAL, &[blit], filter);
         }
         let ids: Vec<ImgId> = draws.iter().map(|d| d.img).collect();
-        self.finish_copy(i, &dev, queue, qfam, cmd, dimg.0, wait, &ids, true)
+        self.finish_copy(i, &dev, queue, qfam, cmd, dimg.0, wait, client_acquire, &ids, true)
     }
 
-    fn copy_into(&mut self, dst: ImgId, wait: Option<OwnedFd>, rec: impl FnOnce(&mut Presenter, &ash::Device, vk::CommandBuffer, u32) -> Option<Vec<ImgId>>) -> Result<Option<OwnedFd>, ()> {
+    fn copy_into(&mut self, dst: ImgId, wait: Option<OwnedFd>, client_acquire: Option<OwnedFd>,
+                 rec: impl FnOnce(&mut Presenter, &ash::Device, vk::CommandBuffer, u32) -> Option<Vec<ImgId>>) -> Result<Option<OwnedFd>, ()> {
         if self.device_lost_state() || !self.dev_init() {
             return Err(());
         }
@@ -1729,14 +1744,14 @@ impl Presenter {
             return Err(());
         };
         let Some(dimg) = self.img(dst).map(|x| x.image) else { return Err(()) };
-        self.finish_copy(i, &dev, queue, qfam, cmd, dimg, wait, &ids, false)
+        self.finish_copy(i, &dev, queue, qfam, cmd, dimg, wait, client_acquire, &ids, false)
     }
 
     /// `pass` = the effects / HDR pass (layer_pass), else the plain blit (layer_blit): only the log texts
     /// differ (Classic VP:2333/2338 vs VP:2530/2535).
     #[allow(clippy::too_many_arguments)]
-    fn finish_copy(&mut self, i: usize, dev: &ash::Device, queue: vk::Queue, qfam: u32, cmd: vk::CommandBuffer, dimg: vk::Image, wait: Option<OwnedFd>, ids: &[ImgId],
-                   pass: bool) -> Result<Option<OwnedFd>, ()> {
+    fn finish_copy(&mut self, i: usize, dev: &ash::Device, queue: vk::Queue, qfam: u32, cmd: vk::CommandBuffer, dimg: vk::Image,
+                   wait: Option<OwnedFd>, client_acquire: Option<OwnedFd>, ids: &[ImgId], pass: bool) -> Result<Option<OwnedFd>, ()> {
         let (lost_at, what) = if pass { ("layer pass", "effects pass") } else { ("layer blit", "blit") };
         let rel = barrier(dimg, vk::ImageLayout::TRANSFER_DST_OPTIMAL, vk::ImageLayout::GENERAL, vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::empty(), qfam, vk::QUEUE_FAMILY_FOREIGN_EXT);
         // SAFETY: recording into an open command buffer, then ending it.
@@ -1746,21 +1761,35 @@ impl Presenter {
                 return Err(());
             }
         }
-        let gpu_wait = match self.take_wait_fd(i, wait) {
+        let gpu_wait = match self.take_wait_fd(i, wait, false) {
+            Ok(w) => w,
+            Err(()) => return Err(()),
+        };
+        let gpu_acq = match self.take_wait_fd(i, client_acquire, true) {
             Ok(w) => w,
             Err(()) => return Err(()),
         };
         let fence = self.ring.slots[i].fence;
-        let sem = self.ring.slots[i].wait_sem;
-        // SAFETY: submitting our command buffer with our fence/semaphore.
+        let mut waits = [vk::Semaphore::null(); 2];
+        let mut stages = [vk::PipelineStageFlags::empty(); 2];
+        let mut nwait = 0;
+        if gpu_wait {
+            waits[nwait] = self.ring.slots[i].wait_sem;
+            stages[nwait] = vk::PipelineStageFlags::TRANSFER;
+            nwait += 1;
+        }
+        if gpu_acq {
+            waits[nwait] = self.ring.slots[i].acq_sem;
+            stages[nwait] = if pass { vk::PipelineStageFlags::ALL_COMMANDS } else { vk::PipelineStageFlags::TRANSFER };
+            nwait += 1;
+        }
+        // SAFETY: submitting our command buffer with our fence/semaphores.
         let r = unsafe {
             let _ = dev.reset_fences(&[fence]);
-            let waits = [sem];
-            let stages = [vk::PipelineStageFlags::TRANSFER];
             let cmds = [cmd];
             let mut si = vk::SubmitInfo::default().command_buffers(&cmds);
-            if gpu_wait {
-                si = si.wait_semaphores(&waits).wait_dst_stage_mask(&stages);
+            if nwait > 0 {
+                si = si.wait_semaphores(&waits[..nwait]).wait_dst_stage_mask(&stages[..nwait]);
             }
             dev.queue_submit(queue, &[si], fence)
         };

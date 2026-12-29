@@ -269,36 +269,66 @@ fn discard_queued(comp: &mut Comp, chain: u32, mut q: Queued, replaced: bool) {
     }
 }
 
+/// Is the compositor inside an idle refresh window for `chain`?
+fn idle_window_open(comp: &Comp, chain: u32) -> bool {
+    comp.scene_state.layer_copy_surface.is_some()
+        && comp.scene_state.idle_until_ns > 0
+        && comp.scene_state.idle_until_ns > bwl_common::time::now_ns() as i64
+        && comp.bp.chains.get(&chain).and_then(|c| c.sid) == comp.scene_state.layer_copy_surface
+}
+
 /// Finish dispatching the whole batch first so a burst still selects its newest image.
+/// When the compositor has GPU semaphore import, an early layer blit/pass waits on the
+/// client's acquire fence on the GPU instead of skipping until CPU-side Signaled.
 pub fn render_idle_mailbox(comp: &mut Comp) {
     if !comp.dirty || comp.scene_state.idle_until_ns == 0 {
         return;
     }
-    let Some(sid) = comp.scene_state.blit_surface else { return };
-    let Some(s) = comp.surfaces.get(&sid) else { return };
-    let Some(c) = s.present_chain.and_then(|key| comp.bp.chains.get(&key)) else { return };
+    let Some(sid) = comp.scene_state.layer_copy_surface else {
+        comp.perf.idle_skip_surf += 1;
+        return;
+    };
+    let Some(s) = comp.surfaces.get(&sid) else {
+        comp.perf.idle_skip_surf += 1;
+        return;
+    };
+    let Some(c) = s.present_chain.and_then(|key| comp.bp.chains.get(&key)) else {
+        comp.perf.idle_skip_mode += 1;
+        return;
+    };
     if c.mode == MODE_FIFO || c.last_latch_ns < comp.last_vsync_ns || s.dmabuf_shown {
+        comp.perf.idle_skip_mode += 1;
         return;
     }
-    let Some(buf) = s.dmabuf.and_then(|key| comp.bufs.dmabufs.get(&key)) else { return };
-    if (bwl_common::time::now_ns() as i64) < comp.scene_state.idle_until_ns
-        && crate::present::vsync::last_vsync_id() == comp.last_vsync.vsync_id
-        && buf.acquire.as_ref().is_some_and(|fd| bwl_common::fence::state(fd.as_raw_fd()) == bwl_common::fence::State::Signaled)
-        && comp.present.has_window() && !comp.present.fg_active()
-    {
-        comp.perf.idle_blits += 1;
-        super::scene::render_scene(comp);
+    let Some(buf) = s.dmabuf.and_then(|key| comp.bufs.dmabufs.get(&key)) else {
+        comp.perf.idle_skip_surf += 1;
+        return;
+    };
+    let now = bwl_common::time::now_ns() as i64;
+    if now >= comp.scene_state.idle_until_ns || crate::present::vsync::last_vsync_id() != comp.last_vsync.vsync_id {
+        comp.perf.idle_skip_time += 1;
+        return;
     }
+    let gpu_wait = comp.present.has_gpu_wait();
+    if !gpu_wait && !buf.acquire.as_ref().is_some_and(|fd| bwl_common::fence::state(fd.as_raw_fd()) == bwl_common::fence::State::Signaled) {
+        comp.perf.idle_skip_fence += 1;
+        return;
+    }
+    if !comp.present.has_window() || comp.present.fg_active() || comp.present.layer_in_flight() >= 3 {
+        comp.perf.idle_skip_inflight += 1;
+        return;
+    }
+    comp.perf.idle_blits += 1;
+    super::scene::render_scene(comp);
 }
 
 /// Mailbox / immediate: the newest present wins; with latch-when-ready it waits for its fence first.
+/// Inside an open idle window with GPU semaphore wait support, latch immediately so the layer blit/pass
+/// can wait on the client's acquire fence on the GPU and still hit the current refresh deadline.
 fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
-    // An early blit must wait for the producer even when ordinary vsync latching is unconditional.
-    let early = comp.scene_state.blit_surface.is_some()
-        && comp.scene_state.idle_until_ns > 0
-        && comp.scene_state.idle_until_ns > bwl_common::time::now_ns() as i64
-        && comp.bp.chains.get(&chain).and_then(|c| c.sid) == comp.scene_state.blit_surface;
-    let ready = (!cfg::switches().latch_ready && !early) || fence_ready(&q.fence);
+    let early = idle_window_open(comp, chain);
+    let gpu_early = early && comp.present.has_gpu_wait();
+    let ready = (!cfg::switches().latch_ready && (!early || gpu_early)) || gpu_early || fence_ready(&q.fence);
     if ready {
         if let Some(w) = comp.bp.chains.get_mut(&chain).and_then(|c| c.waiting.take()) {
             unwatch(comp, chain, &w);

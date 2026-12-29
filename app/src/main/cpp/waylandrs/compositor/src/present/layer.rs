@@ -1056,7 +1056,7 @@ impl Presenter {
     }
 
     /// One copy of a client frame into the game layer's own pool buffer.
-    pub fn layer_present_blit(&mut self, src: ImgId, scene_w: i32, scene_h: i32, color: Option<&BannerColor>) -> i32 {
+    pub fn layer_present_blit(&mut self, src: ImgId, scene_w: i32, scene_h: i32, color: Option<&BannerColor>, client_acquire: Option<OwnedFd>) -> i32 {
         self.layers.last_tx_seq = None;
         if !self.ensure_sc(GAME) {
             return -1;
@@ -1075,7 +1075,7 @@ impl Presenter {
             return 0;
         };
         let Some(dst) = self.layers.l[GAME].slots[si].img else { return 0 };
-        let acquire = match self.layer_blit(src, dst, wait) {
+        let acquire = match self.layer_blit(src, dst, wait, client_acquire) {
             Ok(a) => a,
             Err(()) => return -1,
         };
@@ -1094,7 +1094,7 @@ impl Presenter {
     }
 
     /// The effects chain's result for the game, copied into the game layer's pool buffer.
-    pub fn layer_present_pass(&mut self, draws: &[Draw], scene_w: i32, scene_h: i32) -> i32 {
+    pub fn layer_present_pass(&mut self, draws: &[Draw], scene_w: i32, scene_h: i32, client_acquire: Option<OwnedFd>) -> i32 {
         self.layers.last_tx_seq = None;
         if !self.ensure_sc(GAME) {
             return -1;
@@ -1107,7 +1107,7 @@ impl Presenter {
             let chosen_ref = &mut chosen;
             let no_geo_ref = &mut no_geo;
             let dropped_ref = &mut dropped;
-            self.layer_pass(draws, scene_w, scene_h, super::copy::PassTarget::SDR, &mut rwh, &mut |p: &mut Presenter, rw: i32, rh: i32| {
+            self.layer_pass(draws, scene_w, scene_h, super::copy::PassTarget::SDR, &mut rwh, client_acquire, &mut |p: &mut Presenter, rw: i32, rh: i32| {
                 let Some(r) = p.map_rect(rw, rh, scene_w, scene_h) else {
                     *no_geo_ref = true;
                     return None;
@@ -1161,7 +1161,7 @@ impl Presenter {
             let chosen_ref = &mut chosen;
             let no_geo_ref = &mut no_geo;
             let dropped_ref = &mut dropped;
-            self.layer_pass(draws, scene_w, scene_h, target, &mut rwh, &mut |p: &mut Presenter, rw: i32, rh: i32| {
+            self.layer_pass(draws, scene_w, scene_h, target, &mut rwh, None, &mut |p: &mut Presenter, rw: i32, rh: i32| {
                 let Some(r) = p.map_rect(rw, rh, scene_w, scene_h) else {
                     *no_geo_ref = true;
                     return None;
@@ -1266,7 +1266,7 @@ impl Presenter {
         };
         let Some(dst) = self.layers.l[OVERLAY].slots[si].img else { return 0 };
         let seq_before = self.last_seq;
-        let acquire = match self.layer_blit(src, dst, wait) {
+        let acquire = match self.layer_blit(src, dst, wait, None) {
             Ok(a) => a,
             Err(()) => return -1,
         };

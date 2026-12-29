@@ -77,6 +77,11 @@ pub struct Perf {
     pub release_max_ns: i64,
     pub unshown: u32,
     pub idle_blits: u32,
+    pub idle_skip_surf: u32,
+    pub idle_skip_mode: u32,
+    pub idle_skip_time: u32,
+    pub idle_skip_fence: u32,
+    pub idle_skip_inflight: u32,
     pub refresh_paced: u32,
     pub layer_in_flight_max: i32,
     pub late_frames: u32,
@@ -361,12 +366,19 @@ impl Comp {
         };
         let ms = |sum: i64, n: u32| if n > 0 { sum as f64 / 1e6 / n as f64 } else { 0.0 };
         let p = &self.perf;
+        let idle_skips = p.idle_skip_surf + p.idle_skip_mode + p.idle_skip_time + p.idle_skip_fence + p.idle_skip_inflight;
+        let idle_diag = if idle_skips > 0 {
+            format!(" | idle skip: surf {}, mode {}, time {}, fence {}, inflight {}",
+                    p.idle_skip_surf, p.idle_skip_mode, p.idle_skip_time, p.idle_skip_fence, p.idle_skip_inflight)
+        } else {
+            String::new()
+        };
         if p.scenes > 0 || vp.presents > 0 || p.releases > 0 || drops > 0 {
             slog!("perf", "last 10 s: {} ticks, {} scenes, {} on screen (copy {}, zero-copy {}, layer copy {}) | \
 render_scene {:.2}/{:.2} ms | base {} black kept, {} presented | acquire {:.2}/{:.2} ms | \
 present {:.2}/{:.2} ms ({}) | fence wait {:.2}/{:.2} ms ({}, {} GPU release waits) | \
 release {:.2}/{:.2} ms ({}, {} held) | {} pool drops | \
-{} replaced unshown, {} refresh-paced, {} idle blits | layer in flight max {} | \
+{} replaced unshown, {} refresh-paced, {} idle blits{} | layer in flight max {} | \
 present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
 {} late frames, {} in flight | copy path {} | zero-copy fences: client {}, exported {}, none {}{}{}",
                 p.ticks, p.scenes, self.stat_frames, p.copy_scenes, zero_copy, layer_frames,
@@ -375,7 +387,7 @@ present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
                 ms(vp.present_ns, vp.presents), vp.present_max_ns as f64 / 1e6, vp.presents,
                 ms(vp.wait_ns, vp.waits), vp.wait_max_ns as f64 / 1e6, vp.waits, vp.gpu_release_waits,
                 ms(p.release_ns, p.releases), p.release_max_ns as f64 / 1e6, p.releases, p.releases_held, drops,
-                p.unshown, p.refresh_paced, p.idle_blits, p.layer_in_flight_max,
+                p.unshown, p.refresh_paced, p.idle_blits, idle_diag, p.layer_in_flight_max,
                 self.pi.p99_ms(), self.pi.max_ns as f64 / 1e6,
                 ms(vp.slot_wait_ns, vp.slot_waits), vp.slot_wait_max_ns as f64 / 1e6, vp.slot_waits,
                 p.late_frames, self.bufs.frames_in_flight.len(),
