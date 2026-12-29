@@ -1144,6 +1144,13 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
         if (uri != null) pickedSaveUri = uri else fileRestoreFor = null
     }
     var customSaveDir by remember { mutableStateOf(SaveBackupLocation.getCustomPath(context)) }
+
+    suspend fun reload() {
+        val fresh = withContext(Dispatchers.IO) { CustomSaveVault.listStatuses(context) }
+        rows = fresh
+        loading = false
+    }
+
     val dirPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val picked = if (result.resultCode == Activity.RESULT_OK) InAppFilePicker.pickedPath(result.data) else null
         if (!picked.isNullOrBlank()) {
@@ -1154,11 +1161,6 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
         }
     }
 
-    suspend fun reload() {
-        val fresh = withContext(Dispatchers.IO) { CustomSaveVault.listStatuses(context) }
-        rows = fresh
-        loading = false
-    }
     LaunchedEffect(Unit) { reload() }
 
     fun runBackup(s: CustomSaveVault.CustomGameStatus, layout: GameSaveBackup.BackupLayout) {
