@@ -50,9 +50,16 @@ object SaveLocator {
 
     // ------------------------------------------------------------------ discovery
 
+    /** Prefix for roots relative to drive_c instead of the xuser profile (e.g. drive_c/ProgramData/...). */
+    const val DRIVE_C_PREFIX = "drive_c/"
+
+    /** The Wine C: drive root this container's files live under. */
+    fun driveCDir(container: Container): File =
+        File(container.rootDir, ".wine/drive_c")
+
     /** The Wine user profile dir this container's saves live under. */
     fun profileDir(container: Container): File =
-        File(container.rootDir, ".wine/drive_c/users/${ImageFs.USER}")
+        File(driveCDir(container), "users/${ImageFs.USER}")
 
     /**
      * Scans the known save roots at depth 1 and 2 (depth 2 catches
@@ -140,8 +147,30 @@ object SaveLocator {
         return canon.path.substring(base.length).replace(File.separatorChar, '/')
     }
 
-    /** Byte size of a folder relative to the profile (for a manually-added root, computed on demand). */
-    fun sizeOf(container: Container, relPath: String): Long = folderSize(File(profileDir(container), relPath))
+    /**
+     * Converts an absolute directory picked anywhere under the container's drive_c to a stored root:
+     * profile-relative when inside the xuser profile (backward-compatible), or prefixed with
+     * [DRIVE_C_PREFIX] for any other location on C: (e.g. ProgramData, users/Public, Games/...).
+     * Returns null if it escapes drive_c or is the drive_c / profile root itself.
+     */
+    fun relativizeUnderDriveC(container: Container, dir: File): String? {
+        relativizeUnderProfile(container, dir)?.let { return it }
+        val driveC = driveCDir(container).canonicalFile
+        val profile = profileDir(container).canonicalFile
+        val base = driveC.path + File.separator
+        val canon = try { dir.canonicalFile } catch (e: Exception) { return null }
+        if (canon.path == driveC.path || canon.path == profile.path) return null
+        if (!canon.path.startsWith(base)) return null
+        return DRIVE_C_PREFIX + canon.path.substring(base.length).replace(File.separatorChar, '/')
+    }
+
+    /** Resolves a stored root (either profile-relative or [DRIVE_C_PREFIX]-prefixed) to its real File. */
+    fun resolveRoot(container: Container, relPath: String): File =
+        if (relPath.startsWith(DRIVE_C_PREFIX)) File(driveCDir(container), relPath.removePrefix(DRIVE_C_PREFIX))
+        else File(profileDir(container), relPath)
+
+    /** Byte size of a folder relative to the profile or drive_c (for a manually-added root, computed on demand). */
+    fun sizeOf(container: Container, relPath: String): Long = folderSize(resolveRoot(container, relPath))
 
     // ------------------------------------------------------------------ sidecar
 

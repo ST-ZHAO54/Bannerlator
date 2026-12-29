@@ -1262,7 +1262,7 @@ internal fun GameSavesDialog(
             onCancel = { showManualAdd = false },
             onPick = { dir ->
                 showManualAdd = false
-                val rel = SaveLocator.relativizeUnderProfile(container, dir)
+                val rel = SaveLocator.relativizeUnderDriveC(container, dir)
                 if (rel == null) {
                     escapeError = true
                 } else {
@@ -1398,13 +1398,13 @@ internal fun scanGameSaves(
 }
 
 /**
- * Minimal in-app folder browser rooted at the container's xuser profile. Used for "add folder…"
- * because SAF can't enumerate the app-private internal storage where container profiles live; the
- * root confinement makes an escape impossible by construction (and the caller re-checks anyway).
+ * In-app folder browser rooted at the container's C: drive (.wine/drive_c). Lets users pick
+ * save folders anywhere on C: — not just under users/xuser/Documents (e.g. ProgramData,
+ * users/Public/Documents, Games/..., etc.).
  */
 @Composable
 private fun ManualAddDialog(container: Container, onPick: (File) -> Unit, onCancel: () -> Unit) {
-    val root = remember(container.id) { SaveLocator.profileDir(container) }
+    val root = remember(container.id) { SaveLocator.driveCDir(container) }
     var cur by remember(container.id) { mutableStateOf(root) }
     val subDirs = remember(cur.path) {
         cur.listFiles()?.filter { it.isDirectory }?.distinctBy { it.path }?.sortedBy { it.name.lowercase() } ?: emptyList()
@@ -1415,7 +1415,7 @@ private fun ManualAddDialog(container: Container, onPick: (File) -> Unit, onCanc
         text = {
             Column(modifier = Modifier.heightIn(max = 380.dp)) {
                 Text(
-                    "…/" + (if (cur.path == root.path) "" else cur.relativeTo(root).path.replace(File.separatorChar, '/')),
+                    "C:/" + (if (cur.path == root.path) "" else cur.relativeTo(root).path.replace(File.separatorChar, '/')),
                     color = OnSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -1441,7 +1441,7 @@ private fun ManualAddDialog(container: Container, onPick: (File) -> Unit, onCanc
                 Text(stringResource(R.string.save_backup_add_folder_here))
             }
         },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onCancel) { Text("取消") } },
     )
 }
 

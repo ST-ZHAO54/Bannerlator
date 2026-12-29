@@ -51,4 +51,10 @@
     <string name="delete_custom_icon">删除自定义图标</string>
     <string name="delete_custom_icon_confirmation">自定义图标在所有控制方案间共享，确定删除此未使用的图标？</string>
     <string name="input_controls_editor_swipeable">可滑动</string>
+
+    <!-- 存档目录选择 -->
+    <string name="save_backup_add_folder">添加存档文件夹…</string>
+    <string name="save_backup_add_folder_title">选择 C 盘存档文件夹</string>
+    <string name="save_backup_add_folder_here">使用此文件夹</string>
+    <string name="save_backup_add_folder_escape">该文件夹超出容器 C 盘范围。</string>
 </resources>

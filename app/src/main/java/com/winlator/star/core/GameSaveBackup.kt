@@ -402,23 +402,26 @@ object GameSaveBackup {
             BackupLayout.WINLATOR -> "drive_c/" to ImageFs.USER
         }
 
-        // Subtrees to walk. Unscoped already covers the whole profile, emulator identity included;
-        // a SCOPED backup must be told about it, or the archive holds saves the game can't read back
-        // after a prefix rebuild rerolls the account id (see [EmuAccountIdentity]). Likewise the
-        // emulator folders named by the game's app id, which no name-matched root ever picks up.
-        val scopeRoots: List<String>? = roots
+        // Subtrees to walk. Roots prefixed with "drive_c/" target anywhere on C: (e.g. ProgramData,
+        // Public, Games/...); all other roots stay profile-relative for backward compatibility.
+        // Unscoped (roots == null) still covers the whole profile plus every emulator save folder.
+        val profileRoots: List<String>? = roots?.filterNot { it.startsWith(SaveLocator.DRIVE_C_PREFIX) }
+        val customDriveCRoots: List<String> = roots
+            ?.filter { it.startsWith(SaveLocator.DRIVE_C_PREFIX) }
+            ?.map { it.removePrefix(SaveLocator.DRIVE_C_PREFIX) }
+            .orEmpty()
+        val scopeRoots: List<String>? = profileRoots
             ?.plus(EmuAccountIdentity.BACKUP_ROOTS)
             ?.plus(appId?.let { EmuSaveRoots.profileRootsFor(profile, it) }.orEmpty())
         val scopeDirs: List<File> = if (scopeRoots == null) listOf(profile)
         else scopeRoots.map { File(profile, it) }.filter { it.exists() }
 
-        // Emulator saves outside the profile (ProgramData, Public): every one for a whole-container
-        // backup, the game's own for a scoped one — none when its app id is unknown.
-        val outsideDirs: List<File> = when {
+        // Emulator saves outside the profile (ProgramData, Public) plus any user-picked C: roots.
+        val outsideDirs: List<File> = (when {
             roots == null -> EmuSaveRoots.allDriveCRoots(driveC)
             appId != null -> EmuSaveRoots.driveCRootsFor(driveC, appId)
             else -> emptyList()
-        }.map { File(driveC, it) }
+        } + customDriveCRoots).map { File(driveC, it) }.filter { it.exists() }
 
         outFile.parentFile?.mkdirs()
 
@@ -434,7 +437,10 @@ object GameSaveBackup {
                 if (d.isDirectory) d.listFiles()?.forEach { stack.addLast(it) }
                 else if (d.isFile) stack.addLast(d)
             }
-            outsideDirs.forEach { d -> d.listFiles()?.forEach { stack.addLast(it) } }
+            outsideDirs.forEach { d ->
+                if (d.isDirectory) d.listFiles()?.forEach { stack.addLast(it) }
+                else if (d.isFile) stack.addLast(d)
+            }
             while (stack.isNotEmpty()) {
                 val f = stack.removeLast()
                 // Skip volatile noise that isn't a save — keeps backups small and GameHub-clean,
