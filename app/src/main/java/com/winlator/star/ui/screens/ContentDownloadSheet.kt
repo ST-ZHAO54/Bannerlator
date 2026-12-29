@@ -240,7 +240,7 @@ fun ContentDownloadSheet(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { showInfoProfile = null }) { Text("OK") } }
+            confirmButton = { TextButton(onClick = { showInfoProfile = null }) { Text("确定") } }
         )
     }
 
@@ -258,9 +258,9 @@ fun ContentDownloadSheet(
                     loadProfiles(cm, effectiveTypes) { profiles = it }
                     confirmRemoveProfile = null
                     onContentChanged()
-                }) { Text("Remove") }
+                }) { Text("移除") }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveProfile = null }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { confirmRemoveProfile = null }) { Text("取消") } }
         )
     }
 
@@ -270,7 +270,7 @@ fun ContentDownloadSheet(
             onDismissRequest = { errorMsg = null },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             text = { Text(msg, color = MaterialTheme.colorScheme.onSurface) },
-            confirmButton = { TextButton(onClick = { errorMsg = null }) { Text("OK") } }
+            confirmButton = { TextButton(onClick = { errorMsg = null }) { Text("确定") } }
         )
     }
 
@@ -490,7 +490,7 @@ fun ContentDownloadSheet(
                                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                             TextButton(onClick = onDismiss,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
-                                Text("Close", color = cs.primary)
+                                Text("关闭", color = cs.primary)
                             }
                         }
                     }
@@ -570,7 +570,7 @@ fun ContentDownloadSheet(
                     )
 
                     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = onDismiss) { Text("Close", color = MaterialTheme.colorScheme.primary) }
+                        TextButton(onClick = onDismiss) { Text("关闭", color = MaterialTheme.colorScheme.primary) }
                     }
                 }
             }
@@ -1018,9 +1018,9 @@ private fun InstallFromFileButton(
             onDismissRequest = { showPickMenu = false },
             modifier = Modifier.outlinedMenuCard(),
         ) {
-            DropdownMenuItem(text = { Text("Browse files") }, onClick = { showPickMenu = false; onBrowseFiles() })
+            DropdownMenuItem(text = { Text("浏览文件") }, onClick = { showPickMenu = false; onBrowseFiles() })
             MenuItemDivider()
-            DropdownMenuItem(text = { Text("Pick via system…") }, onClick = { showPickMenu = false; onPickSystem() })
+            DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = { showPickMenu = false; onPickSystem() })
         }
     }
 }

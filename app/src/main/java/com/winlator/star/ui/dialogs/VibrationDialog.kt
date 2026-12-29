@@ -82,7 +82,7 @@ fun VibrationDialog(state: XServerDialogState) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { state.dismiss() }) { Text("OK") }
+            TextButton(onClick = { state.dismiss() }) { Text("确定") }
         }
     )
 }

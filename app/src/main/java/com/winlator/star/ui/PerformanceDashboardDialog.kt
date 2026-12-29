@@ -521,7 +521,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
     if (pickGameCores) {
         AlertDialog(
             onDismissRequest = { pickGameCores = false },
-            confirmButton = { TextButton(onClick = { pickGameCores = false }) { Text("Done") } },
+            confirmButton = { TextButton(onClick = { pickGameCores = false }) { Text("完成") } },
             title = { Text("Cores the game may use") },
             text = {
                 com.winlator.star.ui.deck.settings.CoresControl(gameCores, enabled = true) { v ->

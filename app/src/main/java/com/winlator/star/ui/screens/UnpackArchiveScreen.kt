@@ -884,7 +884,7 @@ fun UnpackArchiveScreen(
                         OutlinedButton(
                             onClick = { UnpackService.cancel(context) },
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
-                        ) { Text("Cancel", color = MaterialTheme.colorScheme.error) }
+                        ) { Text("取消", color = MaterialTheme.colorScheme.error) }
                         Spacer(Modifier.width(8.dp))
                         Button(onClick = onClose) { Text("Minimize") }
                     }
@@ -897,7 +897,7 @@ fun UnpackArchiveScreen(
                     UnpackPhase.DONE -> {
                         Spacer(Modifier.height(4.dp))
                         SectionCard {
-                            Text("Done", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text("完成", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 "${state.filesExtracted} files • ${StringUtils.formatBytes(state.archiveSize)} in ${humanDuration(state.elapsedMs)}",
@@ -1037,7 +1037,7 @@ private fun SpaceSaverCard(
             )
             Spacer(Modifier.height(10.dp))
             Row {
-                Button(onClick = onContinue, enabled = canContinue && !abandoning) { Text("Continue") }
+                Button(onClick = onContinue, enabled = canContinue && !abandoning) { Text("继续") }
                 if (!plan.stream) {
                     Spacer(Modifier.width(8.dp))
                     OutlinedButton(onClick = onPutBack, enabled = !abandoning) { Text(if (abandoning) "Putting back…" else "Put back what's left") }

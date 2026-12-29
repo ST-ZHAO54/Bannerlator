@@ -305,7 +305,7 @@ private fun PlayerCard(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
-                ) { Text("Reset", fontSize = 12.sp) }
+                ) { Text("重置", fontSize = 12.sp) }
             }
         }
     }
@@ -445,9 +445,9 @@ private fun InGameBindPanel(state: XServerDialogState, modifier: Modifier) {
                         state.onProfilesChanged?.run()   // keep the Touch dropdown live after a rename
                     }
                     renaming = false
-                }) { Text("OK") }
+                }) { Text("确定") }
             },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text("取消") } }
         )
     }
 
@@ -468,9 +468,9 @@ private fun InGameBindPanel(state: XServerDialogState, modifier: Modifier) {
                         state.onProfilesChanged?.run()                            // keep the Touch list live
                     }
                     deleting = false
-                }) { Text("Delete") }
+                }) { Text("删除") }
             },
-            dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { deleting = false }) { Text("取消") } }
         )
     }
 }

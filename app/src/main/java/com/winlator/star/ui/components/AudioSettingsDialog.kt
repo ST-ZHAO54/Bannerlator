@@ -503,9 +503,9 @@ fun AudioSettingsDialog(
                     }
 
                     Row(Modifier.fillMaxWidth().padding(14.dp)) {
-                        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("取消") }
                         Spacer(Modifier.width(10.dp))
-                        Button(onClick = { onSave(cfg) }, modifier = Modifier.weight(1f)) { Text("Save") }
+                        Button(onClick = { onSave(cfg) }, modifier = Modifier.weight(1f)) { Text("保存") }
                     }
                 }
             }

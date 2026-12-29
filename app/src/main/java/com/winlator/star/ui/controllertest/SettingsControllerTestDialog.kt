@@ -140,7 +140,7 @@ fun SettingsControllerTestDialog(
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             TestBindToggle(bindMode) { bindMode = it }
                             Spacer(Modifier.weight(1f))
-                            TextButton(onClick = onDismiss) { Text("Close") }
+                            TextButton(onClick = onDismiss) { Text("关闭") }
                         }
                         Spacer(Modifier.height(8.dp))
                         if (bindMode) {

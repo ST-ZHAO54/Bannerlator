@@ -165,7 +165,7 @@ fun VisualControllerBinder(
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = {
                     if (newName.isNotBlank()) { onCreateProfile(newName.trim()); newName = ""; showNew = false }
-                }, shape = RoundedCornerShape(9.dp)) { Text("Create", fontSize = 12.sp) }
+                }, shape = RoundedCornerShape(9.dp)) { Text("创建", fontSize = 12.sp) }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -299,7 +299,7 @@ private fun BindEditor(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text("Bind: ", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
             Text(t?.name ?: id, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BIND_BLUE, modifier = Modifier.weight(1f))
-            TextButton(onClick = onDone) { Text("Done", fontSize = 12.sp) }
+            TextButton(onClick = onDone) { Text("完成", fontSize = 12.sp) }
         }
         Text(
             "Currently: " + (currentLabel ?: "native (pass-through)"),
@@ -364,7 +364,7 @@ private fun BindEditor(
                 shape = RoundedCornerShape(9.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2564E).copy(alpha = 0.85f)),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            ) { Text("Clear", fontSize = 11.sp) }
+            ) { Text("清除", fontSize = 11.sp) }
         }
     }
 }

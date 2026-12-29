@@ -391,7 +391,7 @@ fun ControllerTestPanel(
             }
             if (onDone != null) {
                 Spacer(Modifier.width(8.dp))
-                TextButton(onClick = { onDone() }) { Text("Done") }
+                TextButton(onClick = { onDone() }) { Text("完成") }
             }
         }
     }

@@ -415,7 +415,7 @@ fun SteamPreflightDialog(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text("Cancel", color = cs.onSurfaceVariant) }
+                TextButton(onClick = onDismiss) { Text("取消", color = cs.onSurfaceVariant) }
             },
         )
     }
@@ -515,7 +515,7 @@ private fun failCardFor(
         ) {
             TextButton(onClick = onGoldberg) { Text("Goldberg", color = cs.onSurfaceVariant) }
             TextButton(onClick = launchAnyway) { Text("Launch anyway", color = cs.onSurfaceVariant) }
-            TextButton(onClick = retry) { Text("Retry", color = cs.primary) }
+            TextButton(onClick = retry) { Text("重试", color = cs.primary) }
         }
         updateOffer != null -> FailCardModel(
             "Update available",
@@ -624,7 +624,7 @@ private fun LandscapePreflight(
                             LandscapeText(gameName, show.caption, fail, helpText, closeHelp, summary = false)
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            TextButton(onClick = onDismiss) { Text("Cancel", color = cs.onSurfaceVariant) }
+                            TextButton(onClick = onDismiss) { Text("取消", color = cs.onSurfaceVariant) }
                         }
                     }
                 } else {
@@ -643,7 +643,7 @@ private fun LandscapePreflight(
                                 LandscapeText(gameName, show.caption, fail, helpText, closeHelp, summary = true)
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                TextButton(onClick = onDismiss) { Text("Cancel", color = cs.onSurfaceVariant) }
+                                TextButton(onClick = onDismiss) { Text("取消", color = cs.onSurfaceVariant) }
                             }
                         }
                     }

@@ -620,7 +620,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
                     )
                 }
             },
-            confirmButton = { TextButton(onClick = { exitReport = null }) { Text("Close") } }
+            confirmButton = { TextButton(onClick = { exitReport = null }) { Text("关闭") } }
         )
     }
 
@@ -663,7 +663,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
                             context, "Deleted $n file${if (n == 1) "" else "s"}",
                             android.widget.Toast.LENGTH_SHORT
                         ).show()
-                    }) { Text("Delete", color = DangerRed) }
+                    }) { Text("删除", color = DangerRed) }
                 }
             },
             dismissButton = {
@@ -699,7 +699,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
                     ).show()
                 }) { Text("Delete all", color = DangerRed) }
             },
-            dismissButton = { TextButton(onClick = { confirmClearAll = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { confirmClearAll = false }) { Text("取消") } }
         )
     }
 
@@ -1047,7 +1047,7 @@ private fun AllChannelsDialog(
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        placeholder = { Text("Search", fontSize = 12.sp) },
+                        placeholder = { Text("搜索", fontSize = 12.sp) },
                         singleLine = true,
                         textStyle = androidx.compose.ui.text.TextStyle(fontSize = 13.sp),
                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),

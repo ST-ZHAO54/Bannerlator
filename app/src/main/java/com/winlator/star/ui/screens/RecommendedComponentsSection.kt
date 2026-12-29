@@ -243,7 +243,7 @@ fun RecommendedComponentsSection(
             onDismissRequest = { message = null },
             containerColor = cs.surfaceContainerHigh,
             text = { Text(m, color = cs.onSurface) },
-            confirmButton = { TextButton(onClick = { message = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { message = null }) { Text("确定") } },
         )
     }
 
@@ -261,9 +261,9 @@ fun RecommendedComponentsSection(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { val comp = c; confirmExec = null; runExecInstall(comp) }) { Text("Continue") }
+                TextButton(onClick = { val comp = c; confirmExec = null; runExecInstall(comp) }) { Text("继续") }
             },
-            dismissButton = { TextButton(onClick = { confirmExec = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmExec = null }) { Text("取消") } },
         )
     }
 

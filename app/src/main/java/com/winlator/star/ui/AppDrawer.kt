@@ -521,7 +521,7 @@ internal fun HelpSupportDialog(onDismiss: () -> Unit, onOpenUrl: (String) -> Uni
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text("关闭") }
         }
     )
 }

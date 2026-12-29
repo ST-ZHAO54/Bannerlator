@@ -617,7 +617,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
                         if (ok) "Shortcut removed." else "Failed to remove shortcut.",
                         Toast.LENGTH_SHORT,
                     ).show()
-                }) { Text("Remove") }
+                }) { Text("移除") }
             },
             dismissButton = { TextButton(onClick = { launcher.androidMissingFor = null }) { Text("Keep") } },
         )
@@ -638,7 +638,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
                         "It cannot run under Wine on any Android emulator, so Bannerlator won't start the EA setup for it."
                 )
             },
-            confirmButton = { DeckDialogBars(); TextButton(onClick = { launcher.eaUnsupportedFor = null }) { Text("OK") } },
+            confirmButton = { DeckDialogBars(); TextButton(onClick = { launcher.eaUnsupportedFor = null }) { Text("确定") } },
         )
     }
     // "Set up" on the EA question (Classic's and Lab's): one setup session that runs EA's installer.
@@ -703,7 +703,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
                     TextButton(enabled = !launcher.eaSetupBusy, onClick = { startEaSetup(s) }) { Text(if (launcher.eaSetupBusy) "Starting…" else "Set up") }
                 }
             },
-            dismissButton = { TextButton(enabled = !launcher.eaSetupBusy, onClick = { launcher.eaSetupFor = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(enabled = !launcher.eaSetupBusy, onClick = { launcher.eaSetupFor = null }) { Text("取消") } },
         )
     }
     // The Ubisoft question's main button (Classic's and Lab's): download the installer first, or start the setup.
@@ -962,7 +962,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
             },
             confirmButton = {
                 TextButton(onClick = { launcher.steamUpdateHandle?.cancel() }) {
-                    Text("Cancel", color = MaterialTheme.colorScheme.primary)
+                    Text("取消", color = MaterialTheme.colorScheme.primary)
                 }
             },
         )

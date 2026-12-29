@@ -109,17 +109,17 @@ fun DebugDialogContent(state: XServerDialogState) {
                         clipboard.setText(AnnotatedString(logLines.joinToString("\n")))
                         Toast.makeText(context, "Log copied", Toast.LENGTH_SHORT).show()
                     }) {
-                        Text("Copy")
+                        Text("复制")
                     }
                     TextButton(onClick = { state.clearLog() }) {
-                        Text("Clear")
+                        Text("清除")
                     }
                     TextButton(onClick = { state.setLogPaused(!logPaused) }) {
                         Text(if (logPaused) "Resume" else "Pause")
                     }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { state.dismiss() }) {
-                        Text("Close")
+                        Text("关闭")
                     }
                 }
             }

@@ -223,7 +223,7 @@ fun LinuxRuntimeTab() {
                                 busy = false
                             }
                         }
-                    ) { Text("Remove") }
+                    ) { Text("移除") }
                 }
 
                 if (installed != null) {
@@ -381,7 +381,7 @@ private fun ProtonBuildsCard() {
                                     workingOn = null
                                 }
                             }
-                        ) { Text("Remove") }
+                        ) { Text("移除") }
                     }
                 }
             }

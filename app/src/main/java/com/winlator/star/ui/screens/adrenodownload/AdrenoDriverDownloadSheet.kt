@@ -325,10 +325,10 @@ fun ColumnScope.AdrenoDriverListPane(
                                     },
                                 )
                         }
-                    }) { Text("Download") }
+                    }) { Text("下载") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingEntry = null }) { Text("Cancel") }
+                    TextButton(onClick = { pendingEntry = null }) { Text("取消") }
                 },
             )
         } else {
@@ -517,7 +517,7 @@ private fun CenteredError(message: String, onRetry: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(12.dp))
-            TextButton(onClick = onRetry) { Text("Retry") }
+            TextButton(onClick = onRetry) { Text("重试") }
         }
     }
 }
@@ -661,7 +661,7 @@ private fun ManageSourcesDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text("完成") }
         },
     )
 }

@@ -116,10 +116,10 @@ fun InputControlsDialog(state: XServerDialogState) {
                     selectedIdx, showTouchscreen, timeoutEnabled, hapticsEnabled
                 )
                 state.dismiss()
-            }) { Text("OK") }
+            }) { Text("确定") }
         },
         dismissButton = {
-            TextButton(onClick = { state.dismiss() }) { Text("Cancel") }
+            TextButton(onClick = { state.dismiss() }) { Text("取消") }
         }
     )
 }

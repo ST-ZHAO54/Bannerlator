@@ -528,7 +528,7 @@ fun GamesWallScreen(navController: NavController) {
             onDismissRequest = { applyResult = null },
             title = { Text(if (res.ok) "Config applied" else "Couldn't apply") },
             text = { Text(res.message, color = TXT.copy(alpha = 0.85f)) },
-            confirmButton = { DeckDialogBars(); TextButton(onClick = { applyResult = null }) { Text("Done") } },
+            confirmButton = { DeckDialogBars(); TextButton(onClick = { applyResult = null }) { Text("完成") } },
         )
     }
     // Only the Ubisoft Connect setup dialog of the gate above ever opens from here.

@@ -327,10 +327,10 @@ fun ContainersScreen(
     if (showLayerBackups) {
         OutlinedAlertDialog(
             onDismissRequest = { showLayerBackups = false },
-            title = { Text("Layer update backups") },
+            title = { Text("兼容层更新备份") },
             text = {
                 if (layerBackups.isEmpty()) {
-                    Text("No layer update backups.")
+                    Text("暂无兼容层更新备份。")
                 } else {
                     androidx.compose.foundation.layout.Column(
                         modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
@@ -348,19 +348,19 @@ fun ContainersScreen(
                                     TextButton(
                                         onClick = { showLayerBackups = false; confirmDialog = ConfirmAction.RevertLayer(b.container, b.snapshot) },
                                         modifier = Modifier.xmbStop(CircleShape),
-                                    ) { Text("Revert") }
+                                    ) { Text("回退") }
                                 }
                                 TextButton(
                                     onClick = { showLayerBackups = false; confirmDialog = ConfirmAction.DeleteLayerBackup(b) },
                                     modifier = Modifier.xmbStop(CircleShape),
-                                ) { Text("Delete") }
+                                ) { Text("删除") }
                             }
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showLayerBackups = false }) { Text("Close") }
+                TextButton(onClick = { showLayerBackups = false }) { Text("关闭") }
             },
         )
     }
@@ -370,10 +370,10 @@ fun ContainersScreen(
         val backups = remember { vm.availableBackups() }
         OutlinedAlertDialog(
             onDismissRequest = { showImportPicker = false },
-            title = { Text("Import Container") },
+            title = { Text("导入容器") },
             text = {
                 if (backups.isEmpty()) {
-                    Text("No exported containers found in Downloads/Winlator/Backups/Containers/.")
+                    Text("在 Downloads/Winlator/Backups/Containers/ 中未找到导出的容器。")
                 } else {
                     androidx.compose.foundation.layout.Column(
                         modifier = Modifier
@@ -397,7 +397,7 @@ fun ContainersScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showImportPicker = false }) { Text("Cancel") }
+                TextButton(onClick = { showImportPicker = false }) { Text("取消") }
             },
         )
     }
@@ -408,32 +408,32 @@ fun ContainersScreen(
             is ConfirmAction.Duplicate -> {
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text("Duplicate container?") },
+                    title = { Text("确定复制此容器？") },
                     text = { Text("Duplicate \"${action.container.name}\"?") },
                     confirmButton = {
                         TextButton(onClick = {
                             confirmDialog = null
                             vm.duplicate(action.container) {}
-                        }) { Text("Duplicate") }
+                        }) { Text("复制") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Cancel") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("取消") }
                     },
                 )
             }
             is ConfirmAction.Remove -> {
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text("Remove container?") },
+                    title = { Text("确定移除此容器？") },
                     text = { Text("Remove \"${action.container.name}\" permanently?") },
                     confirmButton = {
                         TextButton(onClick = {
                             confirmDialog = null
                             vm.remove(action.container, context) {}
-                        }) { Text("Remove") }
+                        }) { Text("移除") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Cancel") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("取消") }
                     },
                 )
             }
@@ -485,7 +485,7 @@ fun ContainersScreen(
                         }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Cancel") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("取消") }
                     },
                 )
             }
@@ -511,10 +511,10 @@ fun ContainersScreen(
                             confirmDialog = null
                             if (up.remote != null) vm.downloadAndUpdateLayer(up.container, up.remote, removeOld = true)
                             else vm.updateLayer(up.container, up.target, removeOld = true)
-                        }) { Text("Update & delete") }
+                        }) { Text("更新并删除旧层") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = up }) { Text("Back") }
+                        TextButton(onClick = { confirmDialog = up }) { Text("返回") }
                     },
                 )
             }
@@ -523,13 +523,13 @@ fun ContainersScreen(
                 val oldLabel = ContainerLayerUpdater.layerLabel(b.snapshot.oldEntry, b.container.wineVersion)
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text("Delete this layer backup?") },
+                    title = { Text("确定删除此兼容层备份？") },
                     text = { Text("\"${b.container.name}\" can no longer be reverted to $oldLabel with this backup.") },
                     confirmButton = {
-                        TextButton(onClick = { confirmDialog = null; vm.deleteLayerBackup(b) }) { Text("Delete") }
+                        TextButton(onClick = { confirmDialog = null; vm.deleteLayerBackup(b) }) { Text("删除") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Cancel") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("取消") }
                     },
                 )
             }
@@ -537,7 +537,7 @@ fun ContainersScreen(
                 val newLabel = ContainerLayerUpdater.layerLabel(action.target, action.container.wineVersion)
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text("About layer updates") },
+                    title = { Text("关于兼容层更新") },
                     text = {
                         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                             Text(
@@ -579,7 +579,7 @@ fun ContainersScreen(
                         }) { Text(if (action.remote != null) "Download & update to $newLabel…" else "Update to $newLabel…") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Close") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("关闭") }
                     },
                 )
             }
@@ -602,10 +602,10 @@ fun ContainersScreen(
                         TextButton(onClick = {
                             confirmDialog = null
                             vm.revertLayer(action.container, action.snapshot)
-                        }) { Text("Revert") }
+                        }) { Text("回退") }
                     },
                     dismissButton = {
-                        TextButton(onClick = { confirmDialog = null }) { Text("Cancel") }
+                        TextButton(onClick = { confirmDialog = null }) { Text("取消") }
                     },
                 )
             }
@@ -634,7 +634,7 @@ fun ContainersScreen(
         null -> {}
         is SaveFlow.Fork -> OutlinedAlertDialog(
             onDismissRequest = { saveFlow = null },
-            title = { Text("Game saves") },
+            title = { Text("游戏存档") },
             text = {
                 androidx.compose.foundation.layout.Column {
                     Text(flow.container.name, color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
@@ -642,21 +642,21 @@ fun ContainersScreen(
                     SaveFlowCaution()
                     Spacer(Modifier.size(8.dp))
                     TextButton(onClick = { saveFlow = SaveFlow.BackupScope(flow.container) }, modifier = Modifier.fillMaxWidth().xmbStop(CircleShape)) {
-                        Text("Back up this save", modifier = Modifier.weight(1f))
+                        Text("备份此存档", modifier = Modifier.weight(1f))
                     }
                     TextButton(onClick = { saveFlow = SaveFlow.RestoreSource(flow.container) }, modifier = Modifier.fillMaxWidth().xmbStop(CircleShape)) {
-                        Text("Restore a save", modifier = Modifier.weight(1f))
+                        Text("还原存档", modifier = Modifier.weight(1f))
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { saveFlow = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { saveFlow = null }) { Text("取消") } },
         )
         is SaveFlow.RestoreSource -> OutlinedAlertDialog(
             onDismissRequest = { saveFlow = null },
-            title = { Text("Restore a save") },
+            title = { Text("还原存档") },
             text = {
                 androidx.compose.foundation.layout.Column {
-                    Text("Choose the backup source.", color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    Text("选择备份来源。", color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.size(8.dp))
                     TextButton(
                         onClick = {
@@ -667,7 +667,7 @@ fun ContainersScreen(
                             )
                         },
                         modifier = Modifier.fillMaxWidth().xmbStop(CircleShape),
-                    ) { Text("GameHub backup (.zip)", modifier = Modifier.weight(1f)) }
+                    ) { Text("GameHub 备份 (.zip)", modifier = Modifier.weight(1f)) }
                     TextButton(
                         onClick = {
                             pendingRestoreContainer = flow.container
@@ -675,14 +675,14 @@ fun ContainersScreen(
                             restorePickerLauncher.launch("application/zip")
                         },
                         modifier = Modifier.fillMaxWidth().xmbStop(CircleShape),
-                    ) { Text("Pick via system…", modifier = Modifier.weight(1f)) }
+                    ) { Text("通过系统选择…", modifier = Modifier.weight(1f)) }
                 }
             },
-            confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.Fork(flow.container) }) { Text("Back") } },
+            confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.Fork(flow.container) }) { Text("返回") } },
         )
         is SaveFlow.Confirm -> OutlinedAlertDialog(
             onDismissRequest = { saveFlow = null },
-            title = { Text("Restore game save?") },
+            title = { Text("确定还原游戏存档？") },
             text = {
                 Text(
                     "Restore the GameHub backup of \"${flow.gameName}\" into container " +
@@ -702,9 +702,9 @@ fun ContainersScreen(
                         else "Restore failed: ${r.error ?: "unknown error"}"
                         emuConflicts = r.emuConflicts
                     }
-                }) { Text("Restore") }
+                }) { Text("还原") }
             },
-            dismissButton = { TextButton(onClick = { saveFlow = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { saveFlow = null }) { Text("取消") } },
         )
         is SaveFlow.BackupScope -> OutlinedAlertDialog(
             onDismissRequest = { saveFlow = null },
@@ -723,7 +723,7 @@ fun ContainersScreen(
                     ) { Text("${stringResource(R.string.save_backup_scope_game)} ▸", modifier = Modifier.weight(1f)) }
                 }
             },
-            confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.Fork(flow.container) }) { Text("Back") } },
+            confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.Fork(flow.container) }) { Text("返回") } },
         )
         is SaveFlow.GamePicker -> {
             val shortcuts = remember(flow.container.id) { vm.shortcutsFor(flow.container) }
@@ -750,7 +750,7 @@ fun ContainersScreen(
                         }
                     }
                 },
-                confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.BackupScope(flow.container) }) { Text("Back") } },
+                confirmButton = { TextButton(onClick = { saveFlow = SaveFlow.BackupScope(flow.container) }) { Text("返回") } },
             )
         }
         is SaveFlow.GameSaves -> GameSavesDialog(
@@ -784,7 +784,7 @@ fun ContainersScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { saveFlow = SaveFlow.BackupScope(flow.container) }) { Text("Back") }
+                TextButton(onClick = { saveFlow = SaveFlow.BackupScope(flow.container) }) { Text("返回") }
             },
         )
     }
@@ -988,31 +988,31 @@ private fun ContainerItem(
                     modifier = Modifier.xmbMenuBack { menuExpanded = false },
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Edit") },
+                        text = { Text("编辑") },
                         leadingIcon = { Icon(Icons.Filled.Edit, null) },
                         onClick = { menuExpanded = false; onEdit() },
                     )
                     MenuItemDivider()
                     DropdownMenuItem(
-                        text = { Text("Duplicate") },
+                        text = { Text("复制") },
                         leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
                         onClick = { menuExpanded = false; onDuplicate() },
                     )
                     MenuItemDivider()
                     DropdownMenuItem(
-                        text = { Text("Remove") },
+                        text = { Text("移除") },
                         leadingIcon = { Icon(Icons.Filled.Delete, null) },
                         onClick = { menuExpanded = false; onRemove() },
                     )
                     MenuItemDivider()
                     DropdownMenuItem(
-                        text = { Text("Export") },
+                        text = { Text("导出") },
                         leadingIcon = { Icon(Icons.Filled.FileUpload, null) },
                         onClick = { menuExpanded = false; onExport() },
                     )
                     MenuItemDivider()
                     DropdownMenuItem(
-                        text = { Text("Backup / Restore save") },
+                        text = { Text("备份 / 还原存档") },
                         leadingIcon = { Icon(Icons.Filled.SettingsBackupRestore, null) },
                         onClick = { menuExpanded = false; onBackupRestore() },
                     )
@@ -1038,7 +1038,7 @@ private fun ContainerItem(
                     }
                     MenuItemDivider()
                     DropdownMenuItem(
-                        text = { Text("Info") },
+                        text = { Text("信息") },
                         leadingIcon = { Icon(Icons.Filled.Info, null) },
                         onClick = { menuExpanded = false; onInfo() },
                     )
@@ -1363,7 +1363,7 @@ internal fun GameSavesDialog(
                 },
             ) { Text(stringResource(R.string.save_backup_next)) }
         },
-        dismissButton = { TextButton(onClick = onBack) { Text("Back") } },
+        dismissButton = { TextButton(onClick = onBack) { Text("返回") } },
     )
 }
 
@@ -1531,7 +1531,7 @@ internal fun StorageInfoDialog(container: Container, onDismiss: () -> Unit) {
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Storage Info") },
+        title = { Text("存储信息") },
         text = {
             Row(
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -1542,13 +1542,13 @@ internal fun StorageInfoDialog(container: Container, onDismiss: () -> Unit) {
                     modifier = androidx.compose.ui.Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text("Drive C", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("C 盘", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(StringUtils.formatBytes(driveCSize), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = androidx.compose.ui.Modifier.size(6.dp))
-                    Text("Cache", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("缓存", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(StringUtils.formatBytes(cacheSize), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = androidx.compose.ui.Modifier.size(6.dp))
-                    Text("Total", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("总计", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(StringUtils.formatBytes(totalSize), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                 }
                 // Right column — circular progress + label
@@ -1582,7 +1582,7 @@ internal fun StorageInfoDialog(container: Container, onDismiss: () -> Unit) {
                 container.putExtra("desktopTheme", null)
                 container.saveData()
                 onDismiss()
-            }) { Text("Clear Cache") }
+            }) { Text("清理缓存") }
         },
     )
 }

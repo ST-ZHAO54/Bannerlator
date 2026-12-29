@@ -196,7 +196,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
                 onDismissRequest = { showHelp = false },
                 title = { Text("Friends") },
                 text = { Text(FRIENDS_HELP_TEXT) },
-                confirmButton = { TextButton(onClick = { showHelp = false }) { Text("OK") } },
+                confirmButton = { TextButton(onClick = { showHelp = false }) { Text("确定") } },
             )
         }
 

@@ -160,14 +160,14 @@ internal fun SetAsDefaultSheet(item: SetAsDefault.Item, onDismiss: () -> Unit, o
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                     if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = DefaultGold)
                     Spacer(Modifier.width(8.dp))
-                    TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
+                    TextButton(onClick = onDismiss, enabled = !busy) { Text("取消") }
                     Spacer(Modifier.width(8.dp))
                     val any = toDefaults || toContainers || (toGames && !isLayer)
                     Button(
                         onClick = { if (toContainers || (toGames && !isLayer)) confirm = true else run() },
                         enabled = any && !busy,
                         colors = ButtonDefaults.buttonColors(containerColor = DefaultGold, contentColor = Color(0xFF1A1204)),
-                    ) { Text("Apply", fontWeight = FontWeight.Bold) }
+                    ) { Text("应用", fontWeight = FontWeight.Bold) }
                 }
             }
         }
@@ -191,8 +191,8 @@ internal fun SetAsDefaultSheet(item: SetAsDefault.Item, onDismiss: () -> Unit, o
                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             },
-            confirmButton = { TextButton(onClick = { confirm = false; run() }) { Text("Apply", color = cs.primary) } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel", color = cs.primary) } },
+            confirmButton = { TextButton(onClick = { confirm = false; run() }) { Text("应用", color = cs.primary) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text("取消", color = cs.primary) } },
         )
     }
 }

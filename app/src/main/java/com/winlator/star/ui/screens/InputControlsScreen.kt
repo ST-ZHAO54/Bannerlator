@@ -270,13 +270,13 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
         var name by remember { mutableStateOf("") }
         OutlinedAlertDialog(
             onDismissRequest = { promptCreateName = false },
-            title = { Text("Profile Name") },
+            title = { Text("方案名称") },
             text = {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
                     singleLine = true,
-                    placeholder = { Text("Enter profile name") },
+                    placeholder = { Text("输入方案名称") },
                     modifier = Modifier.fillMaxWidth()
                 )
             },
@@ -288,9 +288,9 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                         refreshControllers()
                         promptCreateName = false
                     }
-                }) { Text("OK") }
+                }) { Text("确定") }
             },
-            dismissButton = { TextButton(onClick = { promptCreateName = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { promptCreateName = false }) { Text("取消") } }
         )
     }
 
@@ -298,7 +298,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
         var name by remember { mutableStateOf(promptRenameOldName ?: "") }
         OutlinedAlertDialog(
             onDismissRequest = { promptRenameOldName = null },
-            title = { Text("Profile Name") },
+            title = { Text("方案名称") },
             text = {
                 OutlinedTextField(
                     value = name,
@@ -315,9 +315,9 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                         refreshProfiles()
                         promptRenameOldName = null
                     }
-                }) { Text("OK") }
+                }) { Text("确定") }
             },
-            dismissButton = { TextButton(onClick = { promptRenameOldName = null }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { promptRenameOldName = null }) { Text("取消") } }
         )
     }
 
@@ -419,16 +419,16 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
         if (isLoadingList) {
             OutlinedAlertDialog(
                 onDismissRequest = { showDownloadDialog = false },
-                title = { Text("Profiles") },
+                title = { Text("控制方案") },
                 text = { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { CircularProgressIndicator() } },
                 confirmButton = {},
-                dismissButton = { TextButton(onClick = { showDownloadDialog = false }) { Text("Cancel") } }
+                dismissButton = { TextButton(onClick = { showDownloadDialog = false }) { Text("取消") } }
             )
         } else {
             val section = sections.getOrNull(tab.coerceIn(0, (sections.size - 1).coerceAtLeast(0)))
             OutlinedAlertDialog(
                 onDismissRequest = { showDownloadDialog = false },
-                title = { Text("Download Profiles") },
+                title = { Text("下载控制方案") },
                 text = {
                     Column {
                         if (sections.size > 1) {
@@ -521,9 +521,9 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                 else HttpUtils.download(item.url) { content -> onContent(content) }
                             }
                         }
-                    }) { Text("Download") }
+                    }) { Text("下载") }
                 },
-                dismissButton = { TextButton(onClick = { showDownloadDialog = false }) { Text("Cancel") } }
+                dismissButton = { TextButton(onClick = { showDownloadDialog = false }) { Text("取消") } }
             )
         }
 
@@ -562,7 +562,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                         item.author?.let { Text("by $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         item.note?.let { Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                        Text("Preview — layout on the game screen (not imported yet)",
+                        Text("预览 — 游戏画面上的布局（尚未导入）",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                         Spacer(Modifier.height(8.dp))
                         val pp = previewProfile
@@ -579,9 +579,9 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                     TextButton(onClick = {
                         selectedItems = selectedItems + item.url
                         previewItem = null
-                    }) { Text("Select") }
+                    }) { Text("选择") }
                 },
-                dismissButton = { TextButton(onClick = { previewItem = null }) { Text("Close") } },
+                dismissButton = { TextButton(onClick = { previewItem = null }) { Text("关闭") } },
             )
         }
     }
@@ -776,7 +776,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 onDismissRequest = { showProfileDropdown = false },
                 modifier = Modifier.outlinedMenuCard().xmbMenuBack { showProfileDropdown = false },
             ) {
-                DropdownMenuItem(text = { Text("-- Select Profile --") }, onClick = {
+                DropdownMenuItem(text = { Text("-- 选择方案 --") }, onClick = {
                     selectedProfileIdx = 0; loadProfile(0); showProfileDropdown = false
                 })
                 profiles.forEachIndexed { i, p ->
@@ -794,13 +794,13 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 modifier = Modifier.outlinedMenuCard().xmbMenuBack { showOverflow = false },
             ) {
                 DropdownMenuItem(
-                    text = { Text("New profile") },
+                    text = { Text("新建方案") },
                     leadingIcon = { Icon(Icons.Default.Add, null) },
                     onClick = { showOverflow = false; promptCreateName = true },
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Rename") },
+                    text = { Text("重命名") },
                     leadingIcon = { Icon(Icons.Default.Edit, null) },
                     onClick = {
                         showOverflow = false
@@ -810,7 +810,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Duplicate") },
+                    text = { Text("复制") },
                     leadingIcon = { Icon(Icons.Default.ContentCopy, null) },
                     onClick = {
                         showOverflow = false
@@ -826,7 +826,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Delete") },
+                    text = { Text("删除") },
                     leadingIcon = { Icon(Icons.Default.Delete, null) },
                     onClick = {
                         showOverflow = false
@@ -846,7 +846,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 DropdownMenuItem(
                     enabled = false,
                     text = {
-                        Text("Share / Transfer", fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                        Text("分享 / 传输", fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
                     onClick = {},
@@ -921,25 +921,25 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                 )
                             } else AppUtils.showToast(context, R.string.no_profile_selected)
                         }
-                        Text("On-Screen Controls", color = MaterialTheme.colorScheme.onSurface,
+                        Text("屏幕虚拟按键", color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Touch overlay drawn on top of the game.",
+                        Text("显示在游戏画面上方的触控按键。",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         Button(
                             onClick = openLayoutEditor,
                             // intentional: success green signals the primary "go/edit" action; kept off-theme by design
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)),
                             modifier = Modifier.fillMaxWidth().xmbBtn(CircleShape, tint = Color.White)
-                        ) { Text("Edit Layout", color = Color.White) } // intentional: white kept for contrast on the green fill
+                        ) { Text("编辑布局", color = Color.White) } // intentional: white kept for contrast on the green fill
 
                         // Live read-only preview — only when the selected profile actually has an overlay.
                         val cp = currentProfile
                         if (cp != null && profileHasLayout) {
-                            Text("Preview — your overlay on the game",
+                            Text("预览 — 当前虚拟按键叠加效果",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                             OnScreenLayoutPreview(profileId = cp.id, refreshKey = layoutRev, onOpenEditor = openLayoutEditor)
                         } else if (cp != null) {
-                            Text("No on-screen layout — tap Edit Layout to add one.",
+                            Text("暂无虚拟按键布局 — 点击编辑布局以添加。",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         }
                     }
@@ -959,13 +959,13 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                 Icon(Icons.Default.Gamepad, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(32.dp))
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text("Test and Bind Physical Controllers", color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                                    Text("Visually remap buttons + verify every input registers", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f), fontSize = 12.sp)
+                                    Text("测试与绑定物理手柄", color = MaterialTheme.colorScheme.onPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                    Text("可视化重映射按键并验证每个输入是否生效", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f), fontSize = 12.sp)
                                 }
                             }
                         }
 
-                        Text("Connected controllers", color = MaterialTheme.colorScheme.onSurface,
+                        Text("已连接的手柄", color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 
                         // #333: the Default / Any Controller binding template — newly connected controllers inherit
@@ -992,15 +992,15 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                 Icon(Icons.Default.Gamepad, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text("Default / Any Controller", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
-                                    Text("New controllers inherit these bindings", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                    Text("默认 / 任意手柄", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                                    Text("新连接的手柄将继承这些绑定", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                                 }
                             }
                         }
                         }
 
                         if (controllers.isEmpty()) {
-                            Text("No items to display", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
+                            Text("暂无可显示项", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp))
                         } else {
                             for (controller in controllers) {
@@ -1079,7 +1079,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                             // #333 polish: match the shared outlined-menu-card look.
                                             modifier = Modifier.outlinedMenuCard().xmbMenuBack { copyMenuForId = null }
                                         ) {
-                                            DropdownMenuItem(text = { Text("From Default / Any Controller") }, onClick = {
+                                            DropdownMenuItem(text = { Text("继承自默认 / 任意手柄") }, onClick = {
                                                 // #333: reload from disk first (the editor saves to a separate profile
                                                 // instance), and never apply an EMPTY source — that would wipe the
                                                 // target's bindings.
@@ -1337,10 +1337,10 @@ internal fun GyroscopeSection() {
     val context = LocalContext.current
     val sensor = remember { GyroCalibrator.getSensor(context) }
 
-    Text("Gyroscope", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    Text("陀螺仪", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 
     if (sensor == null) {
-        Text("No gyroscope on this device", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+        Text("当前设备无陀螺仪", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
         return
     }
 
@@ -1409,7 +1409,7 @@ internal fun GyroscopeSection() {
                 enabled = activeRun == null,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
                 modifier = Modifier.weight(1f).xmbBtn(CircleShape)
-            ) { Text("Calibrate", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
+            ) { Text("校准", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
             Button(
                 onClick = {
                     GyroCalibrator.clearBias(context)
@@ -1419,7 +1419,7 @@ internal fun GyroscopeSection() {
                 enabled = calibrated && activeRun == null,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
                 modifier = Modifier.weight(1f).xmbBtn(CircleShape)
-            ) { Text("Reset", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
+            ) { Text("重置", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
         }
     }
 }
@@ -1448,7 +1448,7 @@ internal fun SteamControllerSection() {
             permissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
     }
 
-    Text("Steam Controller", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    Text("Steam 手柄", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     FieldSet {
         Text(
             "Reads the Steam Controller directly, the way Steam does, so it works as a normal gamepad in " +
@@ -1491,7 +1491,7 @@ internal fun SteamControllerSection() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
             )
             Spacer(Modifier.height(12.dp))
-            Text("Extra buttons", color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text("额外按键", color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Text(
                 "What the four back buttons and the … button do, in every game. To change what the other " +
                     "buttons do, bind them on the Controller tab under Default / Any Controller (the Steam " +
@@ -1523,7 +1523,7 @@ internal fun SteamControllerSection() {
                     color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp
                 )
                 if (Build.VERSION.SDK_INT >= 31) {
-                    TextButton(onClick = { requestBluetooth() }, modifier = Modifier.xmbBtn(CircleShape)) { Text("Allow Bluetooth") }
+                    TextButton(onClick = { requestBluetooth() }, modifier = Modifier.xmbBtn(CircleShape)) { Text("允许蓝牙权限") }
                 }
             }
         }
@@ -1585,7 +1585,7 @@ internal fun GlobalPlayerSlotsSection() {
     }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Player Slots", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
+        Text("玩家槽位", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         IconButton(onClick = { helpRes = R.string.help_player_slots }, modifier = Modifier.xmbBtn(CircleShape)) {
             Icon(Icons.Default.Help, contentDescription = "What is this?",
@@ -1651,7 +1651,7 @@ internal fun MenuButtonSection() {
     }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Menu button", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
+        Text("菜单键", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         IconButton(onClick = { helpRes = R.string.help_menu_button }, modifier = Modifier.xmbBtn(CircleShape)) {
             Icon(Icons.Default.Help, contentDescription = "What is this?",
@@ -1672,13 +1672,13 @@ internal fun MenuButtonSection() {
                 onClick = { capturing = true },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
                 modifier = Modifier.weight(1f).xmbBtn(CircleShape)
-            ) { Text("Set button", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
+            ) { Text("设置按键", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
             Button(
                 onClick = { prefs.setMenuButtonKeyCode(context, 0); refresh() },
                 enabled = keyCode != 0,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
                 modifier = Modifier.weight(1f).xmbBtn(CircleShape)
-            ) { Text("None", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
+            ) { Text("无", color = MaterialTheme.colorScheme.onBackground, fontSize = 12.sp) }
         }
     }
 
@@ -1718,10 +1718,10 @@ internal fun MenuButtonCaptureDialog(onResult: (Int) -> Unit) {
                     .padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("Press the button you want to open the menu", color = MaterialTheme.colorScheme.onSurface,
+                Text("请按下用于打开菜单的按键", color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
-                Text("Use your device's own controls. B and the volume keys can't be used.",
+                Text("使用设备自带按键（B 键和音量键不可绑定）。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 TextButton(onClick = { onResult(-1) }) { Text(stringResource(R.string.cancel)) }

@@ -367,7 +367,7 @@ private fun SourceListPane(
                 value = query,
                 onValueChange = { vm.setQuery(it) },
                 modifier = fieldModifier,
-                placeholder = { Text("Search all repositories…") },
+                placeholder = { Text("搜索所有仓库…") },
                 leadingIcon = { Icon(Icons.Filled.Search, null, tint = cs.onSurfaceVariant) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
@@ -383,7 +383,7 @@ private fun SourceListPane(
     }
     val listHeader: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Select Online Repository", style = MaterialTheme.typography.titleMedium,
+            Text("选择在线仓库", style = MaterialTheme.typography.titleMedium,
                 color = cs.onSurface, modifier = Modifier.weight(1f))
             IconButton(onClick = { vm.reloadSources(); vm.refreshSelected() }, modifier = Modifier.xmbBtn(CircleShape)) {
                 Icon(Icons.Filled.Refresh, "Refresh", tint = cs.primary)
@@ -601,9 +601,9 @@ private fun EmptyDetailPlaceholder() {
         verticalArrangement = Arrangement.Center) {
         Icon(Icons.Filled.Apps, null, tint = cs.outline, modifier = Modifier.size(56.dp))
         Spacer(Modifier.height(12.dp))
-        Text("Pick a repository", style = MaterialTheme.typography.titleMedium, color = cs.onSurfaceVariant)
+        Text("选择仓库", style = MaterialTheme.typography.titleMedium, color = cs.onSurfaceVariant)
         Spacer(Modifier.height(6.dp))
-        Text("Choose a source from the list to browse and download its components.",
+        Text("从左侧列表选择一个源以浏览和下载组件。",
             style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
     }
 }
@@ -653,7 +653,7 @@ private fun RepoDetail(vm: ContentsHubViewModel, showBack: Boolean) {
         when {
             loading -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = cs.primary) }
             items.isEmpty() -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text("No components available.", color = cs.onSurfaceVariant)
+                Text("暂无可用组件。", color = cs.onSurfaceVariant)
             }
             else -> {
                 val shown = if (filter == "All") items else items.filter { it.type == filter }
@@ -1235,14 +1235,14 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveDriver = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Remove driver?", color = cs.onSurface) },
+            title = { Text("确定移除此驱动？", color = cs.onSurface) },
             text = { Text("Remove \"${manager.getDriverName(id)}\"?", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     manager.removeDriver(id); confirmRemoveDriver = null; refreshKey++; vm.refreshStatus()
-                }) { Text("Remove", color = cs.primary) }
+                }) { Text("移除", color = cs.primary) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveDriver = null }) { Text("Cancel", color = cs.primary) } },
+            dismissButton = { TextButton(onClick = { confirmRemoveDriver = null }) { Text("取消", color = cs.primary) } },
         )
     }
 
@@ -1252,15 +1252,15 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveLinuxDriver = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Remove Linux runtime driver?", color = cs.onSurface) },
+            title = { Text("确定移除 Linux 运行时驱动？", color = cs.onSurface) },
             text = { Text("Remove \"${linuxDriverManager.getDriverName(id)}\"? Linux sessions set to it go back to the " +
                     "driver built into the runtime.", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     linuxDriverManager.removeDriver(id); confirmRemoveLinuxDriver = null; refreshKey++
-                }) { Text("Remove", color = cs.primary) }
+                }) { Text("移除", color = cs.primary) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveLinuxDriver = null }) { Text("Cancel", color = cs.primary) } },
+            dismissButton = { TextButton(onClick = { confirmRemoveLinuxDriver = null }) { Text("取消", color = cs.primary) } },
         )
     }
 
@@ -1270,14 +1270,14 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveWaylandDriver = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Remove Wayland game driver?", color = cs.onSurface) },
+            title = { Text("确定移除 Wayland 游戏驱动？", color = cs.onSurface) },
             text = { Text("Remove \"${waylandManager.getDriverName(id)}\"? Containers using it switch to Auto.", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     waylandManager.removeDriver(id); confirmRemoveWaylandDriver = null; refreshKey++
-                }) { Text("Remove", color = cs.primary) }
+                }) { Text("移除", color = cs.primary) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveWaylandDriver = null }) { Text("Cancel", color = cs.primary) } },
+            dismissButton = { TextButton(onClick = { confirmRemoveWaylandDriver = null }) { Text("取消", color = cs.primary) } },
         )
     }
 
@@ -1286,15 +1286,15 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveProfile = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Remove component?", color = cs.onSurface) },
+            title = { Text("确定移除此组件？", color = cs.onSurface) },
             text = { Text("Remove \"${profile.verName}\"?", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     val cm = ContentsManager(context); cm.removeContent(profile); cm.syncContents()
                     confirmRemoveProfile = null; refreshKey++; vm.refreshStatus()
-                }) { Text("Remove", color = cs.primary) }
+                }) { Text("移除", color = cs.primary) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveProfile = null }) { Text("Cancel", color = cs.primary) } },
+            dismissButton = { TextButton(onClick = { confirmRemoveProfile = null }) { Text("取消", color = cs.primary) } },
         )
     }
 }
@@ -1461,14 +1461,14 @@ internal fun AddRepoDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("Add repository", color = cs.onSurface) },
+        title = { Text("添加仓库", color = cs.onSurface) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text("Paste any component or GPU-driver source — it joins the list like a built-in.",
+                Text("粘贴任意组件或 GPU 驱动源地址，即可像内置源一样使用。",
                     style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true,
-                    label = { Text("Display name") }, modifier = Modifier.fillMaxWidth())
+                    label = { Text("显示名称") }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = true,
                     label = { Text(if (isDriver) "GitHub repo (owner/repo) or JSON URL" else "URL (repo, releases API, or JSON)") },
@@ -1478,15 +1478,15 @@ internal fun AddRepoDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
                 // the AdrenoTools screen); component sources use the Contents source store.
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().xmbStop(RoundedCornerShape(10.dp), wholeSubtree = true)) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("GPU driver source", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
-                        Text("Shared with the AdrenoTools screen", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                        Text("GPU 驱动源", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+                        Text("与 AdrenoTools 页面共享", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                     Switch(checked = isDriver, onCheckedChange = { isDriver = it },
                         colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = cs.primary))
                 }
                 if (!isDriver) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Source format", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                    Text("源格式", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
                     Box {
                         TextButton(onClick = { formatMenu = true }, modifier = Modifier.xmbBtn(CircleShape)) { Text(format.name.replace('_', ' '), color = cs.primary) }
                         androidx.compose.material3.DropdownMenu(expanded = formatMenu, onDismissRequest = { formatMenu = false },
@@ -1513,9 +1513,9 @@ internal fun AddRepoDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
                     }
                     onDismiss()
                 }
-            }) { Text("Add source", color = cs.primary) }
+            }) { Text("添加源", color = cs.primary) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = cs.primary) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消", color = cs.primary) } },
     )
 }
 
@@ -1553,7 +1553,7 @@ private fun RepoMenuDialog(
                     tint = cs.error) { vm.removeSource(source); onDismiss() }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = cs.primary) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) } },
     )
 }
 
@@ -1588,7 +1588,7 @@ private fun ImportExportDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("Import / export sources", color = cs.onSurface) },
+        title = { Text("导入 / 导出源", color = cs.onSurface) },
         text = {
             Column {
                 MenuRow(Icons.Filled.FileDownload, "Import list from file…") {
@@ -1609,7 +1609,7 @@ private fun ImportExportDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) 
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = cs.primary) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) } },
     )
 }
 
@@ -1622,14 +1622,14 @@ private fun SettingsDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit, onLo
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("Contents settings", color = cs.onSurface) },
+        title = { Text("组件设置", color = cs.onSurface) },
         text = {
             // Scrolls so the taller body still fits a landscape phone (dialog height is capped there).
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().xmbStop(RoundedCornerShape(10.dp), wholeSubtree = true).padding(vertical = 6.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Keep raw archive by default", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
-                        Text("Save every install's download to My Files", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                        Text("默认保留原始压缩包", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+                        Text("将每次安装下载的文件保存到本地文件", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                     Switch(checked = keepRaw, onCheckedChange = { vm.setKeepRaw(it) },
                         colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = cs.primary))
@@ -1638,14 +1638,14 @@ private fun SettingsDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit, onLo
                 MenuRow(Icons.Filled.FolderSpecial, "Save location") { onLocation() }
                 Text(baseDisplay, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(start = 36.dp))
-                Text("Save-only archives (the disk icon) are filed by type in this folder too.",
+                Text("仅保存的压缩包（磁盘图标）也会按类型归档到此目录。",
                     style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(start = 36.dp, top = 2.dp))
                 MenuItemDivider()
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().xmbStop(RoundedCornerShape(10.dp), wholeSubtree = true).padding(vertical = 6.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Show Official catalog in repositories", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
-                        Text("Off hides it here; container and shortcut sheets keep it", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                        Text("在仓库中显示官方目录", style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+                        Text("关闭后在此处隐藏；容器和游戏设置仍保留", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                     Switch(checked = showOfficial, onCheckedChange = { vm.setShowOfficial(it) },
                         colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = cs.primary))
@@ -1654,7 +1654,7 @@ private fun SettingsDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit, onLo
                 MenuRow(Icons.Filled.Restore, "Restore default repositories") { vm.restoreDefaultSources(); onDismiss() }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = cs.primary) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) } },
     )
 }
 
@@ -1676,7 +1676,7 @@ private fun LocationDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("Component save location", color = cs.onSurface) },
+        title = { Text("组件保存位置", color = cs.onSurface) },
         text = {
             Column {
                 Text("Raw archives are filed under <folder>/components/<type>/ — next to Bannerlator's logs and saves.",
@@ -1701,6 +1701,6 @@ private fun LocationDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = cs.primary) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) } },
     )
 }

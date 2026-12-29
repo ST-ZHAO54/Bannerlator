@@ -63,7 +63,7 @@ internal fun NameDialog(title: String, initial: String, confirm: String, onDismi
             OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, modifier = Modifier.fillMaxWidth())
         },
         confirmButton = { TextButton(enabled = valid, onClick = { onConfirm(name.trim()) }) { Text(confirm) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -83,8 +83,8 @@ internal fun DeleteDialog(names: List<String>, onDismiss: () -> Unit, onConfirm:
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Delete", color = cs.error) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("删除", color = cs.error) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -115,7 +115,7 @@ internal fun ConflictDialog(name: String, isDir: Boolean, batch: Boolean, onAnsw
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = { onAnswer(null, false) }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { onAnswer(null, false) }) { Text("取消") } },
     )
 }
 
@@ -137,7 +137,7 @@ internal fun ContainerChoiceDialog(title: String, containers: List<Container>, o
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -159,8 +159,8 @@ internal fun PasswordDialog(archiveName: String, wrong: Boolean, onDismiss: () -
                 )
             }
         },
-        confirmButton = { TextButton(enabled = pw.isNotEmpty(), onClick = { onConfirm(pw) }) { Text("Open") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(enabled = pw.isNotEmpty(), onClick = { onConfirm(pw) }) { Text("打开") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -200,7 +200,7 @@ internal fun CompressDialog(defaultName: String, onDismiss: () -> Unit, onConfir
         confirmButton = {
             TextButton(enabled = name.isNotBlank() && !name.contains('/'), onClick = { onConfirm(name.trim(), format) }) { Text("Compress") }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -239,7 +239,7 @@ internal fun ExtractDialog(
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -331,7 +331,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("完成") } },
     )
 }
 
@@ -355,7 +355,7 @@ internal fun EntryPropertiesDialog(item: FmItem.Entry, onDismiss: () -> Unit) {
                 if (e.encrypted) PropLine("Encrypted", "Yes")
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("完成") } },
     )
 }
 
@@ -393,7 +393,7 @@ internal fun SortDialog(sort: FmSort, onDismiss: () -> Unit, onApply: (FmSort) -
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onApply(s) }) { Text("Apply") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onApply(s) }) { Text("应用") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }

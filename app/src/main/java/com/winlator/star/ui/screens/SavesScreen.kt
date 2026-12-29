@@ -156,12 +156,12 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
                     onDismissRequest = { showImportMenu = false },
                     modifier = Modifier.outlinedMenuCard(),
                 ) {
-                    DropdownMenuItem(text = { Text("Browse files") }, onClick = {
+                    DropdownMenuItem(text = { Text("浏览文件") }, onClick = {
                         showImportMenu = false
                         importInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, "Select save archive"))
                     })
                     MenuItemDivider()
-                    DropdownMenuItem(text = { Text("Pick via system…") }, onClick = {
+                    DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = {
                         showImportMenu = false
                         importLauncher.launch("*/*")
                     })
@@ -290,31 +290,31 @@ private fun SaveItem(
                 modifier = Modifier.outlinedMenuCard(),
             ) {
                 DropdownMenuItem(
-                    text = { Text("Edit") },
+                    text = { Text("编辑") },
                     leadingIcon = { Icon(Icons.Filled.Edit, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) },
                     onClick = { menuExpanded = false; onEdit() },
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Transfer Container") },
+                    text = { Text("迁移容器") },
                     leadingIcon = { Icon(Icons.Filled.SwapHoriz, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) },
                     onClick = { menuExpanded = false; onTransfer() },
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Export") },
+                    text = { Text("导出") },
                     leadingIcon = { Icon(Icons.Filled.FileDownload, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) },
                     onClick = { menuExpanded = false; onExport() },
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Share") },
+                    text = { Text("分享") },
                     leadingIcon = { Icon(Icons.Filled.Share, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) },
                     onClick = { menuExpanded = false; onShare() },
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Unregister") },
+                    text = { Text("取消登记") },
                     leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp)) },
                     onClick = { menuExpanded = false; onUnregister() },
                 )
@@ -347,13 +347,13 @@ private fun NewSaveDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Save") },
+        title = { Text("新建存档") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Save Title") },
+                    label = { Text("存档标题") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -365,7 +365,7 @@ private fun NewSaveDialog(
                         value = selectedContainer?.getName() ?: if (containers.isEmpty()) "No containers" else "",
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Container") },
+                        label = { Text("容器") },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
                         modifier = Modifier.fillMaxWidth().menuAnchor(),
                     )
@@ -401,7 +401,7 @@ private fun NewSaveDialog(
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Select Save Path", color = MaterialTheme.colorScheme.primary)
+                    Text("选择存档路径", color = MaterialTheme.colorScheme.primary)
                 }
                 if (selectedPath.isNotEmpty()) {
                     Text(text = selectedPath, fontSize = 11.sp, color = OnSurfaceVariant)
@@ -415,10 +415,10 @@ private fun NewSaveDialog(
                 } else {
                     Toast.makeText(context, "Fill all fields", Toast.LENGTH_SHORT).show()
                 }
-            }) { Text("OK") }
+            }) { Text("确定") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }
@@ -434,17 +434,17 @@ private fun EditSaveDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit Save") },
+        title = { Text("编辑存档") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Save Title") },
+                    label = { Text("存档标题") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Original Path", fontSize = 12.sp, color = OnSurfaceVariant)
+                Text("原始路径", fontSize = 12.sp, color = OnSurfaceVariant)
                 Text(save.path, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
             }
         },
@@ -455,10 +455,10 @@ private fun EditSaveDialog(
                 } else {
                     Toast.makeText(context, "Name is required", Toast.LENGTH_SHORT).show()
                 }
-            }) { Text("OK") }
+            }) { Text("确定") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }
@@ -476,7 +476,7 @@ private fun TransferSaveDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Transfer Container") },
+        title = { Text("迁移容器") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -492,7 +492,7 @@ private fun TransferSaveDialog(
                         value = containers.getOrNull(selectedIndex)?.getName() ?: "No containers",
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Container") },
+                        label = { Text("容器") },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
                         modifier = Modifier.fillMaxWidth().menuAnchor(),
                     )
@@ -515,10 +515,10 @@ private fun TransferSaveDialog(
         confirmButton = {
             TextButton(onClick = {
                 containers.getOrNull(selectedIndex)?.let { onConfirm(it) }
-            }) { Text("Transfer") }
+            }) { Text("迁移") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }
@@ -535,7 +535,7 @@ private fun ImportContainerSelectDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import Save") },
+        title = { Text("导入存档") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -551,7 +551,7 @@ private fun ImportContainerSelectDialog(
                         value = containers.getOrNull(selectedIndex)?.getName() ?: "No containers",
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Container") },
+                        label = { Text("容器") },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
                         modifier = Modifier.fillMaxWidth().menuAnchor(),
                     )
@@ -574,10 +574,10 @@ private fun ImportContainerSelectDialog(
         confirmButton = {
             TextButton(onClick = {
                 containers.getOrNull(selectedIndex)?.let { onConfirm(it) }
-            }) { Text("Import") }
+            }) { Text("导入") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
     )
 }

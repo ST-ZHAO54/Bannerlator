@@ -1325,7 +1325,7 @@ private fun DeckFooter(accent: Color, onDismiss: () -> Unit, launch: (() -> Unit
                     .clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Cancel", style = MaterialTheme.typography.labelLarge, color = ink.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+                Text("取消", style = MaterialTheme.typography.labelLarge, color = ink.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
             }
         }
         Row(
@@ -1738,7 +1738,7 @@ private fun FooterRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(onClick = onDismiss) {
-            Text("Cancel", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+            Text("取消", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.weight(1f))
         Button(

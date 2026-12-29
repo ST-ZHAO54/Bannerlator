@@ -82,7 +82,7 @@ fun ActiveWindowsDialog(state: XServerDialogState) {
 
                 Spacer(Modifier.height(8.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = { state.dismiss() }) { Text("Close") }
+                    TextButton(onClick = { state.dismiss() }) { Text("关闭") }
                 }
             }
         }

@@ -291,7 +291,7 @@ private fun ReshadeCatalogSheet(
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text("Done", color = cs.primary) }
+                    TextButton(onClick = onDismiss) { Text("完成", color = cs.primary) }
                 }
             }
         }
@@ -318,11 +318,11 @@ private fun ReshadeCatalogSheet(
                                 onCatalogChanged()              // parent rescans the drop-in folder
                             } else errorMsg = "Couldn't delete ${entry.name}."
                         }
-                    }) { Text("Delete", color = cs.error) }
+                    }) { Text("删除", color = cs.error) }
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Cancel", color = cs.primary) }
+                TextButton(onClick = { pendingDelete = null }) { Text("取消", color = cs.primary) }
             },
         )
     }

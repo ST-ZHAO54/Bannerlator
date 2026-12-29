@@ -218,12 +218,12 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
             title = { Text("Save changes?") },
             text = { Text(file.name) },
             confirmButton = {
-                TextButton(onClick = { askLeave = false; save { leaveEditor() } }) { Text("Save") }
+                TextButton(onClick = { askLeave = false; save { leaveEditor() } }) { Text("保存") }
             },
             dismissButton = {
                 Row {
                     TextButton(onClick = { askLeave = false; leaveEditor() }) { Text("Discard") }
-                    TextButton(onClick = { askLeave = false }) { Text("Cancel") }
+                    TextButton(onClick = { askLeave = false }) { Text("取消") }
                 }
             },
         )

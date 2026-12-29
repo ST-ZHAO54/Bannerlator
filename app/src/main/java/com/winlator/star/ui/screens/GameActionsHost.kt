@@ -433,7 +433,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 }) { Text("Browse…") }
             },
             dismissButton = {
-                TextButton(onClick = { exePickerFor = null }) { Text("Cancel") }
+                TextButton(onClick = { exePickerFor = null }) { Text("取消") }
             },
         )
     }
@@ -564,7 +564,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { showImportMethodPicker = false }) { Text("Cancel") }
+                TextButton(onClick = { showImportMethodPicker = false }) { Text("取消") }
             },
         )
     }
@@ -691,7 +691,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 if (!running) TextButton(enabled = picked != null && picked.fits, onClick = startSteamAdd) { Text(if (picked?.hasClient == true) "Add" else "Download") }
             },
             dismissButton = {
-                if (!running) TextButton(onClick = close) { Text("Cancel") }
+                if (!running) TextButton(onClick = close) { Text("取消") }
             },
         )
     }
@@ -951,7 +951,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                         folderScanSelected = emptySet()
                         pendingImportContainerIndex = -1
                     },
-                ) { Text("Cancel") }
+                ) { Text("取消") }
             },
         )
     }
@@ -1047,7 +1047,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
                             Checkbox(checked = importUseSystemPicker, onCheckedChange = { importUseSystemPicker = it })
-                            Text("Pick via system…", color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                            Text("通过系统选择…", color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -1057,7 +1057,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 TextButton(onClick = {
                     showImportContainerPicker = false
                     pendingImportKind = null
-                }) { Text("Cancel") }
+                }) { Text("取消") }
             },
         )
     }
@@ -1353,7 +1353,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = confirmSave) { Text("Save") }
+                TextButton(onClick = confirmSave) { Text("保存") }
             },
             dismissButton = {
                 TextButton(onClick = confirmSkip) { Text("Skip") }
@@ -1457,7 +1457,7 @@ private fun WindowsSteamUninstallDialog(offer: WindowsSteamClient.UninstallOffer
                         Toast.LENGTH_LONG,
                     ).show()
                 }
-            }) { Text("Uninstall") }
+            }) { Text("卸载") }
         },
         dismissButton = {
             if (!running) TextButton(onClick = keep) { Text("Keep Steam") }

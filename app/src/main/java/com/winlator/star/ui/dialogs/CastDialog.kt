@@ -74,7 +74,7 @@ fun CastDialog(state: XServerDialogState) {
                             Text("?", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         }
                         Spacer(Modifier.size(4.dp))
-                        TextButton(onClick = { state.onCastRefresh?.run() }) { Text("Refresh") }
+                        TextButton(onClick = { state.onCastRefresh?.run() }) { Text("刷新") }
                     }
                 }
 
@@ -82,7 +82,7 @@ fun CastDialog(state: XServerDialogState) {
                     CastHelp()
                     Spacer(Modifier.height(8.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = { showHelp = false }) { Text("Back") }
+                        TextButton(onClick = { showHelp = false }) { Text("返回") }
                     }
                     return@Column
                 }
@@ -169,7 +169,7 @@ fun CastDialog(state: XServerDialogState) {
 
                 Spacer(Modifier.height(12.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = { state.dismiss() }) { Text("Close") }
+                    TextButton(onClick = { state.dismiss() }) { Text("关闭") }
                 }
             }
         }

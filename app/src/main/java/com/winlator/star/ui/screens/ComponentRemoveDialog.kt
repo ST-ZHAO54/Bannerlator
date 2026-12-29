@@ -42,9 +42,9 @@ internal fun ComponentRemoveDialog(
             text = { Text(blocked) },
             confirmButton = {
                 if (reinstall != null) TextButton(onClick = reinstall) { Text("Reinstall") }
-                else TextButton(onClick = onDismiss) { Text("OK") }
+                else TextButton(onClick = onDismiss) { Text("确定") }
             },
-            dismissButton = if (reinstall != null) ({ TextButton(onClick = onDismiss) { Text("Close") } }) else null,
+            dismissButton = if (reinstall != null) ({ TextButton(onClick = onDismiss) { Text("关闭") } }) else null,
         )
         return
     }
@@ -83,6 +83,6 @@ internal fun ComponentRemoveDialog(
                 Text(if (plan.viaUninstaller) "Run uninstaller" else "Remove", color = Color(0xFFE57373))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }

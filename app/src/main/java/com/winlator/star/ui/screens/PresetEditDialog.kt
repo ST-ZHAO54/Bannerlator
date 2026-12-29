@@ -380,7 +380,7 @@ internal fun PresetEditDialog(
                 }
                 onSaved()
                 onDismiss()
-            }) { Text("Save") }
+            }) { Text("保存") }
         },
         dismissButton = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -404,9 +404,9 @@ internal fun PresetEditDialog(
                         }
                         modified = false
                         onSaved()
-                    }) { Text("Reset", color = MaterialTheme.colorScheme.error) }
+                    }) { Text("重置", color = MaterialTheme.colorScheme.error) }
                 }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text("取消") }
             }
         },
     )

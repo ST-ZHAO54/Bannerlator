@@ -101,8 +101,8 @@ fun VegasDownloadSheet(
             onDismissRequest = { errorMsg = null },
             title = { Text("Download failed", color = MaterialTheme.colorScheme.onSurface) },
             text = { Text(msg, color = MaterialTheme.colorScheme.onSurface) },
-            confirmButton = { DeckDialogBars(); TextButton(onClick = { errorMsg = null }) { Text("OK") } },
-            dismissButton = { TextButton(onClick = { errorMsg = null; retryKey++ }) { Text("Retry") } }
+            confirmButton = { DeckDialogBars(); TextButton(onClick = { errorMsg = null }) { Text("确定") } },
+            dismissButton = { TextButton(onClick = { errorMsg = null; retryKey++ }) { Text("重试") } }
         )
     }
 
@@ -219,7 +219,7 @@ Column(modifier = Modifier.weight(1f)) {
                 }
             }
         },
-        confirmButton = { DeckDialogBars(); TextButton(onClick = { if (downloadingTag == null && !installing) onDismiss() }) { Text("Close") } },
+        confirmButton = { DeckDialogBars(); TextButton(onClick = { if (downloadingTag == null && !installing) onDismiss() }) { Text("关闭") } },
     )
 
     // Full-body release notes dialog — the inline preview stays at 2 lines by design
@@ -245,7 +245,7 @@ Column(modifier = Modifier.weight(1f)) {
                         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                     )
                 },
-                confirmButton = { DeckDialogBars(); TextButton(onClick = { notesDialogTag = null }) { Text("Close") } },
+                confirmButton = { DeckDialogBars(); TextButton(onClick = { notesDialogTag = null }) { Text("关闭") } },
             )
         } else {
             notesDialogTag = null

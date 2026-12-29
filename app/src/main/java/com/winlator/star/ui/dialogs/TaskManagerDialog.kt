@@ -139,7 +139,7 @@ fun TaskManagerDialog(state: XServerDialogState) {
                     TextButton(onClick = {
                         state.onTmDismissed?.run()
                         state.dismiss()
-                    }) { Text("Close") }
+                    }) { Text("关闭") }
                 }
             }
         }

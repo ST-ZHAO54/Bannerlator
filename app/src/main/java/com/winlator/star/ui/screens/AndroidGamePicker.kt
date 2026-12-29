@@ -159,7 +159,7 @@ internal fun AndroidGamePickerDialog(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = gamesOnly, onClick = { gamesOnly = true }, label = { Text("Games") })
+                    FilterChip(selected = gamesOnly, onClick = { gamesOnly = true }, label = { Text("游戏") })
                     FilterChip(selected = !gamesOnly, onClick = { gamesOnly = false }, label = { Text("All apps") })
                 }
                 if (apps == null) {
@@ -213,7 +213,7 @@ internal fun AndroidGamePickerDialog(
             }
         },
         dismissButton = {
-            TextButton(enabled = !adding, onClick = onDismiss) { Text("Cancel") }
+            TextButton(enabled = !adding, onClick = onDismiss) { Text("取消") }
         },
     )
 }

@@ -279,7 +279,7 @@ private class XmbLogPanel(private val v: XmbLogView, private val xmb: XmbScope) 
             Spacer(Modifier.height(6.dp))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
-                    !v.loaded -> Text("Loading…", color = XMB_LOG_MUTED, fontSize = 11.sp)
+                    !v.loaded -> Text("正在加载…", color = XMB_LOG_MUTED, fontSize = 11.sp)
                     shown.isEmpty() -> Text(
                         if (v.query.isBlank()) "This log is empty." else "No lines match \"${v.query}\".",
                         color = XMB_LOG_MUTED, fontSize = 11.sp,

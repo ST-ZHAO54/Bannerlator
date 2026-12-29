@@ -1002,7 +1002,7 @@ fun BigPictureScreen(navController: NavController) {
                                 "Needs ${mc.label}${mc.wanted.ifBlank { "" }.let { if (it.isBlank()) "" else " ($it)" }}",
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
-                            androidx.compose.material3.TextButton(onClick = { bpInstallFor = mc }) { Text("Install") }
+                            androidx.compose.material3.TextButton(onClick = { bpInstallFor = mc }) { Text("安装") }
                         }
                     }
                     res.missingDrivers.forEach { md ->
@@ -1012,7 +1012,7 @@ fun BigPictureScreen(navController: NavController) {
                                 "Needs GPU driver ${md.wanted}",
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
-                            androidx.compose.material3.TextButton(onClick = { bpDriverFor = md }) { Text("Install") }
+                            androidx.compose.material3.TextButton(onClick = { bpDriverFor = md }) { Text("安装") }
                         }
                     }
                     res.advisories.forEach { Text("• $it", color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp) }
@@ -1021,7 +1021,7 @@ fun BigPictureScreen(navController: NavController) {
             confirmButton = {
                 DeckDialogBars()
                 DeckDialogScaled {
-                    androidx.compose.material3.TextButton(onClick = { communityApplyResult = null }) { Text("Done") }
+                    androidx.compose.material3.TextButton(onClick = { communityApplyResult = null }) { Text("完成") }
                 }
             },
         )
@@ -1208,7 +1208,7 @@ fun BigPictureScreen(navController: NavController) {
             },
             confirmButton = {
                 TextButton(onClick = { steamUpdateHandle?.cancel() }) {
-                    Text("Cancel", color = MaterialTheme.colorScheme.primary)
+                    Text("取消", color = MaterialTheme.colorScheme.primary)
                 }
             },
         )
@@ -1634,14 +1634,14 @@ private fun GameCommunitySheet(
                         OutlinedButton(onClick = shareConfig, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Filled.Share, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Share")
+                            Text("分享")
                         }
                     }
                     DpadHighlight(focused = focusRow == 0 && curCol == 1, modifier = Modifier.weight(1f)) {
                         OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Filled.FileUpload, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Import")
+                            Text("导入")
                         }
                     }
                 }
@@ -1800,7 +1800,7 @@ private fun GameCommunitySheet(
                 }
                 Spacer(Modifier.height(8.dp))
                 DpadHighlight(focused = focusRow == closeRow) {
-                    OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Close") }
+                    OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("关闭") }
                 }
             }
         }
@@ -1820,7 +1820,7 @@ private fun GameCommunitySheet(
             title = { Text("Replace your shared config?") },
             text = { Text("You've already shared a config for \"${existing.game}\". Replace it with this one?") },
             confirmButton = { DeckDialogBars(); TextButton(onClick = { replacePrompt = null; proceed() }) { Text("Replace") } },
-            dismissButton = { TextButton(onClick = dismissReplace) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = dismissReplace) { Text("取消") } },
         )
     }
 }

@@ -458,7 +458,7 @@ fun WrapperManagerBody(modifier: Modifier = Modifier) {
                             context.getString(R.string.wrapper_select_title),
                         )
                     )
-                }) { Text("Browse files") }
+                }) { Text("浏览文件") }
             },
             dismissButton = {
                 Row {
@@ -469,7 +469,7 @@ fun WrapperManagerBody(modifier: Modifier = Modifier) {
                             type = "*/*"
                         }
                         filePicker.launch(intent)
-                    }) { Text("Pick via system…") }
+                    }) { Text("通过系统选择…") }
                     TextButton(onClick = {
                         confirmInstallPrompt = false; pendingFileName = null; importMode = false
                     }) {

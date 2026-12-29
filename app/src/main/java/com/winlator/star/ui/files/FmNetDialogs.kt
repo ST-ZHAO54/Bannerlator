@@ -115,7 +115,7 @@ internal fun NetDriveDialog(initial: NetDrive, isNew: Boolean, testing: Boolean,
                 TextButton(onClick = { onSave(f.toDrive(), false) }, enabled = f.valid && !testing) { Text(if (error != null) "Try again" else "Save") }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 
@@ -153,7 +153,7 @@ internal fun NetPropertiesDialog(item: FmItem.Net, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("完成") } },
     )
 }
 
@@ -262,7 +262,7 @@ internal fun NetAddGameDialog(net: FmNetOps, req: FmNetOps.AddReq, containers: L
             }
         },
         confirmButton = { TextButton(onClick = { net.confirmAdd(req) }, enabled = (req.stream || req.target != null) && req.container != null) { Text(if (req.stream) "Add" else "Copy and add") } },
-        dismissButton = { TextButton(onClick = { net.addReq = null }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { net.addReq = null }) { Text("取消") } },
     )
 }
 
@@ -310,14 +310,14 @@ internal fun NetStreamsDialog(net: FmNetOps) {
                     com.winlator.star.netdrive.NetStream.Mode.values().forEach { m -> Choice(g.mode == m, m.label) { net.setStreamMode(g, m) } }
                     Row {
                         TextButton(onClick = { net.emptyStream(g) }) { Text("Empty now") }
-                        TextButton(onClick = { net.removeStreamReq = g }) { Text("Remove", color = cs.error) }
+                        TextButton(onClick = { net.removeStreamReq = g }) { Text("移除", color = cs.error) }
                     }
                 }
                 if (hub.streams.isEmpty()) Text("No streamed games yet.", color = cs.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
             }
         },
         confirmButton = { TextButton(onClick = { net.freeUpStreams() }) { Text("Free up space") } },
-        dismissButton = { TextButton(onClick = { net.streamsOpen = false }) { Text("Close") } },
+        dismissButton = { TextButton(onClick = { net.streamsOpen = false }) { Text("关闭") } },
     )
 }
 
@@ -331,8 +331,8 @@ internal fun FmNetDialogs(net: FmNetOps, containers: List<com.winlator.star.cont
             onDismissRequest = { net.removeStreamReq = null },
             title = { Text("Remove \"${g.name}\"?") },
             text = { Text("Removes it from Games and deletes what it keeps on this device. Nothing on the network drive is touched.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp) },
-            confirmButton = { TextButton(onClick = { net.removeStream(g) }) { Text("Remove", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { net.removeStreamReq = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { net.removeStream(g) }) { Text("移除", color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { net.removeStreamReq = null }) { Text("取消") } },
         )
     }
     net.editReq?.let { d ->
@@ -343,8 +343,8 @@ internal fun FmNetDialogs(net: FmNetOps, containers: List<com.winlator.star.cont
             onDismissRequest = { net.removeReq = null },
             title = { Text("Remove \"${d.name}\"?") },
             text = { Text("Only the saved drive is removed; nothing on it is deleted.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp) },
-            confirmButton = { TextButton(onClick = { net.remove(d) }) { Text("Remove", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { net.removeReq = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { net.remove(d) }) { Text("移除", color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { net.removeReq = null }) { Text("取消") } },
         )
     }
     net.newFolderIn?.let { loc -> NameDialog("New folder", "", "Create", { net.newFolderIn = null }) { net.newFolderIn = null; net.createFolder(loc, it) } }

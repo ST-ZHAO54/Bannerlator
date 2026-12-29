@@ -145,7 +145,7 @@ fun RunProgramDialog(state: XServerDialogState) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = close) { Text("Close") } },
+        confirmButton = { TextButton(onClick = close) { Text("关闭") } },
     )
 }
 

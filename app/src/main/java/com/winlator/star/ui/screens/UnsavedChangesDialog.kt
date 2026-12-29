@@ -18,7 +18,7 @@ internal fun UnsavedChangesDialog(
         onDismissRequest = onKeepEditing,
         title = { Text("Save changes?") },
         text = { Text("You changed settings that haven't been saved yet.") },
-        confirmButton = { TextButton(onClick = onSave) { Text("Save") } },
+        confirmButton = { TextButton(onClick = onSave) { Text("保存") } },
         dismissButton = {
             Row {
                 TextButton(onClick = onDiscard) { Text("Discard", color = Color(0xFFE57373)) } // intentional: destructive-action red

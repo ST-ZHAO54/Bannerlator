@@ -154,7 +154,7 @@ fun AdrenoToolsScreen() {
                 TextButton(onClick = {
                     confirmInstallPrompt = false
                     filePicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DRIVER, "Select GPU driver"))
-                }) { Text("Browse files") }
+                }) { Text("浏览文件") }
             },
             dismissButton = {
                 Row {
@@ -165,7 +165,7 @@ fun AdrenoToolsScreen() {
                             type = "*/*"
                         }
                         filePicker.launch(intent)
-                    }, modifier = Modifier.xmbBtn(CircleShape)) { Text("Pick via system…") }
+                    }, modifier = Modifier.xmbBtn(CircleShape)) { Text("通过系统选择…") }
                     TextButton(onClick = { confirmInstallPrompt = false }, modifier = Modifier.xmbBtn(CircleShape)) {
                         Text(context.getString(android.R.string.cancel))
                     }
@@ -186,10 +186,10 @@ fun AdrenoToolsScreen() {
                     manager.removeDriver(id)
                     drivers = drivers.toMutableList().also { it.removeAt(idx) }
                     confirmRemoveIndex = null
-                }) { Text("Remove") }
+                }) { Text("移除") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmRemoveIndex = null }) { Text("Cancel") }
+                TextButton(onClick = { confirmRemoveIndex = null }) { Text("取消") }
             },
         )
     }

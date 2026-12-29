@@ -536,7 +536,7 @@ internal fun TvContent(state: XServerDrawerState) {
 
     // Aspect on TV — reuses the same fullscreen-mode cycle as the handheld (OFF / FIT / STRETCH).
     val fullscreenMode by state.fullscreenMode.collectAsState()
-    Text("Aspect", color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
+    Text("画面比例", color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
     FullscreenModeButtons(fullscreenMode) { mode ->
         state.setFullscreenMode(mode)
@@ -554,13 +554,13 @@ internal fun TvContent(state: XServerDrawerState) {
             state.onTvOverscanChange?.accept(overscanVal)
         },
         steps = 7, enabled = true)
-    Text("Shrinks the picture inward if your TV cuts off the edges.",
+    Text("若电视裁剪了画面边缘，可向内收缩画面。",
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
 
     // Scaling filter (v1) — GL EffectComposer only; grayed on the Vulkan renderer.
     if (rendererIsVulkan) {
-        Text("Scaling filter is available on the OpenGL renderer.",
+        Text("缩放滤镜仅在 OpenGL 渲染器下可用。",
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
             modifier = Modifier.padding(top = 4.dp))
     } else {
@@ -582,7 +582,7 @@ internal fun TvContent(state: XServerDrawerState) {
         PresentModeSection(state)
     } else {
         SectionHeader("Latency")
-        Text("Latency mode (V-Sync / Low latency) is available on the Vulkan renderer.",
+        Text("延迟模式（垂直同步 / 低延迟）仅在 Vulkan 渲染器下可用。",
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
             modifier = Modifier.padding(bottom = 6.dp))
     }
@@ -606,7 +606,7 @@ internal fun TvContent(state: XServerDrawerState) {
     FrameGenSection(state)
 
     // TV Game Mode tip (biggest wired-latency win is TV-side; we can only advise).
-    Text("Tip: enable Game Mode on your TV for the lowest input lag.",
+    Text("提示：在电视上开启游戏模式可获得最低输入延迟。",
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         modifier = Modifier.padding(top = 8.dp))
 
@@ -619,7 +619,7 @@ internal fun TvContent(state: XServerDrawerState) {
         state.setTvAudioOut(i)
         state.onTvAudioOutChange?.accept(i)
     }
-    Text("Experimental — the guest audio route may not always follow.",
+    Text("实验性 — 客户机音频路由可能不总是跟随切换。",
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
 
@@ -628,7 +628,7 @@ internal fun TvContent(state: XServerDrawerState) {
         state.setTvDimHandheld(it)
         state.onTvDimHandheldChange?.accept(it)
     }
-    Text("Saves battery and heat by dimming the phone screen.",
+    Text("通过降低手机屏幕亮度来省电并减少发热。",
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         modifier = Modifier.padding(top = 2.dp))
 
@@ -641,14 +641,14 @@ internal fun TvContent(state: XServerDrawerState) {
         state.setTvRenderRes(i)
         state.onTvRenderResChange?.accept(i)
     }
-    Text("Applies on the next game launch (the render resolution is fixed at startup).",
+    Text("将在下次启动游戏时生效（渲染分辨率在启动时固定）。",
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         modifier = Modifier.padding(top = 2.dp))
 
     // ───────────── Streaming (v3 — WiFi caster, not yet available) ─────────────
     HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
     val disabledColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-    Text("Streaming", style = MaterialTheme.typography.titleSmall.copy(
+    Text("串流", style = MaterialTheme.typography.titleSmall.copy(
         fontSize = 15.sp, fontWeight = FontWeight.Bold), color = disabledColor)
     Text("Wireless streaming to a TV without a cable (bitrate, codec, transport) is coming in a " +
         "future update. Wired HDMI / DeX casting works today via the controls above.",
@@ -1195,7 +1195,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 6.dp))
 
-        Text("Screen Effects", color = glHeaderColor, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text("屏幕特效", color = glHeaderColor, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(4.dp))
 
         LooksRow(
@@ -1375,7 +1375,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 6.dp))
 
-        Text("Screen Effects", color = vkHeaderColor, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text("屏幕特效", color = vkHeaderColor, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(4.dp))
 
         LooksRow(
@@ -1475,7 +1475,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
 
     Spacer(Modifier.height(6.dp))
     val touch by state.linuxTouch.collectAsState()
-    Text("Touch", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+    Text("触控", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         listOf("" to "App setting", "1" to "Touchscreen", "0" to "Touchpad").forEach { (value, label) ->
             val selected = touch == value
@@ -1505,7 +1505,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
     ToggleRow("Double Back opens Quick Access", on(LinuxTuning.EXTRA_DOUBLE_BACK_QAM)) {
         flip(LinuxTuning.EXTRA_DOUBLE_BACK_QAM, it)
     }
-    HelperText("One Back press still opens this drawer. Both apply now.")
+    HelperText("按一次返回键仍会打开此抽屉，两项设置立即生效。")
 
     Spacer(Modifier.height(6.dp))
     ToggleRow("Stretch games to fill the screen", on(LinuxTuning.EXTRA_FILL_SCREEN)) {
@@ -1524,7 +1524,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
         "The client reads it only as it starts, so it applies at the next session.")
 
     Spacer(Modifier.height(6.dp))
-    Text("Troubleshooting", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+    Text("故障排查", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     ToggleRow("Xalia off (PROTON_USE_XALIA=0)", on(LinuxTuning.EXTRA_NO_XALIA)) {
         flip(LinuxTuning.EXTRA_NO_XALIA, it)
     }
@@ -1532,8 +1532,8 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
     ToggleRow("proot without seccomp", on(LinuxTuning.EXTRA_PROOT_NO_SECCOMP)) {
         flip(LinuxTuning.EXTRA_PROOT_NO_SECCOMP, it)
     }
-    HelperText("Slower; for a device whose seccomp misbehaves. Applies at the next session.")
-    Text("Turnip sysmem rendering", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface,
+    HelperText("速度较慢，仅用于 seccomp 异常的设备，下次会话生效。")
+    Text("Turnip 系统内存渲染", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(top = 4.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         listOf("" to "Automatic", "1" to "On", "0" to "Off").forEach { (value, label) ->
@@ -1577,16 +1577,16 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
 
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Box(Modifier.weight(1f)) { SectionHeader("Components") }
-        TextButton(onClick = { state.onLinuxComponentsRefresh?.run() }) { Text("Refresh", fontSize = 12.sp) }
+        TextButton(onClick = { state.onLinuxComponentsRefresh?.run() }) { Text("刷新", fontSize = 12.sp) }
     }
     val s = snap
     if (s == null) {
-        HelperText("Reading the Protons…")
+        HelperText("正在读取 Proton 列表…")
         return
     }
     val running = s.protons.filter { it.inUseByGame }
-    Text("Running now", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-    if (running.isEmpty()) HelperText("No game is running on a Proton. Changes apply the next time a game starts.")
+    Text("正在运行", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+    if (running.isEmpty()) HelperText("当前没有在 Proton 上运行的游戏，修改将在下次启动时生效。")
     else for (r in running) {
         Text(r.proton.name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp, top = 2.dp))
@@ -1907,7 +1907,7 @@ private fun HelperText(text: String) {
 
 /** The one reason line for a control the Wayland compositor does not drive in this build. */
 @Composable
-private fun WaylandNotYetNote() = HelperText("Not on Wayland in this build yet")
+private fun WaylandNotYetNote() = HelperText("当前版本暂不支持 Wayland")
 
 /** Button label for an engine in the in-game engine switch (XServerDrawerState.fgEngineChoices). */
 private fun fgEngineChoiceName(engine: String): String = when (engine) {
@@ -2011,7 +2011,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("Frame Generation", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text("帧生成", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -2728,7 +2728,7 @@ internal fun ReshadeSection() {
                         resetNonce++
                         apply()
                     }, enabled = item.params.isNotEmpty()) {
-                        Text("Reset", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("重置", color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 if (item.params.isEmpty()) {
@@ -3458,7 +3458,7 @@ private fun RefreshRateSlider(rates: List<Int>, selected: Int, enabled: Boolean,
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Rate", style = MaterialTheme.typography.bodySmall, color = if (enabled) MaterialTheme.colorScheme.onSurface else dim)
+            Text("刷新率", style = MaterialTheme.typography.bodySmall, color = if (enabled) MaterialTheme.colorScheme.onSurface else dim)
             Text(
                 rightText,
                 style = MaterialTheme.typography.bodySmall,
@@ -3751,7 +3751,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
     // ── Performance group: always shown. The limiter + refresh live here regardless of the HUD. ──
     if (!embedded) HudGroupLabel("Performance")
     if (!embedded) CollapsibleSection("Frame rate & refresh", lead = "always on", initiallyExpanded = true) {
-        Text("FPS Limiter", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text("帧率限制", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(4.dp))
         val nativeFgLocks by state.nativeFgLocks.collectAsState()
         val fgEngine by state.frameGenEngine.collectAsState()
@@ -3815,7 +3815,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         }
 
         Spacer(Modifier.height(14.dp))
-        Text("Refresh rate", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text("刷新率", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(4.dp))
         // Auto (match FPS) == the existing VRR toggle. While native frame gen runs it is the
         // session's Auto: switched on at start unless this game opted out, and toggling it off
@@ -3982,7 +3982,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
             // an owner can report which sysfs nodes their SoC actually exposes for any metric showing "—".
             val diagContext = LocalContext.current
             OutlinedButton(onClick = { exportHudDiagnostics(diagContext) }, modifier = Modifier.fillMaxWidth()) {
-                Text("Export HUD diagnostics")
+                Text("导出 HUD 诊断")
             }
             Text(
                 "Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder.",
@@ -4211,7 +4211,7 @@ internal fun ControlsContent(
     when (if (subTabs.any { it.first == subTab }) subTab else subTabs.first().first) {
         // ── Touch ──
         0 -> {
-            Text("Input Controls", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+            Text("手柄控制", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             Spacer(Modifier.height(6.dp))
 
             val anchorFocus0 = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -4219,7 +4219,7 @@ internal fun ControlsContent(
                 OutlinedTextField(
                     value = allItems.getOrElse(selectedIdx) { "-- Disabled --" },
                     onValueChange = {}, readOnly = true,
-                    label = { Text("Profile", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    label = { Text("方案", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
                     modifier = Modifier.fillMaxWidth().menuAnchor().focusRequester(anchorFocus0).dpadDropdown { dropdownExpanded = true },
                     singleLine = true,
@@ -4286,7 +4286,7 @@ internal fun ControlsContent(
             )
             if (!controlsFollowTheme) {
                 Spacer(Modifier.height(8.dp))
-                Text("Controls Accent", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Text("按键配色", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 Spacer(Modifier.height(8.dp))
                 ColorPicker(
                     initialColor = Color(initControlsAccent),
@@ -4320,11 +4320,11 @@ internal fun ControlsContent(
 
         // ── Mouse ──
         1 -> {
-            Text("Mouse & Cursor", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+            Text("鼠标与光标", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             Spacer(Modifier.height(4.dp))
 
             // Touch and Aim mode are saved for this game (TouchAimSettings); the chips apply at once.
-            Text("Touch", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("触控", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(4.dp))
             ModeChipGrid(
                 listOf(
@@ -4335,7 +4335,7 @@ internal fun ControlsContent(
                 perRow = 3
             )
             Spacer(Modifier.height(6.dp))
-            Text("Aim", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("瞄准", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(4.dp))
             ModeChipGrid(
                 listOf(
@@ -4389,7 +4389,7 @@ internal fun ControlsContent(
 
         // ── Vibration ──
         2 -> {
-            Text("Vibration", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+            Text("震动", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             Spacer(Modifier.height(4.dp))
 
             // Master kill-switch — off suppresses ALL controller rumble regardless of slot (and hides the
@@ -4546,7 +4546,7 @@ private fun PlayersSection() {
     // Devices hot-plug, so pull a fresh snapshot whenever this sub-tab is shown.
     LaunchedEffect(Unit) { XServerDialogState.onPlayerSlotsRefresh?.run() }
 
-    Text("Player Slots", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+    Text("玩家槽位", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(4.dp))
     Text(
         "Assign each device to a player, or ignore it. Applied immediately and saved for this container.",
@@ -4562,7 +4562,7 @@ private fun PlayersSection() {
         onClick = { XServerDialogState.show(XServerDialogState.ActiveDialog.CONTROLLER_TEST) },
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(10.dp),
-    ) { Text("Physical Controller Test / Bind") }
+    ) { Text("物理手柄测试 / 绑定") }
     Spacer(Modifier.height(4.dp))
     Text(
         "Test each physical controller, remap its buttons, and confirm every input registers.",
@@ -4598,7 +4598,7 @@ private fun PlayersSection() {
         },
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(10.dp),
-    ) { Text("Reset Input") }
+    ) { Text("重置输入") }
     Text(
         "Re-handshake controllers & on-screen if input stops responding.",
         style = MaterialTheme.typography.bodySmall,
@@ -4651,7 +4651,7 @@ private fun PlayerSlotRowItem(row: XServerDialogState.PlayerSlotRow) {
             OutlinedTextField(
                 value = selectedLabel,
                 onValueChange = {}, readOnly = true,
-                label = { Text("Slot", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                label = { Text("槽位", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 modifier = Modifier.fillMaxWidth().menuAnchor().focusRequester(anchorFocus1).dpadDropdown { expanded = true },
                 singleLine = true,
@@ -4726,7 +4726,7 @@ private fun PadSection() {
         }
     }
 
-    Text("Controller", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+    Text("手柄", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(4.dp))
 
     // Controller type. The Classic DirectInput pad changes how winebus presents every pad, which it
@@ -4867,7 +4867,7 @@ private fun PadSection() {
 private fun SaveScopeFooter() {
     val scope by XServerDialogState.controllerSaveScope.collectAsState()
     if (scope.gameName != null) {
-        Text("Save for", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("保存至", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         ModeChipGrid(
             listOf(
@@ -4898,7 +4898,7 @@ private fun TouchGestureSettings(state: XServerDrawerState) {
     val longPress by state.gestureLongPressRightClick.collectAsState()
 
     Spacer(Modifier.height(10.dp))
-    Text("Touch Gestures", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+    Text("触控手势", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(2.dp))
     Text(
         "Drag to box-select, hold for right click. Two-finger drag scrolls the wheel.",
@@ -5225,7 +5225,7 @@ private fun PerfOverrideLine(overridden: Boolean, onReset: () -> Unit) {
             modifier = Modifier.weight(1f)
         )
         if (overridden) {
-            Text("Reset to global", fontSize = 10.sp, color = accent,
+            Text("恢复全局默认", fontSize = 10.sp, color = accent,
                 modifier = Modifier.clickable { onReset() })
         }
     }
@@ -5449,7 +5449,7 @@ private fun TmContent() {
                 .padding(16.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("No processes", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            Text("无进程", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
         }
     } else {
         // Each process is its own card (matching the app File Manager rows), not a flat
@@ -5471,7 +5471,7 @@ private fun TmContent() {
             }
         ) { Text("New Task\u2026", color = accent) }
         Spacer(Modifier.weight(1f))
-        TextButton(onClick = { XServerDialogState.onTmDismissed?.run() }) { Text("Clear", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        TextButton(onClick = { XServerDialogState.onTmDismissed?.run() }) { Text("清除", color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 
@@ -5545,7 +5545,7 @@ private fun TmProcessRow(proc: XServerDialogState.TmProcess) {
                 modifier = Modifier.outlinedMenuCard()
             ) {
                 DropdownMenuItem(
-                    text = { Text("Processor Affinity") },
+                    text = { Text("处理器亲和性") },
                     leadingIcon = {
                         Icon(
                             Icons.Default.Memory,
@@ -5561,7 +5561,7 @@ private fun TmProcessRow(proc: XServerDialogState.TmProcess) {
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("Bring to Front") },
+                    text = { Text("置于前台") },
                     leadingIcon = {
                         Icon(
                             Icons.Default.FlipToFront,
@@ -5577,7 +5577,7 @@ private fun TmProcessRow(proc: XServerDialogState.TmProcess) {
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("End Process", color = MaterialTheme.colorScheme.error) },
+                    text = { Text("结束进程", color = MaterialTheme.colorScheme.error) },
                     leadingIcon = {
                         Icon(
                             Icons.Default.Close,
@@ -5639,7 +5639,7 @@ internal fun ProcessorAffinityDialog(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Processor Affinity", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text("处理器亲和性", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -5704,9 +5704,9 @@ internal fun ProcessorAffinityDialog(
                     XServerDialogState.onTmSetAffinity?.invoke(proc.pid, mask and allMask)
                     onDismiss()
                 },
-            ) { Text("OK") }
+            ) { Text("确定") }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
 }
 

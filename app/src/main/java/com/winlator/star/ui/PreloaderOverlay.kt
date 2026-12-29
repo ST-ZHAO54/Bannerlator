@@ -897,7 +897,7 @@ private fun FailureCard(failure: Failure?) {
                     }
                     if (failure.warning) {
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = { PreloaderState.close() }) { Text("Close") }
+                        Button(onClick = { PreloaderState.close() }) { Text("关闭") }
                     }
                 }
                 if (showActionHelp) {
@@ -933,14 +933,14 @@ private fun FailureCard(failure: Failure?) {
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(onClick = { PreloaderState.close() }) {
-                        Text("Close")
+                        Text("关闭")
                     }
                 }
             } else if (failure.loggingEnabled) {
                 // No log belongs to this card.
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                     Button(onClick = { PreloaderState.close() }) {
-                        Text("Close")
+                        Text("关闭")
                     }
                 }
             } else {
@@ -952,7 +952,7 @@ private fun FailureCard(failure: Failure?) {
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                     Button(onClick = { PreloaderState.close() }) {
-                        Text("Close")
+                        Text("关闭")
                     }
                 }
             }

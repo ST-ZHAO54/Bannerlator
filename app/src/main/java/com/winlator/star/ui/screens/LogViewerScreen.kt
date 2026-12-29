@@ -406,7 +406,7 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
                 }
             ) { Text(if (busy) "Working…" else "Continue on GitHub") }
         },
-        dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text("取消") } }
     )
 }
 

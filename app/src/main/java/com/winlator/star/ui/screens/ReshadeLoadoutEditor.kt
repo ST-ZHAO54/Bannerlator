@@ -282,7 +282,7 @@ private fun ReshadeEffectEditorRow(
                         ReshadeManager.seedValues(p, null, tmp)
                         tmp.forEach { (k, v) -> state.setParam(name, k, v) }
                     }
-                }) { Text("Reset", color = cs.primary) }
+                }) { Text("重置", color = cs.primary) }
             }
             params.forEach { p -> ReshadeParamControl(state, name, p) }
         }

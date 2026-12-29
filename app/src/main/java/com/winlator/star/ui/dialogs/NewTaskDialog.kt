@@ -45,7 +45,7 @@ fun NewTaskDialog(state: XServerDialogState) {
                 val cmd = command.trim()
                 if (cmd.isNotEmpty()) state.onTmNewTaskSubmit?.invoke(cmd)
                 state.dismiss()
-            }) { Text("OK") }
+            }) { Text("确定") }
         },
         dismissButton = {
             Row {
@@ -53,7 +53,7 @@ fun NewTaskDialog(state: XServerDialogState) {
                     state.dismiss()
                     state.onNewTaskBrowse?.run()
                 }) { Text("Browse…") }
-                TextButton(onClick = { state.dismiss() }) { Text("Cancel") }
+                TextButton(onClick = { state.dismiss() }) { Text("取消") }
             }
         }
     )

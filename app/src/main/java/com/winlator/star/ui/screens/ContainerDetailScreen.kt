@@ -1110,7 +1110,7 @@ private fun TopLevelFields(
                     TextButton(onClick = { showDriverDownload = true }) {
                         Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Download a Turnip driver")
+                        Text("下载 Turnip 驱动")
                     }
                 }
                 viewModel.compositorDriverAutoPicked == compositorVersion -> Text(
@@ -1471,7 +1471,7 @@ private fun TopLevelFields(
                 onCheckedChange = { viewModel.autoCloseOnExit = it }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Close when game exits")
+            Text("游戏退出时关闭容器")
         }
         Spacer(Modifier.height(8.dp))
 
@@ -1484,12 +1484,12 @@ private fun TopLevelFields(
                 onCheckedChange = { if (it) viewModel.openFileManager = true else showFileManagerOffWarning = true }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Open the file manager at start")
+            Text("启动时打开文件管理器")
         }
         if (showFileManagerOffWarning) {
             OutlinedAlertDialog(
                 onDismissRequest = { showFileManagerOffWarning = false },
-                title = { Text("Turn off the file manager at start?") },
+                title = { Text("确定关闭启动时打开文件管理器？") },
                 text = {
                     Text(
                         "Older Wine versions can close straight away when the container starts without a game " +
@@ -1498,10 +1498,10 @@ private fun TopLevelFields(
                 },
                 confirmButton = {
                     TextButton(onClick = { viewModel.openFileManager = false; showFileManagerOffWarning = false }) {
-                        Text("Turn off anyway")
+                        Text("仍然关闭")
                     }
                 },
-                dismissButton = { TextButton(onClick = { showFileManagerOffWarning = false }) { Text("Cancel") } }
+                dismissButton = { TextButton(onClick = { showFileManagerOffWarning = false }) { Text("取消") } }
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -1999,7 +1999,7 @@ private fun TopLevelFields(
                     selected = viewModel.manualRefreshRate == 0,
                     enabled = manualEnabled,
                     onClick = { viewModel.manualRefreshRate = 0 },
-                    label = { Text("Off") },
+                    label = { Text("关闭") },
                     modifier = Modifier.padding(end = 6.dp)
                 )
                 supportedRates.forEach { rate ->
@@ -2131,7 +2131,7 @@ private fun WineConfigTab(
             if (viewModel.desktopBgTypeIndex == WineThemeManager.BackgroundType.COLOR.ordinal) {
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Background Color", modifier = Modifier.weight(1f))
+                    Text("背景颜色", modifier = Modifier.weight(1f))
                     AndroidView(
                         factory = { ctx ->
                             ColorPickerView(ctx).also { cpv ->
@@ -2208,7 +2208,7 @@ private fun WineConfigTab(
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Wallpaper Image", modifier = Modifier.weight(1f))
+                    Text("壁纸图片", modifier = Modifier.weight(1f))
                     preview?.let { img ->
                         Image(
                             bitmap = img,
@@ -2225,13 +2225,13 @@ private fun WineConfigTab(
                             Text(if (preview != null) "Change" else "Browse")
                         }
                         DropdownMenu(expanded = showWallpaperMenu, onDismissRequest = { showWallpaperMenu = false }) {
-                            DropdownMenuItem(text = { Text("Browse files") }, onClick = {
+                            DropdownMenuItem(text = { Text("浏览文件") }, onClick = {
                                 showWallpaperMenu = false
                                 pickWallpaperInAppLauncher.launch(
                                     InAppFilePicker.buildIntent(context, InAppFilePicker.IMAGES, "Select wallpaper")
                                 )
                             })
-                            DropdownMenuItem(text = { Text("Pick via system…") }, onClick = {
+                            DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = {
                                 showWallpaperMenu = false
                                 pickWallpaperLauncher.launch("image/*")
                             })
@@ -2260,7 +2260,7 @@ private fun WineConfigTab(
         SectionBox(title = "System") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Run as administrator")
+                    Text("以管理员身份运行")
                     Text(
                         "Disables UAC so everything runs elevated (helps installers/tools that require admin)",
                         style = MaterialTheme.typography.bodySmall,
@@ -2304,7 +2304,7 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
                 OutlinedButton(onClick = { showComponentsSheet = true }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.CloudDownload, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Browse & install components")
+                    Text("浏览并安装组件")
                 }
             }
         }
@@ -2479,7 +2479,7 @@ private fun DriveRow(
             onValueChange = onPathChange,
             modifier = Modifier.weight(1f),
             singleLine = true,
-            label = { Text("Path") }
+            label = { Text("路径") }
         )
         IconButton(onClick = onBrowse) {
             Icon(Icons.Default.FolderOpen, contentDescription = null)
@@ -2827,7 +2827,7 @@ private fun AdvancedTab(
                     onCheckedChange = { viewModel.autoHideControlsOnPad = it }
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Hide on-screen controls when a controller connects")
+                Text("连接手柄时隐藏虚拟按键")
             }
             Spacer(Modifier.height(8.dp))
             PlayerSlotsEditor(
@@ -3446,7 +3446,7 @@ internal fun WaylandDriverSettingsDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Wayland adapter settings") },
+        title = { Text("Wayland 适配器设置") },
         text = {
             val maxContentHeight = (LocalConfiguration.current.screenHeightDp * 0.7f).dp
             Column(
@@ -3463,7 +3463,7 @@ internal fun WaylandDriverSettingsDialog(
                 Spacer(Modifier.height(10.dp))
 
                 // ── Adapter report ─────────────────────────────────────────────────────────────
-                Text("Adapter report", style = MaterialTheme.typography.titleSmall)
+                Text("适配器报告", style = MaterialTheme.typography.titleSmall)
                 WaylandAdapterReportBlock(
                     report = probe, probing = probing, note = probeNote,
                     onRecheck = {
@@ -3475,7 +3475,7 @@ internal fun WaylandDriverSettingsDialog(
                 Spacer(Modifier.height(10.dp))
 
                 // ── Profile ────────────────────────────────────────────────────────────────────
-                Text("Profile", style = MaterialTheme.typography.titleSmall)
+                Text("方案", style = MaterialTheme.typography.titleSmall)
                 if (perGame) WaylandProfileRow(
                     label = "Inherit the container's (${containerProfile ?: "Auto"})",
                     help = "Use whatever the container is set to.",
@@ -3511,7 +3511,7 @@ internal fun WaylandDriverSettingsDialog(
                     Icon(if (advancedOpen) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                         contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Advanced: single switches", modifier = Modifier.weight(1f))
+                    Text("高级：单项开关", modifier = Modifier.weight(1f))
                 }
                 if (advancedOpen) {
                     val defaultWord = if (perGame) "Inherit" else "Default"
@@ -3623,7 +3623,7 @@ internal fun WaylandDriverSettingsDialog(
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = fdDevFeatures, onCheckedChange = { fdDevFeatures = it })
-                    Text("OneUI / HyperOS Fix (UBWC flag hint)", modifier = Modifier.weight(1f))
+                    Text("OneUI / HyperOS 修复（UBWC 标志提示）", modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_oneui_hyperos_fix }) {
                         Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                     }
@@ -3722,10 +3722,10 @@ internal fun WaylandAdapterReportBlock(
         probing -> Row(verticalAlignment = Alignment.CenterVertically) {
             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(8.dp))
-            Text("Checking driver… about 2 seconds", style = MaterialTheme.typography.bodySmall, color = dim)
+            Text("正在检测驱动…约 2 秒", style = MaterialTheme.typography.bodySmall, color = dim)
         }
         note != null -> Text(note, style = MaterialTheme.typography.bodySmall, color = dim)
-        report == null -> Text("Not checked yet.", style = MaterialTheme.typography.bodySmall, color = dim)
+        report == null -> Text("尚未检查。", style = MaterialTheme.typography.bodySmall, color = dim)
         !report.ok -> line("Could not check", report.error ?: "unknown error", bad = true)
         else -> {
             Text(report.driverLine(), style = MaterialTheme.typography.bodySmall)
@@ -3749,7 +3749,7 @@ internal fun WaylandAdapterReportBlock(
             )
         }
     }
-    TextButton(onClick = onRecheck, enabled = !probing) { Text("Re-check") }
+    TextButton(onClick = onRecheck, enabled = !probing) { Text("重新检测") }
 }
 
 /**
@@ -4436,7 +4436,7 @@ internal fun GraphicsDriverConfigDialog(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = fdDevFeatures, onCheckedChange = { fdDevFeatures = it })
-                    Text("OneUI / HyperOS Fix", modifier = Modifier.weight(1f))
+                    Text("OneUI / HyperOS 修复", modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_oneui_hyperos_fix }) {
                         Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                     }
@@ -4535,7 +4535,7 @@ internal fun GraphicsDriverConfigDialog(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = turnipDeckEmu, onCheckedChange = { turnipDeckEmu = it })
-                        Text("deck_emu — advertise as SteamDeck", modifier = Modifier.weight(1f))
+                        Text("deck_emu — 伪装为 Steam Deck", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_deck_emu }) {
                             Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                         }
@@ -4792,7 +4792,7 @@ internal fun ExtensionPickerDialog(
         title = { Text(stringResource(R.string.graphics_driver_available_extensions)) },
         text = {
             if (extensions.isEmpty()) {
-                Text("No extensions available for this driver.")
+                Text("此驱动无可用扩展。")
             } else {
                 androidx.compose.foundation.lazy.LazyColumn {
                     items(extensions) { ext ->
@@ -5421,14 +5421,14 @@ internal fun DxvkConfigDialog(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switch(checked = asyncEnabled, onCheckedChange = { asyncEnabled = it })
                         Spacer(Modifier.width(8.dp))
-                        Text("Async")
+                        Text("异步")
                     }
                 }
                 if (dxvkType == DXVKConfigDialog.DXVK_TYPE_GPLASYNC) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switch(checked = asyncCacheEnabled, onCheckedChange = { asyncCacheEnabled = it })
                         Spacer(Modifier.width(8.dp))
-                        Text("Async Cache")
+                        Text("异步缓存")
                     }
                     Spacer(Modifier.height(8.dp))
                 }
@@ -5534,7 +5534,7 @@ internal fun DxvkConfigDialog(
                                     TextButton(
                                         enabled = !useDefaults,
                                         onClick = { applyValue("vegas.forceTier", tierForPreview.toString()); tierChoice = null }
-                                    ) { Text("Apply tier", style = MaterialTheme.typography.bodySmall) }
+                                    ) { Text("应用档位", style = MaterialTheme.typography.bodySmall) }
                                     if (useDefaults) {
                                         Spacer(Modifier.width(8.dp))
                                         Text(
@@ -5559,7 +5559,7 @@ internal fun DxvkConfigDialog(
                                         TextButton(
                                             enabled = !useDefaults,
                                             onClick = { applyValue("vegas.forceTier", "0"); tierChoice = null }
-                                        ) { Text("Reset to auto", style = MaterialTheme.typography.bodySmall) }
+                                        ) { Text("重置为自动", style = MaterialTheme.typography.bodySmall) }
                                         if (useDefaults) {
                                             Spacer(Modifier.width(8.dp))
                                             Text(
@@ -5585,7 +5585,7 @@ internal fun DxvkConfigDialog(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text("Experimental — Mali driver", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                                Text("实验性 — Mali 驱动", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                                 Spacer(Modifier.height(2.dp))
                                 Text(
                                     "Pair the Mali 'Wrapper + compat + bcn' driver with the relaxed DXVK list (all DXVK versions) in the container's driver settings.",
@@ -5613,7 +5613,7 @@ internal fun DxvkConfigDialog(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switch(checked = useDefaults, onCheckedChange = { useDefaults = it }, modifier = Modifier.height(32.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Use defaults (no config file)", style = MaterialTheme.typography.bodySmall)
+                        Text("使用默认值（无配置文件）", style = MaterialTheme.typography.bodySmall)
                     }
                     if (!useDefaults) {
                         // Option B: the selected path IS the live file — no adoption banner,
@@ -5695,7 +5695,7 @@ internal fun DxvkConfigDialog(
                                     customEntries.value = customEntries.value.filter { it != selectedCustom }
                                     selectedCustom = null
                                     if (selectedStock == null) useDefaults = true
-                                }) { Text("Remove from list", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                                }) { Text("从列表移除", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                             }
                         }
                         // Option B backups: .bak-* beside the CURRENT live file. Always visible
@@ -5716,11 +5716,11 @@ internal fun DxvkConfigDialog(
                                 // snapshot taken by the user, never overwritten automatically.
                                 if (liveFile != null && liveFile.isFile) {
                                     TextButton(onClick = { manualBackup() }) {
-                                        Text("Backup now", style = MaterialTheme.typography.bodySmall)
+                                        Text("立即备份", style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
                                 if (backupsList.isNotEmpty()) {
-                                    TextButton(onClick = { showBackups = true }) { Text("Restore…", style = MaterialTheme.typography.bodySmall) }
+                                    TextButton(onClick = { showBackups = true }) { Text("恢复…", style = MaterialTheme.typography.bodySmall) }
                                 }
                             }
                         }
@@ -5729,7 +5729,7 @@ internal fun DxvkConfigDialog(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Switch(checked = forkFilter, onCheckedChange = { forkFilter = it; forkFilterPrefs.edit().putBoolean("forkFilter", it).apply() }, modifier = Modifier.height(32.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Fork-feature filter", style = MaterialTheme.typography.bodySmall)
+                                Text("分支特性筛选", style = MaterialTheme.typography.bodySmall)
                             }
                             if (forkFilter) {
                                 // Combined semantics: fork-only view AND unavailable
@@ -5749,7 +5749,7 @@ internal fun DxvkConfigDialog(
                                 TextButton(onClick = { showAddKey = true; addKeyDraft = ""; addValueDraft = "" }) {
                                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(4.dp))
-                                    Text("Add key", style = MaterialTheme.typography.bodySmall)
+                                    Text("添加键", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Spacer(Modifier.height(2.dp))
@@ -5841,7 +5841,7 @@ internal fun DxvkConfigDialog(
                                             applyValue(sug, row.value)
                                             // delete old typo after a short delay so sidecar write settles
                                             scope.launch { kotlinx.coroutines.delay(300); applyDeleteKey(row.key) }
-                                        }) { Text("Fix", style = MaterialTheme.typography.bodySmall) }
+                                        }) { Text("修复", style = MaterialTheme.typography.bodySmall) }
                                     }
                                 }
                                 Text(badge, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -5850,7 +5850,7 @@ internal fun DxvkConfigDialog(
                             // active config — #4 fix: Add button not inverted Switch OFF.
                             if (selectedStock != null && pendingRows.isNotEmpty()) {
                                 Spacer(Modifier.height(8.dp))
-                                Text("New in this baseline — tap Add to insert", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                Text("当前基线新增 — 点击添加以插入", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                                 pendingRows.forEach { row ->
                                     val gated = vegasKnowledge != null && vegasKnowledge.isGated(row.key, selectedDxvk)
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -5858,7 +5858,7 @@ internal fun DxvkConfigDialog(
                                             enabled = !gated,
                                             onClick = { applyToggle(row.key, row.value, true) },
                                             modifier = Modifier.height(32.dp)
-                                        ) { Text("Add", style = MaterialTheme.typography.bodySmall) }
+                                        ) { Text("添加", style = MaterialTheme.typography.bodySmall) }
                                         Spacer(Modifier.width(6.dp))
                                         Text(
                                             row.key,
@@ -5914,12 +5914,12 @@ internal fun DxvkConfigDialog(
                         IconButton(onClick = { showKeyDocSheet = true }) {
                             Icon(Icons.Filled.Book, contentDescription = "Config key reference", tint = MaterialTheme.colorScheme.primary)
                         }
-                        TextButton(onClick = { showCatalogDialog = true }) { Text("Check catalog", style = MaterialTheme.typography.bodySmall) }
+                        TextButton(onClick = { showCatalogDialog = true }) { Text("检查目录", style = MaterialTheme.typography.bodySmall) }
                     }
                     if (showCatalogDialog) {
                         AlertDialog(
                             onDismissRequest = { showCatalogDialog = false },
-                            title = { Text("VEGAS key catalog") },
+                            title = { Text("VEGAS 键目录") },
                             text = {
                                 Column {
                                     Text("generated ${vegasCatalog?.generatedAt() ?: "n/a"} · upstream ${vegasCatalog?.upstreamSource() ?: "n/a"} (${vegasCatalog?.upstreamFetchedAt() ?: "n/a"})")
@@ -5936,7 +5936,7 @@ internal fun DxvkConfigDialog(
                                     }
                                 }
                             },
-                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showCatalogDialog = false }) { Text("OK") } }
+                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showCatalogDialog = false }) { Text("确定") } }
                         )
                     }
                     if (showKeyDocSheet) {
@@ -5951,18 +5951,18 @@ internal fun DxvkConfigDialog(
                     liveReport?.let { r ->
                         AlertDialog(
                             onDismissRequest = { liveReport = null },
-                            title = { Text("VEGAS new-build check") },
+                            title = { Text("VEGAS 新版本检查") },
                             text = {
                                 Column {
                                     if (!r.feedOk) {
-                                        Text("Could not reach the release feed (network or API failure).")
+                                        Text("无法连接到发布源（网络或 API 失败）。")
                                         Spacer(Modifier.height(4.dp))
-                                        Text("The bundled catalog is unchanged; keys for unknown builds stay 'unverified'.")
+                                        Text("内置目录未更改；未知版本的键保持未验证状态。")
                                     } else {
                                         Text("Catalog newest: ${r.catalogNewestTag ?: "?"} (${r.catalogNewestAt.ifEmpty { "?" }}).")
                                         Spacer(Modifier.height(4.dp))
                                         if (r.newerCount == 0) {
-                                            Text("No newer releases found.")
+                                            Text("未发现新版本。")
                                         } else {
                                             Text("${r.newerCount} newer release(s) found" +
                                                     (if (r.newBuildCount > 0) " — $r.newBuildCount stable" else " (all prerelease)") + ":")
@@ -5978,7 +5978,7 @@ internal fun DxvkConfigDialog(
                                     }
                                 }
                             },
-                            confirmButton = { DeckDialogBars(); TextButton(onClick = { liveReport = null }) { Text("OK") } }
+                            confirmButton = { DeckDialogBars(); TextButton(onClick = { liveReport = null }) { Text("确定") } }
                         )
                     }
                     // Only meaningful while a config file is actually in play — hidden under
@@ -6017,7 +6017,7 @@ internal fun DxvkConfigDialog(
                                     )
                                 }
                             },
-                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showNotes = false }) { Text("OK") } }
+                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showNotes = false }) { Text("确定") } }
                         )
                     }
                     // Option B backup picker: newest-first list of .bak archives beside the live
@@ -6026,11 +6026,11 @@ internal fun DxvkConfigDialog(
                     if (showBackups) {
                         AlertDialog(
                             onDismissRequest = { showBackups = false },
-                            title = { Text("Restore a backup") },
+                            title = { Text("恢复备份") },
                             text = {
                                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                                     if (backupsList.isEmpty()) {
-                                        Text("No backups yet — they appear after the first edit to this config file.")
+                                        Text("暂无备份 — 首次修改此配置文件后将自动生成。")
                                     }
                                     backupsList.forEach { b ->
                                         Row(
@@ -6059,20 +6059,20 @@ internal fun DxvkConfigDialog(
                                     }
                                 }
                             },
-                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showBackups = false }) { Text("Close") } }
+                            confirmButton = { DeckDialogBars(); TextButton(onClick = { showBackups = false }) { Text("关闭") } }
                         )
                     }
                     restoreTarget?.let { backup ->
                         AlertDialog(
                             onDismissRequest = { restoreTarget = null },
-                            title = { Text("Restore this backup?") },
+                            title = { Text("确定恢复此备份？") },
                             text = {
                                 Text("The live config file will be replaced by '${backup.name}'. The current state is backed up first — nothing is lost.")
                             },
                             confirmButton = {
                                 DeckDialogBars()
                                 DeckDialogScaled {
-                                    TextButton(onClick = { restoreBackup(backup); restoreTarget = null }) { Text("Restore") }
+                                    TextButton(onClick = { restoreBackup(backup); restoreTarget = null }) { Text("恢复") }
                                 }
                             },
                             dismissButton = { TextButton(onClick = { restoreTarget = null }) { Text(stringResource(android.R.string.cancel)) } }
@@ -6089,7 +6089,7 @@ internal fun DxvkConfigDialog(
                             confirmButton = {
                                 DeckDialogBars()
                                 DeckDialogScaled {
-                                    TextButton(onClick = { if (customValueDraft.isNotBlank()) applyValue(row.key, customValueDraft.trim()); valuePickerRow = null }) { Text("Done") }
+                                    TextButton(onClick = { if (customValueDraft.isNotBlank()) applyValue(row.key, customValueDraft.trim()); valuePickerRow = null }) { Text("完成") }
                                 }
                             },
                             text = {
@@ -6121,7 +6121,7 @@ internal fun DxvkConfigDialog(
                                     OutlinedTextField(
                                         value = customValueDraft,
                                         onValueChange = { customValueDraft = it },
-                                        label = { Text("Custom value") },
+                                        label = { Text("自定义值") },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth()
                                     )
@@ -6129,7 +6129,7 @@ internal fun DxvkConfigDialog(
                                         TextButton(
                                             enabled = customValueDraft.isNotBlank(),
                                             onClick = { applyValue(row.key, customValueDraft.trim()) }
-                                        ) { Text("Apply") }
+                                        ) { Text("应用") }
                                     }
                                 }
                             },
@@ -6172,7 +6172,7 @@ internal fun DxvkConfigDialog(
                                             Spacer(Modifier.height(16.dp))
                                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                                 TextButton(onClick = { pendingDeleteKey = null }) {
-                                                    Text("Cancel")
+                                                    Text("取消")
                                                 }
                                                 Button(
                                                     onClick = {
@@ -6182,7 +6182,7 @@ internal fun DxvkConfigDialog(
                                                     },
                                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                                                 ) {
-                                                    Text("Remove")
+                                                    Text("移除")
                                                 }
                                             }
                                         }
@@ -6196,9 +6196,9 @@ internal fun DxvkConfigDialog(
                     pendingSchemaBlock?.let { key ->
                         AlertDialog(
                             onDismissRequest = { pendingSchemaBlock = null },
-                            title = { Text("Key not applicable to this build's schema") },
+                            title = { Text("此键不适用于当前版本的配置结构") },
                             text = { Text(vegasSchemaBlockText(key, vegasCatalog, activeStockTag)) },
-                            confirmButton = { DeckDialogBars(); TextButton(onClick = { pendingSchemaBlock = null }) { Text("Got it") } }
+                            confirmButton = { DeckDialogBars(); TextButton(onClick = { pendingSchemaBlock = null }) { Text("知道了") } }
                         )
                     }
                     // (+) add-key dialog: freeform key/value appended to the live file.
@@ -6208,18 +6208,18 @@ internal fun DxvkConfigDialog(
                         val keyValid = VegasKeyKnowledge.isValidConfigKey(addKeyDraft.trim())
                         AlertDialog(
                             onDismissRequest = { showAddKey = false },
-                            title = { Text("Add config entry") },
+                            title = { Text("添加配置项") },
                             text = {
                                 Column {
                                     OutlinedTextField(
                                         value = addKeyDraft,
                                         onValueChange = { addKeyDraft = it },
-                                        label = { Text("Key (e.g. dxvk.maxFrameLatency)") },
+                                        label = { Text("键名（例如 dxvk.maxFrameLatency）") },
                                         singleLine = true,
                                         isError = addKeyDraft.isNotBlank() && !keyValid,
                                         supportingText = {
                                             if (addKeyDraft.isNotBlank() && !keyValid) {
-                                                Text("Not a valid config key — use a dotted name or ENV_STYLE caps")
+                                                Text("配置键格式无效 — 请使用点分名称或大写环境变量格式")
                                             }
                                         },
                                         modifier = Modifier.fillMaxWidth()
@@ -6228,7 +6228,7 @@ internal fun DxvkConfigDialog(
                                     OutlinedTextField(
                                         value = addValueDraft,
                                         onValueChange = { addValueDraft = it },
-                                        label = { Text("Value") },
+                                        label = { Text("值") },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth()
                                     )
@@ -6243,7 +6243,7 @@ internal fun DxvkConfigDialog(
                                             applyAddKey(addKeyDraft.trim(), addValueDraft.trim())
                                             showAddKey = false
                                         }
-                                    ) { Text("Add") }
+                                    ) { Text("添加") }
                                 }
                             },
                             dismissButton = { TextButton(onClick = { showAddKey = false }) { Text(stringResource(android.R.string.cancel)) } }
@@ -6492,7 +6492,7 @@ internal fun FpsCounterConfigDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("FPS Counter Settings") },
+        title = { Text("帧率显示 (HUD) 设置") },
         text = {
             Column(
                 modifier = Modifier
@@ -6506,7 +6506,7 @@ internal fun FpsCounterConfigDialog(
                         onCheckedChange = { hudEnabled = it }
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Show HUD")
+                    Text("显示 HUD")
                 }
                 Spacer(Modifier.height(12.dp))
                 HudThreeStop(
@@ -6540,7 +6540,7 @@ internal fun FpsCounterConfigDialog(
 
                 // Compact multi-select metric chips (filled = on) in a wrap layout,
                 // so ~13 metrics fit in a few rows instead of stacked Switch rows.
-                Text("Metrics", style = MaterialTheme.typography.bodySmall)
+                Text("指标", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(4.dp))
                 // Build the currently-VISIBLE chips first (respecting per-style gating), then chunk
                 // into an aligned 3-wide grid — so hidden chips never leave holes. Each stays an
@@ -6680,7 +6680,7 @@ internal fun FpsCounterConfigDialog(
                 ) {
                     Icon(Icons.Filled.Share, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Export HUD diagnostics")
+                    Text("导出 HUD 诊断")
                 }
                 Text(
                     "Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder.",
@@ -6888,7 +6888,7 @@ internal fun StockConfigDownloadSheet(
         DeckDialogBars()
         DeckDialogScaled {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                Text("Stock configs", style = MaterialTheme.typography.titleMedium)
+                Text("默认配置", style = MaterialTheme.typography.titleMedium)
                 Text(
                     "Tap a version to fetch its config. Builds without a shipped config show none.",
                     style = MaterialTheme.typography.bodySmall,
@@ -6908,7 +6908,7 @@ internal fun StockConfigDownloadSheet(
                         style = MaterialTheme.typography.bodySmall
                     )
                     Spacer(Modifier.height(8.dp))
-                    TextButton(onClick = { retryKey++ }) { Text("Retry") }
+                    TextButton(onClick = { retryKey++ }) { Text("重试") }
                 }
             } else {
                 androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
@@ -7191,7 +7191,7 @@ private fun VGlossarySheet(
                 elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
-                    Text("V-Glossary", style = MaterialTheme.typography.titleLarge)
+                    Text("术语说明", style = MaterialTheme.typography.titleLarge)
                     Text(
                         buildString {
                             append(if (installedTag != null) "Build: $installedTag" else "No build selected")
@@ -7250,7 +7250,7 @@ private fun VGlossarySheet(
                         horizontalArrangement = Arrangement.End
                     ) {
                         TextButton(onClick = onDismiss) {
-                            Text("OK")
+                            Text("确定")
                         }
                     }
                 }

@@ -26,6 +26,6 @@ fun SurfaceFlingerWarningDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             )
         },
         confirmButton = { TextButton(onClick = onConfirm) { Text("I understand, use it") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } }
     )
 }

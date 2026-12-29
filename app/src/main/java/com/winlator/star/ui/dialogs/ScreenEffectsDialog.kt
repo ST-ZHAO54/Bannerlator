@@ -130,13 +130,13 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                     OutlinedButton(
                         onClick = { showAddProfileDialog = true },
                         modifier = Modifier.weight(1f)
-                    ) { Text("Add") }
+                    ) { Text("添加") }
                     Spacer(Modifier.width(8.dp))
                     OutlinedButton(
                         onClick = { if (profileIndex > 0) showRemoveConfirm = true },
                         modifier = Modifier.weight(1f),
                         enabled = profileIndex > 0
-                    ) { Text("Remove") }
+                    ) { Text("移除") }
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
@@ -163,15 +163,15 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
 
                 // Action buttons
                 Row(modifier = Modifier.fillMaxWidth()) {
-                    TextButton(onClick = { resetToDefault() }) { Text("Reset") }
+                    TextButton(onClick = { resetToDefault() }) { Text("重置") }
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { state.dismiss() }) { Text("Cancel") }
+                    TextButton(onClick = { state.dismiss() }) { Text("取消") }
                     TextButton(onClick = {
                         state.onScreenEffectsApply?.invoke(
                             brightness, contrast, gamma, saturation, fxaa, crt, toon, ntsc, profileIndex
                         )
                         state.dismiss()
-                    }) { Text("Apply") }
+                    }) { Text("应用") }
                 }
             }
         }
@@ -198,11 +198,11 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                         newProfileName = ""
                     }
                     showAddProfileDialog = false
-                }) { Text("Add") }
+                }) { Text("添加") }
             },
             dismissButton = {
                 TextButton(onClick = { showAddProfileDialog = false; newProfileName = "" }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
@@ -220,10 +220,10 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                     state.onSeRemoveProfile?.invoke(name)
                     profileIndex = 0
                     showRemoveConfirm = false
-                }) { Text("Remove") }
+                }) { Text("移除") }
             },
             dismissButton = {
-                TextButton(onClick = { showRemoveConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = { showRemoveConfirm = false }) { Text("取消") }
             }
         )
     }

@@ -158,7 +158,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
             onDismissRequest = { message = null },
             containerColor = cs.surfaceContainerHigh,
             text = { Text(m, color = cs.onSurface) },
-            confirmButton = { TextButton(onClick = { message = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { message = null }) { Text("确定") } },
         )
     }
 
@@ -176,9 +176,9 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                 )
             },
             confirmButton = {
-                TextButton(onClick = { val comp = c; confirmExec = null; runExecInstall(comp) }) { Text("Continue") }
+                TextButton(onClick = { val comp = c; confirmExec = null; runExecInstall(comp) }) { Text("继续") }
             },
-            dismissButton = { TextButton(onClick = { confirmExec = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmExec = null }) { Text("取消") } },
         )
     }
 
@@ -369,7 +369,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text("Close", color = cs.primary) }
+                    TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) }
                 }
             }
         }

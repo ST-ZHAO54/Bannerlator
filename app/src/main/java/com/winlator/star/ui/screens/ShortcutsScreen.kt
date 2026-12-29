@@ -684,10 +684,10 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
                         else "Removed $ok of ${targets.size} — the rest could not be deleted.",
                         Toast.LENGTH_SHORT,
                     ).show()
-                }) { Text("Remove", color = DangerRed) }
+                }) { Text("移除", color = DangerRed) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmRemoveSelected = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmRemoveSelected = false }) { Text("取消") }
             },
         )
     }
@@ -917,7 +917,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     if (!lab) confirmRemove?.let { s ->
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemove = null },
-            title = { Text("Remove shortcut?") },
+            title = { Text("确定移除快捷方式？") },
             text = { Text("Remove \"${s.name}\"?") },
             confirmButton = {
                 TextButton(onClick = {
@@ -928,9 +928,9 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                         if (ok) "Shortcut removed." else "Failed to remove shortcut.",
                         Toast.LENGTH_SHORT,
                     ).show()
-                }) { Text("Remove") }
+                }) { Text("移除") }
             },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text("取消") } },
         )
     }
 
@@ -940,7 +940,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         val containers = vm.containers().filter { it.id != s.container.id }
         OutlinedAlertDialog(
             onDismissRequest = { cloneTarget = null },
-            title = { Text("Select container") },
+            title = { Text("选择容器") },
             text = {
                 // Scroll so a long container list isn't clipped in landscape / on short screens.
                 Column(
@@ -973,7 +973,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { cloneTarget = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { cloneTarget = null }) { Text("取消") } },
         )
     }
 
@@ -1076,7 +1076,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { backupFormatShortcut = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { backupFormatShortcut = null }) { Text("取消") } },
         )
     }
 
@@ -1115,7 +1115,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                             "game runs — play it once, then check back here."
                     )
                 },
-                confirmButton = { TextButton(onClick = { logsShortcut = null }) { Text("OK") } },
+                confirmButton = { TextButton(onClick = { logsShortcut = null }) { Text("确定") } },
             )
         }
     }
@@ -1135,7 +1135,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         var didReset by remember { mutableStateOf(false) }
         OutlinedAlertDialog(
             onDismissRequest = { propertiesShortcut = null },
-            title = { Text("Properties") },
+            title = { Text("属性") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(if (didReset) "Number of times played: 0" else "Number of times played: $playCount")
@@ -1146,10 +1146,10 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                             didReset = true
                         },
                         modifier = Modifier.fillMaxWidth()
-                    ) { Text("Reset Properties") }
+                    ) { Text("重置属性") }
                 }
             },
-            confirmButton = { TextButton(onClick = { propertiesShortcut = null }) { Text("Close") } }
+            confirmButton = { TextButton(onClick = { propertiesShortcut = null }) { Text("关闭") } }
         )
     }
 
@@ -1161,9 +1161,9 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             title = { Text("Scrape cover for \"${sc.name}\"") },
             text = {
                 if (scrapeLoading) {
-                    Text("Searching SteamGridDB...", color = OnSurfaceVariant)
+                    Text("正在搜索 SteamGridDB...", color = OnSurfaceVariant)
                 } else if (scrapeCovers.isEmpty()) {
-                    Text("No covers found.", color = OnSurfaceVariant)
+                    Text("未找到封面。", color = OnSurfaceVariant)
                 } else {
                     Column(
                         modifier = Modifier
@@ -1216,7 +1216,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { scrapeTarget = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { scrapeTarget = null }) { Text("取消") } },
         )
     }
 
@@ -1234,7 +1234,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             // Outline the whole dialog box (AlertDialog has no border param) so it reads as a bordered
             // panel like the catalog browser, matched to the dialog's rounded shape.
             modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outline, communityDialogShape),
-            title = { Text("Community configs") },
+            title = { Text("社区配置") },
             text = {
                 val result = communityResult
                 val game = result?.match
@@ -1248,7 +1248,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     ) {
                         Icon(Icons.Filled.Share, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Share config")
+                        Text("分享配置")
                     }
                     OutlinedButton(
                         onClick = { launchConfigImport(s) },
@@ -1256,7 +1256,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     ) {
                         Icon(Icons.Filled.FileUpload, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Import")
+                        Text("导入")
                     }
                 }
                 // Phase 3 (online sharing) — UPLOAD this shortcut's effective config to OUR community repo
@@ -1290,7 +1290,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     } else {
                         Icon(Icons.Filled.CloudUpload, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Upload to community")
+                        Text("上传到社区")
                     }
                 }
                 // Manage the configs the user has shared (list / delete / edit description). Reinstall-
@@ -1301,7 +1301,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 ) {
                     Icon(Icons.Filled.AccountCircle, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("My uploads")
+                    Text("我的上传")
                 }
                 Divider(color = DividerColor)
                 OutlinedTextField(
@@ -1311,7 +1311,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                         if (q.trim().length >= 2) vm.searchCommunityGames(q) { communitySearchResults = it }
                         else communitySearchResults = emptyList()
                     },
-                    label = { Text("Search all games") },
+                    label = { Text("搜索所有游戏") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1435,7 +1435,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                             FilterChip(
                                 selected = matchesMine,
                                 onClick = { matchesMine = !matchesMine },
-                                label = { Text("Matches my device") },
+                                label = { Text("匹配我的设备") },
                                 enabled = uSoc != null || uGpu != null,
                             )
                             Divider(color = DividerColor)
@@ -1449,14 +1449,14 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                             val myFolder = s.name.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")
                             val cfg = rememberGameConfigs(vm, game, extraBannerlatorFolders = listOf(myFolder))
                             when {
-                                cfg.loading -> Text("Loading configs…", color = OnSurfaceVariant)
+                                cfg.loading -> Text("正在加载配置…", color = OnSurfaceVariant)
                                 cfg.entries.isNotEmpty() -> {
                                     val shown = if (!matchesMine) cfg.entries
                                         else cfg.entries.filter {
                                             GameMatcher.hardwareMatchesUser(uSoc, uGpu, listOf(it.second.device, it.second.soc))
                                         }
                                     if (shown.isEmpty()) {
-                                        Text("No uploaded configs match your device.", color = OnSurfaceVariant)
+                                        Text("没有匹配你设备的已上传配置。", color = OnSurfaceVariant)
                                     } else {
                                         shown.forEach { (folder, e) ->
                                             val isMatch = (uSoc != null || uGpu != null) &&
@@ -1471,7 +1471,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                                         }
                                     }
                                 }
-                                result?.rankedDevices.isNullOrEmpty() -> Text("No device configs listed.", color = OnSurfaceVariant)
+                                result?.rankedDevices.isNullOrEmpty() -> Text("暂无该设备的配置。", color = OnSurfaceVariant)
                                 else -> {
                                     Text(
                                         "Showing device configs (vote counts unavailable offline).",
@@ -1519,7 +1519,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = dismiss) { Text("Close") } },
+            dismissButton = { TextButton(onClick = dismiss) { Text("关闭") } },
         )
 
         // Replace-confirm for an already-shared config (surfaced by uploadShortcutConfig's onExisting).
@@ -1534,7 +1534,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             }
             OutlinedAlertDialog(
                 onDismissRequest = dismissReplace,
-                title = { Text("Replace your shared config?") },
+                title = { Text("确定替换你已共享的配置？") },
                 text = {
                     Text(
                         "You already shared a config for \"${s.name}\". Replace it?",
@@ -1545,10 +1545,10 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     TextButton(onClick = {
                         replaceUploadPrompt = null
                         proceed()
-                    }) { Text("Replace") }
+                    }) { Text("替换") }
                 },
                 dismissButton = {
-                    TextButton(onClick = dismissReplace) { Text("Cancel") }
+                    TextButton(onClick = dismissReplace) { Text("取消") }
                 },
             )
         }
@@ -1575,16 +1575,16 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             shape = myUploadsShape,
             modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outline, myUploadsShape),
-            title = { Text("My uploads") },
+            title = { Text("我的上传") },
             text = {
                 when (val rows = myUploads) {
                     null -> Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(10.dp))
-                        Text("Loading…", color = OnSurfaceVariant)
+                        Text("正在加载…", color = OnSurfaceVariant)
                     }
                     else -> if (rows.isEmpty()) {
-                        Text("You haven't shared any configs yet.", color = OnSurfaceVariant)
+                        Text("你还没有分享过配置。", color = OnSurfaceVariant)
                     } else {
                         Column(
                             modifier = Modifier.fillMaxWidth().heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
@@ -1660,7 +1660,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                                                 OutlinedButton(onClick = { deleteUploadRow = row }) {
                                                     Icon(Icons.Filled.Delete, null, modifier = Modifier.size(18.dp))
                                                     Spacer(Modifier.width(6.dp))
-                                                    Text("Delete")
+                                                    Text("删除")
                                                 }
                                                 Spacer(Modifier.weight(1f))
                                                 Button(
@@ -1675,7 +1675,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                                                             ).show()
                                                         }
                                                     },
-                                                ) { Text("Save") }
+                                                ) { Text("保存") }
                                             }
                                         }
                                     }
@@ -1686,7 +1686,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = closeMyUploads) { Text("Close") } },
+            dismissButton = { TextButton(onClick = closeMyUploads) { Text("关闭") } },
         )
     }
 
@@ -1694,7 +1694,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     deleteUploadRow?.let { row ->
         OutlinedAlertDialog(
             onDismissRequest = { deleteUploadRow = null },
-            title = { Text("Delete shared config?") },
+            title = { Text("确定删除共享配置？") },
             text = { Text("Delete your shared config for \"${row.record.game}\"?", color = OnSurface) },
             confirmButton = {
                 TextButton(onClick = {
@@ -1707,9 +1707,9 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                             Toast.makeText(context, "Couldn't reach the server.", Toast.LENGTH_SHORT).show()
                         }
                     }
-                }) { Text("Delete") }
+                }) { Text("删除") }
             },
-            dismissButton = { TextButton(onClick = { deleteUploadRow = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleteUploadRow = null }) { Text("取消") } },
         )
     }
 
@@ -1760,13 +1760,13 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 TextButton(onClick = {
                     configAction = null
                     startConfigApply(pick, ctxShortcut)
-                }) { Text("Apply to game…") }
+                }) { Text("应用到游戏…") }
             },
             dismissButton = {
                 TextButton(onClick = {
                     configAction = null
                     detailFor = pick to ctxShortcut
-                }) { Text("View details") }
+                }) { Text("查看详情") }
             },
         )
     }
@@ -1821,10 +1821,10 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         }
         OutlinedAlertDialog(
             onDismissRequest = { applyPicker = null },
-            title = { Text("Apply to game…") },
+            title = { Text("应用到游戏…") },
             text = {
                 if (shortcutList.isEmpty()) {
-                    Text("You have no shortcuts yet.", color = OnSurfaceVariant)
+                    Text("暂无游戏快捷方式。", color = OnSurfaceVariant)
                 } else {
                     Column(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
@@ -1849,7 +1849,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { applyPicker = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { applyPicker = null }) { Text("取消") } },
         )
     }
 
@@ -1857,15 +1857,15 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     applyMismatch?.let { (sc, pick) ->
         OutlinedAlertDialog(
             onDismissRequest = { applyMismatch = null },
-            title = { Text("Different game") },
+            title = { Text("不同游戏") },
             text = { Text("This config is for \"${pick.game.name}\" — apply to \"${sc.name}\" anyway?") },
             confirmButton = {
                 TextButton(onClick = {
                     applyMismatch = null
                     runCommunityApply(sc, pick)
-                }) { Text("Apply anyway") }
+                }) { Text("仍然应用") }
             },
-            dismissButton = { TextButton(onClick = { applyMismatch = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { applyMismatch = null }) { Text("取消") } },
         )
     }
 
@@ -1874,7 +1874,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     exportResult?.let { res ->
         OutlinedAlertDialog(
             onDismissRequest = { exportResult = null },
-            title = { Text("Share this game's config") },
+            title = { Text("分享此游戏配置") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("A config file for \"${res.game}\" is ready.", color = OnSurface)
@@ -1886,16 +1886,16 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     TextButton(onClick = { saveExportToDownloads(res) }) {
                         Icon(Icons.Filled.Download, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Save to Downloads")
+                        Text("保存到 Downloads")
                     }
                     TextButton(onClick = { shareExport(res) }) {
                         Icon(Icons.Filled.Share, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Share")
+                        Text("分享")
                     }
                 }
             },
-            dismissButton = { TextButton(onClick = { exportResult = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { exportResult = null }) { Text("取消") } },
         )
     }
 
@@ -1905,10 +1905,10 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         val shortcutList = vm.currentShortcuts()
         OutlinedAlertDialog(
             onDismissRequest = { importedConfigUri = null },
-            title = { Text("Apply imported config to…") },
+            title = { Text("将导入的配置应用到…") },
             text = {
                 if (shortcutList.isEmpty()) {
-                    Text("You have no shortcuts yet.", color = OnSurfaceVariant)
+                    Text("暂无游戏快捷方式。", color = OnSurfaceVariant)
                 } else {
                     Column(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
@@ -1930,7 +1930,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { importedConfigUri = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { importedConfigUri = null }) { Text("取消") } },
         )
     }
 
@@ -1938,11 +1938,11 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     if (applyBusy) {
         OutlinedAlertDialog(
             onDismissRequest = {},
-            title = { Text("Applying config") },
+            title = { Text("正在应用配置") },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text("Fetching and merging…", color = OnSurfaceVariant)
+                    Text("正在获取并合并…", color = OnSurfaceVariant)
                 }
             },
             confirmButton = {},
@@ -1981,14 +1981,14 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     Text(res.message, color = OnSurface)
                     if (res.changed.isNotEmpty()) {
                         Divider(color = DividerColor)
-                        Text("Changed", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                        Text("已更改", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         res.changed.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant) }
                     }
                     // Missing components — smart inline installer: exact-match confirm, or a shortlist of
                     // the closest catalog versions, with "Browse all versions" as the full-menu fallback.
                     if (res.missingComponents.isNotEmpty()) {
                         Divider(color = DividerColor)
-                        Text("Needs a component", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                        Text("需要安装组件", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         res.missingComponents.forEach { mc ->
                             SmartComponentInstallRow(
                                 mc = mc,
@@ -2006,7 +2006,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     // then the full driver browser. Adreno-only (the apply engine gates emission).
                     if (res.missingDrivers.isNotEmpty()) {
                         Divider(color = DividerColor)
-                        Text("Needs a GPU driver", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                        Text("需要 GPU 驱动", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         res.missingDrivers.forEach { md ->
                             SmartDriverInstallRow(
                                 md = md,
@@ -2037,12 +2037,12 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     }
                     if (res.advisories.isNotEmpty()) {
                         Divider(color = DividerColor)
-                        Text("Heads up", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                        Text("提示", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         res.advisories.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant) }
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { applyResult = null }) { Text("Done") } },
+            confirmButton = { TextButton(onClick = { applyResult = null }) { Text("完成") } },
         )
     }
 
@@ -2349,7 +2349,7 @@ internal fun MyAccountDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Filled.AccountCircle, contentDescription = null, tint = orange)
-                Text("My account")
+                Text("我的账号")
             }
         },
         text = {
@@ -2366,7 +2366,7 @@ internal fun MyAccountDialog(
                             style = MaterialTheme.typography.bodyMedium,
                             color = OnSurface,
                         )
-                        Text("Your recovery key", style = MaterialTheme.typography.labelLarge, color = orange)
+                        Text("你的恢复密钥", style = MaterialTheme.typography.labelLarge, color = orange)
                         Surface(
                             color = MaterialTheme.colorScheme.surfaceContainer,
                             shape = RoundedCornerShape(10.dp),
@@ -2392,14 +2392,14 @@ internal fun MyAccountDialog(
                             }) {
                                 Icon(Icons.Filled.ContentCopy, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Copy")
+                                Text("复制")
                             }
                             Spacer(Modifier.weight(1f))
                             Button(onClick = {
                                 justCreated = null
                                 account = AccountManager.current(context)
                                 AccountUiBus.refresh(context)
-                            }) { Text("I've saved it") }
+                            }) { Text("我已保存") }
                         }
                     }
 
@@ -2434,7 +2434,7 @@ internal fun MyAccountDialog(
                                     onClick = { avatarPicker.launch("image/*") },
                                     enabled = !avatarBusy,
                                     contentPadding = PaddingValues(vertical = 2.dp),
-                                ) { Text("Change picture", style = MaterialTheme.typography.labelMedium) }
+                                ) { Text("更换封面", style = MaterialTheme.typography.labelMedium) }
                             }
                         }
                         Divider(color = DividerColor)
@@ -2473,7 +2473,7 @@ internal fun MyAccountDialog(
                         OutlinedButton(onClick = onOpenMyUploads, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Filled.CloudUpload, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("My uploads")
+                            Text("我的上传")
                         }
                         OutlinedButton(
                             onClick = {
@@ -2484,12 +2484,12 @@ internal fun MyAccountDialog(
                                 AccountUiBus.refresh(context)
                             },
                             modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Log out") }
+                        ) { Text("退出登录") }
                     }
 
                     // --- LOGGED OUT: reset flow ---------------------------------------------------
                     showReset -> {
-                        Text("Reset password", style = MaterialTheme.typography.labelLarge, color = orange)
+                        Text("重置密码", style = MaterialTheme.typography.labelLarge, color = orange)
                         Text(
                             "Enter your username, your recovery key, and a new password.",
                             style = MaterialTheme.typography.bodySmall,
@@ -2498,7 +2498,7 @@ internal fun MyAccountDialog(
                         OutlinedTextField(
                             value = username,
                             onValueChange = { username = it; error = null },
-                            label = { Text("Username") },
+                            label = { Text("用户名") },
                             singleLine = true,
                             enabled = !busy,
                             modifier = Modifier.fillMaxWidth(),
@@ -2506,7 +2506,7 @@ internal fun MyAccountDialog(
                         OutlinedTextField(
                             value = recoveryKeyInput,
                             onValueChange = { recoveryKeyInput = it; error = null },
-                            label = { Text("Recovery key") },
+                            label = { Text("恢复密钥") },
                             singleLine = true,
                             enabled = !busy,
                             modifier = Modifier.fillMaxWidth(),
@@ -2514,7 +2514,7 @@ internal fun MyAccountDialog(
                         OutlinedTextField(
                             value = newPassword,
                             onValueChange = { newPassword = it; error = null },
-                            label = { Text("New password") },
+                            label = { Text("新密码") },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             enabled = !busy,
@@ -2522,7 +2522,7 @@ internal fun MyAccountDialog(
                         )
                         ErrorText()
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { showReset = false; error = null }, enabled = !busy) { Text("Back") }
+                            TextButton(onClick = { showReset = false; error = null }, enabled = !busy) { Text("返回") }
                             Spacer(Modifier.weight(1f))
                             Button(
                                 enabled = !busy && username.isNotBlank() && recoveryKeyInput.isNotBlank() && newPassword.isNotBlank(),
@@ -2543,20 +2543,20 @@ internal fun MyAccountDialog(
                                         }
                                     }
                                 },
-                            ) { if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("Reset") }
+                            ) { if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("重置") }
                         }
                     }
 
                     // --- LOGGED OUT: create / login tabs ------------------------------------------
                     else -> {
                         TabRow(selectedTabIndex = tab, containerColor = Color.Transparent, contentColor = orange) {
-                            Tab(selected = tab == 0, onClick = { tab = 0; error = null }, text = { Text("Create") })
-                            Tab(selected = tab == 1, onClick = { tab = 1; error = null }, text = { Text("Log in") })
+                            Tab(selected = tab == 0, onClick = { tab = 0; error = null }, text = { Text("创建") })
+                            Tab(selected = tab == 1, onClick = { tab = 1; error = null }, text = { Text("登录") })
                         }
                         OutlinedTextField(
                             value = username,
                             onValueChange = { username = it; error = null },
-                            label = { Text("Username") },
+                            label = { Text("用户名") },
                             singleLine = true,
                             enabled = !busy,
                             modifier = Modifier.fillMaxWidth(),
@@ -2564,7 +2564,7 @@ internal fun MyAccountDialog(
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it; error = null },
-                            label = { Text("Password") },
+                            label = { Text("密码") },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             enabled = !busy,
@@ -2622,13 +2622,13 @@ internal fun MyAccountDialog(
                             onClick = { showReset = true; error = null },
                             enabled = !busy,
                             modifier = Modifier.align(Alignment.End),
-                        ) { Text("Forgot password? Reset with recovery key") }
+                        ) { Text("忘记密码？使用恢复密钥重置") }
                     }
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = { if (!busy) onDismiss() }) { Text("Close") } },
+        dismissButton = { TextButton(onClick = { if (!busy) onDismiss() }) { Text("关闭") } },
     )
 }
 
@@ -2716,7 +2716,7 @@ private fun SmartComponentInstallRow(
                             shortlist.closest.isEmpty() -> onBrowseAll()
                             else -> expanded = !expanded
                         }
-                    }) { Text("Install", color = MaterialTheme.colorScheme.primary) }
+                    }) { Text("安装", color = MaterialTheme.colorScheme.primary) }
                 }
             }
         }
@@ -2773,8 +2773,8 @@ private fun SmartComponentInstallRow(
             onDismissRequest = { confirmProfile = null },
             title = { Text("Install ${p.verName}?") },
             text = { Text("Download and install ${mc.type} ${p.verName}, then apply it to this shortcut?") },
-            confirmButton = { TextButton(onClick = { install(p) }) { Text("Install") } },
-            dismissButton = { TextButton(onClick = { confirmProfile = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { install(p) }) { Text("安装") } },
+            dismissButton = { TextButton(onClick = { confirmProfile = null }) { Text("取消") } },
         )
     }
 }
@@ -2878,7 +2878,7 @@ private fun SmartDriverInstallRow(
                 )
                 busy || loading -> CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 else -> TextButton(onClick = { onInstallClick() }) {
-                    Text("Install", color = MaterialTheme.colorScheme.primary)
+                    Text("安装", color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -2948,8 +2948,8 @@ private fun SmartDriverInstallRow(
             onDismissRequest = { confirmEntry = null },
             title = { Text("Quick install ${e.displayName}?") },
             text = { Text("Download and install this Turnip driver from ${e.source}, then apply it to this shortcut?") },
-            confirmButton = { TextButton(onClick = { install(e) }) { Text("Install") } },
-            dismissButton = { TextButton(onClick = { confirmEntry = null }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { install(e) }) { Text("安装") } },
+            dismissButton = { TextButton(onClick = { confirmEntry = null }) { Text("取消") } },
         )
     }
 }
@@ -3149,7 +3149,7 @@ internal fun CommunityCatalogBrowser(
                             OutlinedTextField(
                                 value = query,
                                 onValueChange = { query = it },
-                                label = { Text("Search all games") },
+                                label = { Text("搜索所有游戏") },
                                 leadingIcon = { Icon(Icons.Filled.Search, null) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth()
@@ -3167,13 +3167,13 @@ internal fun CommunityCatalogBrowser(
                         // Left-pane control 1 — store filter group (Left/Right cycles the focused chip).
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             DpadHighlight(focused = leftZone && leftRow == 1 && storeChipFocus == 0) {
-                                FilterChip(selected = storeFilter == CatalogStoreFilter.ALL, onClick = { storeFilter = CatalogStoreFilter.ALL; leftZone = true; leftRow = 1; storeChipFocus = 0 }, label = { Text("All") })
+                                FilterChip(selected = storeFilter == CatalogStoreFilter.ALL, onClick = { storeFilter = CatalogStoreFilter.ALL; leftZone = true; leftRow = 1; storeChipFocus = 0 }, label = { Text("全部") })
                             }
                             DpadHighlight(focused = leftZone && leftRow == 1 && storeChipFocus == 1) {
                                 FilterChip(selected = storeFilter == CatalogStoreFilter.STEAM, onClick = { storeFilter = CatalogStoreFilter.STEAM; leftZone = true; leftRow = 1; storeChipFocus = 1 }, label = { Text("Steam") })
                             }
                             DpadHighlight(focused = leftZone && leftRow == 1 && storeChipFocus == 2) {
-                                FilterChip(selected = storeFilter == CatalogStoreFilter.TITLE, onClick = { storeFilter = CatalogStoreFilter.TITLE; leftZone = true; leftRow = 1; storeChipFocus = 2 }, label = { Text("Title") })
+                                FilterChip(selected = storeFilter == CatalogStoreFilter.TITLE, onClick = { storeFilter = CatalogStoreFilter.TITLE; leftZone = true; leftRow = 1; storeChipFocus = 2 }, label = { Text("标题") })
                             }
                         }
                         // Left-pane control 2 — Matches my device.
@@ -3181,21 +3181,21 @@ internal fun CommunityCatalogBrowser(
                             FilterChip(
                                 selected = matchesMyDevice,
                                 onClick = { matchesMyDevice = !matchesMyDevice; leftZone = true; leftRow = 2 },
-                                label = { Text("Matches my device") },
+                                label = { Text("匹配我的设备") },
                                 enabled = userSoc != null || userGpu != null,
                             )
                         }
                         // Left-pane control 3 — sort group (Left/Right cycles the focused chip).
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Sort:", style = MaterialTheme.typography.labelMedium, color = OnSurfaceVariant)
+                            Text("排序：", style = MaterialTheme.typography.labelMedium, color = OnSurfaceVariant)
                             DpadHighlight(focused = leftZone && leftRow == 3 && sortChipFocus == 0) {
-                                FilterChip(selected = sort == CatalogSort.CONFIGS, onClick = { sort = CatalogSort.CONFIGS; leftZone = true; leftRow = 3; sortChipFocus = 0 }, label = { Text("Configs") })
+                                FilterChip(selected = sort == CatalogSort.CONFIGS, onClick = { sort = CatalogSort.CONFIGS; leftZone = true; leftRow = 3; sortChipFocus = 0 }, label = { Text("配置") })
                             }
                             DpadHighlight(focused = leftZone && leftRow == 3 && sortChipFocus == 1) {
-                                FilterChip(selected = sort == CatalogSort.NAME, onClick = { sort = CatalogSort.NAME; leftZone = true; leftRow = 3; sortChipFocus = 1 }, label = { Text("Name") })
+                                FilterChip(selected = sort == CatalogSort.NAME, onClick = { sort = CatalogSort.NAME; leftZone = true; leftRow = 3; sortChipFocus = 1 }, label = { Text("名称") })
                             }
                             DpadHighlight(focused = leftZone && leftRow == 3 && sortChipFocus == 2) {
-                                FilterChip(selected = sort == CatalogSort.DEVICES, onClick = { sort = CatalogSort.DEVICES; leftZone = true; leftRow = 3; sortChipFocus = 2 }, label = { Text("Devices") })
+                                FilterChip(selected = sort == CatalogSort.DEVICES, onClick = { sort = CatalogSort.DEVICES; leftZone = true; leftRow = 3; sortChipFocus = 2 }, label = { Text("设备") })
                             }
                         }
                         Text(
@@ -3566,7 +3566,7 @@ private fun CommunityDevicePanel(
         FilterChip(
             selected = matchesMyDevice,
             onClick = { matchesMyDevice = !matchesMyDevice },
-            label = { Text("Matches my device") },
+            label = { Text("匹配我的设备") },
             enabled = hwEnabled,
         )
     }
@@ -3579,12 +3579,12 @@ private fun CommunityDevicePanel(
                 cfg.loading -> {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        Text("Loading configs…", color = OnSurfaceVariant)
+                        Text("正在加载配置…", color = OnSurfaceVariant)
                     }
                 }
                 cfg.entries.isNotEmpty() -> {
                     if (shownEntries.isEmpty()) {
-                        Text("No uploaded configs match your device.", color = OnSurfaceVariant)
+                        Text("没有匹配你设备的已上传配置。", color = OnSurfaceVariant)
                     } else {
                         shownEntries.forEachIndexed { idx, (folder, e) ->
                             val isMatch = hwEnabled &&
@@ -3597,7 +3597,7 @@ private fun CommunityDevicePanel(
                         }
                     }
                 }
-                fallback.isEmpty() -> Text("No configs listed.", color = OnSurfaceVariant)
+                fallback.isEmpty() -> Text("暂无配置。", color = OnSurfaceVariant)
                 else -> {
                     // Offline fallback: per-device index rows (best-matching file resolved at apply).
                     Text(
@@ -3778,9 +3778,9 @@ private fun CommunityConfigDetailDialog(
             }
         }
 
-        Text("Comments", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+        Text("评论", style = MaterialTheme.typography.labelLarge, color = OnSurface)
         if (comments.isEmpty()) {
-            Text("No comments yet.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
+            Text("暂无评论。", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
         } else {
             comments.forEach { c ->
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -3798,7 +3798,7 @@ private fun CommunityConfigDetailDialog(
             OutlinedTextField(
                 value = commentText,
                 onValueChange = { if (it.length <= 500) commentText = it },
-                label = { Text("Add a comment") },
+                label = { Text("添加评论") },
                 modifier = Modifier.fillMaxWidth(),
                 maxLines = 3,
             )
@@ -3894,7 +3894,7 @@ private fun CommunityConfigDetailDialog(
                 loading -> {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        Text("Loading config…", color = OnSurfaceVariant)
+                        Text("正在加载配置…", color = OnSurfaceVariant)
                     }
                 }
                 failed || detail == null -> {
@@ -3904,10 +3904,10 @@ private fun CommunityConfigDetailDialog(
                     )
                 }
                 else -> {
-                    Text("What this config sets", style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                    Text("此配置包含的设置", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                     val lines = configSummaryLines(detail.config)
                     if (lines.isEmpty()) {
-                        Text("Nothing this app can set.", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
+                        Text("没有可调整的项。", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                     } else {
                         lines.forEach { (label, value) ->
                             Text(
@@ -3931,22 +3931,22 @@ private fun CommunityConfigDetailDialog(
                         Text("Changes to \"${game.name}\"", style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         Text(pre.message, style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                         if (pre.changed.isNotEmpty()) {
-                            Text("Would change", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                            Text("将变更", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                             pre.changed.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant) }
                         }
                         if (pre.missingComponents.isNotEmpty()) {
-                            Text("Needs a component", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                            Text("需要安装组件", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                             pre.missingComponents.forEach { Text("• ${it.label}", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant) }
                         }
                         if (pre.missingDrivers.isNotEmpty()) {
-                            Text("Needs a GPU driver", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                            Text("需要 GPU 驱动", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                             pre.missingDrivers.forEach {
                                 val had = it.current?.let { c -> " (you have $c)" } ?: ""
                                 Text("• Turnip ${it.wanted}$had", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                             }
                         }
                         if (pre.advisories.isNotEmpty()) {
-                            Text("Heads up", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                            Text("提示", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                             pre.advisories.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant) }
                         }
                     }
@@ -4022,8 +4022,8 @@ private fun CommunityConfigDetailDialog(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.End,
                     ) {
-                        TextButton(onClick = onDismiss) { Text("Close") }
-                        TextButton(onClick = onApply, enabled = detail != null) { Text("Apply") }
+                        TextButton(onClick = onDismiss) { Text("关闭") }
+                        TextButton(onClick = onApply, enabled = detail != null) { Text("应用") }
                     }
                 }
             }
@@ -4278,14 +4278,14 @@ private fun ShortcutOverflowButton(
         ) {
             if (onSettings != null) {
                 DropdownMenuItem(
-                    text = { Text("Settings") },
+                    text = { Text("设置") },
                     leadingIcon = { Icon(Icons.Filled.Settings, null) },
                     onClick = { menuExpanded = false; onSettings() },
                 )
                 MenuItemDivider()
             }
             DropdownMenuItem(
-                text = { Text("Remove") },
+                text = { Text("移除") },
                 leadingIcon = { Icon(Icons.Filled.Delete, null) },
                 onClick = { menuExpanded = false; onRemove() },
             )
@@ -4293,7 +4293,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Clone to container") },
+                    text = { Text("克隆到容器") },
                     leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
                     onClick = { menuExpanded = false; onClone() },
                 )
@@ -4302,7 +4302,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Copy to Drive C…") },
+                    text = { Text("复制到 C 盘…") },
                     leadingIcon = { Icon(Icons.Filled.DriveFileMove, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onCopyToDriveC() },
                 )
@@ -4311,7 +4311,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Change executable…") },
+                    text = { Text("更改可执行文件…") },
                     leadingIcon = { Icon(Icons.Filled.SwapHoriz, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onChangeExe() },
                 )
@@ -4319,7 +4319,7 @@ private fun ShortcutOverflowButton(
             MenuItemDivider()
             DropdownMenuItem(
                     enabled = installed,
-                text = { Text("Add to home screen") },
+                text = { Text("添加到主屏幕") },
                 leadingIcon = { Icon(Icons.Filled.AddToHomeScreen, null) },
                 onClick = { menuExpanded = false; onAddToHome() },
             )
@@ -4327,14 +4327,14 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Export") },
+                    text = { Text("导出") },
                     leadingIcon = { Icon(Icons.Filled.Upload, null) },
                     onClick = { menuExpanded = false; onExport() },
                 )
             }
             MenuItemDivider()
             DropdownMenuItem(
-                text = { Text("Game Details") },
+                text = { Text("游戏详情") },
                 leadingIcon = { Icon(Icons.Filled.Edit, null, tint = MaterialTheme.colorScheme.primary) },
                 onClick = { menuExpanded = false; onGameDetails() },
             )
@@ -4343,7 +4343,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Cloud Saves") },
+                    text = { Text("云存档") },
                     leadingIcon = { Icon(Icons.Filled.CloudSync, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onCloudSaves() },
                 )
@@ -4353,7 +4353,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Back up saves") },
+                    text = { Text("备份存档") },
                     leadingIcon = { Icon(Icons.Filled.Archive, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onBackupSaves() },
                 )
@@ -4362,14 +4362,14 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Restore saves") },
+                    text = { Text("还原存档") },
                     leadingIcon = { Icon(Icons.Filled.Unarchive, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onRestoreSaves() },
                 )
             }
             MenuItemDivider()
             DropdownMenuItem(
-                text = { Text("Scrape cover") },
+                text = { Text("搜刮封面") },
                 leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) },
                 onClick = { menuExpanded = false; onScrapeCover() },
             )
@@ -4377,7 +4377,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Community configs") },
+                    text = { Text("社区配置") },
                     leadingIcon = { Icon(Icons.Filled.Public, null, tint = MaterialTheme.colorScheme.primary) },
                     onClick = { menuExpanded = false; onCommunityConfigs() },
                 )
@@ -4386,7 +4386,7 @@ private fun ShortcutOverflowButton(
                 MenuItemDivider()
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("View logs") },
+                    text = { Text("查看日志") },
                     leadingIcon = { Icon(Icons.Filled.Description, null) },
                     onClick = { menuExpanded = false; onViewLogs() },
                 )
@@ -4394,7 +4394,7 @@ private fun ShortcutOverflowButton(
             if (onShareLogs != null) {
                 DropdownMenuItem(
                     enabled = installed,
-                    text = { Text("Share logs") },
+                    text = { Text("分享日志") },
                     leadingIcon = { Icon(Icons.Filled.Share, null) },
                     onClick = { menuExpanded = false; onShareLogs() },
                 )
@@ -4402,7 +4402,7 @@ private fun ShortcutOverflowButton(
             MenuItemDivider()
             DropdownMenuItem(
                     enabled = installed,
-                text = { Text("Properties") },
+                text = { Text("属性") },
                 leadingIcon = { Icon(Icons.Filled.Info, null) },
                 onClick = { menuExpanded = false; onProperties() },
             )
@@ -4620,59 +4620,59 @@ private fun ShortcutGridItem(
             onDismissRequest = { menuExpanded = false },
         ) {
             if (onSettings != null) {
-                DropdownMenuItem(text = { Text("Settings") }, leadingIcon = { Icon(Icons.Filled.Settings, null) }, onClick = { menuExpanded = false; onSettings() })
+                DropdownMenuItem(text = { Text("设置") }, leadingIcon = { Icon(Icons.Filled.Settings, null) }, onClick = { menuExpanded = false; onSettings() })
                 MenuItemDivider()
             }
-            DropdownMenuItem(text = { Text("Remove") }, leadingIcon = { Icon(Icons.Filled.Delete, null) }, onClick = { menuExpanded = false; onRemove() })
+            DropdownMenuItem(text = { Text("移除") }, leadingIcon = { Icon(Icons.Filled.Delete, null) }, onClick = { menuExpanded = false; onRemove() })
             if (onClone != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Clone to container") }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, onClick = { menuExpanded = false; onClone() })
+                DropdownMenuItem(enabled = installed, text = { Text("克隆到容器") }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, onClick = { menuExpanded = false; onClone() })
             }
             if (onCopyToDriveC != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Copy to Drive C…") }, leadingIcon = { Icon(Icons.Filled.DriveFileMove, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCopyToDriveC() })
+                DropdownMenuItem(enabled = installed, text = { Text("复制到 C 盘…") }, leadingIcon = { Icon(Icons.Filled.DriveFileMove, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCopyToDriveC() })
             }
             if (onChangeExe != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Change executable…") }, leadingIcon = { Icon(Icons.Filled.SwapHoriz, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onChangeExe() })
+                DropdownMenuItem(enabled = installed, text = { Text("更改可执行文件…") }, leadingIcon = { Icon(Icons.Filled.SwapHoriz, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onChangeExe() })
             }
             MenuItemDivider()
-            DropdownMenuItem(enabled = installed, text = { Text("Add to home screen") }, leadingIcon = { Icon(Icons.Filled.AddToHomeScreen, null) }, onClick = { menuExpanded = false; onAddToHome() })
+            DropdownMenuItem(enabled = installed, text = { Text("添加到主屏幕") }, leadingIcon = { Icon(Icons.Filled.AddToHomeScreen, null) }, onClick = { menuExpanded = false; onAddToHome() })
             if (onExport != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Export") }, leadingIcon = { Icon(Icons.Filled.Upload, null) }, onClick = { menuExpanded = false; onExport() })
+                DropdownMenuItem(enabled = installed, text = { Text("导出") }, leadingIcon = { Icon(Icons.Filled.Upload, null) }, onClick = { menuExpanded = false; onExport() })
             }
             MenuItemDivider()
-            DropdownMenuItem(text = { Text("Game Details") }, leadingIcon = { Icon(Icons.Filled.Edit, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onGameDetails() })
+            DropdownMenuItem(text = { Text("游戏详情") }, leadingIcon = { Icon(Icons.Filled.Edit, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onGameDetails() })
             // Steam-origin only — opens the Save Manager focused on this game.
             if (onCloudSaves != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Cloud Saves") }, leadingIcon = { Icon(Icons.Filled.CloudSync, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCloudSaves() })
+                DropdownMenuItem(enabled = installed, text = { Text("云存档") }, leadingIcon = { Icon(Icons.Filled.CloudSync, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCloudSaves() })
             }
             // Custom-import games only — local save backup/restore (the non-Steam equivalent).
             if (onBackupSaves != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Back up saves") }, leadingIcon = { Icon(Icons.Filled.Archive, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onBackupSaves() })
+                DropdownMenuItem(enabled = installed, text = { Text("备份存档") }, leadingIcon = { Icon(Icons.Filled.Archive, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onBackupSaves() })
             }
             if (onRestoreSaves != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Restore saves") }, leadingIcon = { Icon(Icons.Filled.Unarchive, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onRestoreSaves() })
+                DropdownMenuItem(enabled = installed, text = { Text("还原存档") }, leadingIcon = { Icon(Icons.Filled.Unarchive, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onRestoreSaves() })
             }
             MenuItemDivider()
-            DropdownMenuItem(text = { Text("Scrape cover") }, leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onScrapeCover() })
+            DropdownMenuItem(text = { Text("搜刮封面") }, leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onScrapeCover() })
             if (onCommunityConfigs != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("Community configs") }, leadingIcon = { Icon(Icons.Filled.Public, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCommunityConfigs() })
+                DropdownMenuItem(enabled = installed, text = { Text("社区配置") }, leadingIcon = { Icon(Icons.Filled.Public, null, tint = MaterialTheme.colorScheme.primary) }, onClick = { menuExpanded = false; onCommunityConfigs() })
             }
             if (onViewLogs != null) {
                 MenuItemDivider()
-                DropdownMenuItem(enabled = installed, text = { Text("View logs") }, leadingIcon = { Icon(Icons.Filled.Description, null) }, onClick = { menuExpanded = false; onViewLogs() })
+                DropdownMenuItem(enabled = installed, text = { Text("查看日志") }, leadingIcon = { Icon(Icons.Filled.Description, null) }, onClick = { menuExpanded = false; onViewLogs() })
             }
             if (onShareLogs != null) {
-                DropdownMenuItem(enabled = installed, text = { Text("Share logs") }, leadingIcon = { Icon(Icons.Filled.Share, null) }, onClick = { menuExpanded = false; onShareLogs() })
+                DropdownMenuItem(enabled = installed, text = { Text("分享日志") }, leadingIcon = { Icon(Icons.Filled.Share, null) }, onClick = { menuExpanded = false; onShareLogs() })
             }
             MenuItemDivider()
-            DropdownMenuItem(enabled = installed, text = { Text("Properties") }, leadingIcon = { Icon(Icons.Filled.Info, null) }, onClick = { menuExpanded = false; onProperties() })
+            DropdownMenuItem(enabled = installed, text = { Text("属性") }, leadingIcon = { Icon(Icons.Filled.Info, null) }, onClick = { menuExpanded = false; onProperties() })
         }
     }
 }
@@ -4875,7 +4875,7 @@ private fun GameDetailsSheet(
                             if (saving) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             } else {
-                                Text("Save", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                Text("保存", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     }
@@ -4917,7 +4917,7 @@ private fun GameDetailsSheet(
                                 OutlinedTextField(
                                     value = nameField,
                                     onValueChange = { nameField = it; searchResults = emptyList(); searchError = null },
-                                    label = { Text("Name") },
+                                    label = { Text("名称") },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                     trailingIcon = {
@@ -4943,7 +4943,7 @@ private fun GameDetailsSheet(
                                             modifier = Modifier.clickable { linkedAppId = null },
                                         )
                                     } else {
-                                        Text("Not linked to Steam", fontSize = 12.sp, color = OnSurfaceVariant)
+                                        Text("未关联 Steam", fontSize = 12.sp, color = OnSurfaceVariant)
                                     }
                                     if (filling) {
                                         Spacer(Modifier.width(8.dp))
@@ -4973,14 +4973,14 @@ private fun GameDetailsSheet(
                                         if (pickedArt!!.startsWith("http")) "New art is applied on Save" else File(pickedArt!!).name,
                                         fontSize = 11.sp, color = OnSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     )
-                                    useSteamArt -> Text("Steam's art is applied on Save", fontSize = 11.sp, color = OnSurfaceVariant)
+                                    useSteamArt -> Text("Steam 封面将在保存后生效", fontSize = 11.sp, color = OnSurfaceVariant)
                                 }
                             }
                         }
 
                         searchError?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
                         if (searchResults.isNotEmpty()) {
-                            Text("Tap a result to auto-fill all fields:", fontSize = 11.sp, color = OnSurfaceVariant)
+                            Text("点击结果自动填充所有字段：", fontSize = 11.sp, color = OnSurfaceVariant)
                             searchResults.forEach { hit ->
                                 Row(
                                     modifier = Modifier
@@ -5002,12 +5002,12 @@ private fun GameDetailsSheet(
 
                         Divider(color = DividerColor)
 
-                        Text("DETAILS", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = OnSurfaceVariant)
+                        Text("详情", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = OnSurfaceVariant)
                         OutlinedTextField(
                             value = genresField,
                             onValueChange = { genresField = it },
-                            label = { Text("Genres") },
-                            placeholder = { Text("Action, RPG, Strategy") },
+                            label = { Text("类型") },
+                            placeholder = { Text("动作、RPG、策略") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -5015,7 +5015,7 @@ private fun GameDetailsSheet(
                             OutlinedTextField(
                                 value = yearField,
                                 onValueChange = { if (it.length <= 4) yearField = it.filter { c -> c.isDigit() } },
-                                label = { Text("Release year") },
+                                label = { Text("发行年份") },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 modifier = Modifier.weight(1f),
@@ -5033,7 +5033,7 @@ private fun GameDetailsSheet(
                         OutlinedTextField(
                             value = descField,
                             onValueChange = { descField = it },
-                            label = { Text("Description") },
+                            label = { Text("简介") },
                             minLines = 3,
                             maxLines = 6,
                             modifier = Modifier.fillMaxWidth(),
@@ -5327,7 +5327,7 @@ private fun GameModsDialog(setting: GameModsSetting, onDismiss: () -> Unit) {
     val filesDir = LocalContext.current.filesDir
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Mods") },
+        title = { Text("模组") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (mod in setting.mods) {
@@ -5359,14 +5359,14 @@ private fun GameModsDialog(setting: GameModsSetting, onDismiss: () -> Unit) {
                 OutlinedTextField(
                     value = setting.startWith,
                     onValueChange = { setting.startWith = it },
-                    label = { Text("Start with the game") },
+                    label = { Text("随游戏启动") },
                     placeholder = { Text("F:\\Trainers\\Trainer.exe") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("完成") } },
     )
 }
 
@@ -6869,7 +6869,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("Executable", fontSize = 14.sp)
+                                    Text("可执行文件", fontSize = 14.sp)
                                     Text(
                                         currentExeName.ifEmpty { "Unknown" },
                                         fontSize = 11.sp,
@@ -6886,7 +6886,7 @@ internal fun ShortcutSettingsDialogScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Change…")
+                                    Text("更改…")
                                 }
                             }
                         }
@@ -6977,15 +6977,15 @@ internal fun ShortcutSettingsDialogScreen(
                             Box(modifier = Modifier.weight(1f)) {
                                 DpButton(dp, "selectIcon", onActivate = { showIconPickMenu = true }, modifier = Modifier.fillMaxWidth()) {
                                     OutlinedButton(onClick = { showIconPickMenu = true }, modifier = Modifier.fillMaxWidth()) {
-                                        Text("Select Icon")
+                                        Text("选择图标")
                                     }
                                 }
                                 DropdownMenu(expanded = showIconPickMenu, onDismissRequest = { showIconPickMenu = false }) {
-                                    DropdownMenuItem(text = { Text("Browse files") }, onClick = {
+                                    DropdownMenuItem(text = { Text("浏览文件") }, onClick = {
                                         showIconPickMenu = false
                                         iconPickerInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.IMAGES, "Select icon image"))
                                     })
-                                    DropdownMenuItem(text = { Text("Pick via system…") }, onClick = {
+                                    DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = {
                                         showIconPickMenu = false
                                         iconPickerLauncher.launch("image/*")
                                     })
@@ -6997,7 +6997,7 @@ internal fun ShortcutSettingsDialogScreen(
                         // "What is all this?" — the same newcomer glossary the container editor shows,
                         // reused verbatim so the per-game editor's terms match the container's.
                         TextButton(onClick = { glossaryQuery = "" }) {
-                            Text("❔  What is all this?")
+                            Text("❔  这些是什么？")
                         }
 
                         // Sync (esync / ntsync / fsync / wineserver) — follows the container unless this game
@@ -7289,7 +7289,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 // They make that chain cheaper rather than asking for more hardware.
                                 // None of them is device-proven.
                                 // Change ONE, launch, and read the HUD; the session's device.txt says what was set when the number was taken.
-                                Text("Performance (experimental)", style = MaterialTheme.typography.titleSmall)
+                                Text("性能（实验性）", style = MaterialTheme.typography.titleSmall)
                                 Spacer(Modifier.height(4.dp))
                                 PerfEditRow(dp, com.winlator.star.linux.LinuxTuning.EXTRA_GLTHREAD,
                                     "Threaded GL (mesa_glthread)", linuxGlThread,
@@ -7319,7 +7319,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 if (confirmDeckMode) {
                                     OutlinedAlertDialog(
                                         onDismissRequest = { confirmDeckMode = false },
-                                        title = { Text("Turn on Steam Deck mode?") },
+                                        title = { Text("确定开启 Steam Deck 模式？") },
                                         text = {
                                             Text(
                                                 "Deck mode makes the Steam client behave as it does on a Steam Deck and adds the Quick Access Menu.\n\n"
@@ -7331,10 +7331,10 @@ internal fun ShortcutSettingsDialogScreen(
                                             )
                                         },
                                         confirmButton = {
-                                            TextButton(onClick = { linuxDeckMode = true; confirmDeckMode = false }) { Text("Turn on anyway") }
+                                            TextButton(onClick = { linuxDeckMode = true; confirmDeckMode = false }) { Text("仍然开启") }
                                         },
                                         dismissButton = {
-                                            TextButton(onClick = { confirmDeckMode = false }) { Text("Keep it off") }
+                                            TextButton(onClick = { confirmDeckMode = false }) { Text("保持关闭") }
                                         },
                                     )
                                 }
@@ -7384,7 +7384,7 @@ internal fun ShortcutSettingsDialogScreen(
 
                                 // The Steam client switches. The in-game drawer's Steam client section shows the same
                                 // ones and saves to the same extras; there they apply live where they can.
-                                Text("Steam client", style = MaterialTheme.typography.titleSmall)
+                                Text("Steam 客户端", style = MaterialTheme.typography.titleSmall)
                                 Spacer(Modifier.height(4.dp))
                                 val touchLabels = listOf("App setting (the Touchscreen switch)", "Touchscreen", "Touchpad")
                                 DpDrop(
@@ -7421,7 +7421,7 @@ internal fun ShortcutSettingsDialogScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(Modifier.height(8.dp))
-                                Text("Troubleshooting", style = MaterialTheme.typography.titleSmall)
+                                Text("故障排查", style = MaterialTheme.typography.titleSmall)
                                 Spacer(Modifier.height(4.dp))
                                 PerfEditRow(dp, com.winlator.star.linux.LinuxTuning.EXTRA_NO_XALIA,
                                     "Xalia off (PROTON_USE_XALIA=0)", linuxNoXalia,
@@ -7449,7 +7449,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 Spacer(Modifier.height(8.dp))
 
                                 // The app's own games in the client's library (LinuxAppGames and the runtime's bannerlator-steam-shortcuts).
-                                Text("Your games in Steam", style = MaterialTheme.typography.titleSmall)
+                                Text("你在 Steam 中的游戏", style = MaterialTheme.typography.titleSmall)
                                 Spacer(Modifier.height(4.dp))
                                 PerfEditRow(dp, com.winlator.star.linux.LinuxTuning.EXTRA_APP_GAMES,
                                     "Show my Games-tab games in Steam", linuxAppGames,
@@ -7470,13 +7470,13 @@ internal fun ShortcutSettingsDialogScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(Modifier.height(4.dp))
-                                Text("Games folders", fontSize = 13.sp)
+                                Text("游戏文件夹", fontSize = 13.sp)
                                 for (folder in linuxGamesFolders) {
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                         Text(folder, fontSize = 12.sp, modifier = Modifier.weight(1f))
                                         DpButton(dp, "linuxGamesFolderRemove:$folder",
                                             onActivate = { linuxGamesFolders = linuxGamesFolders - folder }) {
-                                            TextButton(onClick = { linuxGamesFolders = linuxGamesFolders - folder }) { Text("Remove") }
+                                            TextButton(onClick = { linuxGamesFolders = linuxGamesFolders - folder }) { Text("移除") }
                                         }
                                     }
                                 }
@@ -7715,7 +7715,7 @@ internal fun ShortcutSettingsDialogScreen(
                                     else showWineD3DConfig = true
                                 },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("DX Wrapper Config") }
+                            ) { Text("DX 包装器配置") }
                         }
 
                         // Renderer (host) — per-game override of the container's OpenGL/Vulkan choice.
@@ -8056,7 +8056,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 value = if (perfOverrideCount > 0) "$perfOverrideCount overridden" else "Global defaults",
                                 onValueChange = {},
                                 readOnly = true,
-                                label = { Text("Performance") },
+                                label = { Text("性能") },
                                 trailingIcon = { Icon(Icons.Default.KeyboardArrowRight, contentDescription = "Open") },
                                 // Accent-colored outline so this opener stands out from the grey menu fields.
                                 colors = OutlinedTextFieldDefaults.colors(
@@ -8286,7 +8286,7 @@ internal fun ShortcutSettingsDialogScreen(
                         if (!isLinuxEntry) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 DpCheck(dp, "autoClose", checked = autoCloseOnExit, onCheckedChange = { autoCloseOnExit = it })
-                                Text("Close when game exits")
+                                Text("游戏退出时关闭容器")
                             }
                         }
                         if (!isLinuxEntry) GameModsRow(dp, gameMods)
@@ -8355,7 +8355,7 @@ internal fun ShortcutSettingsDialogScreen(
                             ) { helpRes = it }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 DpCheck(dp, "disableXInput", checked = disabledXInput, onCheckedChange = { disabledXInput = it })
-                                Text("Disable XInput")
+                                Text("禁用 XInput")
                             }
                         }
                         }
@@ -8417,7 +8417,7 @@ internal fun ShortcutSettingsDialogScreen(
                         SectionBox(title = "Input") {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 DpCheck(dp, "simTouch", checked = simTouchScreen, onCheckedChange = { simTouchScreen = it })
-                                Text("Touchscreen Mode")
+                                Text("触屏模式")
                                 LinuxHelp(isLinuxEntry, R.string.help_linux_touchscreen_mode) { helpRes = it }
                             }
                             if (!isLinuxEntry) {
@@ -8455,13 +8455,13 @@ internal fun ShortcutSettingsDialogScreen(
                             // empty override starts from an all-auto ("{}") view.
                             Spacer(Modifier.height(12.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Player Slots", modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                                Text("玩家槽位", modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
                                 IconButton(onClick = { helpRes = if (isLinuxEntry) R.string.help_linux_player_slots else R.string.help_player_slots }) {
                                     Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                                 }
                                 if (controllerSlotOverridesJson.isNotEmpty()) {
                                     TextButton(onClick = { controllerSlotOverridesJson = "" }) {
-                                        Text("Use container default")
+                                        Text("跟随容器默认")
                                     }
                                 }
                             }
@@ -8625,7 +8625,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 // the game's container (the same list as the container's Win Components tab).
                                 var showAllComponents by remember { mutableStateOf(false) }
                                 OutlinedButton(onClick = { showAllComponents = true }, modifier = Modifier.fillMaxWidth()) {
-                                    Text("All components")
+                                    Text("全部组件")
                                 }
                                 if (showAllComponents) {
                                     ComponentsSheet(
@@ -9326,7 +9326,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Components", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text("组件", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             DpButton(dp, "cmpRefresh", onActivate = { refreshCatalog() }) {
                 TextButton(onClick = { refreshCatalog() }, enabled = !checking) { Text(if (checking) "Checking…" else "Check the Nightlies") }
             }
@@ -9343,7 +9343,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
             snapshot == null -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
                 CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(12.dp))
-                Text("Reading the Protons…", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("正在读取 Proton 列表…", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             view == null -> Text(
                 "No Proton is installed in the Linux runtime yet. Start the Steam client once so it downloads its ARM64 Proton, "
@@ -9416,12 +9416,12 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                     if (st.queued != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         Text("Next: ${st.queued} · after the game closes", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                         val cancel = { action("Cancelling") { com.winlator.star.linux.LinuxComponents.cancelQueued(context, p.id, comp); "The waiting swap was cancelled." } }
-                        DpButton(dp, "cmpCancel:$comp", onActivate = cancel) { TextButton(onClick = cancel) { Text("Cancel") } }
+                        DpButton(dp, "cmpCancel:$comp", onActivate = cancel) { TextButton(onClick = cancel) { Text("取消") } }
                     }
                 }
                 Spacer(Modifier.height(8.dp))
 
-                Text("Stored", style = MaterialTheme.typography.titleSmall)
+                Text("已存储", style = MaterialTheme.typography.titleSmall)
                 if (olderOriginals.isEmpty() && packages.isEmpty()) Text(
                     "Nothing stored yet. Each Proton's own files were saved as its original when this tab opened.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -9438,7 +9438,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                             Text("${labelOf[o.comp]} · Original · ${o.protonVersion}", fontSize = 13.sp)
                             Text("earlier build of ${p.name} · " + String.format("%.1f MB", o.size / 1048576.0), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        DpButton(dp, id, onActivate = remove) { TextButton(onClick = remove) { Text("Delete") } }
+                        DpButton(dp, id, onActivate = remove) { TextButton(onClick = remove) { Text("删除") } }
                     }
                 }
                 for (s in packages) {
@@ -9456,15 +9456,15 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                                 fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        DpButton(dp, "cmpDel:${s.file}", onActivate = remove) { TextButton(onClick = remove, enabled = inUseBy.isEmpty()) { Text("Delete") } }
+                        DpButton(dp, "cmpDel:${s.file}", onActivate = remove) { TextButton(onClick = remove, enabled = inUseBy.isEmpty()) { Text("删除") } }
                     }
                 }
                 val pickFile = { importLauncher.launch(InAppFilePicker.buildIntent(context, arrayOf("wcp"), "Choose a component package (-linux .wcp)")) }
-                DpButton(dp, "cmpImport", onActivate = pickFile) { TextButton(onClick = pickFile) { Text("Import a .wcp…") } }
+                DpButton(dp, "cmpImport", onActivate = pickFile) { TextButton(onClick = pickFile) { Text("导入 .wcp 兼容层…") } }
                 Spacer(Modifier.height(8.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text("On the Nightlies", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text("来自 Nightlies", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     Text(
                         if (checking) "checking…" else if (catalogAt > 0) "checked " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(catalogAt * 1000)) else "never checked",
                         fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -9483,7 +9483,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                         }
                         if (progress == null) {
                             val start = { download(d) }
-                            DpButton(dp, "cmpDl:${d.file}", onActivate = start) { TextButton(onClick = start, enabled = busy == null) { Text("Download") } }
+                            DpButton(dp, "cmpDl:${d.file}", onActivate = start) { TextButton(onClick = start, enabled = busy == null) { Text("下载") } }
                         } else Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(96.dp)) {
                             Text(if (progress < 0) "…" else "$progress%", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(Modifier.height(4.dp))
@@ -9503,7 +9503,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
             title = { Text(title) },
             text = { Text(body, fontSize = 14.sp) },
             confirmButton = { DeckDialogBars(); TextButton(onClick = { confirm = null; go() }) { Text(title.substringBefore(' ')) } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text("取消") } },
         )
     }
 }
@@ -9525,7 +9525,7 @@ private fun ScEnvVarsTab(
     Column {
         if (isLinuxEntry) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Environment variables", modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                Text("环境变量", modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
                 LinuxHelp(true, R.string.help_linux_env_vars) { helpRes = it }
             }
         }
@@ -10608,7 +10608,7 @@ private fun MoveToContainerCoordinator(
                     Text(NO_OTHER_CONTAINER, color = OnSurfaceVariant)
                     return@Column
                 }
-                Text("Move to", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                Text("移动到", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                 others.forEach { c ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -10624,12 +10624,12 @@ private fun MoveToContainerCoordinator(
                 MoveBringRow(keepCopy, !busy, "Keep a copy in \"$from\"", null) { keepCopy = it }
                 val p = plan
                 if (chosen != null) {
-                    Text("Bring along", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                    Text("一并迁移", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                     if (p == null) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(8.dp))
-                            Text("Checking what this game uses…", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
+                            Text("正在检测游戏依赖…", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                         }
                     } else {
                         MoveBringRow(
@@ -10699,7 +10699,7 @@ private fun MoveToContainerCoordinator(
                 },
             ) { Text(if (keepCopy) "Copy" else "Move") }
         },
-        dismissButton = { TextButton(enabled = !busy, onClick = onFinished) { Text("Cancel") } },
+        dismissButton = { TextButton(enabled = !busy, onClick = onFinished) { Text("取消") } },
     )
 }
 
@@ -10857,7 +10857,7 @@ private fun CopyToDriveCCoordinator(
                         style = MaterialTheme.typography.bodySmall,
                         color = OnSurfaceVariant,
                     )
-                    Text("Folder to copy", style = MaterialTheme.typography.labelMedium, color = OnSurface)
+                    Text("要复制的文件夹", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                     Text(
                         sourceRoot.absolutePath,
                         style = MaterialTheme.typography.bodySmall,
@@ -10891,7 +10891,7 @@ private fun CopyToDriveCCoordinator(
                     }) {
                         Icon(Icons.Filled.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Change folder…")
+                        Text("更改文件夹…")
                     }
                 }
             },
@@ -10899,14 +10899,14 @@ private fun CopyToDriveCCoordinator(
                 TextButton(
                     onClick = { confirmAndCopy() },
                     enabled = validationError == null && sourceSize != null,
-                ) { Text("Copy") }
+                ) { Text("复制") }
             },
-            dismissButton = { TextButton(onClick = onFinished) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = onFinished) { Text("取消") } },
         )
 
         CopyToCPhase.OVERWRITE -> OutlinedAlertDialog(
             onDismissRequest = onFinished,
-            title = { Text("Already on Drive C") },
+            title = { Text("已在 C 盘中") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
@@ -10920,15 +10920,15 @@ private fun CopyToDriveCCoordinator(
                             CopyGameToDriveC.destRootFor(target.container, sourceRoot.name)
                         )
                         startCopy(dest, cleanFirst = false)
-                    }) { Text("Keep both (new folder)") }
+                    }) { Text("保留两者（新建文件夹）") }
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
                     startCopy(CopyGameToDriveC.destRootFor(target.container, sourceRoot.name), cleanFirst = true)
-                }) { Text("Overwrite") }
+                }) { Text("覆盖") }
             },
-            dismissButton = { TextButton(onClick = onFinished) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = onFinished) { Text("取消") } },
         )
 
         CopyToCPhase.COPYING -> {
@@ -10937,7 +10937,7 @@ private fun CopyToDriveCCoordinator(
             val done = p?.copiedBytes ?: 0L
             OutlinedAlertDialog(
                 onDismissRequest = {}, // no accidental dismiss mid-copy; use Cancel
-                title = { Text("Copying to Drive C…") },
+                title = { Text("正在复制到 C 盘…") },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (total > 0L) {
@@ -10965,7 +10965,7 @@ private fun CopyToDriveCCoordinator(
                     }
                 },
                 confirmButton = {
-                    TextButton(onClick = { cancelFlag.set(true) }) { Text("Cancel") }
+                    TextButton(onClick = { cancelFlag.set(true) }) { Text("取消") }
                 },
             )
         }
@@ -10975,7 +10975,7 @@ private fun CopyToDriveCCoordinator(
                 Toast.makeText(context, "\"${target.name}\" now runs from Drive C.", Toast.LENGTH_SHORT).show()
                 onFinished()
             },
-            title = { Text("Copied to Drive C") },
+            title = { Text("已复制到 C 盘") },
             text = {
                 Text(
                     "\"${target.name}\" now runs from Drive C. Delete the original folder to free " +
@@ -10992,13 +10992,13 @@ private fun CopyToDriveCCoordinator(
                         Toast.makeText(context, "Moved to Drive C — original deleted.", Toast.LENGTH_SHORT).show()
                         onFinished()
                     }
-                }) { Text("Delete original", color = DangerRed) }
+                }) { Text("删除原文件", color = DangerRed) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     Toast.makeText(context, "Copied to Drive C — original kept.", Toast.LENGTH_SHORT).show()
                     onFinished()
-                }) { Text("Keep original") }
+                }) { Text("保留原文件") }
             },
         )
     }
@@ -11078,7 +11078,7 @@ private fun ChangeExecutableCoordinator(
     pendingExe?.let { exe ->
         OutlinedAlertDialog(
             onDismissRequest = onFinished,
-            title = { Text("Launch arguments") },
+            title = { Text("启动参数") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
@@ -11096,7 +11096,7 @@ private fun ChangeExecutableCoordinator(
                             .clickable { applyExe(exe, info.argsSuffix) }
                             .padding(vertical = 8.dp),
                     ) {
-                        Text("Keep arguments", color = MaterialTheme.colorScheme.primary)
+                        Text("保留参数", color = MaterialTheme.colorScheme.primary)
                         Text(
                             "Launch the new .exe with the same arguments",
                             color = OnSurfaceVariant,
@@ -11108,7 +11108,7 @@ private fun ChangeExecutableCoordinator(
                             .clickable { applyExe(exe, "") }
                             .padding(vertical = 8.dp),
                     ) {
-                        Text("Clear arguments", color = MaterialTheme.colorScheme.primary)
+                        Text("清除参数", color = MaterialTheme.colorScheme.primary)
                         Text(
                             "Launch the new .exe with no arguments",
                             color = OnSurfaceVariant,
@@ -11118,7 +11118,7 @@ private fun ChangeExecutableCoordinator(
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = onFinished) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = onFinished) { Text("取消") } },
         )
     }
 }
@@ -11382,7 +11382,7 @@ internal fun ScannedGameRow(
         // Available on EVERY row, not just flagged ones — a confident pick can still be the wrong
         // one, and the user is the only one who actually knows.
         if (!candidate.alreadyAdded) {
-            TextButton(onClick = onChangeExe, enabled = enabled) { Text("Change") }
+            TextButton(onClick = onChangeExe, enabled = enabled) { Text("更改") }
         }
     }
     footer()
@@ -11408,7 +11408,7 @@ private fun XboxRuntimeRow(checked: Boolean, onChange: (Boolean) -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Use the app's Xbox runtime", fontSize = 14.sp)
+            Text("使用应用内置 Xbox 运行时", fontSize = 14.sp)
             Text(
                 "This game ships Microsoft's own Xbox runtime, which needs Windows' Gaming Services. " +
                         "Turn off only to try the game's own.",
@@ -11431,7 +11431,7 @@ private fun StorageRow(shortcut: Shortcut, onMoveToDriveC: (() -> Unit)?) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Storage", fontSize = 14.sp)
+            Text("存储", fontSize = 14.sp)
             Text(
                 storageLabel,
                 fontSize = 11.sp,
@@ -11447,7 +11447,7 @@ private fun StorageRow(shortcut: Shortcut, onMoveToDriveC: (() -> Unit)?) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text("Move to Drive C")
+                Text("移动到 C 盘")
             }
         }
     }
@@ -11479,7 +11479,7 @@ private fun ContainerRow(dp: SettingsDpad, containerName: String, onChange: () -
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text("Change…")
+                Text("更改…")
             }
         }
     }
@@ -11506,7 +11506,7 @@ private fun StoreOptionRows(
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Start in Big Picture", fontSize = 14.sp)
+                Text("在大屏模式中启动", fontSize = 14.sp)
                 Text(
                     "Opens Steam in Big Picture mode",
                     fontSize = 11.sp,
@@ -11527,7 +11527,7 @@ private fun StoreOptionRows(
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Epic Online Services (EOS) auth", fontSize = 14.sp)
+                Text("EOS 在线服务认证", fontSize = 14.sp)
                 Text(
                     "Sign EOS games in with your Epic account",
                     fontSize = 11.sp,
@@ -11544,7 +11544,7 @@ private fun StoreOptionRows(
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Force Denuvo ownership token", fontSize = 14.sp)
+                Text("强制 Denuvo 所有权令牌", fontSize = 14.sp)
                 Text(
                     "Force the ownership token for Denuvo games we don't auto-detect",
                     fontSize = 11.sp,
@@ -11563,7 +11563,7 @@ private fun StoreOptionRows(
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Launch offline", fontSize = 14.sp)
+                Text("离线启动", fontSize = 14.sp)
                 Text(
                     "Skip Epic sign-in for this game (no online features)",
                     fontSize = 11.sp,
@@ -11585,7 +11585,7 @@ private fun StoreOptionRows(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Epic Friends Overlay", fontSize = 14.sp)
+                    Text("Epic 好友浮层", fontSize = 14.sp)
                     Text(
                         "Experimental — in-game Epic overlay on Shift+F3 (a draggable pill " +
                                 "can summon it too). Needs the container to allow full services.",

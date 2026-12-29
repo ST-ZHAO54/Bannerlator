@@ -496,7 +496,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator()
                 Spacer(Modifier.height(16.dp))
-                Text("Backing up data...")
+                Text("正在备份数据...")
             }
         }
         return
@@ -506,7 +506,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         OutlinedAlertDialog(
             onDismissRequest = { showBackupDialog = false },
             title = { Text("备份数据") },
-            text = { Text("Do you want to create a backup of the app's data directory?") },
+            text = { Text("是否创建应用数据目录的备份？") },
             confirmButton = {
                 TextButton(onClick = {
                     showBackupDialog = false
@@ -528,9 +528,9 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             }
                         }
                     }
-                }) { Text("Yes") }
+                }) { Text("是") }
             },
-            dismissButton = { TextButton(onClick = { showBackupDialog = false }) { Text("No") } }
+            dismissButton = { TextButton(onClick = { showBackupDialog = false }) { Text("否") } }
         )
     }
 
@@ -538,7 +538,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         OutlinedAlertDialog(
             onDismissRequest = { showRestoreConfirm = false; pendingRestoreUri = null },
             title = { Text("恢复数据") },
-            text = { Text("This will restart the app. Continue?") },
+            text = { Text("此操作将重启应用，是否继续？") },
             confirmButton = {
                 TextButton(onClick = {
                     showRestoreConfirm = false
@@ -548,9 +548,9 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         context.startActivity(intent)
                         (context as? Activity)?.finish()
                     }
-                }) { Text("Restore") }
+                }) { Text("恢复") }
             },
-            dismissButton = { TextButton(onClick = { showRestoreConfirm = false; pendingRestoreUri = null }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showRestoreConfirm = false; pendingRestoreUri = null }) { Text("取消") } }
         )
     }
 
@@ -609,7 +609,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                 ) { Text("Download & install V ${latest.versionName}", color = Color.White) } // intentional: high-contrast label on green fill
             } else if (latest != null) {
-                Text("You're up to date.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                Text("已是最新版本。", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
             Button(
                 onClick = {
@@ -634,7 +634,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     notifyUpdates = it
                     UpdateManager.setNotifyEnabled(context, it)
                 })
-                Text("Notify me about updates", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("有新版本时通知我", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = includePrereleases, onCheckedChange = {
@@ -646,7 +646,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         activity?.runOnUiThread { updateInfo = info; checkingUpdate = false }
                     }
                 })
-                Text("Include pre-releases (beta builds)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("包含预览版（测试版）", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
         }
 
@@ -658,7 +658,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     steamChatNotifs = it
                     SteamPrefs.setChatNotificationsEnabled(context, it)
                 })
-                Text("Steam chat notifications", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("Steam 聊天通知", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
                     steamHelp = "Steam chat notifications" to
@@ -678,7 +678,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     steamOfflinePresence = it
                     SteamPrefs.setOfflinePresenceEnabled(context, it)
                 })
-                Text("Show me as in-game for offline launches", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("离线启动时显示为游戏中", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
                     steamHelp = "Show me as in-game" to
@@ -731,7 +731,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             //    Rust engine's CM pick, JavaSteam's CM pick (next app start), the download CDN
             //    preference and the in-game genuine client's CM seed.
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Steam connection region", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("Steam 连接区域", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
                     steamHelp = "Steam connection region" to
@@ -756,7 +756,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     modifier = Modifier.outlinedMenuCard()
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Auto (nearest by ping — remembers the winner)") },
+                        text = { Text("自动（按延迟最近 — 记住最优节点）") },
                         onClick = {
                             steamRegionMode = SteamRegion.AUTO
                             SteamRegion.setMode(context, SteamRegion.AUTO)
@@ -846,7 +846,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         // ── Box64 Preset ─────────────────────────────────────────────
         FieldSetLabel("Box64")
         FieldSet {
-            Text("Box64 Preset", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("Box64 预设", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
             Box {
                 Button(onClick = { showBox64Dropdown = true },
@@ -909,7 +909,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         // ── FEXCore Preset ────────────────────────────────────────────
         FieldSetLabel("FEXCore Config")
         FieldSet {
-            Text("FEXCore Preset", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("FEXCore 预设", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
             Box {
                 Button(onClick = { showFEXCoreDropdown = true },
@@ -974,7 +974,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSet {
             val uiSounds by com.winlator.star.sound.UiSoundPacks.state.collectAsState()
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Menu sounds", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text("菜单音效", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 androidx.compose.material3.Switch(
                     checked = uiSounds.on,
                     onCheckedChange = { com.winlator.star.sound.UiSoundPacks.setOn(context, it) },
@@ -986,7 +986,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             }
             if (showPackPicker) com.winlator.star.ui.simple.SoundPackPicker(onDismiss = { showPackPicker = false })
             Spacer(Modifier.height(12.dp))
-            Text("MIDI Sound Font", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("MIDI 音色库", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
                 "New containers start with this SoundFont. Existing containers keep their own MIDI choice.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
@@ -1066,29 +1066,29 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         // ── Path Settings ─────────────────────────────────────────────
         FieldSetLabel("Path Settings")
         FieldSet {
-            Text("Winlator Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("Winlator 目录", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(winlatorPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = { winlatorPathLauncher.launch(null) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
-                    Text("Choose Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+                    Text("选择路径", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Text("Shortcut Export Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("快捷方式导出路径", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(shortcutExportPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = { shortcutExportPathLauncher.launch(null) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
-                    Text("Choose Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+                    Text("选择路径", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Text("Save Backup Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("存档备份导出路径", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(saveBackupPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f))
@@ -1099,7 +1099,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         saveBackupPath = com.winlator.star.core.SaveBackupLocation.defaultCustomVaultRoot().absolutePath
                         hasCustomSavePath = false
                     }) {
-                        Text("Reset", fontSize = 12.sp)
+                        Text("重置", fontSize = 12.sp)
                     }
                 }
                 Button(onClick = {
@@ -1112,7 +1112,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     )
                 },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
-                    Text("Choose Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+                    Text("选择路径", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
             }
         }
@@ -1132,14 +1132,14 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     selected = defaultLandingScreen == "games" || defaultLandingScreen == "home",
                     onClick = { defaultLandingScreen = "games" },
                 )
-                Text("Game Shortcuts", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("游戏快捷方式", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = defaultLandingScreen == "containers",
                     onClick = { defaultLandingScreen = "containers" },
                 )
-                Text("Containers", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("容器", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
         }
 
@@ -1148,13 +1148,13 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSet {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = bigPictureMode, onCheckedChange = { bigPictureMode = it })
-                Text("Enable Big Picture Mode on App Launch", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("启动应用时进入大屏模式", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Spacer(Modifier.height(8.dp))
             FieldSet {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = customApiKeyEnabled, onCheckedChange = { customApiKeyEnabled = it })
-                    Text("Set SteamGrid API Key? (Cover Art)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                    Text("设置 SteamGrid API Key（封面图）？", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                     Spacer(Modifier.weight(1f))
                     IconButton(onClick = {
                         val url = "https://www.steamgriddb.com/profile/preferences/api"
@@ -1166,7 +1166,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     OutlinedTextField(
                         value = customApiKey,
                         onValueChange = { customApiKey = it },
-                        placeholder = { Text("Enter your API Key here", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        placeholder = { Text("在此输入你的 API Key", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         textStyle = MaterialTheme.typography.bodySmall
@@ -1179,7 +1179,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSetLabel("XServer")
         FieldSet {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Cursor Speed", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text("光标速度", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 Text("${(cursorSpeed * 100).toInt()}%", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
             }
             Slider(
@@ -1190,19 +1190,19 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = useDRI3, onCheckedChange = { useDRI3 = it })
-                Text("Use DRI3 Extension", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("使用 DRI3 扩展", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = useXR, onCheckedChange = { useXR = it })
-                Text("Use XR", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("使用 XR", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = cursorLock, onCheckedChange = { cursorLock = it })
-                Text("True Mouse Control (Deactivate with Volume Down)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("真实鼠标控制（按音量减键退出）", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = xinputToggle, onCheckedChange = { xinputToggle = it })
-                Text("Disable Xinput (Used for Exclusive M/KB support)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("禁用 XInput（用于独占键鼠模式）", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
         }
 
@@ -1224,7 +1224,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Button(
                 onClick = { showLogManager = true },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Open Log Manager", color = MaterialTheme.colorScheme.onPrimary) }
+            ) { Text("打开日志管理器", color = MaterialTheme.colorScheme.onPrimary) }
         }
 
         // ── Experimental ──────────────────────────────────────────────
@@ -1232,7 +1232,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSet {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = enableFileProvider, onCheckedChange = { enableFileProvider = it })
-                Text("Enable File Provider", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("启用文件提供器 (File Provider)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
                     AppUtils.showHelpBox(context, android.view.View(context), R.string.help_file_provider)
@@ -1240,14 +1240,14 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = openWithBrowser, onCheckedChange = { openWithBrowser = it })
-                Text("Open with Android Browser", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("使用 Android 浏览器打开", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = shareClipboard, onCheckedChange = { shareClipboard = it })
-                Text("Share Android Clipboard", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("共享 Android 剪贴板", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Spacer(Modifier.height(8.dp))
-            Text("Downloadable Contents URL", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("可下载组件地址 (URL)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(4.dp))
             OutlinedTextField(
                 value = downloadableContentsURL,
@@ -1269,7 +1269,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Reinstall ImageFS", color = Color.White) } // intentional: high-contrast label on green fill
+            ) { Text("重装 ImageFS", color = Color.White) } // intentional: high-contrast label on green fill
             Button(
                 onClick = { showBackupDialog = true },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
@@ -1279,11 +1279,11 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 onClick = { restoreFileInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, "Select backup")) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Restore Data", color = Color.White) } // intentional: high-contrast label on green fill
+            ) { Text("恢复数据", color = Color.White) } // intentional: high-contrast label on green fill
             TextButton(
                 onClick = { restoreFileLauncher.launch(arrayOf("*/*")) },
                 modifier = Modifier.fillMaxWidth()
-            ) { Text("Pick via system…", color = MaterialTheme.colorScheme.primary) }
+            ) { Text("通过系统选择…", color = MaterialTheme.colorScheme.primary) }
         }
 
         // ── Frame Generation: lsfg-vk (Lossless Scaling DLL) ─────────────
@@ -1310,7 +1310,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 onClick = { detectLosslessDllFromStore() },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action, distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Detect from Steam store", color = Color.White) } // intentional: high-contrast label on green fill
+            ) { Text("从 Steam 商店检测", color = Color.White) } // intentional: high-contrast label on green fill
             Text(
                 "Manual override — pick a Lossless.dll yourself:",
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
@@ -1320,11 +1320,11 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 onClick = { importLosslessDllInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DLL, "Select Lossless.dll")) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Import Lossless.dll", color = Color.White) } // intentional: high-contrast label on green fill
+            ) { Text("导入 Lossless.dll", color = Color.White) } // intentional: high-contrast label on green fill
             TextButton(
                 onClick = { importLosslessDllLauncher.launch(arrayOf("*/*")) },
                 modifier = Modifier.fillMaxWidth()
-            ) { Text("Pick via system…", color = MaterialTheme.colorScheme.primary) }
+            ) { Text("通过系统选择…", color = MaterialTheme.colorScheme.primary) }
             if (lsfgDllFile.isFile) {
                 Button(
                     onClick = {
@@ -1336,7 +1336,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                ) { Text("Remove", color = Color.White) } // intentional: high-contrast label on error/destructive fill
+                ) { Text("移除", color = Color.White) } // intentional: high-contrast label on error/destructive fill
             }
         }
 
@@ -1371,7 +1371,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         }
                     }
                 )
-                Text("Contribute frame-gen training capture", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("贡献帧生成训练采样", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 // "?" — opens the contributor recording guide (covers the toggle + resolution below).
                 IconButton(onClick = { showCaptureHelp = true }) {
@@ -1388,7 +1388,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
 
             // ── Capture resolution (global; how the layer sizes the recorded frame) ──
             Spacer(Modifier.height(8.dp))
-            Text("Capture resolution", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("录制分辨率", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
                 "\"Match game\" records at your actual play resolution (native, no downscale — best data). " +
                 "720p / 1080p force a fixed size. A mix across contributors is ideal.",
@@ -1400,7 +1400,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     selected = captureRes == WinFgCapture.RES_MATCH,
                     onClick = { captureRes = WinFgCapture.RES_MATCH; WinFgCapture.setCaptureRes(context, WinFgCapture.RES_MATCH) },
                 )
-                Text("Match game (native)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("匹配游戏（原生）", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
@@ -1419,7 +1419,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
 
             // ── Debug a win-fg freeze (Extra logging + a logcat-to-disk capture) ──
             Spacer(Modifier.height(12.dp))
-            Text("Debug a win-fg freeze", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Text("调试 win-fg 卡死", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
                 "Debugging a win-fg freeze? Turn on Extra logging + Diagnostic log, reproduce the " +
                 "freeze, then share the saved log file.",
@@ -1436,7 +1436,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         AppUtils.showToast(context, if (on) "Extra win-fg logging on" else "Extra win-fg logging off")
                     }
                 )
-                Text("Extra win-fg logging (verbose)", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("额外 win-fg 详细日志", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             // Diagnostic log: streams this app's logcat (win-fg native + guest + app) to Download/win-fg-logs.
             Text(
@@ -1501,7 +1501,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Button(
                 onClick = { showPerformanceMenu = true },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Open Performance settings", color = MaterialTheme.colorScheme.onPrimary) }
+            ) { Text("打开性能设置", color = MaterialTheme.colorScheme.onPrimary) }
         }
 
         Spacer(Modifier.height(72.dp))
@@ -1533,7 +1533,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = consentChecked, onCheckedChange = { consentChecked = it })
-                        Text("I understand", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                        Text("我已了解", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                     }
                 }
             },
@@ -1548,11 +1548,11 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             showCaptureConsent = false
                             AppUtils.showToast(context, "Frame-gen training capture enabled")
                         }
-                    ) { Text("Enable") }
+                    ) { Text("启用") }
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showCaptureConsent = false }) { Text("Cancel") }
+                TextButton(onClick = { showCaptureConsent = false }) { Text("取消") }
             }
         )
     }
@@ -1566,7 +1566,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             confirmButton = {
                 DeckDialogBars()
                 DeckDialogScaled {
-                    TextButton(onClick = { steamHelp = null }) { Text("Close") }
+                    TextButton(onClick = { steamHelp = null }) { Text("关闭") }
                 }
             }
         )
@@ -1576,7 +1576,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
     if (showCaptureHelp) {
         AlertDialog(
             onDismissRequest = { showCaptureHelp = false },
-            title = { Text("How to record good training data") },
+            title = { Text("如何录制有效的训练数据") },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     val onSurface = MaterialTheme.colorScheme.onSurface
@@ -1604,7 +1604,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             confirmButton = {
                 DeckDialogBars()
                 DeckDialogScaled {
-                    TextButton(onClick = { showCaptureHelp = false }) { Text("Close") }
+                    TextButton(onClick = { showCaptureHelp = false }) { Text("关闭") }
                 }
             }
         )
@@ -1662,9 +1662,9 @@ internal fun ImportSourceIconButton(
             onDismissRequest = { expanded = false },
             modifier = Modifier.outlinedMenuCard()
         ) {
-            DropdownMenuItem(text = { Text("Browse files") }, onClick = { expanded = false; onInApp() })
+            DropdownMenuItem(text = { Text("浏览文件") }, onClick = { expanded = false; onInApp() })
             MenuItemDivider()
-            DropdownMenuItem(text = { Text("Pick via system…") }, onClick = { expanded = false; onSystem() })
+            DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = { expanded = false; onSystem() })
         }
     }
 }
