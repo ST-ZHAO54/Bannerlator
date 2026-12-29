@@ -269,9 +269,36 @@ fn discard_queued(comp: &mut Comp, chain: u32, mut q: Queued, replaced: bool) {
     }
 }
 
+/// Finish dispatching the whole batch first so a burst still selects its newest image.
+pub fn render_idle_mailbox(comp: &mut Comp) {
+    if !comp.dirty || comp.scene_state.idle_until_ns == 0 {
+        return;
+    }
+    let Some(sid) = comp.scene_state.blit_surface else { return };
+    let Some(s) = comp.surfaces.get(&sid) else { return };
+    let Some(c) = s.present_chain.and_then(|key| comp.bp.chains.get(&key)) else { return };
+    if c.mode == MODE_FIFO || c.last_latch_ns < comp.last_vsync_ns || s.dmabuf_shown {
+        return;
+    }
+    let Some(buf) = s.dmabuf.and_then(|key| comp.bufs.dmabufs.get(&key)) else { return };
+    if (bwl_common::time::now_ns() as i64) < comp.scene_state.idle_until_ns
+        && crate::present::vsync::last_vsync_id() == comp.last_vsync.vsync_id
+        && buf.acquire.as_ref().is_some_and(|fd| bwl_common::fence::state(fd.as_raw_fd()) == bwl_common::fence::State::Signaled)
+        && comp.present.has_window() && !comp.present.fg_active()
+    {
+        comp.perf.idle_blits += 1;
+        super::scene::render_scene(comp);
+    }
+}
+
 /// Mailbox / immediate: the newest present wins; with latch-when-ready it waits for its fence first.
 fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
-    let ready = !cfg::switches().latch_ready || fence_ready(&q.fence);
+    // An early blit must wait for the producer even when ordinary vsync latching is unconditional.
+    let early = comp.scene_state.blit_surface.is_some()
+        && comp.scene_state.idle_until_ns > 0
+        && comp.scene_state.idle_until_ns > bwl_common::time::now_ns() as i64
+        && comp.bp.chains.get(&chain).and_then(|c| c.sid) == comp.scene_state.blit_surface;
+    let ready = (!cfg::switches().latch_ready && !early) || fence_ready(&q.fence);
     if ready {
         if let Some(w) = comp.bp.chains.get_mut(&chain).and_then(|c| c.waiting.take()) {
             unwatch(comp, chain, &w);
@@ -350,8 +377,16 @@ pub fn on_vsync(comp: &mut Comp, v: &Vsync) {
         // rendering. It stays on for a second after the last replaced frame: at about one present per
         // refresh a latch leaves nothing replaced at the next refresh, and only every other frame would
         // go up. Slower games (nothing replaced) keep latch-when-ready.
-        let starved = comp.bp.chains.get_mut(&k).and_then(|c| {
-            if c.mode == MODE_FIFO || c.waiting.is_none() || !starving(c.replaced_unready, now - c.last_latch_ns, now - c.starved_ns, interval) {
+        let mailbox = comp.bp.chains.get_mut(&k).and_then(|c| {
+            if c.mode == MODE_FIFO {
+                return None;
+            }
+            // Vsync and the acquire fence can wake poll together, with vsync dispatched first.
+            let pending = c.waiting.as_ref()?;
+            if !cfg::switches().latch_ready || fence_ready(&pending.fence) {
+                return c.waiting.take().map(|w| (w, false));
+            }
+            if !starving(c.replaced_unready, now - c.last_latch_ns, now - c.starved_ns, interval) {
                 return None;
             }
             if c.replaced_unready > 0 {
@@ -361,7 +396,7 @@ pub fn on_vsync(comp: &mut Comp, v: &Vsync) {
             c.starved_logged = true;
             c.waiting.take().map(|w| (w, first))
         });
-        if let Some((w, first)) = starved {
+        if let Some((w, first)) = mailbox {
             if first {
                 slog!("layer", "banner_present: no ready frame at a refresh (each frame's GPU work outlasts the gap to the next present); the newest frame is shown while its rendering finishes");
             }

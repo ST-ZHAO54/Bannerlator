@@ -76,6 +76,7 @@ pub struct Perf {
     pub release_ns: i64,
     pub release_max_ns: i64,
     pub unshown: u32,
+    pub idle_blits: u32,
     pub refresh_paced: u32,
     pub layer_in_flight_max: i32,
     pub late_frames: u32,
@@ -365,7 +366,7 @@ impl Comp {
 render_scene {:.2}/{:.2} ms | base {} black kept, {} presented | acquire {:.2}/{:.2} ms | \
 present {:.2}/{:.2} ms ({}) | fence wait {:.2}/{:.2} ms ({}, {} GPU release waits) | \
 release {:.2}/{:.2} ms ({}, {} held) | {} pool drops | \
-{} replaced unshown, {} refresh-paced | layer in flight max {} | \
+{} replaced unshown, {} refresh-paced, {} idle blits | layer in flight max {} | \
 present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
 {} late frames, {} in flight | copy path {} | zero-copy fences: client {}, exported {}, none {}{}{}",
                 p.ticks, p.scenes, self.stat_frames, p.copy_scenes, zero_copy, layer_frames,
@@ -374,7 +375,7 @@ present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
                 ms(vp.present_ns, vp.presents), vp.present_max_ns as f64 / 1e6, vp.presents,
                 ms(vp.wait_ns, vp.waits), vp.wait_max_ns as f64 / 1e6, vp.waits, vp.gpu_release_waits,
                 ms(p.release_ns, p.releases), p.release_max_ns as f64 / 1e6, p.releases, p.releases_held, drops,
-                p.unshown, p.refresh_paced, p.layer_in_flight_max,
+                p.unshown, p.refresh_paced, p.idle_blits, p.layer_in_flight_max,
                 self.pi.p99_ms(), self.pi.max_ns as f64 / 1e6,
                 ms(vp.slot_wait_ns, vp.slot_waits), vp.slot_wait_max_ns as f64 / 1e6, vp.slot_waits,
                 p.late_frames, self.bufs.frames_in_flight.len(),
@@ -603,6 +604,7 @@ pub fn run(test_ready: Option<std::sync::mpsc::Sender<()>>) -> i32 {
                 Src::Acquire(key) => surface::on_acquire_ready(&mut comp, key),
             }
         }
+        bpresent::render_idle_mailbox(&mut comp);
         for t in ready.timers {
             match t {
                 Tmr::Fallback => {

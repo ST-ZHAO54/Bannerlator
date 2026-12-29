@@ -22,6 +22,9 @@ pub struct SceneState {
     fg_skip_said: Option<bool>,
     /// The surface whose AHB was put on the layer by the last scene (commit latch target).
     pub zc_surface: Option<Sid>,
+    /// The last plain layer blit can use an idle tick until its Android deadline.
+    pub blit_surface: Option<Sid>,
+    pub idle_until_ns: i64,
     pub occluded: u32,
 }
 
@@ -395,8 +398,28 @@ pub fn on_frame_timer(comp: &mut Comp) {
     }
 }
 
-/// Vsync with nothing new: Classic did nothing; the timing barriers still advance (timing.rs).
-pub fn idle_vsync(_comp: &mut Comp) {}
+fn blit_deadline(v: crate::host::Vsync, refresh_ns: i64) -> i64 {
+    // Reserve 2 ms for the blit and transaction. Never borrow time from the next tick.
+    if v.vsync_id <= 0 || v.frame_time_ns <= 0 || v.deadline_ns <= v.frame_time_ns {
+        return 0;
+    }
+    v.deadline_ns.min(v.frame_time_ns + refresh_ns) - 2_000_000
+}
+
+pub fn idle_vsync(comp: &mut Comp) {
+    comp.scene_state.idle_until_ns = blit_deadline(comp.last_vsync, comp.refresh_ns);
+}
+
+#[test]
+fn idle_blit_stays_inside_the_current_timeline() {
+    use crate::host::Vsync;
+    let period = 16_666_667;
+    let tick = Vsync { vsync_id: 1, frame_time_ns: 100_000_000, deadline_ns: 110_000_000, ..Vsync::default() };
+    assert_eq!(blit_deadline(tick, period), 108_000_000);
+    assert_eq!(blit_deadline(Vsync { deadline_ns: 130_000_000, ..tick }, period), 114_666_667);
+    assert_eq!(blit_deadline(Vsync { vsync_id: 0, ..tick }, period), 0);
+    assert_eq!(blit_deadline(Vsync { deadline_ns: 0, ..tick }, period), 0);
+}
 
 /// Zero-copy at commit (BANNER_WLRS_COMMIT_LATCH): the game's surface that the last scene put on its own
 /// layer goes up right away with its new buffer instead of waiting for the next tick. Frame callbacks
@@ -482,6 +505,8 @@ fn render_copy(comp: &mut Comp, framegen: bool, gated: &mut bool, route: i32, w:
 }
 
 pub fn render_scene(comp: &mut Comp) {
+    comp.scene_state.idle_until_ns = 0;
+    comp.scene_state.blit_surface = None;
     let t_scene = bwl_common::time::now_ns() as i64;
     let mut copy = false;
     surface::retire_frames(comp, false);
@@ -649,6 +674,9 @@ pub fn render_scene(comp: &mut Comp) {
                     };
                     if r == 0 {
                         move_feedback_to_tx(comp, ls);
+                        if !fx_on && over == 0 {
+                            comp.scene_state.blit_surface = ls;
+                        }
                     }
                 }
             }
