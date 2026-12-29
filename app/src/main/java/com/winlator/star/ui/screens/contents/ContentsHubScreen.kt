@@ -157,9 +157,9 @@ private val InstalledGreen = Color(0xFF37C26B)
 private val SavedBlue = Color(0xFF3D9BFF)
 
 private enum class HubTab(val label: String, val railLabel: String) {
-    DOWNLOAD("Download Components", "Download"),
-    INSTALLED("Installed", "Installed"),
-    MY_FILES("My Files", "My Files"),
+    DOWNLOAD("下载组件", "下载"),
+    INSTALLED("已安装", "已安装"),
+    MY_FILES("本地文件", "文件"),
     LINUX("Linux Runtime", "Linux"),
 }
 
@@ -179,10 +179,8 @@ private fun tabIcon(t: HubTab): ImageVector = when (t) {
 fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = null) {
     val cs = MaterialTheme.colorScheme
     var tab by remember { mutableStateOf(HubTab.DOWNLOAD) }
-    // The Linux runtime is no longer offered (the Steam screen took its place); the tab stays only
-    // where it is already installed, so it can still be updated or removed.
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val tabs = remember { HubTab.values().filter { it != HubTab.LINUX || com.winlator.star.linux.LinuxRuntime.isInstalled(context) } }
+    // PocketDeck: always hide the Linux Runtime tab.
+    val tabs = remember { HubTab.values().filter { it != HubTab.LINUX } }
 
     // Same wide/narrow signal the Download tab uses for master–detail governs the tab chrome:
     // narrow → top TabRow; wide → a left vertical NavigationRail, content filling the rest
@@ -190,7 +188,7 @@ fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = nu
     BoxWithConstraints(modifier = Modifier.fillMaxSize().background(cs.background)) {
         val wide = maxWidth >= 760.dp
         if (hostTab != null) {
-            HubTabContent(vm, HubTab.values()[hostTab.coerceIn(0, HubTab.values().size - 1)], wide)
+            HubTabContent(vm, tabs[hostTab.coerceIn(0, tabs.size - 1)], wide)
         } else if (wide) {
             Row(modifier = Modifier.fillMaxSize()) {
                 NavigationRail(containerColor = cs.background) {
@@ -215,7 +213,7 @@ fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = nu
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
                 TabRow(
-                    selectedTabIndex = tab.ordinal,
+                    selectedTabIndex = tabs.indexOf(tab).coerceAtLeast(0),
                     containerColor = cs.background,
                     contentColor = cs.primary,
                 ) {

@@ -489,7 +489,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
     if (showBackupDialog) {
         OutlinedAlertDialog(
             onDismissRequest = { showBackupDialog = false },
-            title = { Text("Backup Data") },
+            title = { Text("备份数据") },
             text = { Text("Do you want to create a backup of the app's data directory?") },
             confirmButton = {
                 TextButton(onClick = {
@@ -521,7 +521,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
     if (showRestoreConfirm) {
         OutlinedAlertDialog(
             onDismissRequest = { showRestoreConfirm = false; pendingRestoreUri = null },
-            title = { Text("Restore Data") },
+            title = { Text("恢复数据") },
             text = { Text("This will restart the app. Continue?") },
             confirmButton = {
                 TextButton(onClick = {
@@ -547,7 +547,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // ── Updates ──────────────────────────────────────────────────
-        FieldSetLabel("Updates")
+        FieldSetLabel("更新")
         FieldSet {
             val latest = updateInfo
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1168,7 +1168,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         // here — the toggles used to exist in both places writing the same preferences, and this
         // screen saves on the FAB while the manager writes immediately, so one would silently
         // overwrite the other.
-        FieldSetLabel("Logs")
+        FieldSetLabel("日志")
         FieldSet {
             Text(
                 "Where logs are saved, which ones to record, how many past runs to keep, and what is " +
@@ -1230,7 +1230,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 onClick = { showBackupDialog = true },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text("Backup Data", color = Color.White) } // intentional: high-contrast label on green fill
+            ) { Text("备份数据", color = Color.White) } // intentional: high-contrast label on green fill
             Button(
                 onClick = { restoreFileInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, "Select backup")) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
@@ -1445,7 +1445,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         }
 
         // ── Performance (power-user toggles) ─────────────────────────────
-        FieldSetLabel("Performance")
+        FieldSetLabel("性能")
         FieldSet {
             Text(
                 "Global performance defaults (Sustained Performance Mode, Thread Priority Boost, " +

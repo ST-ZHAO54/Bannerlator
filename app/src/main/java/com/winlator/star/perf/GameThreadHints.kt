@@ -38,7 +38,7 @@ object GameThreadHints {
 
     // /proc/<pid>/comm is cut to 15 characters ("steamwebhelper.exe" -> "steamwebhelper.").
     private val NOT_GAMES = setOf("steam", "steamwebhelper", "steam.exe", "steamwebhelper.", "steamservice.ex")
-    private val SOCS = setOf("CQ8725S", "SM8750", "SM8750P")
+    private val SOCS = setOf("CQ8725S", "SM8750", "SM8750P", "SM8850", "SM8850P")
 
     /** Game frame rate now (0 when unknown) and the panel's refresh rate in Hz (0 when unknown). */
     interface Pace {

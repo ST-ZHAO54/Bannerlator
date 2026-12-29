@@ -23,7 +23,7 @@ object AppThemeState {
     val isDarkMode: StateFlow<Boolean> = _isDarkMode
 
     /** Whether the drawer's "Stores" section (GOG, Epic, Amazon, Steam) is shown. */
-    private val _showStores = MutableStateFlow(true)
+    private val _showStores = MutableStateFlow(false)
     val showStores: StateFlow<Boolean> = _showStores
 
     /** The two drawer storage cards, toggled independently. */
@@ -140,21 +140,12 @@ object AppThemeState {
             themePrefs.edit().putBoolean("preset_schema_v2", true).apply()
         }
 
-        // No saved style yet: a fresh install starts in Lab with Carbon & Ember at 100 % sizes; an update keeps Classic, its theme
-        // (AMOLED when none was ever picked) and sizes.
+        // PocketDeck: always start on Classic theme (no Deck / XMB / Lab shell).
         if (!themePrefs.contains("ui_style")) {
-            val fresh = runCatching {
-                val pi = context.packageManager.getPackageInfo(context.packageName, 0)
-                pi.firstInstallTime == pi.lastUpdateTime
-            }.getOrDefault(false)
             val edit = themePrefs.edit()
-                .putString("ui_style", if (fresh) UI_STYLE_DECK else UI_STYLE_CLASSIC)
-                .putBoolean("simple_home", fresh)
-            // A fresh install starts on Carbon & Ember unless a preset is already saved.
-            if (fresh && !themePrefs.contains("preset_index") && !themePrefs.contains("preset_name")) edit.putString("preset_name", NEW_INSTALL_PRESET_NAME)
-            // Sizes: a fresh install starts at 100 %; an update keeps its own (90 % when never changed).
-            if (fresh && !themePrefs.contains("ui_scale")) edit.putFloat("ui_scale", 1f)
-            if (fresh && !themePrefs.contains("font_scale")) edit.putFloat("font_scale", 1f)
+                .putString("ui_style", UI_STYLE_CLASSIC)
+                .putBoolean("simple_home", false)
+                .putBoolean("deck_xmb_home", false)
             edit.apply()
         }
         // Presets are saved by name now (see resolveSavedPresetIndex): a saved name wins, an old position is read through the
@@ -174,17 +165,17 @@ object AppThemeState {
         }
         _customBaseIndex.value = resolveSavedPresetIndex(presetNames, themePrefs.getString("custom_base_name", null), oldBase)
         _isDarkMode.value = true
-        _showStores.value = themePrefs.getBoolean("show_stores", true)
+        _showStores.value = themePrefs.getBoolean("show_stores", false)
         _showInternalStorage.value = themePrefs.getBoolean("show_internal_storage", true)
         _showSdStorage.value = themePrefs.getBoolean("show_sd_storage", true)
         _uiScale.value = themePrefs.getFloat("ui_scale", 0.9f).coerceIn(0.5f, 1.5f)
         _fontScale.value = themePrefs.getFloat("font_scale", 0.9f).coerceIn(0.5f, 1.5f)
         _xmbUiScale.value = themePrefs.getFloat("xmb_ui_scale", 1f).coerceIn(0.5f, 1.5f)
         _xmbFontScale.value = themePrefs.getFloat("xmb_font_scale", 1f).coerceIn(0.5f, 1.5f)
-        _uiStyle.value = if (themePrefs.getString("ui_style", UI_STYLE_CLASSIC) == UI_STYLE_DECK) UI_STYLE_DECK
-                         else UI_STYLE_CLASSIC
-        _deckXmbHome.value = _uiStyle.value == UI_STYLE_DECK && themePrefs.getBoolean("deck_xmb_home", false)
-        _simpleHome.value = _uiStyle.value == UI_STYLE_DECK && !_deckXmbHome.value && themePrefs.getBoolean("simple_home", false)
+        // PocketDeck: lock the shell to Classic.
+        _uiStyle.value = UI_STYLE_CLASSIC
+        _deckXmbHome.value = false
+        _simpleHome.value = false
         // Lab has one layout: its menus use the Shelf presentation (tabs over one panel).
         _simpleLayout.value = SIMPLE_LAYOUT_SHELF
         _labLight.value = themePrefs.getBoolean("lab_light", false)
@@ -221,12 +212,12 @@ object AppThemeState {
         if (on) setSimpleHome(false)
     }
 
-    /** Switch the app shell between Classic and Deck. Takes effect immediately, no restart. Leaving Deck leaves the XMB home too. */
+    /** Switch the app shell style. Locked to Classic for PocketDeck. */
     fun setUiStyle(style: String) {
-        val v = if (style == UI_STYLE_DECK) UI_STYLE_DECK else UI_STYLE_CLASSIC
-        _uiStyle.value = v
-        themePrefs.edit().putString("ui_style", v).apply()
-        if (v != UI_STYLE_DECK) { setDeckXmbHome(false); setSimpleHome(false) }
+        _uiStyle.value = UI_STYLE_CLASSIC
+        themePrefs.edit().putString("ui_style", UI_STYLE_CLASSIC).apply()
+        setDeckXmbHome(false)
+        setSimpleHome(false)
         syncSimpleLook()
     }
 

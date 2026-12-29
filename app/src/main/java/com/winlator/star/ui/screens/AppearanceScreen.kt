@@ -83,66 +83,11 @@ fun AppearanceScreen() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        // ── Interface style ──────────────────────────────────────────────
-        SectionLabel("Interface Style")
-        Text(
-            text = "Classic keeps the side menu. Deck is a console-style layout with tabs across the top, " +
-                "made for controllers. XMB is Deck with a full-screen XMB home: the tabs float over every page " +
-                "(switch them with L1/R1 or by touch), and Up from a game shows your stores, Downloads, Friends, " +
-                "Community configs and Add game. Lab is a full-screen launcher for controllers with your game " +
-                "art as the background. Your theme and accent apply to all four.",
-            color = OnSurfaceVariant,
-            fontSize = 12.sp,
-        )
-        Spacer(Modifier.height(6.dp))
-        val uiStyle by AppThemeState.uiStyle.collectAsState()
-        val xmbHome by AppThemeState.deckXmbHome.collectAsState()
-        val simpleHome by AppThemeState.simpleHome.collectAsState()
-        // XMB and Simple are Deck style with their own home on: four choices, one selected at a time.
-        val styleOptions = listOf("Classic", "Deck", "XMB", "Lab")
-        val selectedStyle = when {
-            uiStyle != AppThemeState.UI_STYLE_DECK -> 0
-            xmbHome -> 2
-            simpleHome -> 3
-            else -> 1
-        }
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            styleOptions.forEachIndexed { index, label ->
-                SegmentedButton(
-                    selected = selectedStyle == index,
-                    onClick = {
-                        when (index) {
-                            0 -> AppThemeState.setUiStyle(AppThemeState.UI_STYLE_CLASSIC)
-                            1 -> { AppThemeState.setDeckXmbHome(false); AppThemeState.setSimpleHome(false); AppThemeState.setUiStyle(AppThemeState.UI_STYLE_DECK) }
-                            2 -> { AppThemeState.setDeckXmbHome(true); AppThemeState.setUiStyle(AppThemeState.UI_STYLE_DECK) }
-                            else -> { AppThemeState.setDeckXmbHome(false); AppThemeState.setSimpleHome(true); AppThemeState.setUiStyle(AppThemeState.UI_STYLE_DECK) }
-                        }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index, styleOptions.size),
-                ) { Text(label) }
-            }
-        }
-        if (selectedStyle == 3) {
-            Spacer(Modifier.height(10.dp))
-            Text("Lab look", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
-            Spacer(Modifier.height(6.dp))
-            val looks = listOf(false to "Dark", true to "Light")
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                looks.forEachIndexed { index, (light, label) ->
-                    SegmentedButton(
-                        selected = AppThemeState.labLight == light,
-                        onClick = { AppThemeState.setLabLight(light) },
-                        shape = SegmentedButtonDefaults.itemShape(index, looks.size),
-                    ) { Text(label) }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(4.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
-
+        // PocketDeck: Interface Style picker removed; Classic theme is locked.
+        val selectedStyle = 0
+        val xmbHome = false
         // ── Preset themes ────────────────────────────────────────────────
-        SectionLabel("Theme Presets")
+        SectionLabel("主题预设")
         if (xmbHome) {
             Text(
                 text = "XMB sits on dark frosted glass, tinted to the theme's color family; the accent color marks focus and " +
@@ -177,9 +122,9 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Custom accent picker ─────────────────────────────────────────
-        SectionLabel("Custom Accent Color")
+        SectionLabel("自定义强调色")
         Text(
-            text = "Selecting a color below switches to Custom preset",
+            text = "在下方选色会自动切换到自定义预设",
             color = OnSurfaceVariant,
             fontSize = 12.sp
         )
@@ -193,26 +138,26 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Side menu ────────────────────────────────────────────────────
-        SectionLabel("Side Menu")
+        SectionLabel("侧边栏")
         val showStores by AppThemeState.showStores.collectAsState()
         val showInternal by AppThemeState.showInternalStorage.collectAsState()
         val showSd by AppThemeState.showSdStorage.collectAsState()
 
         DrawerToggleRow(
-            title = "Show game stores",
-            subtitle = "The GOG, Epic, Amazon and Steam shortcuts in the drawer",
+            title = "显示游戏商店",
+            subtitle = "在侧边栏显示 GOG、Epic、Amazon 和 Steam 快捷入口",
             checked = showStores,
             onCheckedChange = { AppThemeState.setShowStores(it) },
         )
         DrawerToggleRow(
-            title = "Show internal storage",
-            subtitle = "The storage bar at the bottom of the drawer",
+            title = "显示内部存储",
+            subtitle = "在侧边栏底部显示存储空间条",
             checked = showInternal,
             onCheckedChange = { AppThemeState.setShowInternalStorage(it) },
         )
         DrawerToggleRow(
-            title = "Show SD card storage",
-            subtitle = "Only appears when a card is in the device",
+            title = "显示 SD 卡存储",
+            subtitle = "仅在插入 SD 卡时显示",
             checked = showSd,
             onCheckedChange = { AppThemeState.setShowSdStorage(it) },
         )
@@ -221,9 +166,9 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── App orientation ──────────────────────────────────────────────
-        SectionLabel("App Orientation")
+        SectionLabel("应用屏幕方向")
         Text(
-            text = "Applies to the app's own screens only — games keep their own orientation.",
+            text = "仅作用于应用自身界面，游戏保持各自方向设置。",
             color = OnSurfaceVariant,
             fontSize = 12.sp,
         )
@@ -240,9 +185,9 @@ fun AppearanceScreen() {
         } else {
             var orientationMode by remember { mutableStateOf(AppOrientation.mode(context)) }
             val orientationOptions = listOf(
-                AppOrientation.AUTO to "Auto",
-                AppOrientation.PORTRAIT to "Portrait",
-                AppOrientation.LANDSCAPE to "Landscape",
+                AppOrientation.AUTO to "自动",
+                AppOrientation.PORTRAIT to "竖屏",
+                AppOrientation.LANDSCAPE to "横屏",
             )
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 orientationOptions.forEachIndexed { index, (mode, label) ->
@@ -258,7 +203,7 @@ fun AppearanceScreen() {
                 }
             }
             Text(
-                text = "Auto follows device rotation (default).",
+                text = "自动模式跟随设备旋转（默认）。",
                 color = OnSurfaceVariant,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 4.dp),
@@ -269,9 +214,9 @@ fun AppearanceScreen() {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Divider))
 
         // ── Interface scale ──────────────────────────────────────────────
-        SectionLabel("Interface Scale")
+        SectionLabel("界面缩放")
         Text(
-            text = "Scales the app's own UI — games keep their own size.",
+            text = "仅缩放应用自身界面，游戏分辨率不受影响。",
             color = OnSurfaceVariant,
             fontSize = 12.sp,
         )
@@ -279,12 +224,12 @@ fun AppearanceScreen() {
         val uiScale by AppThemeState.uiScale.collectAsState()
         val fontScale by AppThemeState.fontScale.collectAsState()
         ScaleSlider(
-            label = "UI Scale",
+            label = "界面比例",
             value = uiScale,
             onValueChange = { AppThemeState.setUiScale(it) },
         )
         ScaleSlider(
-            label = "Font Size",
+            label = "字体大小",
             value = fontScale,
             onValueChange = { AppThemeState.setFontScale(it) },
         )

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 通用操作 -->
+    <string name="edit">编辑</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="save_and_close">保存并关闭</string>
+    <string name="editing_in_game">游戏内编辑中</string>
+
+    <!-- 主界面与容器 -->
+    <string name="shortcuts">游戏</string>
+    <string name="containers">容器</string>
+    <string name="input_controls">手柄控制</string>
+    <string name="edit_container">编辑容器</string>
+    <string name="settings">设置</string>
+    <string name="screen_size">分辨率</string>
+    <string name="graphics_driver">图形驱动</string>
+    <string name="audio_driver">音频驱动</string>
+    <string name="dxvk_version">DXVK 版本</string>
+    <string name="vkd3d_version">VKD3D 版本</string>
+    <string name="box64">Box64</string>
+    <string name="box64_preset">Box64 预设</string>
+    <string name="box64_version">Box64 版本</string>
+
+    <!-- 性能与小设置 -->
+    <string name="performance">性能</string>
+    <string name="performance_tso">性能（TSO）</string>
+    <string name="performance_mali">性能（Mali）</string>
+    <string name="force_ssbs">强制 SSBS（CPU 速度修复）</string>
+    <string name="force_ssbs_summary">为游戏线程保持 CPU 推测存储快速路径开启（仅 arm64ec Proton）。默认开启。</string>
+    <string name="force_ssbs_container_default">容器默认（%1$s）</string>
+    <string name="force_ssbs_on">开启</string>
+    <string name="force_ssbs_off">关闭</string>
+    <string name="idle_throttle">空闲线程节流</string>
+    <string name="idle_throttle_on_all">全部开启</string>
+    <string name="idle_throttle_off_all">全部关闭</string>
+    <string name="idle_throttle_off_list">已关闭：%1$s</string>
+    <string name="idle_throttle_use_container">跟随容器设置</string>
+
+    <!-- Mali / PanVK -->
+    <string name="mali_panvk_section">Mali（PanVK）</string>
+    <string name="mali_panvk_mode">Mali（PanVK）模式</string>
+    <string name="mali_panvk_advanced">高级 PanVK 设置</string>
+    <string name="mali_panvk_default">自动 / 默认</string>
+    <string name="mali_panvk_hide_exts">隐藏 present-wait / dynamic-rendering 扩展</string>
+    <string name="mali_panvk_no_submit_waits">跳过 GPU 提交等待</string>
+    <string name="mali_panvk_no_acquire_signal">跳过帧获取信号</string>
+    <string name="mali_panvk_out_of_range">超出范围：未生效。</string>
+
+    <!-- 自定义图标 -->
+    <string name="delete_custom_icon">删除自定义图标</string>
+    <string name="delete_custom_icon_confirmation">自定义图标在所有控制方案间共享，确定删除此未使用的图标？</string>
+    <string name="input_controls_editor_swipeable">可滑动</string>
+</resources>
