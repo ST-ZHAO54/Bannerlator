@@ -23,7 +23,7 @@ object AppThemeState {
     val isDarkMode: StateFlow<Boolean> = _isDarkMode
 
     /** Whether the drawer's "Stores" section (GOG, Epic, Amazon, Steam) is shown. */
-    private val _showStores = MutableStateFlow(true)
+    private val _showStores = MutableStateFlow(false)
     val showStores: StateFlow<Boolean> = _showStores
 
     /** The two drawer storage cards, toggled independently. */
@@ -96,20 +96,19 @@ object AppThemeState {
         _customAccent.value = Color(savedAccent)
         _customBaseIndex.value = themePrefs.getInt("custom_base_index", 1).coerceIn(0, CUSTOM_PRESET_INDEX)
         _isDarkMode.value = true
-        _showStores.value = themePrefs.getBoolean("show_stores", true)
+        _showStores.value = themePrefs.getBoolean("show_stores", false)
         _showInternalStorage.value = themePrefs.getBoolean("show_internal_storage", true)
         _showSdStorage.value = themePrefs.getBoolean("show_sd_storage", true)
         _uiScale.value = themePrefs.getFloat("ui_scale", 0.9f).coerceIn(0.5f, 1.5f)
         _fontScale.value = themePrefs.getFloat("font_scale", 0.9f).coerceIn(0.5f, 1.5f)
-        _uiStyle.value = if (themePrefs.getString("ui_style", UI_STYLE_CLASSIC) == UI_STYLE_DECK) UI_STYLE_DECK
-                         else UI_STYLE_CLASSIC
+        // PocketDeck: always lock the app shell to Classic theme.
+        _uiStyle.value = UI_STYLE_CLASSIC
     }
 
-    /** Switch the app shell between Classic and Deck. Takes effect immediately, no restart. */
+    /** Switch the app shell style. Locked to Classic for this personal build. */
     fun setUiStyle(style: String) {
-        val v = if (style == UI_STYLE_DECK) UI_STYLE_DECK else UI_STYLE_CLASSIC
-        _uiStyle.value = v
-        themePrefs.edit().putString("ui_style", v).apply()
+        _uiStyle.value = UI_STYLE_CLASSIC
+        themePrefs.edit().putString("ui_style", UI_STYLE_CLASSIC).apply()
     }
 
     /** Show or hide the drawer's Stores section. Default on, so nothing changes until asked. */

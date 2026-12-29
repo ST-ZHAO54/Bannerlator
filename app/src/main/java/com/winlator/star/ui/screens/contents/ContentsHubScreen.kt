@@ -161,6 +161,8 @@ private fun tabIcon(t: HubTab): ImageVector = when (t) {
 fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = null) {
     val cs = MaterialTheme.colorScheme
     var tab by remember { mutableStateOf(HubTab.DOWNLOAD) }
+    // PocketDeck: hide the Linux Runtime tab.
+    val visibleTabs = remember { HubTab.values().filter { it != HubTab.LINUX } }
 
     // Same wide/narrow signal the Download tab uses for master–detail governs the tab chrome:
     // narrow → top TabRow; wide → a left vertical NavigationRail, content filling the rest
@@ -168,11 +170,11 @@ fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = nu
     BoxWithConstraints(modifier = Modifier.fillMaxSize().background(cs.background)) {
         val wide = maxWidth >= 760.dp
         if (hostTab != null) {
-            HubTabContent(vm, HubTab.values()[hostTab.coerceIn(0, HubTab.values().size - 1)], wide)
+            HubTabContent(vm, visibleTabs[hostTab.coerceIn(0, visibleTabs.size - 1)], wide)
         } else if (wide) {
             Row(modifier = Modifier.fillMaxSize()) {
                 NavigationRail(containerColor = cs.background) {
-                    HubTab.values().forEach { t ->
+                    visibleTabs.forEach { t ->
                         NavigationRailItem(
                             selected = tab == t,
                             onClick = { tab = t },
@@ -193,11 +195,11 @@ fun ContentsHubScreen(vm: ContentsHubViewModel = viewModel(), hostTab: Int? = nu
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
                 TabRow(
-                    selectedTabIndex = tab.ordinal,
+                    selectedTabIndex = visibleTabs.indexOf(tab).coerceAtLeast(0),
                     containerColor = cs.background,
                     contentColor = cs.primary,
                 ) {
-                    HubTab.values().forEach { t ->
+                    visibleTabs.forEach { t ->
                         Tab(
                             selected = tab == t,
                             onClick = { tab = t },
