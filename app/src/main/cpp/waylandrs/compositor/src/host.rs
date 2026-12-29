@@ -7,6 +7,13 @@ use std::collections::VecDeque;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd, RawFd};
 use std::sync::Mutex;
 
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Timeline {
+    pub id: i64,
+    pub expected_ns: i64,
+    pub deadline_ns: i64,
+}
+
 /// One display refresh as the vsync source saw it.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Vsync {
@@ -16,6 +23,8 @@ pub struct Vsync {
     pub vsync_id: i64,
     pub expected_present_ns: i64,
     pub deadline_ns: i64,
+    /// Next candidate when the preferred deadline is already out of reach.
+    pub next: Timeline,
     /// Interval reported by the source (0 = unknown).
     pub interval_ns: i64,
     /// From the compositor's own Choreographer thread (not Java's nativeVsync).

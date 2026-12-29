@@ -85,6 +85,7 @@ pub struct Switches {
     pub adpf: bool,              // BANNER_WLRS_ADPF: performance hint session on the compositor thread
     pub reuse_tx: bool,          // BANNER_WLRS_REUSE_TX: only changed layer properties sent
     pub compat_globals: bool,    // BANNER_WLRS_COMPAT: cursor-shape, xdg-output, fractional scale, ...
+    pub frame_trace: bool,       // per-present diagnostics, disabled during normal gameplay
     pub stats: bool,             // BANNER_WLRS_STATS: 10 s timing line
     pub dmabuf_v5: bool,         // BANNER_WLRS_DMABUF_V5: zwp_linux_dmabuf_v1 version 5
     pub xdg_v6: bool,            // BANNER_WLRS_XDG_V6: xdg_wm_base version 6
@@ -129,6 +130,7 @@ pub fn switches() -> &'static Switches {
         adpf: env_flag("BANNER_WLRS_ADPF", true),
         reuse_tx: env_flag("BANNER_WLRS_REUSE_TX", true),
         compat_globals: env_flag("BANNER_WLRS_COMPAT", true),
+        frame_trace: env_flag("BANNER_WLRS_FRAME_TRACE", false),
         stats: env_flag("BANNER_WLRS_STATS", true),
         dmabuf_v5: env_flag("BANNER_WLRS_DMABUF_V5", true),
         xdg_v6: env_flag("BANNER_WLRS_XDG_V6", true),

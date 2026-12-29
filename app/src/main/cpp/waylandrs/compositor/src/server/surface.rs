@@ -249,7 +249,7 @@ pub struct Buffers {
     pub pending_releases: Vec<PendingRelease>,
     pub frames_in_flight: Vec<FrameWork>,
     /// Layer transactions whose presentation answers wait for their present fence.
-    pub tx_feedback: HashMap<u64, (i64, Vec<Feedback>)>,
+    pub tx_feedback: HashMap<u64, (i64, Vec<Feedback>, i64)>,
     /// Copy-path frames (ring seq) whose answers wait for their VK_GOOGLE_display_timing present time.
     pub copy_feedback: HashMap<u64, (i64, Vec<Feedback>)>,
 }
@@ -1240,10 +1240,19 @@ pub fn drain_retired(comp: &mut Comp) {
 
 /// Layer transactions whose present fences signalled: send the real on-screen time.
 pub fn drain_presented(comp: &mut Comp) {
-    for (seq, t, zero_copy) in comp.present.take_presented() {
-        comp.stats.note_on_screen(seq, t);
-        if let Some((_, list)) = comp.bufs.tx_feedback.remove(&seq) {
-            let flags = if zero_copy { 1 } else { 2 };
+    for (seq, measured, zero_copy) in comp.present.take_presented() {
+        if let Some(t) = measured {
+            comp.stats.note_on_screen(seq, t);
+        }
+        if let Some((_, list, expected)) = comp.bufs.tx_feedback.remove(&seq) {
+            let mut flags = if zero_copy { 1 } else { 2 };
+            let t = if let Some(t) = measured {
+                comp.latch.feedback(zero_copy, expected, t, comp.refresh_ns);
+                t
+            } else {
+                flags |= super::bpresent::FLAG_ESTIMATED;
+                bwl_common::time::now_ns() as i64
+            };
             for f in list {
                 f.presented(comp, t, flags);
             }
@@ -1252,9 +1261,9 @@ pub fn drain_presented(comp: &mut Comp) {
     // A transaction whose present time never arrives (no present fence, a lost callback) is answered
     // with an estimate after 250 ms: a FIFO client waiting on its feedback must never block.
     let now = bwl_common::time::now_ns() as i64;
-    let stale: Vec<u64> = comp.bufs.tx_feedback.iter().filter(|(_, (t, _))| now - *t > 250_000_000).map(|(k, _)| *k).collect();
+    let stale: Vec<u64> = comp.bufs.tx_feedback.iter().filter(|(_, (t, _, _))| now - *t > 250_000_000).map(|(k, _)| *k).collect();
     for seq in stale {
-        if let Some((_, list)) = comp.bufs.tx_feedback.remove(&seq) {
+        if let Some((_, list, _)) = comp.bufs.tx_feedback.remove(&seq) {
             for f in list {
                 f.presented(comp, now, 8);
             }

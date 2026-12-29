@@ -128,6 +128,9 @@ pub fn send_presented(comp: &mut Comp, chain: u32, id: u64, t: i64, flags: u32) 
         let (ih, il) = bwl_common::time::split(id);
         let (th, tl) = bwl_common::time::split(t.max(0) as u64);
         c.res.presented(ih, il, th, tl, cfg::nominal_refresh_ns(), banner_present_swapchain_v1::PresentedFlags::from_bits_truncate(flags));
+        if cfg::switches().frame_trace {
+            slog!("layer", "feedback chain={} id={} time={} flags={}", chain, id, t, flags);
+        }
         comp.stats.note_presented(t, flags);
     }
 }
@@ -326,12 +329,25 @@ pub fn render_idle_mailbox(comp: &mut Comp) {
     super::scene::render_scene(comp);
 }
 
-/// Mailbox / immediate: the newest present wins; with latch-when-ready it waits for its fence first.
-/// For paths that forward the client's acquire fence asynchronously (zero-copy directly to
-/// SurfaceFlinger, or layer copy via Vulkan `acq_sem`), bypass the CPU `waiting` stall so GPU render
-/// jitter doesn't cluster two frames into one refresh, and enforce at most one submit per refresh
-/// using the 1-slot bounded `hold` (preventing both compositor overwrites and SurfaceFlinger
-/// double-submit drops while keeping extra latency strictly capped at 1 refresh).
+fn take_held(hold: &mut Option<Queued>, shown: bool) -> Option<Queued> {
+    if shown { hold.take() } else { None }
+}
+
+/// Advance B immediately after A is submitted, before another dispatch can replace B with C.
+pub fn promote_held(comp: &mut Comp, sid: Sid) {
+    let Some(s) = comp.surfaces.get(&sid) else { return };
+    let Some(chain) = s.present_chain else { return };
+    if let Some(q) = comp.bp.chains.get_mut(&chain).and_then(|c| take_held(&mut c.hold, s.dmabuf_shown)) {
+        latch(comp, chain, q);
+    }
+}
+
+// Protect a jittered pair for one refresh. Under sustained overload or a
+// prolonged stall Mailbox must converge to the newest frame, not grow a FIFO.
+fn protect_pending(fast: bool, age_ns: i64, period: i64) -> bool {
+    !fast && age_ns <= period
+}
+
 fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
     let early = idle_window_open(comp, chain);
     let gpu_early = early && comp.present.has_gpu_wait();
@@ -343,15 +359,27 @@ fn present_mailbox(comp: &mut Comp, chain: u32, q: Queued) {
     let is_layer_copy_chain = sid.is_some() && sid == comp.scene_state.layer_copy_surface && comp.present.has_gpu_wait();
     let async_gpu_chain = is_zc_chain || is_layer_copy_chain;
     let has_hold = comp.bp.chains.get(&chain).is_some_and(|c| c.hold.is_some());
-    let zc_already_sent_this_vsync = is_zc_chain
-        && comp.last_vsync.vsync_id > 0
-        && comp.scene_state.last_zc_vsync_id == comp.last_vsync.vsync_id;
-    if has_hold || (async_gpu_chain && (surface_has_unshown || zc_already_sent_this_vsync)) {
+    let protect = comp.bp.chains.get(&chain).is_some_and(|c| {
+        protect_pending(comp.latch.fast(), bwl_common::time::now_ns() as i64 - c.last_latch_ns, comp.refresh_ns)
+    });
+    if (has_hold || (async_gpu_chain && surface_has_unshown)) && protect {
+        if let Some(w) = comp.bp.chains.get_mut(&chain).and_then(|c| c.waiting.take()) {
+            unwatch(comp, chain, &w);
+            discard_queued(comp, chain, w, true);
+        }
+        if cfg::switches().frame_trace {
+            slog!("layer", "hold chain={} id={}", chain, q.id);
+        }
         let prev = comp.bp.chains.get_mut(&chain).and_then(|c| c.hold.replace(q));
         if let Some(p) = prev {
             discard_queued(comp, chain, p, true);
         }
         return;
+    }
+    if has_hold {
+        if let Some(old) = comp.bp.chains.get_mut(&chain).and_then(|c| c.hold.take()) {
+            discard_queued(comp, chain, old, true);
+        }
     }
     let ready = async_gpu_chain || (!cfg::switches().latch_ready && (!early || gpu_early)) || gpu_early || fence_ready(&q.fence);
     if ready {
@@ -416,18 +444,18 @@ pub fn on_vsync(comp: &mut Comp, v: &Vsync) {
                 let (dh, dl) = bwl_common::time::split(deadline.max(0) as u64);
                 c.res.vsync(nh, nl, dh, dl, interval.clamp(0, u32::MAX as i64) as u32);
             }
+            let shown = c.sid.and_then(|sid| comp.surfaces.get(&sid))
+                .is_none_or(|s| s.dmabuf_shown || s.dmabuf.is_none());
             if c.mode == MODE_FIFO {
+                // A deferred game-layer submission (e.g. a busy pool) still owns its slot.
+                let deferred = !shown && c.sid.is_some() &&
+                    (c.sid == comp.scene_state.layer_copy_surface || c.sid == comp.scene_state.zc_surface);
                 match c.fifo.front() {
-                    Some(q) if q.desired_ns as i64 <= next && (!cfg::switches().latch_ready || fence_ready(&q.fence)) => c.fifo.pop_front(),
+                    Some(q) if !deferred && q.desired_ns as i64 <= next && (!cfg::switches().latch_ready || fence_ready(&q.fence)) => c.fifo.pop_front(),
                     _ => None,
                 }
             } else {
-                // Pop the 1-slot held mailbox frame for this refresh once the previous frame has been shown.
-                let shown = c.sid
-                    .and_then(|sid| comp.surfaces.get(&sid))
-                    .map(|s| s.dmabuf_shown || s.dmabuf.is_none())
-                    .unwrap_or(true);
-                if shown { c.hold.take() } else { None }
+                take_held(&mut c.hold, shown)
             }
         };
         if let Some(q) = take {
@@ -596,6 +624,23 @@ impl Dispatch<BannerPresentSwapchainV1, u32> for Comp {
                 q.counted = surface::hud_count_present(comp, sid);
                 q.frames = comp.surfaces.get_mut(&sid).map(|s| std::mem::take(&mut s.pending_frames)).filter(|f| !f.is_empty()).map(|f| (sid, f));
                 comp.stats.note_commit(id, chain);
+                if cfg::switches().frame_trace {
+                    slog!("layer", "arrive chain={} id={} time={} ready={}", chain, id, bwl_common::time::now_ns(), fence_ready(&q.fence));
+                }
+                if comp.scene_state.zc_surface == Some(sid) || comp.scene_state.layer_copy_surface == Some(sid) {
+                    comp.latch.arrived(sid);
+                }
+                if comp.bp.chains.get(&chain).is_some_and(|c| c.mode != mode) {
+                    let c = comp.bp.chains.get_mut(&chain).unwrap();
+                    let (fifo, hold, waiting) = (std::mem::take(&mut c.fifo), c.hold.take(), c.waiting.take());
+                    if let Some(w) = waiting {
+                        unwatch(comp, chain, &w);
+                        discard_queued(comp, chain, w, true);
+                    }
+                    for old in fifo.into_iter().chain(hold) {
+                        discard_queued(comp, chain, old, true);
+                    }
+                }
                 if let Some(c) = comp.bp.chains.get_mut(&chain) {
                     c.mode = mode;
                 }
@@ -706,6 +751,27 @@ mod tests {
     use super::{starving, STARVED_HOLD_NS};
 
     const P: i64 = 8_333_333;
+
+    #[test]
+    fn mailbox_does_not_queue_behind_stale_or_overspeed_frames() {
+        assert!(super::protect_pending(false, P, P));
+        assert!(!super::protect_pending(false, P + 1, P));
+        assert!(!super::protect_pending(true, P / 2, P));
+    }
+
+    #[test]
+    fn mailbox_promotes_b_before_c_and_retries_busy_slots() {
+        let frame = |id| super::Queued { image: 0, id, fence: None, desired_ns: 0, counted: false, color: None, frames: None };
+        let mut held = Some(frame(2));
+        // A has no pool slot yet. B must stay pending until A succeeds.
+        assert!(super::take_held(&mut held, false).is_none());
+        let b = super::take_held(&mut held, true).unwrap();
+        assert!(held.replace(frame(3)).is_none());
+        assert!(super::take_held(&mut held, false).is_none());
+        let c = super::take_held(&mut held, true).unwrap();
+        assert_eq!((b.id, c.id), (2, 3));
+        assert!(super::take_held(&mut held, true).is_none());
+    }
 
     #[test]
     fn starvation_guard_holds_for_a_second() {

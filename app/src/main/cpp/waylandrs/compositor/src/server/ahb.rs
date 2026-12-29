@@ -194,12 +194,11 @@ fn import_sync_file(dmabuf_fd: i32, fence: &OwnedFd) -> Result<(), std::io::Erro
 pub fn present(comp: &mut Comp, key: BufKey, sid: Option<Sid>, scene_w: i32, scene_h: i32, vsync_id: i64) -> i32 {
     let Some(b) = comp.bufs.dmabufs.get_mut(&key) else { return -1 };
     let fd0 = b.fd0();
-    let present_acquire = b.acquire.take();
-    let Some(rec) = b.ahb.as_mut() else { return -1 };
-    let (acquire, src) = if let Some(f) = rec.client_fence.take() {
-        (Some(f), 0)
-    } else if let Some(f) = present_acquire {
-        (Some(f), 0)
+    let Some(rec) = b.ahb.as_ref() else { return -1 };
+    // Keep the producer fence for a copy fallback until SurfaceControl accepts the buffer.
+    let (acquire, src) = if let Some(f) = rec.client_fence.as_ref().or(b.acquire.as_ref()) {
+        let Ok(dup) = f.try_clone() else { return -1 };
+        (Some(dup), 0)
     } else if fd0 >= 0 {
         match export_sync_file(fd0) {
             Ok(Some(f)) => (Some(f), 1),
@@ -228,11 +227,15 @@ pub fn present(comp: &mut Comp, key: BufKey, sid: Option<Sid>, scene_w: i32, sce
     if r == 1 {
         return 0;
     }
+    if let Some(b) = comp.bufs.dmabufs.get_mut(&key) {
+        b.acquire = None;
+        if let Some(rec) = b.ahb.as_mut() { rec.client_fence = None; }
+    }
     if let Some(seq) = comp.present.last_tx_seq() {
         if let Some(s) = sid.and_then(|s| comp.surfaces.get_mut(&s)) {
             let fb: Vec<_> = std::mem::take(&mut s.feedback);
             if cfg::switches().real_present_time {
-                comp.bufs.tx_feedback.entry(seq).or_insert_with(|| (bwl_common::time::now_ns() as i64, Vec::new())).1.extend(fb);
+                comp.bufs.tx_feedback.entry(seq).or_insert_with(|| (bwl_common::time::now_ns() as i64, Vec::new(), 0)).1.extend(fb);
             } else {
                 let t = bwl_common::time::now_ns() as i64;
                 for f in fb {

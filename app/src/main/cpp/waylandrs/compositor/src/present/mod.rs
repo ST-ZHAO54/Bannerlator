@@ -119,7 +119,7 @@ pub struct Presenter {
     pub(crate) map: copy::Mapping,
     pub(crate) perf: VkPerf,
     pub(crate) retired: Vec<(u64, i64)>,
-    pub(crate) presented: Vec<(u64, i64, bool)>,
+    pub(crate) presented: Vec<(u64, Option<i64>, bool)>,
     /// Copy-path frames with a real on-screen time (VK_GOOGLE_display_timing): (ring seq, ns).
     pub(crate) copy_presented: Vec<(u64, i64)>,
     pub(crate) layers: layer::Layers,
@@ -239,7 +239,7 @@ impl Presenter {
         std::mem::take(&mut self.retired)
     }
 
-    pub fn take_presented(&mut self) -> Vec<(u64, i64, bool)> {
+    pub fn take_presented(&mut self) -> Vec<(u64, Option<i64>, bool)> {
         std::mem::take(&mut self.presented)
     }
 

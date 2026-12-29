@@ -257,7 +257,7 @@ impl Comp {
         let now = bwl_common::time::now_ns() as i64;
         self.perf.ticks += 1;
         if self.last_vsync_ns != 0 {
-            let d = now - self.last_vsync_ns;
+            let d = if v.interval_ns > 0 { v.interval_ns } else { now - self.last_vsync_ns };
             if d > 3_000_000 && d < 40_000_000 {
                 self.refresh_ns = (self.refresh_ns * 7 + d) / 8;
             }
@@ -559,8 +559,10 @@ pub fn run(test_ready: Option<std::sync::mpsc::Sender<()>>) -> i32 {
     };
     comp.reactor.add_fd(listener.as_raw_fd(), libc::POLLIN, Src::Listen);
     let display_fd = display.backend().poll_fd().as_raw_fd();
-    comp.reactor.add_fd(display_fd, libc::POLLIN, Src::Display);
+    // poll dispatches in registration order. Advance an already waiting frame
+    // on a simultaneous vsync before accepting a third Mailbox image.
     comp.reactor.add_fd(wake.fd(), libc::POLLIN, Src::Wake);
+    comp.reactor.add_fd(display_fd, libc::POLLIN, Src::Display);
     let test_fifo = crate::input::open_test_fifo(&rt);
     if let Some(f) = test_fifo.as_ref() {
         comp.reactor.add_fd(f.as_fd().as_raw_fd(), libc::POLLIN, Src::TestFifo);

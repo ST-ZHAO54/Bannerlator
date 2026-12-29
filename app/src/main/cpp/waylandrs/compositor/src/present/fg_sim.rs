@@ -144,6 +144,7 @@ fn simulate(s: &Setup) -> Run {
             deadline_ns: vsync + (s.latency - 1) * p,
             interval_ns: p,
             source_own: true,
+            ..Default::default()
         };
         let (period, slot) = timeline_from_vsync(&v, p).expect("timeline");
         let slots = [VsyncSlot { vsync_id: slot.0, expected_present_ns: slot.1, deadline_ns: slot.2 }];

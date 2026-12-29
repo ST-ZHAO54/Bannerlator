@@ -720,7 +720,7 @@ impl Presenter {
     #[allow(clippy::too_many_arguments)]
     pub fn layer_done(&mut self, layer: i32, prev_slot: i32, retire_sc: usize, release: Option<OwnedFd>, present: Option<OwnedFd>, seq: u64, zero_copy: bool, for_token: bool, latch_ns: i64) -> Option<OwnedFd> {
         if latch_ns < 0 && present.is_none() && seq != 0 {
-            self.presented.push((seq, bwl_common::time::now_ns() as i64, zero_copy));
+            self.presented.push((seq, None, zero_copy));
         }
         let mut release = release;
         if (0..2).contains(&layer) && prev_slot >= 0 && (prev_slot as usize) < POOL_MAX && !for_token {
@@ -736,12 +736,12 @@ impl Presenter {
         }
         if let Some(pf) = present {
             match bwl_common::fence::signal_time_ns(pf.as_raw_fd()) {
-                Some(t) => self.presented.push((seq, t as i64, zero_copy)),
+                Some(t) => self.presented.push((seq, Some(t as i64), zero_copy)),
                 None if bwl_common::fence::state(pf.as_raw_fd()) == bwl_common::fence::State::Pending => {
                     self.fence_watches.push((seq, pf.as_raw_fd()));
                     self.layers.fence_pending.push((seq, pf, zero_copy));
                 }
-                None => self.presented.push((seq, bwl_common::time::now_ns() as i64, zero_copy)),
+                None => self.presented.push((seq, None, zero_copy)),
             }
         }
         release
@@ -751,7 +751,7 @@ impl Presenter {
     pub fn present_fence_ready(&mut self, seq: u64) {
         if let Some(pos) = self.layers.fence_pending.iter().position(|e| e.0 == seq) {
             let (s, f, zc) = self.layers.fence_pending.remove(pos);
-            let t = bwl_common::fence::signal_time_ns(f.as_raw_fd()).map(|t| t as i64).unwrap_or(bwl_common::time::now_ns() as i64);
+            let t = bwl_common::fence::signal_time_ns(f.as_raw_fd()).map(|t| t as i64);
             self.presented.push((s, t, zc));
         }
     }
@@ -950,6 +950,7 @@ impl Presenter {
 
     /// A pool slot the display does not hold; its pending release fence comes back for a GPU wait.
     fn take_free_slot(&mut self, li: usize, w: i32, h: i32, fmt: u32) -> Option<(usize, Option<OwnedFd>)> {
+        self.layers.alloc_failed = false;
         let n = self.layers.l[li].pool_n;
         let cur = self.layers.l[li].cur_slot;
         let mut pick = None;
@@ -1056,7 +1057,7 @@ impl Presenter {
     }
 
     /// One copy of a client frame into the game layer's own pool buffer.
-    pub fn layer_present_blit(&mut self, src: ImgId, scene_w: i32, scene_h: i32, color: Option<&BannerColor>, client_acquire: Option<OwnedFd>) -> i32 {
+    pub fn layer_present_blit(&mut self, src: ImgId, scene_w: i32, scene_h: i32, color: Option<&BannerColor>, client_acquire: Option<OwnedFd>, vsync: i64) -> i32 {
         self.layers.last_tx_seq = None;
         if !self.ensure_sc(GAME) {
             return -1;
@@ -1071,16 +1072,16 @@ impl Presenter {
             Ok(Some(r)) => r,
         };
         let Some((si, wait)) = self.take_free_slot(GAME, sw, sh, bwl_common::ahb::FORMAT_R8G8B8A8_UNORM) else {
+            if self.layers.alloc_failed { return -1 }
             self.log_drop(GAME);
-            return 0;
+            return 1;
         };
-        let Some(dst) = self.layers.l[GAME].slots[si].img else { return 0 };
+        let Some(dst) = self.layers.l[GAME].slots[si].img else { return -1 };
         let acquire = match self.layer_blit(src, dst, wait, client_acquire) {
             Ok(a) => a,
             Err(()) => return -1,
         };
-        let vsync = crate::present::vsync::last_vsync_id();
-        self.present_slot(GAME, si, r, color, false, acquire, vsync);
+        if !self.present_slot(GAME, si, r, color, false, acquire, vsync) { return -1 }
         if color.map(|c| c.dataspace != 0).unwrap_or(false) {
             color::frame_shown(color, HdrPath::LayerCopy, bwl_common::ahb::FORMAT_R8G8B8A8_UNORM);
         }
@@ -1094,7 +1095,7 @@ impl Presenter {
     }
 
     /// The effects chain's result for the game, copied into the game layer's pool buffer.
-    pub fn layer_present_pass(&mut self, draws: &[Draw], scene_w: i32, scene_h: i32, client_acquire: Option<OwnedFd>) -> i32 {
+    pub fn layer_present_pass(&mut self, draws: &[Draw], scene_w: i32, scene_h: i32, client_acquire: Option<OwnedFd>, vsync: i64) -> i32 {
         self.layers.last_tx_seq = None;
         if !self.ensure_sc(GAME) {
             return -1;
@@ -1125,13 +1126,13 @@ impl Presenter {
             return 0;
         }
         if dropped {
+            if self.layers.alloc_failed { return -1 }
             self.log_drop(GAME);
-            return 0;
+            return 1;
         }
         let Ok(acquire) = res else { return -1 };
         let Some((si, r)) = chosen else { return -1 };
-        let vsync = crate::present::vsync::last_vsync_id();
-        self.present_slot(GAME, si, r, None, false, acquire, vsync);
+        if !self.present_slot(GAME, si, r, None, false, acquire, vsync) { return -1 }
         if !self.layers.l[GAME].first_logged {
             self.layers.l[GAME].first_logged = true;
             slog!("layer", "presenting {}x{} frames on their own SurfaceControl layer ({} pool, {} buffers); HUD and pointer stay Android views above it",
@@ -1167,7 +1168,6 @@ impl Presenter {
                     return None;
                 };
                 let fmt = if tm { bwl_common::ahb::FORMAT_R8G8B8A8_UNORM } else { p.layers.hdr_pool_fmt };
-                p.layers.alloc_failed = false;
                 let mut got = p.take_free_slot(GAME, rw, rh, fmt).map(|x| (x, fmt));
                 if got.is_none() && p.layers.alloc_failed && fmt == bwl_common::ahb::FORMAT_R10G10B10A2_UNORM {
                     p.layers.hdr_pool_fmt = bwl_common::ahb::FORMAT_R8G8B8A8_UNORM;

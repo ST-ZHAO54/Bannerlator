@@ -1,4 +1,4 @@
-//! When a zero-copy frame goes to the display (scene.rs commit_latch).
+//! Shared game-layer timeline selection and zero-copy commit pacing.
 //!
 //! A game at or below the refresh rate: every frame goes up at commit. A game that makes several frames
 //! per refresh (vsync off): only the newest one goes up, just before SurfaceFlinger's deadline, and the
@@ -6,7 +6,7 @@
 //! a refresh, so the game ran out of buffers and its frame rate was capped (Balatro 360 fps instead of 900).
 
 use super::surface::Sid;
-use crate::host::Vsync;
+use crate::host::{Timeline, Vsync};
 
 /// The newest frame is sent this long before the deadline (the reactor's timers fire up to 1 ms late).
 const LEAD_NS: i64 = 2_000_000;
@@ -25,6 +25,11 @@ pub struct Latch {
     prev: Vsync,
     cur: Vsync,
     pub said: bool,
+    sent_tick: i64,
+    last_expected: i64,
+    period_ns: i64,
+    // Extra time reserved after a measured miss, separately for direct and copy.
+    margin_ns: [i64; 2],
 }
 
 impl Latch {
@@ -36,6 +41,7 @@ impl Latch {
     /// A refresh begins. Some(t) = send the newest frame at `t` (CLOCK_MONOTONIC). Without frame timelines
     /// (below Android 13) there is no deadline to aim at: None, and the refresh's scene sends it.
     pub fn on_vsync(&mut self, v: Vsync, refresh_ns: i64, now: i64) -> Option<i64> {
+        self.period_ns = refresh_ns;
         self.prev = std::mem::replace(&mut self.cur, v);
         let n = std::mem::take(&mut self.commits);
         self.busy = if n >= 2 { self.busy.saturating_add(1) } else { 0 };
@@ -50,13 +56,26 @@ impl Latch {
         Some(first + (now - first).div_euclid(p) * p + p)
     }
 
-    /// A frame of `sid` that could go up now. true = send it, false = it waits (and may be replaced).
-    pub fn on_commit(&mut self, sid: Sid) -> bool {
+    /// Count arrivals before Mailbox coalesces them.
+    pub fn arrived(&mut self, sid: Sid) {
         if self.sid != Some(sid) {
-            *self = Latch { sid: Some(sid), prev: self.prev, cur: self.cur, said: self.said, ..Default::default() };
+            self.sid = Some(sid);
+            self.commits = 0;
+            self.busy = 0;
+            self.fast = false;
+            self.open = false;
         }
         self.commits += 1;
+    }
+
+    pub fn may_send(&mut self) -> bool {
         !self.fast || std::mem::take(&mut self.open)
+    }
+
+    #[cfg(test)]
+    fn on_commit(&mut self, sid: Sid) -> bool {
+        self.arrived(sid);
+        self.may_send()
     }
 
     /// The deadline came and there was nothing new.
@@ -64,10 +83,47 @@ impl Latch {
         self.open = self.fast;
     }
 
-    /// The frame timeline whose deadline comes next (0 = none known). A later one would make
-    /// SurfaceFlinger keep the frame for one more refresh.
-    pub fn target_id(&self, now: i64) -> i64 {
-        [self.prev, self.cur].iter().find(|v| v.deadline_ns > now).map(|v| v.vsync_id).unwrap_or(0)
+    /// A target is consumed only by a successful game-layer transaction. Adjacent
+    /// callbacks can describe the same display slot with different timeline IDs.
+    fn target(&self, ready_ns: i64) -> Option<Timeline> {
+        let v = self.cur;
+        if v.frame_time_ns == 0 || ready_ns - v.frame_time_ns > 100_000_000 {
+            return Some(Timeline::default()); // startup or fallback timer without ticks
+        }
+        if v.frame_time_ns == self.sent_tick {
+            return None;
+        }
+        if v.vsync_id <= 0 || v.deadline_ns <= 0 || v.expected_present_ns <= 0 {
+            return Some(Timeline::default());
+        }
+        let slot = |t: Vsync| Timeline { id: t.vsync_id, expected_ns: t.expected_present_ns, deadline_ns: t.deadline_ns };
+        [slot(self.prev), slot(v), v.next].into_iter().find(|t| {
+            t.id > 0 && t.deadline_ns > ready_ns && t.expected_ns - self.last_expected > self.period_ns / 2
+        })
+    }
+
+    pub fn game_target(&self, now: i64, direct: bool) -> Option<Timeline> {
+        let lead = if direct { 0 } else { LEAD_NS };
+        self.target(now + lead + self.margin_ns[direct as usize])
+    }
+
+    pub fn feedback(&mut self, direct: bool, expected: i64, actual: i64, period: i64) {
+        if expected <= 0 || period <= 0 || !crate::cfg::switches().frame_timeline {
+            return;
+        }
+        // A miss costs a refresh. Increase the guard promptly, then decay on time;
+        // never sleep or push the guard beyond a quarter refresh.
+        let margin = &mut self.margin_ns[direct as usize];
+        if actual - expected > period / 2 {
+            *margin = (*margin + period / 16).min(period / 4);
+        } else {
+            *margin = (*margin - period / 128).max(0);
+        }
+    }
+
+    pub fn submitted(&mut self, target: Timeline) {
+        self.sent_tick = self.cur.frame_time_ns;
+        self.last_expected = target.expected_ns;
     }
 }
 
@@ -79,7 +135,7 @@ mod tests {
 
     /// The Odin 3's timelines: a tick's deadline is 13.6 ms ahead.
     fn tick(n: i64) -> Vsync {
-        Vsync { frame_time_ns: n * P, vsync_id: 100 + n, expected_present_ns: n * P + 24_600_000, deadline_ns: n * P + 13_600_000, interval_ns: P, source_own: true }
+        Vsync { frame_time_ns: n * P, vsync_id: 100 + n, expected_present_ns: n * P + 24_600_000, deadline_ns: n * P + 13_600_000, interval_ns: P, source_own: true, ..Default::default() }
     }
 
     /// `per_refresh` frames per refresh for `n` refreshes; returns the last on_vsync's answer.
@@ -92,6 +148,46 @@ mod tests {
             r = l.on_vsync(tick(i), P, i * P + 50_000);
         }
         r
+    }
+
+    #[test]
+    fn game_layer_shares_one_slot_and_skips_expired_deadlines() {
+        let mut l = Latch::default();
+        let mut v = tick(1);
+        v.next = Timeline { id: 502, expected_ns: tick(2).expected_present_ns, deadline_ns: tick(2).deadline_ns };
+        l.on_vsync(v, P, P);
+        let t = l.target(v.deadline_ns).unwrap();
+        assert_eq!(t.id, 502);
+        assert_eq!(l.target(v.deadline_ns).unwrap().id, 502); // failed submission can retry
+        l.submitted(t);
+        assert!(l.target(P).is_none());
+        let jittered = Vsync { expected_present_ns: t.expected_ns + 80_000, ..tick(2) };
+        l.on_vsync(jittered, P, 2 * P);
+        assert!(l.target(2 * P).is_none()); // same slot, different id
+        l.on_vsync(tick(3), P, 3 * P);
+        assert_eq!(l.target(3 * P).unwrap().id, 103);
+    }
+
+    #[test]
+    fn no_timeline_still_limits_submissions_until_the_next_tick() {
+        let mut l = Latch::default();
+        l.on_vsync(Vsync { frame_time_ns: P, ..Default::default() }, P, P);
+        l.submitted(l.game_target(P, true).unwrap());
+        assert!(l.game_target(P + 1, false).is_none());
+        l.on_vsync(Vsync { frame_time_ns: 2 * P, ..Default::default() }, P, 2 * P);
+        assert!(l.game_target(2 * P, false).is_some());
+        assert!(l.game_target(2 * P + 101_000_000, true).is_some());
+    }
+
+    #[test]
+    fn measured_misses_only_adjust_the_affected_path() {
+        let mut l = Latch::default();
+        l.feedback(false, 3 * P, 4 * P, P);
+        assert_eq!(l.margin_ns, [P / 16, 0]);
+        for _ in 0..40 { l.feedback(false, 3 * P, 4 * P, P); }
+        assert_eq!(l.margin_ns[0], P / 4);
+        for _ in 0..40 { l.feedback(false, 3 * P, 3 * P, P); }
+        assert_eq!(l.margin_ns[0], 0);
     }
 
     #[test]
@@ -115,10 +211,10 @@ mod tests {
         assert!(l.fast() && !l.on_commit(7), "frames wait for the deadline");
         // SurfaceFlinger's next deadline belongs to the previous tick's timeline (3 P - P + 13.6 ms).
         assert_eq!(at, 2 * P + 13_600_000 - LEAD_NS);
-        assert_eq!(l.target_id(at), 102);
+        assert_eq!(l.target(at).unwrap_or_default().id, 102);
         // Past that deadline the current tick's timeline is the next one.
-        assert_eq!(l.target_id(2 * P + 13_600_000), 103);
-        assert_eq!(l.target_id(3 * P + 13_600_000), 0);
+        assert_eq!(l.target(2 * P + 13_600_000).unwrap_or_default().id, 103);
+        assert_eq!(l.target(3 * P + 13_600_000).unwrap_or_default().id, 0);
     }
 
     #[test]
@@ -153,7 +249,7 @@ mod tests {
             assert_eq!(l.on_vsync(Vsync { frame_time_ns: i * P, interval_ns: P, ..Default::default() }, P, i * P), None);
         }
         assert!(l.fast() && !l.on_commit(7));
-        assert_eq!(l.target_id(0), 0);
+        assert_eq!(l.target(0).unwrap_or_default().id, 0);
     }
 
     #[test]

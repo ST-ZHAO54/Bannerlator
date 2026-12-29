@@ -25,10 +25,6 @@ pub struct SceneState {
     /// The last layer copy (plain blit or effects pass) can use an idle tick until its Android deadline.
     pub layer_copy_surface: Option<Sid>,
     pub idle_until_ns: i64,
-    /// Last vsync tick id that already presented a zero-copy buffer (at most 1 per refresh).
-    pub last_zc_vsync_id: i64,
-    /// Last vsync tick id that already presented a layer copy frame.
-    pub last_copy_vsync_id: i64,
     /// One-shot diagnostic: why zero-copy was bypassed on the fullscreen layer candidate.
     zc_skip_logged: bool,
     pub occluded: u32,
@@ -434,19 +430,13 @@ fn idle_blit_stays_inside_the_current_timeline() {
 /// A game that makes more frames than the screen shows sends only the newest of each refresh (latch.rs).
 pub fn commit_latch(comp: &mut Comp, sid: Sid) {
     let Some(key) = latch_buffer(comp, sid) else { return };
-    let mut id = comp.last_vsync.vsync_id;
-    if id > 0 && comp.scene_state.last_zc_vsync_id == id {
+    if comp.surfaces.get(&sid).is_some_and(|s| s.present_chain.is_none()) {
+        comp.latch.arrived(sid);
+    }
+    if cfg::switches().newest_frame && !comp.latch.may_send() {
         return;
     }
-    if cfg::switches().newest_frame {
-        if !comp.latch.on_commit(sid) {
-            return;
-        }
-        if comp.latch.fast() {
-            id = comp.latch.target_id(bwl_common::time::now_ns() as i64);
-        }
-    }
-    latch_now(comp, sid, key, id);
+    latch_now(comp, sid, key);
 }
 
 /// The deadline of a fast game's refresh: its newest frame goes up.
@@ -462,8 +452,7 @@ pub fn latch_due(comp: &mut Comp) {
         let name = comp.describe(sid);
         slog!("layer", "{} makes more frames than the screen shows: the newest of each refresh goes up, the others go straight back to it", name);
     }
-    let id = comp.latch.target_id(bwl_common::time::now_ns() as i64);
-    latch_now(comp, sid, key, id);
+    latch_now(comp, sid, key);
 }
 
 /// The buffer of `sid` when it may go straight to the game layer.
@@ -478,11 +467,12 @@ fn latch_buffer(comp: &mut Comp, sid: Sid) -> Option<surface::BufKey> {
     Some(key)
 }
 
-fn latch_now(comp: &mut Comp, sid: Sid, key: surface::BufKey, vsync_id: i64) {
+fn latch_now(comp: &mut Comp, sid: Sid, key: surface::BufKey) {
+    let Some(target) = comp.latch.game_target(bwl_common::time::now_ns() as i64, true) else { return };
     let (w, h) = (comp.scene_w, comp.scene_h);
-    if ahb::present(comp, key, Some(sid), w, h, vsync_id) == 0 {
-        if vsync_id > 0 {
-            comp.scene_state.last_zc_vsync_id = vsync_id;
+    if ahb::present(comp, key, Some(sid), w, h, target.id) == 0 {
+        if comp.present.last_tx_seq().is_some() {
+            submitted(comp, target);
         }
         if let Some(s) = comp.surfaces.get_mut(&sid) {
             s.dmabuf_shown = true;
@@ -519,7 +509,8 @@ fn render_copy(comp: &mut Comp, framegen: bool, gated: &mut bool, route: i32, w:
 fn client_acquire_dup(comp: &Comp, sid: Option<Sid>) -> Option<std::os::fd::OwnedFd> {
     use std::os::fd::AsRawFd;
     let key = sid.and_then(|s| comp.surfaces.get(&s)).and_then(|s| s.dmabuf)?;
-    let fd = comp.bufs.dmabufs.get(&key)?.acquire.as_ref()?;
+    let buf = comp.bufs.dmabufs.get(&key)?;
+    let fd = buf.ahb.as_ref().and_then(|r| r.client_fence.as_ref()).or(buf.acquire.as_ref())?;
     if bwl_common::fence::state(fd.as_raw_fd()) == bwl_common::fence::State::Pending {
         bwl_common::fence::dup(fd.as_raw_fd())
     } else {
@@ -529,7 +520,7 @@ fn client_acquire_dup(comp: &Comp, sid: Option<Sid>) -> Option<std::os::fd::Owne
 
 pub fn render_scene(comp: &mut Comp) {
     comp.scene_state.idle_until_ns = 0;
-    comp.scene_state.layer_copy_surface = None;
+    let copy_was = comp.scene_state.layer_copy_surface.take();
     let t_scene = bwl_common::time::now_ns() as i64;
     let mut copy = false;
     surface::retire_frames(comp, false);
@@ -672,6 +663,17 @@ pub fn render_scene(comp: &mut Comp) {
             let mut r = -1;
             let mut zc_why: Option<&'static str> = None;
             let ls_key = ls.and_then(|s| comp.surfaces.get(&s)).and_then(|s| s.dmabuf);
+            let direct = !fx_on && ls_key.is_some_and(|k| ahb::has_ahb(comp, k));
+            let reuse = direct && ls_key.is_some_and(|k| ahb::on_layer(comp, k));
+            let now = bwl_common::time::now_ns() as i64;
+            let target = comp.latch.game_target(now, direct);
+            if target.is_none() && !reuse {
+                comp.scene_state.zc_surface = zc_was;
+                comp.scene_state.layer_copy_surface = copy_was;
+                comp.schedule_render();
+                return;
+            }
+            let target = target.unwrap_or_default();
             if fx_on && li.is_some() {
                 zc_why = Some("fx_on (an effect/scaling/color pass is active)");
             } else if let Some(k) = ls_key.filter(|k| ahb::has_ahb(comp, *k)) {
@@ -681,11 +683,9 @@ pub fn render_scene(comp: &mut Comp) {
                     waits = ls;
                     r = 0;
                 } else {
-                    let was_on_layer = ahb::on_layer(comp, k);
-                    let id = comp.last_vsync.vsync_id;
-                    r = ahb::present(comp, k, ls, w, h, id);
-                    if r == 0 && !was_on_layer && id > 0 {
-                        comp.scene_state.last_zc_vsync_id = id;
+                    r = ahb::present(comp, k, ls, w, h, target.id);
+                    if r == 0 && comp.present.last_tx_seq().is_some() {
+                        submitted(comp, target);
                     } else if r != 0 {
                         zc_why = Some("ahb::present returned -1");
                     }
@@ -709,16 +709,24 @@ pub fn render_scene(comp: &mut Comp) {
                 if let Some(i) = li {
                     let acq = client_acquire_dup(comp, ls);
                     r = if fx_on {
-                        comp.present.layer_present_pass(&dl[i..i + 1], w, h, acq)
+                        comp.present.layer_present_pass(&dl[i..i + 1], w, h, acq, target.id)
                     } else {
                         let c = ls.and_then(|s| color::color_of(comp, s));
-                        comp.present.layer_present_blit(dl[i].img, w, h, c.as_deref(), acq)
+                        comp.present.layer_present_blit(dl[i].img, w, h, c.as_deref(), acq, target.id)
                     };
+                    if r == 1 {
+                        // Pool pressure: retain the buffer and its feedback for the next tick.
+                        comp.scene_state.layer_copy_surface = ls;
+                        comp.schedule_render();
+                        return;
+                    }
                     if r == 0 {
                         move_feedback_to_tx(comp, ls);
+                        if comp.present.last_tx_seq().is_some() {
+                            submitted(comp, target);
+                        }
                         if !framegen && over == 0 {
                             comp.scene_state.layer_copy_surface = ls;
-                            comp.scene_state.last_copy_vsync_id = comp.last_vsync.vsync_id;
                         }
                     }
                 }
@@ -843,6 +851,27 @@ pub fn render_scene(comp: &mut Comp) {
         comp.perf.scene_max_ns = ns;
     }
     comp.stats.scene_cpu(ns);
+    if rendered {
+        if let Some(sid) = comp.scene_state.layer_copy_surface.or(comp.scene_state.zc_surface) {
+            super::bpresent::promote_held(comp, sid);
+        }
+    }
+}
+
+fn submitted(comp: &mut Comp, target: crate::host::Timeline) {
+    comp.latch.submitted(target);
+    if let Some(seq) = comp.present.last_tx_seq() {
+        if let Some(tx) = comp.bufs.tx_feedback.get_mut(&seq) {
+            tx.2 = target.expected_ns;
+            if cfg::switches().frame_trace {
+                for f in &tx.1 {
+                    if let surface::Feedback::Bp { chain, id } = f {
+                        slog!("layer", "submit chain={} id={} tx={} vsync={} expected={} deadline={} at={}", chain, id, seq, target.id, target.expected_ns, target.deadline_ns, tx.0);
+                    }
+                }
+            }
+        }
+    }
 }
 
 /// A layer frame (pool copy / pass) is on screen when its transaction's present fence signals.
@@ -853,7 +882,7 @@ fn move_feedback_to_tx(comp: &mut Comp, sid: Option<Sid>) {
     let (Some(seq), Some(sid)) = (comp.present.last_tx_seq(), sid) else { return };
     if let Some(s) = comp.surfaces.get_mut(&sid) {
         let fb: Vec<_> = std::mem::take(&mut s.feedback);
-        comp.bufs.tx_feedback.entry(seq).or_insert_with(|| (bwl_common::time::now_ns() as i64, Vec::new())).1.extend(fb);
+        comp.bufs.tx_feedback.entry(seq).or_insert_with(|| (bwl_common::time::now_ns() as i64, Vec::new(), 0)).1.extend(fb);
     }
 }
 

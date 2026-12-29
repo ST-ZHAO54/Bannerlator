@@ -37,6 +37,12 @@ unsafe extern "C" fn on_vsync(data: *const ndk::AChoreographerFrameCallbackData,
         if let Some(f) = ndk::cbdata_vsync_id() { v.vsync_id = f(data, idx) }
         if let Some(f) = ndk::cbdata_expected_present() { v.expected_present_ns = f(data, idx) }
         if let Some(f) = ndk::cbdata_deadline() { v.deadline_ns = f(data, idx) }
+        if let (Some(len), Some(id), Some(expected), Some(deadline)) = (ndk::cbdata_timelines_len(),
+            ndk::cbdata_vsync_id(), ndk::cbdata_expected_present(), ndk::cbdata_deadline()) {
+            if idx + 1 < len(data) {
+                v.next = host::Timeline { id: id(data, idx + 1), expected_ns: expected(data, idx + 1), deadline_ns: deadline(data, idx + 1) };
+            }
+        }
     }
     let prev = LAST_T.swap(v.frame_time_ns, Relaxed);
     if prev > 0 && v.frame_time_ns > prev {

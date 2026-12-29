@@ -519,7 +519,7 @@ mod tests {
 
     #[test]
     fn timeline_comes_from_the_choreographer_tick() {
-        let v = Vsync { frame_time_ns: 1_000, vsync_id: 77, expected_present_ns: 25_000_000, deadline_ns: 20_000_000, interval_ns: P, source_own: true };
+        let v = Vsync { frame_time_ns: 1_000, vsync_id: 77, expected_present_ns: 25_000_000, deadline_ns: 20_000_000, interval_ns: P, source_own: true, ..Default::default() };
         assert_eq!(timeline_from_vsync(&v, P), Some((P as u64, (77, 25_000_000, 20_000_000))));
         // A tick that skipped a refresh reports twice the interval: the measured period wins.
         let skipped = Vsync { interval_ns: 2 * P, ..v };
