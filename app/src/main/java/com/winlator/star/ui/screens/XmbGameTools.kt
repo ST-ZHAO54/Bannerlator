@@ -867,16 +867,22 @@ private const val XMB_AUTO_BACKUP = "auto-latest.zip"
 internal fun xmbRestoreSavesMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
     val ctx = xmb.context
     val name = shortcut.name
+    com.winlator.star.core.SaveBackupLocation.init(ctx)
     val dir = CustomSaveVault.perGameDir(name)
+    val legacyDir = CustomSaveVault.legacyPerGameDir(name)
     val exts = InAppFilePicker.SAVE.toSet()
     var backups by mutableStateOf<List<File>?>(null)
     val me = XmbOpen()
 
     val job = xmb.scope.launch {
         backups = withContext(Dispatchers.IO) {
-            dir.listFiles()?.filter { it.isFile && it.extension.lowercase() in exts }
-                ?.sortedByDescending { it.lastModified() }
-                .orEmpty()
+            val primary = dir.listFiles()?.filter { it.isFile && it.extension.lowercase() in exts }.orEmpty()
+            val fallback = if (legacyDir.absolutePath != dir.absolutePath) {
+                legacyDir.listFiles()?.filter { it.isFile && it.extension.lowercase() in exts }.orEmpty()
+            } else {
+                emptyList()
+            }
+            (primary + fallback).sortedByDescending { it.lastModified() }
         }
     }
 
@@ -903,7 +909,7 @@ internal fun xmbRestoreSavesMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
             val list = backups
             when {
                 list == null -> add(XmbRow.Info(KEY_LOADING, "Looking for backups…", Icons.Filled.HourglassEmpty))
-                list.isEmpty() -> addAll(XmbTools.para("none", "No backups for \"$name\" in Download/Bannerlator/game saves yet.", Icons.Filled.Info, ctx))
+                list.isEmpty() -> addAll(XmbTools.para("none", "No backups for \"$name\" in ${dir.parentFile?.path ?: "Download/Bannerlator/game saves"} yet.", Icons.Filled.Info, ctx))
                 else -> {
                     add(XmbRow.Header("saved", "Backups"))
                     list.forEach { f ->

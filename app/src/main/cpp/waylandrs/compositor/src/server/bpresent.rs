@@ -325,8 +325,11 @@ pub fn render_idle_mailbox(comp: &mut Comp) {
         comp.perf.idle_skip_inflight += 1;
         return;
     }
-    comp.perf.idle_blits += 1;
+    let before = comp.perf.scenes;
     super::scene::render_scene(comp);
+    if comp.perf.scenes > before {
+        comp.perf.idle_blits += 1;
+    }
 }
 
 fn take_held(hold: &mut Option<Queued>, shown: bool) -> Option<Queued> {

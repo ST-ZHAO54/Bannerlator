@@ -183,6 +183,8 @@ impl Coef {
 }
 
 /// Device objects for one target format (Classic objects_ensure).
+/// Pipelines are compiled lazily on first use with a shared VkPipelineCache so toggling
+/// one effect does not stall 150+ ms compiling all 14 shaders upfront.
 struct Objects {
     fmt: vk::Format,
     rp: vk::RenderPass,
@@ -190,6 +192,8 @@ struct Objects {
     dsl: vk::DescriptorSetLayout,
     pl: vk::PipelineLayout,
     pool: vk::DescriptorPool,
+    vert: vk::ShaderModule,
+    cache: vk::PipelineCache,
     pipes: [vk::Pipeline; P_COUNT],
     /// Some = NIS uses nis_luma + nis3 (the half set with its coefficient buffer).
     coef: Option<Coef>,
@@ -205,6 +209,8 @@ impl Objects {
             dsl: vk::DescriptorSetLayout::null(),
             pl: vk::PipelineLayout::null(),
             pool: vk::DescriptorPool::null(),
+            vert: vk::ShaderModule::null(),
+            cache: vk::PipelineCache::null(),
             pipes: [vk::Pipeline::null(); P_COUNT],
             coef: None,
             half: true,
@@ -217,6 +223,8 @@ impl Objects {
             for p in self.pipes {
                 dev.destroy_pipeline(p, None);
             }
+            dev.destroy_pipeline_cache(self.cache, None);
+            dev.destroy_shader_module(self.vert, None);
             dev.destroy_descriptor_pool(self.pool, None);
             dev.destroy_pipeline_layout(self.pl, None);
         }
@@ -233,6 +241,65 @@ impl Objects {
 
     fn nis_fast(&self) -> bool {
         self.coef.is_some()
+    }
+
+    fn shader_for(&self, p: P) -> (&'static [u32], &'static str) {
+        match (p, self.half, self.nis_fast()) {
+            (P::Sgsr, true, _) => (&spv::SGSR_HALF_FRAG, "sgsr_half"),
+            (P::Sgsr, false, _) => (&spv::SGSR_FRAG, "sgsr"),
+            (P::SgsrHq, true, _) => (&spv::SGSR_QUALITY_HALF_FRAG, "sgsr_quality_half"),
+            (P::SgsrHq, false, _) => (&spv::SGSR_QUALITY_FRAG, "sgsr_quality"),
+            (P::Nis, true, true) => (&spv::NIS3_HALF_FRAG, "nis3_half"),
+            (P::Nis, _, _) => (&spv::NIS_FRAG, "nis"),
+            (P::NisLuma, _, _) => (&spv::NIS_LUMA_HALF_FRAG, "nis_luma_half"),
+            (P::Easu, true, _) => (&spv::FSR_EASU_HALF_FRAG, "fsr_easu_half"),
+            (P::Easu, false, _) => (&spv::FSR_EASU_FRAG, "fsr_easu"),
+            (P::Rcas, true, _) => (&spv::FSR_RCAS_HALF_FRAG, "fsr_rcas_half"),
+            (P::Rcas, false, _) => (&spv::FSR_RCAS_FRAG, "fsr_rcas"),
+            (P::Cas, true, _) => (&spv::CAS_FFX_HALF_FRAG, "cas_ffx_half"),
+            (P::Cas, false, _) => (&spv::CAS_FRAG, "cas"),
+            (P::Color, _, _) => (&spv::COLOR_FRAG, "color"),
+            (P::Fxaa, _, _) => (&spv::FXAA_FRAG, "fxaa"),
+            (P::Toon, _, _) => (&spv::TOON_FRAG, "toon"),
+            (P::Hdr, _, _) => (&spv::HDR_FRAG, "hdr"),
+            (P::Ntsc, _, _) => (&spv::NTSC_FRAG, "ntsc"),
+            (P::Crt, _, _) => (&spv::CRT_FRAG, "crt"),
+            (P::Deband, _, _) => (&spv::DEBAND_FRAG, "deband"),
+        }
+    }
+
+    fn ensure_pipeline(&mut self, dev: &ash::Device, p: P) -> Result<vk::Pipeline, FxError> {
+        let existing = self.pipes[p as usize];
+        if existing != vk::Pipeline::null() {
+            return Ok(existing);
+        }
+        let (code, name) = self.shader_for(p);
+        let frag = match gpu::shader(dev, code) {
+            Ok(m) => m,
+            Err(e) => {
+                fx_log("error", &format!("effects: {name}: vkCreateShaderModule failed"));
+                return Err(e);
+            }
+        };
+        let layout = if p == P::Nis && self.coef.is_some() {
+            self.coef.as_ref().map_or(self.pl, |c| c.pl_nis)
+        } else {
+            self.pl
+        };
+        let r = gpu::quad_pipeline_cached(dev, self.vert, frag, layout, self.rp, None, self.cache);
+        // SAFETY: the module is only referenced during pipeline creation, which has returned.
+        unsafe { dev.destroy_shader_module(frag, None) };
+        match r {
+            Ok(pipe) => {
+                self.pipes[p as usize] = pipe;
+                Ok(pipe)
+            }
+            Err(e) => {
+                let code = if let FxError::Vk(v) = e { v.as_raw() } else { -1 };
+                fx_log("error", &format!("effects: {name}: vkCreateGraphicsPipelines {code}"));
+                Err(e)
+            }
+        }
     }
 }
 
@@ -336,7 +403,6 @@ fn coef_create(fxd: &FxDevice, dsl0: vk::DescriptorSetLayout) -> Result<Coef, Fx
 fn build_objects(fxd: &FxDevice, fmt: vk::Format) -> Result<Objects, FxError> {
     let dev = &fxd.device;
     let mut o = Objects::empty(fmt);
-    let mut vert = vk::ShaderModule::null();
     let r = (|| -> Result<(), FxError> {
         // Overwritten whole (DONT_CARE), left SHADER_READ_ONLY for the next pass; ordered after whoever
         // read the target last and before whoever samples / blits / computes on it next.
@@ -360,7 +426,11 @@ fn build_objects(fxd: &FxDevice, fmt: vk::Format) -> Result<Objects, FxError> {
         o.dsl = gpu::cis_layout(dev)?;
         o.pl = gpu::pipeline_layout(dev, &[o.dsl], vk::ShaderStageFlags::VERTEX | vk::ShaderStageFlags::FRAGMENT, PC_MAX_SIZE)?;
         o.pool = gpu::descriptor_pool(dev, vk::DescriptorType::COMBINED_IMAGE_SAMPLER, POOL_SETS, true)?;
-        vert = gpu::shader(dev, &spv::UPSCALE_VERT)?;
+        o.vert = gpu::shader(dev, &spv::UPSCALE_VERT)?;
+        // Shared pipeline cache across on-demand passes; failure is non-fatal (falls back to null).
+        // SAFETY: valid default PipelineCacheCreateInfo.
+        o.cache = unsafe { dev.create_pipeline_cache(&vk::PipelineCacheCreateInfo::default(), None) }
+            .unwrap_or(vk::PipelineCache::null());
         o.half = upscale_shaders_half();
         if o.half {
             o.coef = coef_create(fxd, o.dsl).ok();
@@ -368,61 +438,8 @@ fn build_objects(fxd: &FxDevice, fmt: vk::Format) -> Result<Objects, FxError> {
                 fx_log("effects", "NIS coefficient buffer unavailable; NIS uses nis.frag");
             }
         }
-        let mk = |o: &mut Objects, p: P, code: &[u32], name: &str| -> Result<(), FxError> {
-            let frag = match gpu::shader(dev, code) {
-                Ok(m) => m,
-                Err(e) => {
-                    fx_log("error", &format!("effects: {name}: vkCreateShaderModule failed"));
-                    return Err(e);
-                }
-            };
-            let layout = if p == P::Nis && o.coef.is_some() { o.coef.as_ref().map_or(o.pl, |c| c.pl_nis) } else { o.pl };
-            let r = gpu::quad_pipeline(dev, vert, frag, layout, o.rp, None);
-            // SAFETY: the module is only referenced during pipeline creation, which has returned.
-            unsafe { dev.destroy_shader_module(frag, None) };
-            match r {
-                Ok(pipe) => {
-                    o.pipes[p as usize] = pipe;
-                    Ok(())
-                }
-                Err(e) => {
-                    let code = if let FxError::Vk(v) = e { v.as_raw() } else { -1 };
-                    fx_log("error", &format!("effects: {name}: vkCreateGraphicsPipelines {code}"));
-                    Err(e)
-                }
-            }
-        };
-        if o.half {
-            mk(&mut o, P::Sgsr, &spv::SGSR_HALF_FRAG, "sgsr_half")?;
-            mk(&mut o, P::SgsrHq, &spv::SGSR_QUALITY_HALF_FRAG, "sgsr_quality_half")?;
-            if o.nis_fast() {
-                mk(&mut o, P::Nis, &spv::NIS3_HALF_FRAG, "nis3_half")?;
-                mk(&mut o, P::NisLuma, &spv::NIS_LUMA_HALF_FRAG, "nis_luma_half")?;
-            } else {
-                mk(&mut o, P::Nis, &spv::NIS_FRAG, "nis")?;
-            }
-            mk(&mut o, P::Easu, &spv::FSR_EASU_HALF_FRAG, "fsr_easu_half")?;
-            mk(&mut o, P::Rcas, &spv::FSR_RCAS_HALF_FRAG, "fsr_rcas_half")?;
-            mk(&mut o, P::Cas, &spv::CAS_FFX_HALF_FRAG, "cas_ffx_half")?;
-        } else {
-            mk(&mut o, P::Sgsr, &spv::SGSR_FRAG, "sgsr")?;
-            mk(&mut o, P::SgsrHq, &spv::SGSR_QUALITY_FRAG, "sgsr_quality")?;
-            mk(&mut o, P::Nis, &spv::NIS_FRAG, "nis")?;
-            mk(&mut o, P::Easu, &spv::FSR_EASU_FRAG, "fsr_easu")?;
-            mk(&mut o, P::Rcas, &spv::FSR_RCAS_FRAG, "fsr_rcas")?;
-            mk(&mut o, P::Cas, &spv::CAS_FRAG, "cas")?;
-        }
-        mk(&mut o, P::Color, &spv::COLOR_FRAG, "color")?;
-        mk(&mut o, P::Fxaa, &spv::FXAA_FRAG, "fxaa")?;
-        mk(&mut o, P::Toon, &spv::TOON_FRAG, "toon")?;
-        mk(&mut o, P::Hdr, &spv::HDR_FRAG, "hdr")?;
-        mk(&mut o, P::Ntsc, &spv::NTSC_FRAG, "ntsc")?;
-        mk(&mut o, P::Crt, &spv::CRT_FRAG, "crt")?;
-        mk(&mut o, P::Deband, &spv::DEBAND_FRAG, "deband")?;
         Ok(())
     })();
-    // SAFETY: the vertex module is no longer referenced (pipelines are created); null is ignored.
-    unsafe { dev.destroy_shader_module(vert, None) };
     match r {
         Ok(()) => Ok(o),
         Err(e) => {
@@ -837,7 +854,43 @@ impl EffectsChain {
         let general = input.layout == vk::ImageLayout::GENERAL;
         let fmt = if input.format == vk::Format::UNDEFINED { self.scene_fmt } else { input.format };
 
-        // Everything that can fail first: nothing is recorded unless the whole chain can run.
+        // Everything that can fail first: compile any needed pipelines on demand and ensure targets
+        // exist before recording a single command onto `cmd`.
+        {
+            let dev = &self.fxd.device;
+            let s = &self.cur;
+            let Some(o) = self.objects.as_mut() else { return Err(FxError::Unavailable) };
+            match plan.spatial {
+                3 => { o.ensure_pipeline(dev, P::Sgsr)?; }
+                8 => { o.ensure_pipeline(dev, P::SgsrHq)?; }
+                7 => {
+                    if nis_fast {
+                        o.ensure_pipeline(dev, P::NisLuma)?;
+                    }
+                    o.ensure_pipeline(dev, P::Nis)?;
+                }
+                6 => { o.ensure_pipeline(dev, P::Rcas)?; }
+                4 | 5 => {
+                    o.ensure_pipeline(dev, P::Easu)?;
+                    o.ensure_pipeline(dev, P::Rcas)?;
+                }
+                _ => {}
+            }
+            for (on, p) in [
+                (s.fxaa, P::Fxaa),
+                (s.toon, P::Toon),
+                (s.color_on, P::Color),
+                (s.cas_active(), P::Cas),
+                (s.hdr_on, P::Hdr),
+                (s.ntsc, P::Ntsc),
+                (s.crt, P::Crt),
+                (s.deband_on, P::Deband),
+            ] {
+                if on {
+                    o.ensure_pipeline(dev, p)?;
+                }
+            }
+        }
         let slot = self.next_slot;
         self.target_ensure(slot, 0, cw, ch, "chain")?;
         if plan.needs_second_target() {

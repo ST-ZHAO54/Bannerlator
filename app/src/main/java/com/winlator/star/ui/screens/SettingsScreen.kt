@@ -190,6 +190,11 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             } else SettingsFragment.DEFAULT_SHORTCUT_EXPORT_PATH
         }
     ) }
+    var saveBackupPath by remember { mutableStateOf(
+        com.winlator.star.core.SaveBackupLocation.getCustomPath(context)
+            ?: com.winlator.star.core.SaveBackupLocation.defaultCustomVaultRoot().absolutePath
+    ) }
+    var hasCustomSavePath by remember { mutableStateOf(com.winlator.star.core.SaveBackupLocation.isCustom(context)) }
 
     var winlatorPathUri by remember { mutableStateOf<Uri?>(null) }
     var shortcutExportPathUri by remember { mutableStateOf<Uri?>(null) }
@@ -317,6 +322,17 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             shortcutExportPathUri = uri
             val path = FileUtils.getFilePathFromUri(context, uri)
             shortcutExportPath = path ?: uri.toString()
+        }
+    }
+
+    val saveBackupPathLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val picked = if (result.resultCode == Activity.RESULT_OK) InAppFilePicker.pickedPath(result.data) else null
+        if (!picked.isNullOrBlank()) {
+            com.winlator.star.core.SaveBackupLocation.setCustomPath(context, picked)
+            saveBackupPath = picked
+            hasCustomSavePath = true
         }
     }
 
@@ -1067,6 +1083,34 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Text(shortcutExportPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = { shortcutExportPathLauncher.launch(null) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
+                    Text("Choose Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Text("Save Backup Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            Spacer(Modifier.height(4.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(saveBackupPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                Spacer(Modifier.width(8.dp))
+                if (hasCustomSavePath) {
+                    TextButton(onClick = {
+                        com.winlator.star.core.SaveBackupLocation.setCustomPath(context, null)
+                        saveBackupPath = com.winlator.star.core.SaveBackupLocation.defaultCustomVaultRoot().absolutePath
+                        hasCustomSavePath = false
+                    }) {
+                        Text("Reset", fontSize = 12.sp)
+                    }
+                }
+                Button(onClick = {
+                    saveBackupPathLauncher.launch(
+                        InAppFilePicker.buildDirIntent(
+                            context = context,
+                            title = "Select Save Backup Folder",
+                            initialDir = com.winlator.star.core.SaveBackupLocation.customVaultRoot(context).absolutePath,
+                        ),
+                    )
+                },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
                     Text("Choose Path", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }

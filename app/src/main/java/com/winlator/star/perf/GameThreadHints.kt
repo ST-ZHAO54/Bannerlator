@@ -98,8 +98,16 @@ object GameThreadHints {
                             " (game ${fps.toInt()} fps${if (paced) ", holding pace" else ""})")
                     }
                 }
-                session?.reportActualWorkDuration(TARGET_NS * 3 / 2)
-                Thread.sleep(REPORT_MS)
+                val activeSession = session
+                if (activeSession != null) {
+                    activeSession.reportActualWorkDuration(TARGET_NS * 3 / 2)
+                    Thread.sleep(REPORT_MS)
+                } else {
+                    // No active boost session (e.g. steady 60 fps): sleep until the next scan
+                    // instead of waking 20 times/sec doing no work.
+                    tick = 0
+                    Thread.sleep(REPORT_MS * SCAN_EVERY)
+                }
             }
         } catch (_: InterruptedException) {
         } catch (t: Throwable) {

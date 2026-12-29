@@ -373,6 +373,7 @@ impl Comp {
         } else {
             String::new()
         };
+        let [m_copy, m_zc] = self.latch.margins_ns();
         if p.scenes > 0 || vp.presents > 0 || p.releases > 0 || drops > 0 {
             slog!("perf", "last 10 s: {} ticks, {} scenes, {} on screen (copy {}, zero-copy {}, layer copy {}) | \
 render_scene {:.2}/{:.2} ms | base {} black kept, {} presented | acquire {:.2}/{:.2} ms | \
@@ -380,7 +381,7 @@ present {:.2}/{:.2} ms ({}) | fence wait {:.2}/{:.2} ms ({}, {} GPU release wait
 release {:.2}/{:.2} ms ({}, {} held) | {} pool drops | \
 {} replaced unshown, {} refresh-paced, {} idle blits{} | layer in flight max {} | \
 present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
-{} late frames, {} in flight | copy path {} | zero-copy fences: client {}, exported {}, none {}{}{}",
+{} late frames, {} in flight | copy path {} | latch margin zc {:.2}/copy {:.2} ms | zero-copy fences: client {}, exported {}, none {}{}{}",
                 p.ticks, p.scenes, self.stat_frames, p.copy_scenes, zero_copy, layer_frames,
                 ms(p.scene_ns, p.scenes), p.scene_max_ns as f64 / 1e6, vp.base_kept, vp.base_presents,
                 ms(vp.acquire_ns, vp.acquires), vp.acquire_max_ns as f64 / 1e6,
@@ -391,7 +392,8 @@ present interval p99 {:.2} ms, max {:.2} ms | slot wait {:.2}/{:.2} ms ({}) | \
                 self.pi.p99_ms(), self.pi.max_ns as f64 / 1e6,
                 ms(vp.slot_wait_ns, vp.slot_waits), vp.slot_wait_max_ns as f64 / 1e6, vp.slot_waits,
                 p.late_frames, self.bufs.frames_in_flight.len(),
-                if self.present.async_copy() { "async" } else { "sync" }, zc, ze, zn, zf_ign, fg_held);
+                if self.present.async_copy() { "async" } else { "sync" },
+                m_zc as f64 / 1e6, m_copy as f64 / 1e6, zc, ze, zn, zf_ign, fg_held);
             self.pi.reset();
             self.perf = Perf::default();
         }

@@ -91,6 +91,7 @@ import com.winlator.star.container.Container
 import com.winlator.star.container.ContainerManager
 import com.winlator.star.core.CustomSaveVault
 import com.winlator.star.core.GameSaveBackup
+import com.winlator.star.core.SaveBackupLocation
 import com.winlator.star.store.compose.ContainerPickerDialog
 import com.winlator.star.ui.components.CollapsibleRail
 import com.winlator.star.ui.components.RailItem
@@ -1142,6 +1143,16 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
         val uri = if (result.resultCode == Activity.RESULT_OK) InAppFilePicker.pickedUri(result.data) else null
         if (uri != null) pickedSaveUri = uri else fileRestoreFor = null
     }
+    var customSaveDir by remember { mutableStateOf(SaveBackupLocation.getCustomPath(context)) }
+    val dirPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val picked = if (result.resultCode == Activity.RESULT_OK) InAppFilePicker.pickedPath(result.data) else null
+        if (!picked.isNullOrBlank()) {
+            SaveBackupLocation.setCustomPath(context, picked)
+            customSaveDir = picked
+            onMessage("存档保存位置已设为：$picked")
+            scope.launch { reload() }
+        }
+    }
 
     suspend fun reload() {
         val fresh = withContext(Dispatchers.IO) { CustomSaveVault.listStatuses(context) }
@@ -1199,6 +1210,57 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
+        // Custom save backup folder selector (applies to per-game auto/manual backups & container backups).
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .saveCard()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Folder,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = L("Save backup folder"),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = customSaveDir ?: L("Default: Download/Bannerlator/game saves"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            if (customSaveDir != null) {
+                SaveTextAction("恢复默认", onClick = {
+                    SaveBackupLocation.setCustomPath(context, null)
+                    customSaveDir = null
+                    onMessage("已恢复默认存档保存位置")
+                    scope.launch { reload() }
+                })
+            }
+            SaveTextAction("选择路径", onClick = {
+                dirPicker.launch(
+                    InAppFilePicker.buildDirIntent(
+                        context = context,
+                        title = "选择存档保存位置",
+                        initialDir = SaveBackupLocation.customVaultRoot(context).absolutePath,
+                    ),
+                )
+            })
+        }
         when {
             loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)

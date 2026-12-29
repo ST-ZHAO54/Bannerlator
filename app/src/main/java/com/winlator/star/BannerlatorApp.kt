@@ -27,6 +27,7 @@ class BannerlatorApp : Application() {
         // Lab's language (Appearance › Language): read once here; a change re-reads it and redraws the screen.
         com.winlator.star.ui.simple.LabLang.init(this)
         com.winlator.star.core.DirectAudioSupport.init(this)
+        com.winlator.star.core.SaveBackupLocation.init(this)
 
         // The Xbox sign-in window and the cloud player run in their own process (":xboxlogin", isolated WebView data). None of
         // the start-up work below belongs there; the xinput restore in particular must never run beside a

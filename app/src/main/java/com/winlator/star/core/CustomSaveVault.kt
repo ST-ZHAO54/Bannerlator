@@ -35,17 +35,15 @@ object CustomSaveVault {
 
     /**
      * The one per-game backup folder shared by the manual "Back up saves" flow and the auto vault:
-     * `Downloads/Bannerlator/game saves/<sanitized game name>/`. Public so the manual flow writes its
-     * timestamped zips into the same place as the auto snapshot.
+     * `<custom save root>/<sanitized game name>/`, or `Downloads/Bannerlator/game saves/<sanitized game name>/`
+     * when no custom save folder is configured.
      */
     fun perGameDir(gameName: String): File =
-        File(
-            File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                "Bannerlator/game saves",
-            ),
-            sanitize(gameName),
-        )
+        File(SaveBackupLocation.customVaultRoot(), sanitize(gameName))
+
+    /** The legacy default per-game folder, checked as a read fallback when a custom folder is active. */
+    fun legacyPerGameDir(gameName: String): File =
+        File(SaveBackupLocation.defaultCustomVaultRoot(), sanitize(gameName))
 
     /** The timestamped manual-backup file for [gameName]: `<perGameDir>/<GameName>_<epoch>.zip`. */
     fun perGameBackupFile(gameName: String, epochMillis: Long): File =
@@ -55,15 +53,23 @@ object CustomSaveVault {
     fun key(shortcut: Shortcut): String =
         sanitize(SaveLocator.gameKey(shortcut.wmClass, shortcut.file.name))
 
-    /** The auto-on-exit snapshot file for this game (one current backup, overwritten each exit). */
+    /** The auto-on-exit snapshot file for writing (always targets the currently configured save dir). */
     private fun vaultFile(shortcut: Shortcut): File = File(perGameDir(shortcut.name), AUTO_LATEST)
 
+    /** Snapshot file for reading: checks the configured save dir first, then falls back to the legacy default dir. */
+    private fun vaultFileForRead(shortcut: Shortcut): File {
+        val current = vaultFile(shortcut)
+        if (current.isFile) return current
+        val legacy = File(legacyPerGameDir(shortcut.name), AUTO_LATEST)
+        return if (legacy.isFile) legacy else current
+    }
+
     /** Whether this game already has a vault snapshot. */
-    fun hasBackup(shortcut: Shortcut): Boolean = vaultFile(shortcut).isFile
+    fun hasBackup(shortcut: Shortcut): Boolean = vaultFileForRead(shortcut).isFile
 
     /** Last snapshot time (epoch millis), or 0 if none. */
     fun backupTimeMillis(shortcut: Shortcut): Long {
-        val f = vaultFile(shortcut)
+        val f = vaultFileForRead(shortcut)
         return if (f.isFile) f.lastModified() else 0L
     }
 
@@ -93,6 +99,7 @@ object CustomSaveVault {
      * off the main thread.
      */
     fun listStatuses(context: Context): List<CustomGameStatus> {
+        SaveBackupLocation.init(context)
         val shortcuts = try {
             ContainerManager(context).loadShortcuts()
         } catch (t: Throwable) {
@@ -143,6 +150,7 @@ object CustomSaveVault {
      * emulator restarts on exit) can never leave a half-written snapshot in place of the last good one.
      */
     fun snapshot(context: Context, container: Container, shortcut: Shortcut): VaultResult {
+        SaveBackupLocation.init(context)
         return try {
             val gameKey = SaveLocator.gameKey(shortcut.wmClass, shortcut.file.name)
             val roots: List<String> = run {
@@ -191,7 +199,8 @@ object CustomSaveVault {
         targetContainer: Container,
         onResult: (GameSaveBackup.RestoreResult) -> Unit,
     ) {
-        val f = vaultFile(shortcut)
+        SaveBackupLocation.init(context)
+        val f = vaultFileForRead(shortcut)
         if (!f.isFile) {
             Handler(Looper.getMainLooper()).post {
                 onResult(GameSaveBackup.RestoreResult(false, 0, "No vault backup for this game"))
@@ -215,6 +224,7 @@ object CustomSaveVault {
         layout: GameSaveBackup.BackupLayout,
         onResult: (VaultResult) -> Unit,
     ) {
+        SaveBackupLocation.init(context)
         Thread {
             val res = try {
                 val gameKey = SaveLocator.gameKey(shortcut.wmClass, shortcut.file.name)

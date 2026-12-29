@@ -151,7 +151,7 @@ internal object KnownEnvVars {
         KnownEnvVar("WINE_FULLSCREEN_FSR", EnvVarType.CHECKBOX, listOf("0", "1")),
         KnownEnvVar("WINE_FULLSCREEN_FSR_STRENGTH", EnvVarType.NUMBER),
         // Mesa / Turnip present + driver
-        KnownEnvVar("MESA_VK_WSI_PRESENT_MODE", EnvVarType.SELECT, listOf("fifo", "mailbox", "immediate", "relaxed")),
+        KnownEnvVar("MESA_VK_WSI_PRESENT_MODE", EnvVarType.SELECT, listOf("mailbox", "fifo")),
         KnownEnvVar("MESA_NO_ERROR", EnvVarType.CHECKBOX, listOf("0", "1")),
         // GPU selection / present latency
         KnownEnvVar("DXVK_FILTER_DEVICE_NAME", EnvVarType.TEXT),

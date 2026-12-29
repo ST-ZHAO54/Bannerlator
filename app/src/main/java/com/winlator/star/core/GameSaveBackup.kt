@@ -341,9 +341,10 @@ object GameSaveBackup {
         appId: Int? = null,
         onResult: (BackupResult) -> Unit,
     ) {
+        val appContext = context.applicationContext
         Thread {
             val res = try {
-                doBackup(container, roots, gameName, layout, appId)
+                doBackup(appContext, container, roots, gameName, layout, appId)
             } catch (e: Exception) {
                 BackupResult(false, null, 0, e.message ?: e.javaClass.simpleName)
             }
@@ -352,16 +353,14 @@ object GameSaveBackup {
     }
 
     private fun doBackup(
+        context: Context,
         container: Container,
         roots: List<String>?,
         gameName: String?,
         layout: BackupLayout,
         appId: Int?,
     ): BackupResult {
-        val outDir = File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            "Winlator/Backups/GameSaves"
-        )
+        val outDir = SaveBackupLocation.containerBackupRoot(context)
         outDir.mkdirs()
         val safeName = sanitize((gameName ?: container.name).ifBlank { "container-${container.id}" })
         val outFile = File(outDir, "${safeName}_${System.currentTimeMillis()}.zip")

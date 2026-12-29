@@ -59,7 +59,7 @@ object WrapperSettingsDictionary {
         SettingDef("MESA_VK_VERSION_OVERRIDE", Type.TEXT, "Force Vulkan version (Mesa)",
             "e.g. 1.3 — overrides the reported Vulkan version"),
         SettingDef("MESA_VK_WSI_PRESENT_MODE", Type.DROPDOWN, "WSI present mode",
-            default = "mailbox", choices = listOf("mailbox", "fifo", "immediate")),
+            default = "mailbox", choices = listOf("mailbox", "fifo")),
         SettingDef("GALLIUM_DRIVER", Type.TEXT, "Gallium driver", "e.g. zink"),
         // --- BCn layer (leegao standalone) ---
         SettingDef("ENABLE_BCN_COMPUTE", Type.TOGGLE, "Enable BCn compute"),

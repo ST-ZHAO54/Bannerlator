@@ -356,8 +356,8 @@ pub(crate) fn render_pass(
 }
 
 /// Classic's full-quad post pipeline (`createPostPipeline`): `vert` + `frag`, no vertex input,
-/// TRIANGLE_STRIP (4 vertices), dynamic viewport + scissor, fill, no culling, CCW, 1 sample, no
-/// pipeline cache. `blend` = None: opaque, write mask RGBA; Some: that attachment state.
+/// TRIANGLE_STRIP (4 vertices), dynamic viewport + scissor, fill, no culling, CCW, 1 sample.
+/// `blend` = None: opaque, write mask RGBA; Some: that attachment state.
 pub(crate) fn quad_pipeline(
     dev: &ash::Device,
     vert: vk::ShaderModule,
@@ -365,6 +365,18 @@ pub(crate) fn quad_pipeline(
     layout: vk::PipelineLayout,
     rp: vk::RenderPass,
     blend: Option<vk::PipelineColorBlendAttachmentState>,
+) -> Result<vk::Pipeline, FxError> {
+    quad_pipeline_cached(dev, vert, frag, layout, rp, blend, vk::PipelineCache::null())
+}
+
+pub(crate) fn quad_pipeline_cached(
+    dev: &ash::Device,
+    vert: vk::ShaderModule,
+    frag: vk::ShaderModule,
+    layout: vk::PipelineLayout,
+    rp: vk::RenderPass,
+    blend: Option<vk::PipelineColorBlendAttachmentState>,
+    cache: vk::PipelineCache,
 ) -> Result<vk::Pipeline, FxError> {
     let entry = c"main";
     let st = [
@@ -400,8 +412,8 @@ pub(crate) fn quad_pipeline(
         .layout(layout)
         .render_pass(rp)
         .subpass(0)];
-    // SAFETY: valid create info; modules, layout and render pass are live.
-    match unsafe { dev.create_graphics_pipelines(vk::PipelineCache::null(), &pi, None) } {
+    // SAFETY: valid create info; modules, layout, cache and render pass are live.
+    match unsafe { dev.create_graphics_pipelines(cache, &pi, None) } {
         Ok(v) => v.into_iter().next().ok_or(FxError::Vk(vk::Result::ERROR_UNKNOWN)),
         Err((v, r)) => {
             for p in v {

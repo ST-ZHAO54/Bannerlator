@@ -28,14 +28,21 @@ pub struct Latch {
     sent_tick: i64,
     last_expected: i64,
     period_ns: i64,
-    // Extra time reserved after a measured miss, separately for direct and copy.
+    // Extra time reserved after sustained measured misses, separately for copy and direct.
     margin_ns: [i64; 2],
+    // Consecutive measured misses per path: an isolated single-frame hiccup does not push margin.
+    miss_streak: [u8; 2],
 }
 
 impl Latch {
     /// More frames than refreshes: only the newest of a refresh goes up.
     pub fn fast(&self) -> bool {
         self.fast
+    }
+
+    /// Adaptive deadline guard margins: `[copy, direct]`, in ns.
+    pub fn margins_ns(&self) -> [i64; 2] {
+        self.margin_ns
     }
 
     /// A refresh begins. Some(t) = send the newest frame at `t` (CLOCK_MONOTONIC). Without frame timelines
@@ -111,13 +118,19 @@ impl Latch {
         if expected <= 0 || period <= 0 || !crate::cfg::switches().frame_timeline {
             return;
         }
-        // A miss costs a refresh. Increase the guard promptly, then decay on time;
+        // Require two consecutive misses before growing the guard so a single isolated hiccup
+        // does not push subsequent zero-copy frames into a later refresh. Decay promptly on time;
         // never sleep or push the guard beyond a quarter refresh.
-        let margin = &mut self.margin_ns[direct as usize];
+        let i = direct as usize;
+        let margin = &mut self.margin_ns[i];
         if actual - expected > period / 2 {
-            *margin = (*margin + period / 16).min(period / 4);
+            self.miss_streak[i] = self.miss_streak[i].saturating_add(1);
+            if self.miss_streak[i] >= 2 {
+                *margin = (*margin + period / 16).min(period / 4);
+            }
         } else {
-            *margin = (*margin - period / 128).max(0);
+            self.miss_streak[i] = 0;
+            *margin = (*margin - period / 64).max(0);
         }
     }
 
@@ -182,10 +195,15 @@ mod tests {
     #[test]
     fn measured_misses_only_adjust_the_affected_path() {
         let mut l = Latch::default();
+        // A single isolated miss does not raise the guard.
+        l.feedback(false, 3 * P, 4 * P, P);
+        assert_eq!(l.margin_ns, [0, 0]);
+        // Two consecutive misses engage the guard only on that path.
         l.feedback(false, 3 * P, 4 * P, P);
         assert_eq!(l.margin_ns, [P / 16, 0]);
         for _ in 0..40 { l.feedback(false, 3 * P, 4 * P, P); }
         assert_eq!(l.margin_ns[0], P / 4);
+        assert_eq!(l.margin_ns[1], 0);
         for _ in 0..40 { l.feedback(false, 3 * P, 3 * P, P); }
         assert_eq!(l.margin_ns[0], 0);
     }

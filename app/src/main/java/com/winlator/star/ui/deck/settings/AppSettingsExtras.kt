@@ -62,6 +62,7 @@ import com.winlator.star.contentdialog.ContentDialog
 import com.winlator.star.core.AppUtils
 import com.winlator.star.core.FileUtils
 import com.winlator.star.core.PreloaderDialog
+import com.winlator.star.core.SaveBackupLocation
 import com.winlator.star.core.UpdateManager
 import com.winlator.star.core.WinFgCapture
 import com.winlator.star.core.WinFgDiag
@@ -157,6 +158,8 @@ internal class AppSettingsExtras(
     // Folders and sound banks
     private var dataPath by mutableStateOf(readTreePath("winlator_path_uri", SettingsFragment.DEFAULT_WINLATOR_PATH))
     private var exportPath by mutableStateOf(readTreePath("shortcuts_export_path_uri", SettingsFragment.DEFAULT_SHORTCUT_EXPORT_PATH))
+    private var saveBackupPath by mutableStateOf(SaveBackupLocation.getCustomPath(context) ?: L("Default (Download/Bannerlator/game saves)"))
+    private var hasCustomSavePath by mutableStateOf(SaveBackupLocation.isCustom(context))
     private var soundBanks by mutableStateOf(readSoundBanks())
     // Lossless.dll
     private var lsfgStatus by mutableStateOf(lsfgStatusText())
@@ -539,6 +542,32 @@ internal class AppSettingsExtras(
         val folders = buildList<DeckAction> {
             add(DeckAction("data", Icons.Filled.Folder, L("App data folder"), dataPath) { pickTree("winlator_path_uri") { dataPath = readTreePath("winlator_path_uri", SettingsFragment.DEFAULT_WINLATOR_PATH) } })
             add(DeckAction("export", Icons.Filled.Folder, L("Shortcut export folder"), exportPath) { pickTree("shortcuts_export_path_uri") { exportPath = readTreePath("shortcuts_export_path_uri", SettingsFragment.DEFAULT_SHORTCUT_EXPORT_PATH) } })
+            add(DeckAction("saves_dir", Icons.Filled.Folder, L("Save backup folder"), saveBackupPath) {
+                startInApp(
+                    InAppFilePicker.buildDirIntent(
+                        context = context,
+                        title = L("Select save backup folder"),
+                        initialDir = SaveBackupLocation.customVaultRoot(context).absolutePath,
+                    ),
+                ) { data ->
+                    val picked = InAppFilePicker.pickedPath(data)
+                    if (!picked.isNullOrBlank()) {
+                        SaveBackupLocation.setCustomPath(context, picked)
+                        saveBackupPath = picked
+                        hasCustomSavePath = true
+                        toast(L("Save backup folder updated"))
+                    }
+                }
+            })
+            if (hasCustomSavePath) {
+                add(DeckAction("saves_dir_reset", Icons.Filled.RestartAlt, L("Reset save backup folder"),
+                    L("Use the default Downloads folder for game save backups.")) {
+                    SaveBackupLocation.setCustomPath(context, null)
+                    saveBackupPath = L("Default (Download/Bannerlator/game saves)")
+                    hasCustomSavePath = false
+                    toast(L("Save backup folder reset to default"))
+                })
+            }
             add(DeckAction("imagefs", Icons.Filled.Storage, L("Reinstall the base system (ImageFS)"),
                 L("Restores the system files. Your containers are not changed.")) {
                 ContentDialog.confirm(context, R.string.do_you_want_to_reinstall_imagefs) {

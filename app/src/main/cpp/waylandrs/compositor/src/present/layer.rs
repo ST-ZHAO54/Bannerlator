@@ -150,6 +150,7 @@ pub fn native_handle_layout(ahb: &bwl_common::ahb::Ahb) -> Option<(i32, u64, u32
 }
 
 /// QTI gralloc handle: magic 'gmsm' after the fds, then flags; 0x08000000 = UBWC (as Mesa's u_gralloc).
+/// Reject UBWC-PI (0x40000000), matching adapter/src/gralloc.rs.
 fn sniff_modifier(nfds: i32, nints: i32, data: *const i32) -> Option<u64> {
     if nints < 2 {
         return None;
@@ -160,7 +161,27 @@ fn sniff_modifier(nfds: i32, nints: i32, data: *const i32) -> Option<u64> {
     if magic != gmsm {
         return None;
     }
-    Some(if flags & 0x0800_0000 != 0 { MOD_QCOM_COMPRESSED } else { MOD_LINEAR })
+    if (flags as u32) & 0x4000_0000 != 0 {
+        return None;
+    }
+    Some(if (flags as u32) & 0x0800_0000 != 0 { MOD_QCOM_COMPRESSED } else { MOD_LINEAR })
+}
+
+#[cfg(target_os = "android")]
+fn handle_magic_flags(ahb: &bwl_common::ahb::Ahb) -> Option<(u32, u32)> {
+    let gnh = ndk::get_native_handle()?;
+    // SAFETY: valid AHB; handle lives as long as the buffer.
+    let nh = unsafe { gnh(ahb.as_ptr()) };
+    if nh.is_null() {
+        return None;
+    }
+    // SAFETY: native_handle ABI: header then numFds fds then numInts ints.
+    let (nfds, nints, data) = unsafe { ((*nh).num_fds, (*nh).num_ints, (*nh).data.as_ptr()) };
+    if nfds < 0 || nints < 2 {
+        return None;
+    }
+    // SAFETY: indices nfds and nfds+1 lie within the ints part (nints >= 2).
+    unsafe { Some((*data.add(nfds as usize) as u32, *data.add(nfds as usize + 1) as u32)) }
 }
 
 #[derive(Default)]
@@ -938,10 +959,18 @@ impl Presenter {
                 let key = (w, h, fmt, l.tier, modifier);
                 if l.logged_layout != Some(key) {
                     l.logged_layout = Some(key);
-                    slog!("layer", "{}: pool buffers {}x{}{}: {} ({}), stride {} px, up to {} buffers (gralloc handle {} fds / {} ints)", l.label(), w, h,
+                    let diag = if l.tier == 0 && modifier != MOD_QCOM_COMPRESSED {
+                        match handle_magic_flags(&ahb) {
+                            Some((m, f)) => format!(", magic={m:#x} flags={f:#x}"),
+                            None => String::new(),
+                        }
+                    } else {
+                        String::new()
+                    };
+                    slog!("layer", "{}: pool buffers {}x{}{}: {} ({}), stride {} px, up to {} buffers (gralloc handle {} fds / {} ints{})", l.label(), w, h,
                           if fmt == bwl_common::ahb::FORMAT_R10G10B10A2_UNORM { " 10-bit RGBA1010102" } else { "" },
                           if modifier == MOD_QCOM_COMPRESSED { "UBWC (QCOM_COMPRESSED)" } else { "linear" }, tiers[l.tier as usize], got.stride, l.pool_n,
-                          nfds, nints);
+                          nfds, nints, diag);
                 }
                 return true;
             }
