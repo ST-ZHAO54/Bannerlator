@@ -955,18 +955,18 @@ impl Presenter {
                     return false;
                 };
                 let l = &mut self.layers.l[li];
-                l.slots[si] = PoolSlot { ahb: Some(ahb), img: Some(img), w, h, fmt, release_fd: None, busy: false };
                 let key = (w, h, fmt, l.tier, modifier);
+                let diag = if l.logged_layout != Some(key) && l.tier == 0 && modifier != MOD_QCOM_COMPRESSED {
+                    match handle_magic_flags(&ahb) {
+                        Some((m, f)) => format!(", magic={m:#x} flags={f:#x}"),
+                        None => String::new(),
+                    }
+                } else {
+                    String::new()
+                };
+                l.slots[si] = PoolSlot { ahb: Some(ahb), img: Some(img), w, h, fmt, release_fd: None, busy: false };
                 if l.logged_layout != Some(key) {
                     l.logged_layout = Some(key);
-                    let diag = if l.tier == 0 && modifier != MOD_QCOM_COMPRESSED {
-                        match handle_magic_flags(&ahb) {
-                            Some((m, f)) => format!(", magic={m:#x} flags={f:#x}"),
-                            None => String::new(),
-                        }
-                    } else {
-                        String::new()
-                    };
                     slog!("layer", "{}: pool buffers {}x{}{}: {} ({}), stride {} px, up to {} buffers (gralloc handle {} fds / {} ints{})", l.label(), w, h,
                           if fmt == bwl_common::ahb::FORMAT_R10G10B10A2_UNORM { " 10-bit RGBA1010102" } else { "" },
                           if modifier == MOD_QCOM_COMPRESSED { "UBWC (QCOM_COMPRESSED)" } else { "linear" }, tiers[l.tier as usize], got.stride, l.pool_n,
