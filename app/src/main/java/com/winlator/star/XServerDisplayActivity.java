@@ -14660,6 +14660,93 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 idx == null ? null : com.winlator.star.ui.ScreenEffectLooks.INSTANCE.getLOOKS().get(idx).getName());
     }
 
+    /** Wire the in-game drawer's Vulkan image-enhancement controls to X++ (NativeX11View).
+     *  Supported natively by ludashix11 / ludashi_renderer: upscalers (Linear/Nearest/SGSR/FSR1/LSR),
+     *  sharpness, CAS (postFX id=7), tonemap (brightness/contrast/saturation/gamma), HDR & CRT. */
+    private void initXppEffects(XServerDialogState ds) {
+        if (nativeX11View == null) return;
+
+        final boolean[] xppHdr = { resolveExtraBool("hdrEnabled", false) };
+        final boolean[] xppCrt = { ds.getVkCrt().getValue() };
+        final int[] xppUpscaler = { resolveScalingMode() };
+        final int[] xppUpscaleSharp = { resolveExtraInt("upscaleSharpness", 75) };
+        final boolean[] xppCas = { resolveExtraBool("casEnabled", false) };
+        final int[] xppCasSharp = { resolveExtraInt("casSharpness", 50) };
+
+        final Runnable pushEffectsCsv = () -> {
+            java.util.ArrayList<String> list = new java.util.ArrayList<>();
+            if (xppHdr[0]) list.add("hdr");
+            if (xppCrt[0]) list.add("crt");
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < list.size(); i++) {
+                if (i > 0) sb.append(';');
+                sb.append(list.get(i));
+            }
+            nativeX11View.setScreenEffects(sb.toString());
+        };
+
+        final Runnable pushScalingAndCas = () -> {
+            int mode = xppUpscaler[0];
+            int filter;
+            switch (mode) {
+                case 2: filter = 1; break;               // Nearest
+                case 3:
+                case 8: filter = 2; break;               // SGSR / SGSR HQ
+                case 4:
+                case 5: filter = 3; break;               // FSR1 / FSR-Fit
+                case 7: filter = 6; break;               // NIS -> LSR
+                default: filter = 0; break;              // Linear / Sharpen(CAS)
+            }
+            nativeX11View.setFilterMode(filter);
+            boolean casOn = (mode == 6 && xppUpscaleSharp[0] > 0) || (xppCas[0] && xppCasSharp[0] > 0);
+            int sharp = (mode == 6) ? xppUpscaleSharp[0] : (xppCas[0] ? xppCasSharp[0] : xppUpscaleSharp[0]);
+            nativeX11View.setSharpness(sharp / 100f);
+            nativeX11View.setPostFXMode(casOn ? 7 : 0);  // postfx.comp EFFECT_ID=7 (CASLite)
+        };
+
+        ds.setUpscalerMode(xppUpscaler[0]);
+        ds.setUpscaleSharpness(xppUpscaleSharp[0]);
+        ds.setCasEnabled(xppCas[0]);
+        ds.setCasSharpness(xppCasSharp[0]);
+        ds.setHdrVkEnabled(xppHdr[0]);
+
+        pushScalingAndCas.run();
+        pushEffectsCsv.run();
+
+        ds.onUpscalerApply = (mode) -> {
+            xppUpscaler[0] = mode;
+            pushScalingAndCas.run();
+            persistScalingMode(mode);
+        };
+        ds.onUpscaleSharpnessApply = (sharpness) -> {
+            xppUpscaleSharp[0] = sharpness;
+            pushScalingAndCas.run();
+            persistExtraInt("upscaleSharpness", sharpness);
+        };
+        ds.onCasApply = (enabled, sharpness) -> {
+            xppCas[0] = enabled;
+            xppCasSharp[0] = sharpness;
+            pushScalingAndCas.run();
+            persistExtraBool("casEnabled", enabled);
+            persistExtraInt("casSharpness", sharpness);
+        };
+        ds.onHdrApply = (enabled) -> {
+            xppHdr[0] = enabled;
+            pushEffectsCsv.run();
+            persistExtraBool("hdrEnabled", enabled);
+        };
+        ds.onDebandApply = (enabled, strength) -> {
+            // ludashi_renderer has no deband shader; persist selection without failing.
+            persistExtraBool("debandEnabled", enabled);
+            persistExtraInt("debandStrength", strength);
+        };
+        ds.onVulkanScreenEffectsApply = (brightness, contrast, gamma, saturation, fxaa, toon, crt, ntsc) -> {
+            xppCrt[0] = crt;
+            nativeX11View.setTonemap(0, brightness / 100f, 0f, 1f + contrast / 100f, saturation / 100f, gamma);
+            pushEffectsCsv.run();
+        };
+    }
+
     private void initInlineTabStates(HostRenderer renderer) {
         seedRuntimeBackend();
 
@@ -14673,10 +14760,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // modes 0..5 and drives the base sampler filter for modes 1/2 (single source of truth).
         // Wayland: the X renderer is idle; the embedded compositor runs the same Vulkan post chain
         // (waylandcomp/src/effects_chain.c), so the drawer's Vulkan block drives it instead.
+        // X++: NativeX11View exposes EffectComposer/PostFX/Tonemap/Upscaler via JNI.
         boolean vulkanActive = !waylandMode && renderer instanceof com.winlator.star.renderer.vulkan.VulkanRenderer;
-        ds.setVulkanSupported(vulkanActive || waylandMode);
+        boolean xppEffectsActive = xppMode && nativeX11View != null;
+        ds.setVulkanSupported(vulkanActive || waylandMode || xppEffectsActive);
         if (waylandMode) {
             initWaylandEffects(ds);
+        } else if (xppEffectsActive) {
+            initXppEffects(ds);
         } else if (vulkanActive) {
             com.winlator.star.renderer.vulkan.VulkanRenderer vkr =
                 (com.winlator.star.renderer.vulkan.VulkanRenderer) renderer;
