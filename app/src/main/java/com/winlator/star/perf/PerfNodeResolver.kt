@@ -188,6 +188,8 @@ object PerfNodeResolver {
                 if (!zone.isDirectory) continue
                 val type = readLine(File(zone, "type"))?.lowercase(Locale.US) ?: continue
                 if (THERMAL_WATCH_TOKENS.none { type.contains(it) }) continue
+                // Skip static hardware trip-threshold nodes (e.g. SM8850 cpu-hw-trip-0=95000) that falsely trigger TempWatchdog.
+                if (type.contains("trip")) continue
                 if (File(zone, "temp").exists()) watchedTemp.add(File(zone, "temp").path)
                 // Trip indices can be sparse; scan a fixed range rather than breaking on the first gap.
                 for (i in 0..15) {
