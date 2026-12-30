@@ -1382,7 +1382,7 @@ private fun TopLevelFields(
         if (!viewModel.isWaylandBackend) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "X++ 显示设置（帧呈递 / 颜色通道）",
+                    "X++ / Vulkan 显示设置（帧呈递 / 颜色通道）",
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f)
                 )

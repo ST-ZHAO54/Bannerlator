@@ -7727,67 +7727,10 @@ internal fun ShortcutSettingsDialogScreen(
                             ) { Text("DX 包装器配置") }
                         }
 
-                        // Renderer (host) — per-game override of the container's OpenGL/Vulkan choice.
-                        var showSfWarning by remember { mutableStateOf(false) }
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            // Display only while greyed on Wayland: the compositor is always Vulkan; the
-                            // stored X11 choice is kept and returns with the X11 backend.
-                            val rendererShown = if (effectiveWaylandShortcut) "Vulkan (Wayland compositor)" else selectedRenderer
-                            DpDrop(
-                                dp, "renderer",
-                                label = stringResource(R.string.renderer),
-                                options = if (effectiveWaylandShortcut) listOf(rendererShown) else listOf("OpenGL", "Vulkan", "SurfaceFlinger"),
-                                selected = rendererShown,
-                                onSelect = {
-                                    // SurfaceFlinger is experimental and can reboot some devices — require opt-in.
-                                    if (it == "SurfaceFlinger" && selectedRenderer != "SurfaceFlinger") showSfWarning = true
-                                    else selectedRenderer = it
-                                },
-                                enabled = !effectiveWaylandShortcut,
-                                modifier = Modifier.weight(1f)
-                            )
-                            IconButton(onClick = { helpRes = R.string.help_renderer }) {
-                                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                            }
-                        }
-                        if (showSfWarning) {
-                            SurfaceFlingerWarningDialog(
-                                onConfirm = { selectedRenderer = "SurfaceFlinger"; showSfWarning = false },
-                                onDismiss = { showSfWarning = false }
-                            )
-                        }
-
-                        // SurfaceFlinger colour correction (ASR-only, GN #1620) — only relevant when this
-                        // game runs on the SurfaceFlinger renderer, so surface it under that choice.
-                        if (!effectiveWaylandShortcut && selectedRenderer == "SurfaceFlinger") {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(stringResource(R.string.renderer_sf_compat))
-                                    Text(
-                                        stringResource(R.string.renderer_sf_compat_hint),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                IconButton(onClick = { helpRes = R.string.help_renderer_sf_compat }) {
-                                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                                }
-                                DpSwitch(dp, "sfCompat", checked = sfCompatMode, onCheckedChange = { sfCompatMode = it })
-                            }
-                        }
-
-                        // Vulkan renderer per-game overrides — only relevant when this game runs on Vulkan.
-                        if (!effectiveWaylandShortcut && selectedRenderer == "Vulkan") {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(stringResource(R.string.renderer_native), Modifier.weight(1f))
-                                IconButton(onClick = { helpRes = R.string.help_renderer_native }) {
-                                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                                }
-                                DpSwitch(dp, "vkNative", checked = vkNative, onCheckedChange = { vkNative = it })
-                            }
-                            // Colors = the game buffer's channel order. BGRA (default) presents as-is; RGBA
-                            // swaps R/B (routes through the compositor — native can't swap). Per-game so one
-                            // game can differ from the container / its siblings.
+                        // Legacy X11 renderer picker (OpenGL / SurfaceFlinger) removed; X++ always renders via Vulkan.
+                        // Surface only the two per-game Vulkan settings X++ reads (Colors + Present Mode).
+                        if (!effectiveWaylandShortcut) {
+                            // Colors = the game buffer's channel order. BGRA (default) presents as-is; RGBA swaps R/B.
                             val vkColorOrders = listOf("BGRA", "RGBA")
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 DpDrop(
@@ -7802,7 +7745,6 @@ internal fun ShortcutSettingsDialogScreen(
                                     Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                                 }
                             }
-                            // Present mode is ignored under Native Rendering (direct scanout), so grey it out.
                             val vkPmValues = listOf("fifo", "mailbox", "immediate")
                             val vkPmLabels = listOf(
                                 stringResource(R.string.renderer_present_mode_fifo),
@@ -7817,65 +7759,11 @@ internal fun ShortcutSettingsDialogScreen(
                                     options = vkPmLabels,
                                     selected = vkPmLabels[vkPmIdx],
                                     onSelect = { vkPresentMode = vkPmValues[vkPmLabels.indexOf(it)] },
-                                    enabled = !vkNative,
-                                    modifier = (if (vkNative) Modifier.alpha(0.5f) else Modifier).weight(1f)
+                                    modifier = Modifier.weight(1f)
                                 )
                                 IconButton(onClick = { helpRes = R.string.renderer_present_mode_help_content }) {
                                     Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                                 }
-                            }
-                            // Native backend — which native path Native Rendering uses. Only meaningful when
-                            // Native Rendering is on (matches the container Vulkan cog), so gate on vkNative.
-                            if (vkNative) {
-                                val vkBackendValues = listOf("auto", "asr", "flip")
-                                val vkBackendLabels = listOf(
-                                    stringResource(R.string.renderer_native_backend_auto),
-                                    stringResource(R.string.renderer_native_backend_asr),
-                                    stringResource(R.string.renderer_native_backend_flip)
-                                )
-                                val vkBackendIdx = vkBackendValues.indexOf(vkNativeBackend).coerceAtLeast(0)
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    DpDrop(
-                                        dp, "vkBackend",
-                                        label = stringResource(R.string.renderer_native_backend),
-                                        options = vkBackendLabels,
-                                        selected = vkBackendLabels[vkBackendIdx],
-                                        onSelect = { vkNativeBackend = vkBackendValues[vkBackendLabels.indexOf(it)] },
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    IconButton(onClick = { helpRes = R.string.help_renderer_native_backend }) {
-                                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                                    }
-                                }
-                            }
-                            // Compositor (present-layer) Vulkan driver: System or an installed Turnip. Applies
-                            // regardless of native mode, so not gated on vkNative. Matches the container cog.
-                            val vkDriverOptions = remember {
-                                val installed = try {
-                                    com.winlator.star.contents.AdrenotoolsManager(context).enumarateInstalledDrivers()
-                                } catch (e: Exception) { arrayListOf<String>() }
-                                (listOf("system") + installed).distinct()
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                DpDrop(
-                                    dp, "vkDriver",
-                                    label = stringResource(R.string.renderer_driver_id),
-                                    options = vkDriverOptions,
-                                    selected = if (vkDriverOptions.contains(vkRendererDriverId)) vkRendererDriverId else "system",
-                                    onSelect = { vkRendererDriverId = it },
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(onClick = { helpRes = R.string.help_renderer_driver }) {
-                                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                                }
-                            }
-                            // FG temporarily forces Mailbox; caption the field so FIFO-while-FG-selected isn't confusing.
-                            if (frameGenEngine != "off") {
-                                Text(
-                                    stringResource(R.string.renderer_present_mode_fg_note),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
                             }
                         }
 
