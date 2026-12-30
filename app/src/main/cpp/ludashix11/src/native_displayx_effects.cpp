@@ -533,8 +533,12 @@ struct DisplayXEffectProcessor::Impl {
                                            int width, int height, uint32_t ahbFormat, VkImageUsageFlags usage) {
         auto tex = std::make_unique<VkTex>();
         VkAndroidHardwareBufferPropertiesANDROID ahbProps{VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID};
-        if (buffer && vkGetAndroidHardwareBufferPropertiesANDROID(device, buffer, &ahbProps) != VK_SUCCESS)
-            return nullptr;
+        if (buffer) {
+            auto getAhbProps = reinterpret_cast<PFN_vkGetAndroidHardwareBufferPropertiesANDROID>(
+                vkGetDeviceProcAddr(device, "vkGetAndroidHardwareBufferPropertiesANDROID"));
+            if (!getAhbProps || getAhbProps(device, buffer, &ahbProps) != VK_SUCCESS)
+                return nullptr;
+        }
 
         VkExternalMemoryImageCreateInfo extInfo{VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO};
         extInfo.handleTypes = VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID;
