@@ -13840,12 +13840,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         // Game thread hints (from DroidDeck): an ADPF hint session on the game's busiest threads so the
         // phone keeps their CPU clocks up. Snapdragon 8 Elite only; global switch in Performance settings.
+        // Keep X++ Pace.fps() at 0f (matching 113e0ef3) so SM8850/ColorOS does not drop ADPF boost after
+        // 10s of 60 fps and regress PES 2017 into slow-motion.
         Log.i("XServerDisplayActivity", com.winlator.star.perf.GameThreadHints.start(this,
             new com.winlator.star.perf.GameThreadHints.Pace() {
-                @Override public float fps() {
-                    if (xppMode && nativeX11View != null) return sampleXppFps();
-                    return sessionFpsOn ? sessionFps.getCurrentFPS() : 0f;
-                }
+                @Override public float fps() { return (!xppMode && sessionFpsOn) ? sessionFps.getCurrentFPS() : 0f; }
                 @Override public int refreshHz() { return XServerDrawerState.INSTANCE.getCurrentRefreshRate().getValue(); }
             }));
 
