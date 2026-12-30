@@ -283,7 +283,7 @@ private fun HubTabContent(vm: ContentsHubViewModel, tab: HubTab, wide: Boolean) 
         HubTab.DOWNLOAD -> DownloadTab(vm, wide)
         HubTab.MY_FILES -> MyFilesTab(vm)
         HubTab.INSTALLED -> InstalledTab(vm)
-        HubTab.LINUX -> LinuxRuntimeTab()
+        HubTab.LINUX -> Unit
     }
 }
 

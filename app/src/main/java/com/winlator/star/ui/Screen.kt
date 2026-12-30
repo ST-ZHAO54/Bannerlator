@@ -34,7 +34,7 @@ sealed class Screen(val route: String, val label: String, val iconName: String) 
             listOf(Games, Containers, FileManager, Settings, Appearance, InputControls, Contents, Saves)
         }
         val storeItems by lazy {
-            listOf(Steam, SteamClient)
+            listOf(Steam)
         }
     }
 }

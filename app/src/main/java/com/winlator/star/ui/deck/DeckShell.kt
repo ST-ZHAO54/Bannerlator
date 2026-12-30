@@ -496,7 +496,7 @@ private fun DeckShellContent(
         val sec = all[idx]
         if (sec.route == com.winlator.star.ui.simple.LabRoutes.STEAM_CLIENT) {
             labDrawer = false
-            onLaunchStore(Screen.SteamClient)
+            onLaunchStore(Screen.Steam)
         } else {
         if (com.winlator.star.ui.simple.labSectionOf(nav.currentRoute()) != idx) {
             com.winlator.star.sound.UiSounds.cue(com.winlator.star.sound.UiCue.TAB)
