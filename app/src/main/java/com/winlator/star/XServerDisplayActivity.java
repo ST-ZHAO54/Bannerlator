@@ -1940,6 +1940,34 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // Experimental X++ (ludashix11) native C++ display server backend (third option alongside X11/Wayland).
     private boolean xppMode = false;
     private NativeX11View nativeX11View;
+    private long xppFpsLastFrames = -1L;
+    private long xppFpsLastAtNs = 0L;
+
+    private float sampleXppFps() {
+        NativeX11View view = nativeX11View;
+        if (!xppMode || view == null) {
+            xppFpsLastFrames = -1L;
+            xppFpsLastAtNs = 0L;
+            return 0f;
+        }
+        long frames = view.getPresentedFrameCount();
+        long now = android.os.SystemClock.elapsedRealtimeNanos();
+        if (frames < 0L) return 0f;
+        long prevFrames = xppFpsLastFrames;
+        long prevAt = xppFpsLastAtNs;
+        if (prevFrames < 0L || frames < prevFrames || prevAt <= 0L) {
+            xppFpsLastFrames = frames;
+            xppFpsLastAtNs = now;
+            return 0f;
+        }
+        long dtNs = now - prevAt;
+        if (dtNs < 200_000_000L) return 0f;
+        float fps = (frames - prevFrames) * (1_000_000_000f / dtNs);
+        xppFpsLastFrames = frames;
+        xppFpsLastAtNs = now;
+        if (sessionFpsOn && fps > 0f) sessionFps.reportRate(fps);
+        return fps;
+    }
     // Test (feat/yserver-spike): BANNER_YSERVER runs yserver instead of the Java X server. Hosted: the
     // guest stays on winex11 and yserver shows its windows through the Wayland compositor, so the
     // display side is Wayland mode (waylandMode true) while the guest side is X11 (guestWayland()).
@@ -13974,7 +14002,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // phone keeps their CPU clocks up. Snapdragon 8 Elite only; global switch in Performance settings.
         Log.i("XServerDisplayActivity", com.winlator.star.perf.GameThreadHints.start(this,
             new com.winlator.star.perf.GameThreadHints.Pace() {
-                @Override public float fps() { return sessionFpsOn ? sessionFps.getCurrentFPS() : 0f; }
+                @Override public float fps() {
+                    if (xppMode && nativeX11View != null) return sampleXppFps();
+                    return sessionFpsOn ? sessionFps.getCurrentFPS() : 0f;
+                }
                 @Override public int refreshHz() { return XServerDrawerState.INSTANCE.getCurrentRefreshRate().getValue(); }
             }));
 
