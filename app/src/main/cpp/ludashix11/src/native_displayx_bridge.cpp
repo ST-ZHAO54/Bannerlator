@@ -1,14 +1,14 @@
 #include "base/diagnostics.h"
 #include "native_displayx_bridge.h"
 #include "native_screen.h"
-#include "../../winlator/renderer/renderer_metrics.hpp"
+#include "../../ludashi_renderer/renderer_metrics.hpp"
 #include "core/display_runtime.h"
 #include "core/window_node.h"
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <poll.h>
 #include <set>
-#include "../../winlator/renderer/displayx_protocol.hpp"
+#include "../../ludashi_renderer/displayx_protocol.hpp"
 
 namespace ludashi::x11 {
 namespace {

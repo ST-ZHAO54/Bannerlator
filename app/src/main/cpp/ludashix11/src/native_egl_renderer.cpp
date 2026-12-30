@@ -1,7 +1,7 @@
 #include "base/diagnostics.h"
 #include "native_screen.h"
 #include "native_backend_geometry.h"
-#include "../../winlator/renderer/renderer_metrics.hpp"
+#include "../../ludashi_renderer/renderer_metrics.hpp"
 #define EGL_EGLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES
 #include <EGL/egl.h>
@@ -13,7 +13,7 @@
 #include <unistd.h>
 #ifdef __ANDROID__
 #include "native_displayx_effects.h"
-#include "../../winlator/renderer/egl_upscale_shaders.hpp"
+#include "../../ludashi_renderer/egl_upscale_shaders.hpp"
 #endif
 
 #ifndef EGL_OPENGL_ES3_BIT

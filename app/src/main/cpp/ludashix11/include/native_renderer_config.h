@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <memory>
-#include "../../winlator/renderer/vulkan/frame_history.h"
+#include "../../ludashi_renderer/vulkan/frame_history.h"
 
 namespace ludashi::x11 {
 // Immutable startup options, initialized before the screen worker is created.
