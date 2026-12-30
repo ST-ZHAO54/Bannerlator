@@ -46,3 +46,9 @@
   - 【确定性启动闪退根因】`TouchpadView.java` 第 164/167 行 `updateXform()` 无条件调用 `xServer.getRenderer().getFullscreenMode()` 与 `getScreenAlignment()`；`xppMode` 下未调用 `xServer.setRenderer(...)`，导致首次布局 `onSizeChanged()` / `toggleFullscreen()` 必抛 `NullPointerException`。已改为判空（`xppMode` 下读取 `NativeX11View.isFullscreen()` 映射 `FULLSCREEN_STRETCH` / `FULLSCREEN_FIT`）。
   - 【防御性修复】`XServerDisplayActivity.java` 第 2910 行 `state.onToggleFullscreen` 无条件调用 `xServerView.getRenderer().getFullscreenMode()`，已补齐判空（回退读取 `XServerDrawerState`）。
   - 【已核验无问题】`ludashix11/src/native_jni.cpp` 无 `cmod` 残留（`ludashi_renderer/renderer_jni.*`、`vulkan_jni.cpp` 未参与 `libludashix11.so` 编译）；`minifyEnabled false`（无 R8 混淆问题）。
+- **CI Run `52699730728`（`ce2beeb1`）实机复测**：已能正常进入 PES 2017 并显示画面，但回放出现慢动作（帧率锁死半刷 30fps / 性能偏低）。
+- **回放慢速根因排查与修复**：
+  1. **`presentMode` 硬编码为 FIFO（`2`）**：`XServerDisplayActivity.java` 构造 `NativeX11View` 时硬编码传入 `2`（`VK_PRESENT_MODE_FIFO_KHR`），而 Ludashi 5.0 默认为 `1`（`VK_PRESENT_MODE_MAILBOX_KHR`）；PES 2017 回放后处理较重，FIFO 下略超 16.6ms 即跌至半刷 30fps 慢动作。现改为按 `resolvedRendererPresentMode()` 映射（仅显式 `fifo` 用 `2`，默认 `1` = MAILBOX）。
+  2. **性能优化模块被误包入 `if (!xppMode)`**：`TempWatchdog`、`PerfPriority`、`GalaxyPerfManager`、`GameModeSignal.enterGameplay`（一加/ColorOS 游戏模式信号）、`GameThreadHints.start`（SM8850 ADPF 提频）及初始 `applyFpsLimit` 此前在 X++ 下全部未执行。现已移出分支，X++ 与 X11/Wayland 共享全部性能提示。
+  3. **刷新率投票与动态限帧未接通 X++**：`routeVrrVote` 与 `applyFpsLimit` 补齐对 `nativeX11View` 的 `applySurfaceFrameRate` 与 `setFpsLimit` 调用。
+  4. 已核验 `NativeX11View` 默认关闭 `postFX` / `frameGen` / `VulkanPacer`，无特效误开或双重限帧。

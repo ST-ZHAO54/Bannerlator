@@ -13852,6 +13852,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 }
             }
             try {
+                // Honor the container/game present mode, defaulting to MAILBOX (1) like Ludashi 5.0.
+                // Hardcoded FIFO (2) snaps 60fps games like PES 2017 straight to 30fps slow-motion on replays.
+                String xppPresentModeStr = resolvedRendererPresentMode();
+                int xppPresentMode = "fifo".equalsIgnoreCase(xppPresentModeStr) ? 2 : 1;
+                Log.i("LudashiX11", "X++ presentMode=" + xppPresentMode
+                        + " (from '" + xppPresentModeStr + "', 1=MAILBOX 2=FIFO)");
                 nativeX11View = new NativeX11View(
                         this,
                         xServer,
@@ -13859,7 +13865,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         xppDriverPath,
                         xppLibraryName,
                         xppNativeLibDir,
-                        2,
+                        xppPresentMode,
                         resolvedRendererSwapRB(),
                         0,
                         6,
@@ -13942,6 +13948,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // Power-user perf (non-root): arm the thermal watchdog for this session, and if the priority
         // boost is on, raise the guest CPU-worker subtree once it exists (short delay so the guest is
         // up and getPid() is populated).
+        // NOTE: runs for ALL backends including X++ (was previously skipped inside if (!xppMode)).
+        }
         com.winlator.star.perf.TempWatchdog.INSTANCE.start(this);
         if (XServerDrawerState.INSTANCE.getPerfPriorityBoost().getValue()) {
             handler.postDelayed(
@@ -13971,6 +13979,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // (onFpsLimitChange) updates it live afterwards.
         applyFpsLimit(resolvedFpsLimiterEnabled() ? resolvedFpsLimiterValue() : 0);
 
+        if (!xppMode && xServerView != null) {
+        final HostRenderer renderer = xServerView.getRenderer();
+        final boolean useVulkan = renderer instanceof com.winlator.star.renderer.vulkan.VulkanRenderer;
         // Apply the container's advanced Vulkan present settings (native rendering, present mode,
         // filter, swap R/B). Source of truth = the container's dedicated renderer* fields. The old
         // code parsed these out of graphicsDriverConfig via KeyValueSet, but that splits on COMMA
@@ -18910,6 +18921,9 @@ return true;
         if (paced != fps) Log.i("XServerDisplayActivity", "fps limit " + fps + " paced at " + paced
             + " (exact display fit under native frame gen; slack " + NATIVE_FG_FIT_SLACK + ")");
         if (pe != null) pe.setFrameRateLimit(paced);
+        if (xppMode && nativeX11View != null) {
+            nativeX11View.setFpsLimit(Math.max(0, Math.round(paced)));
+        }
         if (xServerView != null) {
             HostRenderer r = xServerView.getRenderer();
             if (r != null) r.setFpsLimit(fps);
@@ -19009,6 +19023,8 @@ return true;
             } catch (Throwable t) {
                 Log.w("XServerDisplayActivity", "wayland: layer frame-rate vote unavailable", t);
             }
+        } else if (xppMode && nativeX11View != null) {
+            applySurfaceFrameRate(nativeX11View, vrrRate);
         } else if (xServerView != null) {
             xServerView.setDisplayFrameRate(vrrRate, VRR_FRAME_RATE_COMPATIBILITY);
         }
