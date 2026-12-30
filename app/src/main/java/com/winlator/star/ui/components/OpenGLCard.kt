@@ -57,16 +57,16 @@ val OPENGL_VSYNC_ICON: ImageVector = Icons.Filled.LockOpen
 /** The Fast row's small inline note for a FastOpenGL lock reason (null = none). */
 fun openGLFastNote(reason: String?): String? = when (reason) {
     null -> null
-    com.winlator.star.core.FastOpenGL.WAYLAND_ALWAYS_ON -> "always on with Wayland"
-    com.winlator.star.core.FastOpenGL.NEEDS_TURNIP -> "needs Turnip driver"
-    com.winlator.star.core.FastOpenGL.NOT_BUNDLED -> "not in this build"
+    com.winlator.star.core.FastOpenGL.WAYLAND_ALWAYS_ON -> "Wayland 下常开"
+    com.winlator.star.core.FastOpenGL.NEEDS_TURNIP -> "需要 Turnip 驱动"
+    com.winlator.star.core.FastOpenGL.NOT_BUNDLED -> "当前版本未内置"
     else -> reason.replaceFirstChar { it.lowercase() }
 }
 
 /** "→ Fast · FPS · Vsync off" / "→ all off": what the game will actually get. */
 fun openGLSummary(fast: Boolean, fps: Boolean, vsyncOff: Boolean): String {
-    val on = listOfNotNull("Fast".takeIf { fast }, "FPS".takeIf { fps }, "Vsync off".takeIf { vsyncOff })
-    return if (on.isEmpty()) "→ all off" else "→ " + on.joinToString(" · ")
+    val on = listOfNotNull("加速".takeIf { fast }, "帧率".takeIf { fps }, "关垂直同步".takeIf { vsyncOff })
+    return if (on.isEmpty()) "→ 全关" else "→ " + on.joinToString(" · ")
 }
 
 /**
@@ -187,7 +187,7 @@ fun OpenGLPills(selected: String, autoOn: Boolean, locked: Boolean, onPick: (Str
                     .padding(horizontal = 8.dp),
             ) {
                 Text(
-                    when (value) { "1" -> "On"; "0" -> "Off"; else -> "Auto (" + (if (autoOn) "On" else "Off") + ")" },
+                    when (value) { "1" -> "开"; "0" -> "关"; else -> "自动 (" + (if (autoOn) "开" else "关") + ")" },
                     fontSize = 12.sp,
                     fontWeight = if (value.isEmpty()) FontWeight.Medium else FontWeight.SemiBold,
                     color = when {

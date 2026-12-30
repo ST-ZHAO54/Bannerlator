@@ -6289,8 +6289,8 @@ internal fun ShortcutSettingsDialogScreen(
     val tabTitles = remember(tabIndices) {
         tabIndices.map {
             when (it) {
-                0 -> "General"; 1 -> "Win Components"; 2 -> "Env Vars"
-                3 -> "Advanced"; 4 -> "Controller"; 6 -> "Components"; 7 -> "NPU"; else -> "TV"
+                0 -> "常规"; 1 -> "Windows 组件"; 2 -> "环境变量"
+                3 -> "高级"; 4 -> "手柄"; 6 -> "组件"; 7 -> "NPU"; else -> "电视"
             }
         }
     }
@@ -7018,8 +7018,8 @@ internal fun ShortcutSettingsDialogScreen(
                                 helper = when {
                                     syncOverrideUnavailable && syncCaps != null ->
                                         com.winlator.star.ui.components.syncSwitchedBackNotice(syncOverride!!, syncLayer, syncCaps!!)
-                                    syncOverriding -> "$syncEffective for this game only (container: $containerSyncEffective)."
-                                    else -> "Following the container: $containerSyncEffective."
+                                    syncOverriding -> "仅此游戏使用 $syncEffective（容器默认：$containerSyncEffective）。"
+                                    else -> "跟随容器：$containerSyncEffective。"
                                 },
                                 onPick = pickSync,
                                 focused = dp.isFocused("syncMode"),
@@ -7035,7 +7035,7 @@ internal fun ShortcutSettingsDialogScreen(
                         // gamescope is a Wayland client and the launch path pins the backend to Wayland
                         // for a Linux entry whatever this says, so there is no choice left to offer.
                         if (!isLinuxEntry) {
-                            val dbLabels = listOf("Use container default", "Force X11", "Force Wayland")
+                            val dbLabels = listOf("跟随容器默认", "强制 X11", "强制 Wayland")
                             val dbValues = listOf("", Container.DISPLAY_BACKEND_X11, Container.DISPLAY_BACKEND_WAYLAND)
                             // A stored "Force Wayland" the container's layer can't honour shows as the
                             // effective backend (Force X11); see containerWaylandCapable above.
@@ -7045,7 +7045,7 @@ internal fun ShortcutSettingsDialogScreen(
                                         else dbValues.indexOf(displayBackendOverride).coerceAtLeast(0)
                             DpDrop(
                                 dp, "displayBackend",
-                                label = "Display backend",
+                                label = "显示后端",
                                 options = dbLabels,
                                 selected = dbLabels[dbIdx],
                                 disabledOptions = if (containerWaylandCapable) emptySet() else setOf(dbLabels[2]),
@@ -7058,28 +7058,26 @@ internal fun ShortcutSettingsDialogScreen(
                             )
                             if (effectiveWaylandShortcut) {
                                 Text(
-                                    "Wayland (experimental): renders through the embedded compositor " +
-                                        "(winewayland). Needs " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
-                                        ". The game renders on the Turnip bundled with that " +
-                                        "Proton — the graphics-driver picker only affects the compositor. " +
-                                        "DX wrapper (DXVK/VKD3D) settings apply as on X11. Renderer " +
-                                        "options below don't apply.",
+                                    "Wayland（实验性）：通过内置合成器（winewayland）渲染。需要 " +
+                                        com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
+                                        "。游戏使用 Proton 自带的 Turnip 渲染，下方的图形驱动选项仅影响合成器。" +
+                                        "DX 包装器（DXVK/VKD3D）设置与 X11 相同，下方的渲染器选项不生效。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else if (!containerWaylandCapable) {
                                 Text(
-                                    "Wayland needs " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
-                                        ". The selected layer does not include winewayland and its Wayland Turnip.",
+                                    "Wayland 需要 " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
+                                        "。当前选中的兼容层未包含 winewayland 和对应的 Wayland Turnip。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 if (waylandStoredUnusable || shortcut.container.isWaylandBackend) {
                                     Text(
                                         if (waylandStoredUnusable)
-                                            "This game was set to Force Wayland, but the container's Proton layer is not Wayland-capable: it runs on X11 and will be saved as Force X11."
+                                            "此游戏设为强制 Wayland，但容器的 Proton 层不支持 Wayland：将按 X11 运行并保存为强制 X11。"
                                         else
-                                            "The container is set to Wayland, but its Proton layer is not Wayland-capable: the game runs on X11.",
+                                            "容器设为 Wayland，但它的 Proton 层不支持 Wayland：游戏将按 X11 运行。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error
                                     )
@@ -7127,7 +7125,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 modifier = Modifier.dpadBringIntoView(dp, "openglHelp"),
                             ) {
                                 com.winlator.star.ui.components.OpenGLCardRow(
-                                    com.winlator.star.ui.components.OPENGL_FAST_ICON, "Fast",
+                                    com.winlator.star.ui.components.OPENGL_FAST_ICON, "加速",
                                     com.winlator.star.ui.components.openGLFastNote(fastGlLocked),
                                     focused = dp.isFocused("fastOpenGL"),
                                     modifier = Modifier.dpadBringIntoView(dp, "fastOpenGL"),
@@ -7136,7 +7134,7 @@ internal fun ShortcutSettingsDialogScreen(
                                         autoOn = containerFast || effectiveWaylandShortcut, locked = fastGlLocked != null, onPick = pickFastGl)
                                 }
                                 com.winlator.star.ui.components.OpenGLCardRow(
-                                    com.winlator.star.ui.components.OPENGL_FPS_ICON, "Show FPS", null,
+                                    com.winlator.star.ui.components.OPENGL_FPS_ICON, "显示帧率", null,
                                     focused = dp.isFocused(fpsSw.extra),
                                     modifier = Modifier.dpadBringIntoView(dp, fpsSw.extra),
                                 ) {
@@ -7144,7 +7142,7 @@ internal fun ShortcutSettingsDialogScreen(
                                         autoOn = containerFps, locked = false, onPick = pickFps)
                                 }
                                 com.winlator.star.ui.components.OpenGLCardRow(
-                                    com.winlator.star.ui.components.OPENGL_VSYNC_ICON, "Vsync off", null,
+                                    com.winlator.star.ui.components.OPENGL_VSYNC_ICON, "关闭垂直同步", null,
                                     focused = dp.isFocused(vsyncSw.extra),
                                     modifier = Modifier.dpadBringIntoView(dp, vsyncSw.extra),
                                 ) {
@@ -8738,7 +8736,7 @@ internal fun ShortcutSettingsDialogScreen(
                         RailItem(tab, shortcutTabIcon(tab), contentIndex == selectedTab) { selectedTab = contentIndex }
                     }
                     // Same "What is all this?" glossary link the container editor surfaces on its rail.
-                    val railLinks = listOf(RailLink("What is all this?", Icons.Filled.Help) { glossaryQuery = "" })
+                    val railLinks = listOf(RailLink("这是什么？", Icons.Filled.Help) { glossaryQuery = "" })
                     if (isPortrait) {
                         Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
                             // Left/Right and L1/R1 step through the strip, so DpTabs works in POSITIONS.
@@ -8917,13 +8915,13 @@ internal fun ShortcutSettingsDialogScreen(
 /** The Material icon for each shortcut-settings tab (mirrors the container editor's tabIcon glyphs;
  *  Controller gets a gamepad). Used by both the portrait top bar and the landscape rail. */
 private fun shortcutTabIcon(title: String): ImageVector = when (title) {
-    "General" -> Icons.Filled.Settings
-    "Win Components" -> Icons.Filled.Widgets
-    "Env Vars" -> Icons.Filled.Extension
-    "Advanced" -> Icons.Filled.Tune
-    "Controller" -> Icons.Filled.SportsEsports
-    "TV" -> Icons.Filled.Tv
-    "Components" -> Icons.Filled.Layers
+    "常规" -> Icons.Filled.Settings
+    "Windows 组件" -> Icons.Filled.Widgets
+    "环境变量" -> Icons.Filled.Extension
+    "高级" -> Icons.Filled.Tune
+    "手柄" -> Icons.Filled.SportsEsports
+    "电视" -> Icons.Filled.Tv
+    "组件" -> Icons.Filled.Layers
     "NPU" -> Icons.Filled.DeveloperBoard
     else -> Icons.Filled.Settings
 }

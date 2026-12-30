@@ -1271,7 +1271,7 @@ private fun TopLevelFields(
             }
             com.winlator.star.ui.components.OpenGLCard(onHelp = { helpRes = R.string.help_opengl_settings }) {
                 com.winlator.star.ui.components.OpenGLCardRow(
-                    com.winlator.star.ui.components.OPENGL_FAST_ICON, "Fast",
+                    com.winlator.star.ui.components.OPENGL_FAST_ICON, "加速",
                     com.winlator.star.ui.components.openGLFastNote(fastGlReason)
                 ) {
                     Switch(
@@ -1281,12 +1281,12 @@ private fun TopLevelFields(
                     )
                 }
                 com.winlator.star.ui.components.OpenGLCardRow(
-                    com.winlator.star.ui.components.OPENGL_FPS_ICON, "Show FPS", null
+                    com.winlator.star.ui.components.OPENGL_FPS_ICON, "显示帧率", null
                 ) {
                     Switch(checked = viewModel.glFpsHud, onCheckedChange = { viewModel.glFpsHud = it })
                 }
                 com.winlator.star.ui.components.OpenGLCardRow(
-                    com.winlator.star.ui.components.OPENGL_VSYNC_ICON, "Vsync off", null
+                    com.winlator.star.ui.components.OPENGL_VSYNC_ICON, "关闭垂直同步", null
                 ) {
                     Switch(checked = viewModel.glVsyncOff, onCheckedChange = { viewModel.glVsyncOff = it })
                 }
