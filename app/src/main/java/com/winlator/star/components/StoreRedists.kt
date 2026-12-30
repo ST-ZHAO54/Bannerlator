@@ -1,7 +1,6 @@
 package com.winlator.star.components
 
 import android.content.Context
-import com.winlator.star.store.GogRedistInstaller
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
@@ -83,18 +82,7 @@ object StoreRedists {
         emptyList()
     }
 
-    private fun gogList(context: Context?, dirs: List<File>): List<DependencyDetector.Recommendation> {
-        context ?: return emptyList()
-        val prefs = context.getSharedPreferences(GOG_PREFS, Context.MODE_PRIVATE)
-        val keys = dirs.map { key(it) }.toSet()
-        val gameId = prefs.all.entries.firstOrNull { (k, v) -> k.startsWith("gog_dir_") && (v as? String)?.let { key(File(it)) in keys } == true }
-            ?.key?.removePrefix("gog_dir_")
-            ?: dirs.firstNotNullOfOrNull { d -> d.listFiles { f -> f.name.startsWith("goggame-") && f.name.endsWith(".info") }?.firstOrNull() }
-                ?.name?.removePrefix("goggame-")?.removeSuffix(".info")
-            ?: return emptyList()
-        val deps = GogRedistInstaller.readGameDeps(context, gameId)?.deps ?: return emptyList()
-        return deps.flatMap { id -> gog(id).map { rec(it, "GOG installs $id with this game") } }
-    }
+    private fun gogList(context: Context?, dirs: List<File>): List<DependencyDetector.Recommendation> = emptyList()
 
     private fun epicList(context: Context?, dirs: List<File>): List<DependencyDetector.Recommendation> {
         context ?: return emptyList()

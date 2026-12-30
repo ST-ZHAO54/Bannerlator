@@ -80,9 +80,6 @@ import com.winlator.star.core.PreloaderDialog
 import com.winlator.star.core.WineThemeManager
 import com.winlator.star.core.WinFgDiag
 import com.winlator.star.container.ContainerManager
-import com.winlator.star.store.AmazonMainActivity
-import com.winlator.star.store.EpicMainActivity
-import com.winlator.star.store.GogMainActivity
 import com.winlator.star.store.SteamMainActivity
 import com.winlator.star.ui.AccountUiBus
 import com.winlator.star.ui.AppDrawerContent

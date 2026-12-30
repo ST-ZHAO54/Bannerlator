@@ -36,10 +36,7 @@ object StoreLibraryReconcile {
             val installed = try {
                 when (row.store) {
                     Store.STEAM -> row.id.toIntOrNull()?.let { SteamDatabase.getInstance(app).getGame(it)?.isInstalled } ?: true
-                    Store.EPIC -> EpicInstallState.isInstalled(app, row.id)
-                    Store.GOG -> GogInstallState.isInstalled(app, row.id)
-                    Store.AMAZON -> !amazon.getString("amazon_exe_${row.id}", null).isNullOrBlank()
-                    Store.XBOX -> true
+                    else -> false
                 }
             } catch (t: Throwable) {
                 Log.w(TAG, "install check failed for ${row.key}", t)

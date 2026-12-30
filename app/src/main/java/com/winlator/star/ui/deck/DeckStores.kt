@@ -72,12 +72,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.winlator.star.container.Shortcut
 import com.winlator.star.linux.LinuxShortcuts
-import com.winlator.star.store.AmazonCredentialStore
-import com.winlator.star.store.AmazonMainActivity
 import com.winlator.star.store.DownloadManagerActivity
-import com.winlator.star.store.EpicCredentialStore
-import com.winlator.star.store.EpicMainActivity
-import com.winlator.star.store.GogMainActivity
 import com.winlator.star.store.SteamMainActivity
 import com.winlator.star.store.SteamPrefs
 import com.winlator.star.store.SteamTab

@@ -78,9 +78,6 @@ object ShortcutPathRepair {
                 ?.let { SteamDatabase.getInstance(app).getGame(it) }
                 ?.takeIf { it.isInstalled && !it.installDir.isNullOrBlank() }?.let { File(it.installDir) },
         )
-        "gog" -> app.getSharedPreferences("bh_gog_prefs", Context.MODE_PRIVATE).all
-            .filterKeys { it.startsWith("gog_dir_") }.values
-            .mapNotNull { (it as? String)?.takeIf { d -> d.isNotBlank() }?.let { d -> GogInstallPath.getInstallDir(app, d) } }
         "amazon" -> app.getSharedPreferences("bh_amazon_prefs", Context.MODE_PRIVATE).all
             .filterKeys { it.startsWith("amazon_dir_") }.values
             .mapNotNull { (it as? String)?.takeIf { d -> d.isNotBlank() }?.let(::File) }

@@ -131,18 +131,7 @@ private fun CatalogDetailScreen(
 
     LaunchedEffect(item.id) {
         loading = true
-        data = runCatching {
-            when (item.store) {
-                Store.GOG -> GogStoreCatalog.product(item.id)?.let {
-                    CatalogDetailData(it.lead, it.full, it.media, it.releaseDate, it.background)
-                }
-                Store.EPIC -> EpicStoreCatalog.offer(item.extra["namespace"].orEmpty(), item.id)?.let {
-                    val shots = it.screenshots.map { url -> MediaImage(url, url) }
-                    CatalogDetailData(it.description, it.longDescription, StoreMedia(shots, emptyList()), it.releaseDate, it.wideImage)
-                }
-                else -> null
-            }
-        }.getOrNull()
+        data = null
         loading = false
     }
 

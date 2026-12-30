@@ -81,8 +81,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.preference.PreferenceManager
-import com.winlator.star.store.AmazonCredentialStore
-import com.winlator.star.store.EpicCredentialStore
 import com.winlator.star.store.SteamPrefs
 import com.winlator.star.ui.Screen
 import com.winlator.star.ui.theme.AppThemeState

@@ -53,7 +53,7 @@ import com.winlator.star.core.LogInventory
 import com.winlator.star.core.LogLocation
 import com.winlator.star.core.LogcatCapture
 import com.winlator.star.store.StoreDownloadTier
-import com.winlator.star.store.UbisoftDiag
+import com.winlator.star.store.SteamPrefs
 import com.winlator.star.store.blsteam.BlSteamEngineFlag
 import com.winlator.star.store.blsteam.BlStoreEngineFlag
 import com.winlator.star.ui.DeckDialogBars
@@ -205,8 +205,8 @@ private fun labLogSections(onOpen: ((String) -> Unit)?, flat: Boolean): List<Men
     var controllerLogs by remember { mutableStateOf(prefs.getBoolean(ControllerLog.PREF_KEY, false)) }
     var steamLite by remember { mutableStateOf(prefs.getBoolean("enable_steamlite_logs", false)) }
     var headlessSteam by remember { mutableStateOf(prefs.getBoolean("enable_headless_steam_logs", false)) }
-    var ubisoftReport by remember { mutableStateOf(prefs.getBoolean(UbisoftDiag.PREF_REPORT, false)) }
-    var ubisoftDeep by remember { mutableStateOf(prefs.getBoolean(UbisoftDiag.PREF_DEEP_TRACE, false)) }
+    var ubisoftReport by remember { mutableStateOf(false) }
+    var ubisoftDeep by remember { mutableStateOf(false) }
     var logcat by remember { mutableStateOf(prefs.getBoolean("enable_logcat", true)) }
     var crashReports by remember { mutableStateOf(prefs.getBoolean("enable_crash_reports", true)) }
     var exitAutosave by remember { mutableStateOf(prefs.getBoolean(ExitReasonReporter.PREF_AUTOSAVE, false)) }
@@ -340,10 +340,10 @@ private fun labLogSections(onOpen: ((String) -> Unit)?, flat: Boolean): List<Men
             headlessSteam = !headlessSteam; putBool("enable_headless_steam_logs", headlessSteam)
         }
         toggle("ubireport", ubiReport, context.getString(R.string.ubisoft_diag_report_hint), ubisoftReport, ubiReport to context.getString(R.string.ubisoft_diag_report_info)) {
-            ubisoftReport = !ubisoftReport; putBool(UbisoftDiag.PREF_REPORT, ubisoftReport)
+            ubisoftReport = !ubisoftReport
         }
         toggle("ubideep", ubiDeep, context.getString(R.string.ubisoft_deep_trace_hint), ubisoftDeep, ubiDeep to context.getString(R.string.ubisoft_deep_trace_info)) {
-            ubisoftDeep = !ubisoftDeep; putBool(UbisoftDiag.PREF_DEEP_TRACE, ubisoftDeep)
+            ubisoftDeep = !ubisoftDeep
         }
         toggle("logcat", L("Android logcat"), L("Bannerlator's own output only"), logcat, L("Android logcat") to LogCopy.LOGCAT) {
             logcat = !logcat; putBool("enable_logcat", logcat)

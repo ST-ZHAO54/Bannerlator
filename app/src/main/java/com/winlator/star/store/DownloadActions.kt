@@ -122,62 +122,7 @@ internal class DownloadActions(
                 Intent(activity, SteamGameDetailActivity::class.java)
                     .putExtra(SteamGameDetailActivity.EXTRA_APP_ID, entry.id.toIntOrNull() ?: 0),
             )
-            Store.AMAZON -> {
-                // The card only carries id(=productId)/name/cover; hydrate the rest of the detail
-                // extras from amazon_library_cache. Fall back to the entry's own fields so the page
-                // still opens (with a functional install/launch) even if the cache is unavailable.
-                val d = AmazonLibrarySync.cachedDetail(activity, entry.id)
-                val title = d?.title?.takeIf { it.isNotEmpty() } ?: entry.name
-                val art = d?.artUrl?.takeIf { it.isNotEmpty() } ?: entry.cover ?: ""
-                activity.startActivity(
-                    Intent(activity, AmazonGameDetailActivity::class.java).apply {
-                        putExtra("product_id", entry.id)
-                        putExtra("entitlement_id", d?.entitlementId ?: "")
-                        putExtra("title", title)
-                        putExtra("developer", d?.developer ?: "")
-                        putExtra("publisher", d?.publisher ?: "")
-                        putExtra("art_url", art)
-                        putExtra("product_sku", d?.productSku ?: "")
-                    },
-                )
-            }
-            Store.GOG -> {
-                // Hydrate the detail extras from gog_library_cache; fall back to the entry's own
-                // fields so the page still opens even if the cache is unavailable.
-                val d = GogLibrarySync.cachedDetail(activity, entry.id)
-                val title = d?.title?.takeIf { it.isNotEmpty() } ?: entry.name
-                val image = d?.imageUrl?.takeIf { it.isNotEmpty() } ?: entry.cover ?: ""
-                activity.startActivity(
-                    Intent(activity, GogGameDetailActivity::class.java).apply {
-                        putExtra("game_id", entry.id)
-                        putExtra("title", title)
-                        putExtra("image_url", image)
-                        putExtra("description", d?.description ?: "")
-                        putExtra("developer", d?.developer ?: "")
-                        putExtra("category", d?.category ?: "")
-                        putExtra("generation", d?.generation ?: 0)
-                    },
-                )
-            }
-            Store.XBOX -> Unit
-            Store.EPIC -> {
-                // Hydrate the detail extras from epic_cache; fall back to the entry's own fields so
-                // the page still opens even if the cache is unavailable.
-                val d = EpicLibrarySync.cachedDetail(activity, entry.id)
-                val title = d?.title?.takeIf { it.isNotEmpty() } ?: entry.name
-                val art = d?.artCover?.takeIf { it.isNotEmpty() } ?: entry.cover ?: ""
-                activity.startActivity(
-                    Intent(activity, EpicGameDetailActivity::class.java).apply {
-                        putExtra("app_name", entry.id)
-                        putExtra("title", title)
-                        putExtra("description", d?.description ?: "")
-                        putExtra("developer", d?.developer ?: "")
-                        putExtra("art_cover", art)
-                        putExtra("namespace", d?.namespace ?: "")
-                        putExtra("catalog_item_id", d?.catalogItemId ?: "")
-                    },
-                )
-            }
+            Store.AMAZON, Store.GOG, Store.XBOX, Store.EPIC -> Unit
         }
     }
 
@@ -214,12 +159,9 @@ internal class DownloadActions(
                 exeFiles.clear()
                 exeFiles.addAll(ranked)
             }
-            // An Epic shortcut carries the game's Epic data: the launch arguments an Epic game needs come from it.
-            val epicDetail = if (entry.store == Store.EPIC) EpicLibrarySync.cachedDetail(activity, entry.id) else null
-            val epic = if (entry.store == Store.EPIC) StarLaunchBridge.EpicMeta(entry.id, epicDetail?.namespace, epicDetail?.catalogItemId) else null
+            val epic: StarLaunchBridge.EpicMeta? = null
             val coverUrl = when (entry.store) {
                 Store.STEAM -> "https://shared.steamstatic.com/store_item_assets/steam/apps/$appId/library_600x900.jpg"
-                Store.EPIC -> epicDetail?.artCover?.takeIf { it.isNotEmpty() } ?: entry.cover ?: ""
                 else -> entry.cover ?: ""
             }
 
@@ -338,11 +280,8 @@ internal class DownloadActions(
      */
     private fun purgeNativeInstall(entry: DownloadEntry) {
         when (entry.store) {
-            Store.AMAZON -> AmazonInstallState.purge(activity, entry.id)
-            Store.GOG -> GogInstallState.purge(activity, entry.id)
-            Store.EPIC -> EpicInstallState.purge(activity, entry.id)
-            Store.XBOX -> Unit
             Store.STEAM -> Unit   // handled via SteamRepository.markUninstalled in `mark`
+            else -> Unit
         }
     }
 
@@ -353,26 +292,7 @@ internal class DownloadActions(
      * unchanged).
      */
     fun cancel(entry: DownloadEntry) {
-        if (entry.store == Store.EPIC && EpicInstallState.isInstalled(activity, entry.id)) {
-            // An update of an installed game: the keep / delete choice is about partial files, and the installed game stays whatever
-            // is chosen, so there is nothing to ask (EpicDownloadControl settles it back to installed).
-            entry.cancel?.invoke()
-        } else if (entry.store == Store.EPIC) {
-            AlertDialog.Builder(activity)
-                .setTitle("Cancel download?")
-                .setMessage("Keep the partial download so you can resume later, or delete all " +
-                        "downloaded files for this game?")
-                .setPositiveButton("Keep files") { _, _ ->
-                    EpicCancelPolicy.setDeleteOnCancel(entry.id, false)
-                    entry.cancel?.invoke()
-                }
-                .setNegativeButton("Delete files") { _, _ ->
-                    EpicCancelPolicy.setDeleteOnCancel(entry.id, true)
-                    entry.cancel?.invoke()
-                }
-                .setNeutralButton("Keep downloading", null)
-                .show()
-        } else if (entry.store == Store.STEAM) {
+        if (entry.store == Store.STEAM) {
             // By appId through the queue, not the row's handles (those die with the run that attached them).
             SteamDownloadControl.cancel(activity.applicationContext, entry)
         } else {
@@ -384,7 +304,6 @@ internal class DownloadActions(
     fun pauseResume(entry: DownloadEntry) {
         when (entry.store) {
             Store.STEAM -> SteamDownloadControl.pauseResume(activity.applicationContext, entry)
-            Store.EPIC -> EpicDownloadControl.pauseResume(entry)
             else -> entry.pause?.invoke()   // the store's own handle toggles
         }
     }
@@ -417,9 +336,6 @@ internal class DownloadActions(
             DownloadRegistry.init(context)
             // Steam downloads the app was interrupted in come back as paused rows (the registry is memory only).
             SteamDownloadControl.seedInterrupted()
-            AmazonLibrarySync.seed(context)
-            GogLibrarySync.seed(context)
-            EpicLibrarySync.seed(context)
             // Games installed in a Steam library folder by something else show in Downloads like a downloaded game (on a worker
             // thread: the records' folders and manifests are checked on disk). A user opening the page asks for it: the throttle
             // is skipped, so a game installed a moment ago is not hidden by a scan that ran just before it.

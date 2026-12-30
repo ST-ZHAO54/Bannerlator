@@ -42,7 +42,7 @@ import com.winlator.star.core.GPUInformation
 import com.winlator.star.core.GameFolderScanner
 import com.winlator.star.core.GameIdentifier
 import com.winlator.star.core.WinePath
-import com.winlator.star.store.UbisoftSupport
+import com.winlator.star.store.SteamPrefs
 import com.winlator.star.store.WindowsSteamClient
 import com.winlator.star.ui.screens.adrenodownload.DriverSources
 import com.winlator.star.ui.screens.adrenodownload.RemoteDriverRepository
@@ -1158,7 +1158,7 @@ class ShortcutsViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 // A stale "not Ubisoft" stamp is dropped so this container works it out again.
                 // An imported game is a new one: first in the recent order, whatever it carried over.
-                val text = UbisoftSupport.dropStaleStamp(lines.joinToString("\n") + "\n")
+                val text = lines.joinToString("\n") + "\n"
                 dest.writeText(ShortcutOrder.withAddedAt(text, System.currentTimeMillis()))
             }
             refresh()

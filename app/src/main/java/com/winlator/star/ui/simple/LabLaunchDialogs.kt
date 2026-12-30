@@ -6,8 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.winlator.star.R
 import com.winlator.star.container.Shortcut
-import com.winlator.star.store.UbisoftInstallerDownload
-import com.winlator.star.store.UbisoftSupport
 import com.winlator.star.ui.screens.ShortcutLauncher
 
 // The launch flow's EA and Ubisoft questions as Lab panels (ShortcutLaunchDialogs shows these in Lab): Classic's text,
@@ -78,16 +76,7 @@ internal fun LabUbisoftSetupDialog(launcher: ShortcutLauncher, s: Shortcut, onCo
             ),
         ),
     ) {
-        val decision = launcher.ubisoftSetupDecision
-        LabDialogText(
-            if (download) {
-                when (decision?.reason) {
-                    UbisoftSupport.EpicSetupReason.LEGACY_BUNDLED ->
-                        stringResource(R.string.ubisoft_download_legacy_message, name, UbisoftInstallerDownload.APPROX_MB)
-                    else -> stringResource(R.string.ubisoft_download_message, name, UbisoftInstallerDownload.APPROX_MB)
-                }
-            } else stringResource(R.string.ubisoft_setup_message, name),
-        )
+        LabDialogText(stringResource(R.string.ubisoft_setup_message, name))
         if (download && busy) {
             val done = launcher.ubisoftDownloadDone
             val total = launcher.ubisoftDownloadTotal

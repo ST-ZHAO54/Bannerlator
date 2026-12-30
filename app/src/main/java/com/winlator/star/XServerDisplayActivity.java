@@ -61,9 +61,7 @@ import com.winlator.star.container.Shortcut;
 import com.winlator.star.core.CustomSaveVault;
 import com.winlator.star.store.AchievementWatcher;
 import com.winlator.star.store.SteamLiteAchievementWatcher;
-import com.winlator.star.store.EpicOverlayManager;
-import com.winlator.star.store.GogCloudSaveManager;
-import com.winlator.star.store.GogCloudSavePaths;
+import com.winlator.star.store.SteamPrefs;
 import com.winlator.star.store.GoldbergDiag;
 import com.winlator.star.store.GoldbergMode;
 import com.winlator.star.store.GoldbergPatcher;
@@ -127,7 +125,6 @@ import com.winlator.star.renderer.effects.FXAAEffect;
 import com.winlator.star.renderer.effects.NTSCCombinedEffect;
 import com.winlator.star.renderer.effects.ToonEffect;
 import com.winlator.star.renderer.effects.HDREffect;
-import com.winlator.star.widget.EpicOverlayPill;
 import com.winlator.star.widget.FpsCounter;
 import com.winlator.star.widget.FrameRating;
 import com.winlator.star.widget.FrameRatingHorizontal;
@@ -6302,15 +6299,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // account service still up, so that session is closed after the sync, just before the teardown (below).
         final boolean xboxSaveSync = false;
         try {
-            if (shortcut != null) com.winlator.star.store.EpicLaunchArgs.cleanupOwnershipToken(this, shortcut);
             if (!xboxSaveSync) closeXboxSession();
         } catch (Throwable ignored) {}
         installerWatchHandler.removeCallbacks(installerWatchRunnable);
         gameExitWatchHandler.removeCallbacks(gameExitWatchRunnable);
         affinityReapplyHandler.removeCallbacks(affinityReapplyRunnable);
         stopDxApiDetection();
-        // Ubisoft launch report: the process sampler stops with the session (only runs with the report switched on).
-        if (ubisoftDiagReportOn) com.winlator.star.store.UbisoftDiag.stopSampler();
         // Stop the session foreground service (also removes its ongoing notification).
         stopService(new Intent(this, com.winlator.star.core.GameSessionForegroundService.class));
         // A launch hint timer still pending (exit before the game drew) would land on the exit/closing screen.
@@ -6516,17 +6510,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         } catch (Throwable t) {
                             Log.w("SteamLiteLogs", "collect on exit errored", t);
                         }
-                        // Ubisoft launch report, second half: the Wine tree has been stopped and flushed above, so the
-                        // hives on disk are final. Bounded (the sections that finish are kept); the first half is on disk
-                        // already if this never runs. Nothing happens (no wait, no overlay hint) unless the report is on.
-                        if (ubisoftDiagReportOn) {
-                            try {
-                                preloaderDialog.hint(getString(R.string.ubisoft_diag_saving));
-                                com.winlator.star.store.UbisoftDiag.finishBounded(UBISOFT_REPORT_EXIT_WAIT_MS);
-                            } catch (Throwable t) {
-                                Log.w("UbisoftDiag", "finish on exit errored", t);
-                            }
-                        }
                     } catch (Throwable t) {
                         Log.w("XServerDisplayActivity", "exit save-backup phase errored", t);
                     } finally {
@@ -6636,12 +6619,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
      * root ({@link GogInstallPath}). Used to fire GOG cloud auto-upload on exit.
      */
     private boolean isGogShortcut() {
-        if (shortcut == null) return false;
-        String p = shortcut.path;
-        if (p == null) return false;
-        // An imported GOG folder sits outside gog_games; GogCloudSavePaths knows those by their recorded place.
-        return p.toLowerCase().contains("gog_games")
-                || com.winlator.star.store.GogCloudSavePaths.INSTANCE.gameIdForExecPath(this, p) != null;
+        return false;
     }
 
     /**
@@ -6828,9 +6806,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (exe == null) return;
             com.winlator.star.store.steamscript.InstallScriptExecutor.applyLocalStagesForLaunch(
                     this, container, appId, exe.getAbsolutePath());
-            // Ubisoft Connect's overlay hooks dxgi.dll and kills the game (or blacks it out) on an Arm64EC DXVK.
-            // A no-op unless the launcher is installed in this prefix.
-            com.winlator.star.store.UbisoftSupport.disableOverlay(container);
         } catch (Throwable t) {
             Log.w("XServerDisplayActivity", "installScript pre-launch pass failed", t);
         }
@@ -6913,7 +6888,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 // idempotent by design (it re-applies Registry + Copy on every launch anyway).
                 // Ubisoft titles read the game's InstallDir out of the same install-script registry stage (the plan
                 // armed the Ubisoft chain for them, so this reads the plan and not the game's folders).
-                if (realSteamEaChain || com.winlator.star.store.UbisoftSupport.steamChainArmed(realSteamPlan.env)) {
+                if (realSteamEaChain) {
                     runSteamInstallScriptPreLaunch();
                 }
                 // EA titles: watch EA Desktop's own log for a refused licence so the user gets a card
@@ -8261,57 +8236,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             final Container ctn = container;
             if (sc == null || sc.path == null || ctn == null) return;
 
-            final Context appCtx = getApplicationContext();
-            // Reverse-map the running shortcut's gog_games/<dir> exec path to its GOG gameId (offline).
-            final String gameId = GogCloudSavePaths.INSTANCE.gameIdForExecPath(appCtx, sc.path);
-            if (gameId == null) {
-                Log.i("BH_SAVE_SYNC", "auto-upload GOG: no gameId for " + sc.path + " — skip");
-                return;
-            }
-
-            final CountDownLatch latch = new CountDownLatch(1);
-            new Thread(() -> {
-                try {
-                    // Resolve the concrete save dir inside the RUNNING container's prefix. Off-main:
-                    // hits the network on a cloud-location cache-miss (remote-config fetch).
-                    File dir = GogCloudSavePaths.INSTANCE.resolveSaveDirectory(appCtx, gameId, ctn);
-                    if (dir == null) {
-                        Log.i("BH_SAVE_SYNC", "auto-upload GOG (" + gameId + "): no resolvable save dir — skip");
-                        latch.countDown();
-                        return;
-                    }
-                    if (!dir.isDirectory()) {
-                        Log.i("BH_SAVE_SYNC", "auto-upload GOG (" + gameId + "): save dir absent (no saves yet) — skip");
-                        latch.countDown();
-                        return;
-                    }
-                    // uploadSaves runs on its OWN worker thread; the latch is released by its callback.
-                    GogCloudSaveManager.uploadSaves(appCtx, gameId, dir, new GogCloudSaveManager.Callback() {
-                        @Override public void onStatus(String message) {
-                            // Surface live upload progress on the "Shutting down…" overlay so the user
-                            // sees it's actively working (not frozen) and doesn't swipe it away mid-upload.
-                            try { if (preloaderDialog != null) preloaderDialog.hint(message); } catch (Throwable ignored) {}
-                        }
-                        @Override public void onDone(String summary) {
-                            Log.i("BH_SAVE_SYNC", "auto-upload GOG on exit (" + gameId + "): " + summary);
-                            try { if (preloaderDialog != null) preloaderDialog.hint(summary); } catch (Throwable ignored) {}
-                            latch.countDown();
-                        }
-                        @Override public void onError(String message) {
-                            Log.w("BH_SAVE_SYNC", "auto-upload GOG on exit failed (" + gameId + "): " + message);
-                            latch.countDown();
-                        }
-                    });
-                } catch (Throwable t) {
-                    Log.w("BH_SAVE_SYNC", "auto-upload GOG on exit errored", t);
-                    latch.countDown();
-                }
-            }, "BH-GogCloudAutoUpload").start();
-
-            // Network op, so more headroom than the local copies (8s) — but still bounded so a stalled
-            // upload never hangs game-exit. GOG saves are small (config + slot files), so this is ample.
-            if (!latch.await(20, TimeUnit.SECONDS))
-                Log.w("BH_SAVE_SYNC", "auto-upload GOG on exit timed out (20s) — proceeding with exit");
+        // GOG cloud saves removed.
         } catch (Throwable t) {
             Log.w("BH_SAVE_SYNC", "auto-upload GOG on exit wrapper errored", t);
         }
@@ -8334,57 +8259,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
      * cloud copy.
      */
     private void autoDownloadGogSavesBlocking() {
-        try {
-            final Shortcut sc = shortcut;
-            final Container ctn = container;
-            if (sc == null || sc.path == null || ctn == null) return;
-            if (!isGogShortcut()) return;
-
-            SharedPreferences savePrefs = getSharedPreferences("save_manager_prefs", MODE_PRIVATE);
-            if (!savePrefs.getBoolean("auto_download_gog_on_launch", true)) return;
-
-            final Context appCtx = getApplicationContext();
-            final String gameId = GogCloudSavePaths.INSTANCE.gameIdForExecPath(appCtx, sc.path);
-            if (gameId == null) {
-                Log.i("BH_SAVE_SYNC", "auto-download GOG: no gameId for " + sc.path + " — skip");
-                return;
-            }
-
-            // Resolve the save dir inside the RUNNING container's prefix. We're already on the launch
-            // worker thread, so this (network on a cloud-location cache-miss) is safely off-main.
-            File dir = GogCloudSavePaths.INSTANCE.resolveSaveDirectory(appCtx, gameId, ctn);
-            if (dir == null) {
-                Log.i("BH_SAVE_SYNC", "auto-download GOG (" + gameId + "): no resolvable save dir — skip");
-                return;
-            }
-
-            preloaderDialog.hint(getString(R.string.downloading_on_launch));
-            final CountDownLatch latch = new CountDownLatch(1);
-            // downloadSaves runs on its OWN worker thread; the latch is released by its callback.
-            GogCloudSaveManager.downloadSaves(appCtx, gameId, dir, new GogCloudSaveManager.Callback() {
-                @Override public void onStatus(String message) {
-                    // Show live download progress on the launch overlay's reassurance line.
-                    try { if (preloaderDialog != null) preloaderDialog.hint(message); } catch (Throwable ignored) {}
-                }
-                @Override public void onDone(String summary) {
-                    Log.i("BH_SAVE_SYNC", "auto-download GOG on launch (" + gameId + "): " + summary);
-                    // Show the outcome (e.g. "Already up to date (13 files)" / "Downloaded N") so a skip
-                    // reads as up-to-date, not a silent "was it downloading?".
-                    try { if (preloaderDialog != null) preloaderDialog.hint(summary); } catch (Throwable ignored) {}
-                    latch.countDown();
-                }
-                @Override public void onError(String message) {
-                    Log.w("BH_SAVE_SYNC", "auto-download GOG on launch failed (" + gameId + "): " + message);
-                    latch.countDown();
-                }
-            });
-            // Bounded so a stalled/offline network never delays the launch indefinitely; on timeout we
-            // launch with whatever local saves exist (newest-wins already protected them).
-            if (!latch.await(20, TimeUnit.SECONDS))
-                Log.w("BH_SAVE_SYNC", "auto-download GOG on launch timed out (20s) — launching with local saves");
-        } catch (Throwable t) {
-            Log.w("BH_SAVE_SYNC", "auto-download GOG on launch wrapper errored", t);
-        }
     }
 
     // Whether Wine/box64 logging is on — the single source of truth for the failure card's guidance
@@ -8462,7 +8336,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         com.winlator.star.display.TvCompanionActivity.dismiss("the session is gone");
         // Ubisoft launch report: when the normal exit routine never ran (the session was torn down some other way) the
         // second half runs here in the background without waiting. No-op unless the report is on, and when it already ran.
-        if (ubisoftDiagReportOn) com.winlator.star.store.UbisoftDiag.onActivityDestroyed();
+        if (false) Log.i("UbisoftDiag", "removed");
         com.winlator.star.core.neuralscale.NeuralScaleManager.endSession(this);
         if (inGameControlsEditor != null) {
             inGameControlsEditor.dispose();
@@ -13328,11 +13202,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             //    before the guest process starts.
             // Both no-op for non-Epic shortcuts and Epic games without a registered fix.
             if (shortcut != null) {
-                com.winlator.star.store.EpicGameFixes.applyEnv(this, shortcut, envVars);
-                com.winlator.star.store.EpicGameFixes.applyPreLaunch(this, shortcut);
-                // Epic game that needs Ubisoft Connect: its overlay hooks dxgi.dll, so turn it off (a stamp read
-                // for every other Epic game, a no-op until Connect is installed in this container).
-                com.winlator.star.store.UbisoftSupport.applyEpicPreLaunch(this, container, shortcut);
+                // Epic/Ubisoft fixes removed.
             }
 
             // Xbox store removed.
@@ -17336,133 +17206,23 @@ return true;
 
     /** The report switch, read once per Ubisoft launch. Never throws: a failure means off. */
     private boolean ubisoftReportRequested() {
-        try {
-            return com.winlator.star.store.UbisoftDiag.reportRequested(preferences, shortcut, container);
-        } catch (Throwable t) {
-            return false;
-        }
+        return false;
     }
 
-    /** What the Ubisoft deep trace switch did for this launch (written to the report). */
     private String ubisoftDeepTraceNote = "off";
 
-    /**
-     * The Ubisoft launch report's trigger: "epic" for an Epic game (a store-written shortcut, or an imported one whose exe
-     * is under epic_games) stamped Ubisoft, or whose install record found something to record this launch, so a wrong stamp
-     * cannot hide the report (applyUbisoftInstallRecord has already worked the stamp out and recorded the outcome, this
-     * only reads them); "steam" for a SteamLite launch whose plan armed the Ubisoft launcher chain (RealSteamLauncher's
-     * own decision, read back from the plan env), else null. No disk access.
-     */
     private String ubisoftLaunchRoute() {
-        try {
-            if (shortcut != null && com.winlator.star.store.UbisoftSupport.epicReportRoute(shortcut)) return "epic";
-            if (realSteamPlan != null && com.winlator.star.store.UbisoftSupport.steamChainArmed(realSteamPlan.env)) return "steam";
-        } catch (Throwable ignored) {}
         return null;
     }
 
-    /**
-     * Ubisoft launches only (Epic game stamped Ubisoft, Ubisoft chain, report route, Ubisoft file name in the exe path):
-     * overwrites {@code launch_decisions.txt} in the game's log folder with what this launch decided about Ubisoft (the
-     * shortcut's extras, the Epic checks, the install folder, the install record, the report route). Every other launch
-     * pays a few string tests, touches no folder and writes nothing. Runs on the
-     * launch worker just before {@link #writeUbisoftDiagnostics()}, after the install record. Never throws.
-     */
     private void writeLaunchDecisions() {
-        try {
-            final Context appCtx = getApplicationContext();
-            boolean steamChain = realSteamPlan != null && com.winlator.star.store.UbisoftSupport.steamChainArmed(realSteamPlan.env);
-            String text = com.winlator.star.store.UbisoftSupport.launchDecisionsFor(appCtx, shortcut, steamChain, ubisoftDiagRoute);
-            if (text == null) return;
-            // Say whether the full report runs, so a note without ubisoft_diag.txt beside it explains itself.
-            text += com.winlator.star.store.UbisoftDiag.reportNote(ubisoftDiagReportOn);
-            java.io.File logDir = com.winlator.star.core.LogLocation.resolveGameLogDir(appCtx, currentLogGameName());
-            com.winlator.star.store.UbisoftSupport.writeLaunchDecisions(logDir, text);
-        } catch (Throwable t) {
-            Log.w("UbisoftSupport", "writeLaunchDecisions failed", t);
-        }
     }
 
-    /**
-     * Ubisoft launches only: with the Log Manager's "Ubisoft deep trace" switch (or the ubisoftDeepTrace=1 extra on the
-     * shortcut or container) on, adds the +reg and +file Wine debug channels to WINEDEBUG so wine_debug.log shows every
-     * registry and file access. Only while Wine debug is on with a "+channel" list (otherwise the output goes nowhere).
-     * Records what it did in {@link #ubisoftDeepTraceNote}. Never throws.
-     */
     private void applyUbisoftDeepTrace() {
         ubisoftDeepTraceNote = "off";
-        try {
-            if (!com.winlator.star.store.UbisoftDiag.deepTraceRequested(preferences, shortcut, container)) return;
-            if (!preferences.getBoolean("enable_wine_debug", false)) {
-                ubisoftDeepTraceNote = "requested but NOT applied: Wine debug is off in the Log Manager, so the trace would be thrown away";
-                return;
-            }
-            String wd = envVars.has("WINEDEBUG") ? envVars.get("WINEDEBUG") : "";
-            String traced = com.winlator.star.store.UbisoftDiag.withDeepTrace(wd);
-            if (traced == null) {
-                ubisoftDeepTraceNote = "requested but NOT applied: WINEDEBUG is '" + wd + "' (it needs a +channel list)";
-                return;
-            }
-            envVars.put("WINEDEBUG", traced);
-            ubisoftDeepTraceNote = "ON: WINEDEBUG=" + traced;
-        } catch (Throwable t) {
-            ubisoftDeepTraceNote = "failed: " + t;
-        }
     }
 
-    /**
-     * Ubisoft launches with the report switched on only ({@link #ubisoftDiagReportOn}): starts the Ubisoft launch report in
-     * the game's log folder ({@code ubisoft_diag.txt} plus {@code ubisoft_diag_files/}). Runs on the launch
-     * worker just before the guest starts; the report does its heavy work on its own threads and finishes in
-     * {@link #exit()}. Never throws.
-     */
     private void writeUbisoftDiagnostics() {
-        if (ubisoftDiagRoute == null || !ubisoftDiagReportOn) return;
-        try {
-            final Context appCtx = getApplicationContext();
-            final boolean steam = "steam".equals(ubisoftDiagRoute) && realSteamPlan != null;
-            int steamAppId = 0;
-            String steamInstall = null;
-            if (steam) {
-                steamAppId = realSteamPlan.appId;
-                SteamAppRef ref = resolveSteamAppRef();
-                if (ref != null) steamInstall = ref.installDir;
-            }
-            java.util.List<String> env = new ArrayList<>();
-            for (String k : envVars) env.add(k + "=" + envVars.get(k));
-
-            String fexPreset = shortcut != null
-                    ? shortcut.getExtra("fexcorePreset", container.getFEXCorePreset()) : container.getFEXCorePreset();
-            String box64Preset = shortcut != null
-                    ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset();
-            java.util.List<String> settings = new ArrayList<>();
-            settings.add("wine: " + container.getWineVersion() + " / "
-                    + (wineInfo != null ? wineInfo.fullVersion() + " " + wineInfo.getArch() + " arm64ec=" + wineInfo.isArm64EC() : "no wineInfo"));
-            settings.add("emulator: " + emulator + " (container: " + container.getEmulator() + " / 64-bit " + container.getEmulator64() + ")");
-            settings.add("box64: version=" + container.getBox64Version() + " preset=" + box64Preset);
-            settings.add("fexcore: version=" + container.getFEXCoreVersion() + " preset=" + fexPreset);
-            settings.add("dxwrapper: " + dxwrapper + " config=" + container.getDXWrapperConfig()
-                    + (dxwrapperConfig != null ? " dxvk=" + dxwrapperConfig.get("version") + " vkd3d=" + dxwrapperConfig.get("vkd3dVersion")
-                    + " ddraw=" + dxwrapperConfig.get("ddrawrapper") : ""));
-            settings.add("graphics driver: " + container.getGraphicsDriver() + " config=" + container.getGraphicsDriverConfig());
-            settings.add("startup selection: " + container.getStartupSelection());
-            settings.add("screen size: " + container.getScreenSize() + " display=" + (waylandMode ? "Wayland" : "X11") + " renderer=" + resolvedRenderer());
-            settings.add("WINEDEBUG: " + (envVars.has("WINEDEBUG") ? envVars.get("WINEDEBUG") : "<unset>")
-                    + " (Wine debug log on: " + preferences.getBoolean("enable_wine_debug", false)
-                    + ", Box64/FEX logs on: " + preferences.getBoolean("enable_box64_logs", false) + ")");
-            settings.add("container env: " + container.getEnvVars());
-            settings.add("shortcut env: " + (shortcut != null ? shortcut.getExtra("envVars", "") : ""));
-
-            java.io.File logDir = com.winlator.star.core.LogLocation.resolveGameLogDir(appCtx, currentLogGameName());
-            com.winlator.star.store.UbisoftDiag.begin(new com.winlator.star.store.UbisoftDiag.Launch(
-                    appCtx, container, shortcut, ubisoftDiagRoute,
-                    steam && com.winlator.star.store.UbisoftSupport.steamChainArmed(realSteamPlan.env),
-                    steamAppId, steamInstall, logDir, getIntent(), env,
-                    guestProgramLauncherComponent != null ? guestProgramLauncherComponent.getGuestExecutable() : "<none>",
-                    settings, ubisoftDeepTraceNote));
-        } catch (Throwable t) {
-            Log.w("UbisoftDiag", "writeUbisoftDiagnostics failed", t);
-        }
     }
 
     /** True for a launch that really runs as Goldberg (set by {@link #writeGoldbergDiagnostics()}). */
@@ -17697,27 +17457,6 @@ return true;
                 args += "\"wfm.exe\"";
             }
         }
-        // Epic Online Services (EOS) Phase 1: for Epic-origin shortcuts with EOS auth
-        // enabled, append the real-Epic launch args (-EpicPortal + fresh exchange code).
-        // This runs on the background launch worker, so the synchronous exchange-code
-        // fetch is ANR-safe. buildArgString silent-no-ops (returns "") on any failure.
-        if (shortcut != null
-                && "epic".equals(shortcut.getExtra("storeSource"))
-                && !"0".equals(shortcut.getExtra("epicEos"))) {
-            String epicArgs = com.winlator.star.store.EpicLaunchArgs.buildArgString(this, shortcut);
-            if (epicArgs != null && !epicArgs.isEmpty()) args += " " + epicArgs;
-        }
-        // The launch command from the Epic game's manifest (e.g. -PCStore=EGS), for every Epic launch.
-        if (shortcut != null) {
-            String manifestCommand = com.winlator.star.store.EpicLaunchArgs.manifestLaunchCommand(this, shortcut, args);
-            if (!manifestCommand.isEmpty()) args += " " + manifestCommand;
-        }
-        // Epic per-game launch arguments (EpicGameFixes) the command does not carry yet.
-        if (shortcut != null) {
-            String fixArgs = com.winlator.star.store.EpicGameFixes.launchArgs(shortcut, args);
-            if (!fixArgs.isEmpty()) args += " " + fixArgs;
-        }
-
         // Construct the final command
         String command = "winhandler.exe " + args;
 
@@ -19268,7 +19007,7 @@ return true;
     // process runs yet, so wineserver cannot overwrite the file. A stamp read for every other game.
     private void applyUbisoftInstallRecord() {
         if (shortcut == null || container == null) return;
-        com.winlator.star.store.UbisoftSupport.registerEpicInstall(this, container, shortcut);
+        // Ubisoft Connect removed.
     }
 
     // After both user env merges (container + shortcut), unlike the renderer setup, which runs first.
@@ -19426,30 +19165,6 @@ return true;
     }
 
     private void provisionEpicOverlay() {
-        if (shortcut == null || !"epic".equals(shortcut.getExtra("storeSource"))) return;
-        File prefixDir = new File(ImageFs.find(this).wineprefix);
-        try {
-            if (!isEpicOverlayEnabledForLaunch()) {
-                EpicOverlayManager.stripRegistry(prefixDir);
-                return;
-            }
-            boolean ok = EpicOverlayManager.ensureOverlayInstalled(this, prefixDir);
-            if (ok) {
-                EpicOverlayManager.writeRegistry(prefixDir);
-                // DXVK guarantee note: the EOS overlay renders through the guest's D3D/DXVK path; a
-                // software (no3d) wrapper yields a grey overlay. We don't force-rewrite the user's
-                // wrapper (that could break the game), but warn when it isn't a DXVK-based one.
-                if (this.dxwrapper == null || !this.dxwrapper.contains("dxvk")) {
-                    Log.w("XServerDisplayActivity", "Epic overlay ON but dxwrapper is not DXVK-based ("
-                            + this.dxwrapper + ") — overlay may render grey; DXVK is recommended");
-                }
-                Log.i("XServerDisplayActivity", "Epic overlay provisioned for launch");
-            } else {
-                Log.w("XServerDisplayActivity", "Epic overlay provisioning failed; leaving registry untouched");
-            }
-        } catch (Throwable t) {
-            Log.w("XServerDisplayActivity", "provisionEpicOverlay failed", t);
-        }
     }
 
     // Synthesise the EOS overlay hotkey (Shift+F3) into the guest — four ordered X calls, mirroring a
@@ -19472,24 +19187,6 @@ return true;
     // toggle on. The pill just synthesises Shift+F3 — it is never a prerequisite for the overlay
     // rendering (a hardware keyboard works regardless). Position is persisted per game.
     private void attachEpicOverlayPill() {
-        if (!isEpicOverlayEnabledForLaunch()) return;
-        FrameLayout rootView = findViewById(R.id.FLXServerDisplay);
-        if (rootView == null) return;
-        float density = getResources().getDisplayMetrics().density;
-        EpicOverlayPill pill = new EpicOverlayPill(this);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            android.view.Gravity.TOP | android.view.Gravity.START
-        );
-        lp.leftMargin = Math.round(8 * density);
-        lp.topMargin  = Math.round(120 * density);
-        pill.setLayoutParams(lp);
-        pill.setOnTapListener(this::injectEpicOverlayHotkey);
-        pill.setOnMovedListener((x, y) -> persistHudPosition("epicPillPos", x, y));
-        restoreHudPosition(pill, "epicPillPos");
-        rootView.addView(pill);
-        pill.bringToFront();
     }
 
     // Force the Wine graphics driver via the prefix registry. Wayland selects winewayland.drv

@@ -19,7 +19,6 @@ import com.winlator.star.container.Shortcut
 import com.winlator.star.container.ShortcutOrder
 import com.winlator.star.contents.ContentsManager
 import com.winlator.star.linux.LinuxShortcuts
-import com.winlator.star.store.UbisoftSupport
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -184,7 +183,7 @@ object MoveGameToContainer {
         val newFile = File(destDir, shortcut.file.name)
         // A "not Ubisoft" stamp is not carried over: the target works it out again (it may have been stamped on a partial folder).
         // Into a container of the other architecture the game's translator choices are dropped too: it follows the target's.
-        val entryText = UbisoftSupport.dropStaleStamp(text).let { if (sameArch(context, source, target)) it else dropArchExtras(it) }
+        val entryText = text.let { if (sameArch(context, source, target)) it else dropArchExtras(it) }
         if (!FileUtils.writeString(newFile, entryText)) {
             undoFolder()
             return Result.Refused("Couldn't write to \"${target.name}\".")

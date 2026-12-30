@@ -323,10 +323,9 @@ public final class LogInventory {
         return n.startsWith("crash_") && n.endsWith(".txt");
     }
 
-    /** The folder the Ubisoft launch report keeps its bigger files in (see UbisoftDiag), or one waiting to be removed. */
     private static boolean isUbisoftSideFolder(String name) {
-        return com.winlator.star.store.UbisoftDiag.FILES_DIR.equals(name)
-                || name.startsWith(com.winlator.star.store.UbisoftDiag.FILES_DIR + ".deleting-");
+        return "ubisoft_diag_files".equals(name)
+                || name.startsWith("ubisoft_diag_files.deleting-");
     }
 
     /**

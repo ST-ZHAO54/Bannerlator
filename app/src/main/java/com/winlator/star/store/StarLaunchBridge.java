@@ -405,25 +405,6 @@ public final class StarLaunchBridge {
                             + "epicSandboxId=" + epic.namespace + "\n"
                             + "epicCatalogId=" + epic.catalogItemId + "\n"
                             + "epicEos=1\n";
-                    // Seed the unified "eos" identification extra from the post-install detector
-                    // result, but ONLY if it has actually run — otherwise leave it unset so the
-                    // ShortcutsScreen background scan computes it (writing a premature "0" would
-                    // make that scan skip and cache a false negative).
-                    if (EpicEosDetector.hasBeenScanned(activity, epic.appName)) {
-                        content += "eos=" + (EpicEosDetector.isEosCached(activity, epic.appName) ? "1" : "0") + "\n";
-                    }
-                    // Ubisoft Connect titles (Assassin's Creed Syndicate...): stamp it now, on this worker thread,
-                    // so a launch only ever reads it. Left unset when the folder is not found, empty or unreadable (the
-                    // launch looks once); only a folder that holds files and no Ubisoft marker is stamped "0".
-                    try {
-                        java.io.File epicDir = EpicCloudSavePaths.INSTANCE.installDir(activity, epic.appName);
-                        String ubisoftStamp = com.winlator.star.store.UbisoftSupport.stampForFolder(epicDir);
-                        if (ubisoftStamp != null) {
-                            content += com.winlator.star.store.UbisoftSupport.EXTRA_UBISOFT + "=" + ubisoftStamp + "\n";
-                        }
-                    } catch (Throwable t) {
-                        Log.w(TAG, "Ubisoft detection at shortcut write failed for " + gameName, t);
-                    }
                 } else if (storeSource != null && storeSource.startsWith("xbox:")) {
                     // Xbox: the product id travels with the shortcut; at launch XServerDisplayActivity
                     // prepares a licensed launch view for it and starts that view's executable.

@@ -5,8 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import com.winlator.star.container.Shortcut
-import com.winlator.star.store.GogCloudSavePaths
-import com.winlator.star.store.GogLibraryRepo
 import com.winlator.star.store.SteamDatabase
 import com.winlator.star.store.SteamStoreSearch
 import com.winlator.star.store.StoreLang
@@ -154,11 +152,5 @@ internal object LabTitles {
         }.getOrNull()
     }
 
-    private fun gogPair(app: Context, s: Shortcut, locale: String): Pair2? {
-        if (locale == "en-US") return null
-        val id = GogCloudSavePaths.gameIdForExecPath(app, s.path) ?: return null
-        val english = GogLibraryRepo.prefs(app).getString("gog_title_en_$id", null)?.takeIf { it.isNotEmpty() } ?: return null
-        val title = GogLibraryRepo.cached(app).firstOrNull { it.gameId == id }?.title ?: return null
-        return Pair2(english, title)
-    }
+    private fun gogPair(app: Context, s: Shortcut, locale: String): Pair2? = null
 }

@@ -158,23 +158,6 @@ public class AmazonLaunchHelper {
         return spec;
     }
 
-    /**
-     * Returns the 5 FuelPump environment variable entries as "KEY=VALUE" strings.
-     * Caller injects these into the Wine/winhandler environment.
-     *
-     * FUEL_DIR and AMAZON_GAMES_SDK_PATH use C:\ProgramData Wine path.
-     */
-    public static String[] buildFuelEnv(AmazonGame game) {
-        String configPath = "C:\\ProgramData";
-        return new String[]{
-            "FUEL_DIR=" + configPath + "\\Amazon Games Services\\Legacy",
-            "AMAZON_GAMES_SDK_PATH=" + configPath + "\\Amazon Games Services\\AmazonGamesSDK",
-            "AMAZON_GAMES_FUEL_ENTITLEMENT_ID=" + game.entitlementId,
-            "AMAZON_GAMES_FUEL_PRODUCT_SKU=" + game.productSku,
-            "AMAZON_GAMES_FUEL_DISPLAY_NAME=Player"
-        };
-    }
-
     // ── Exe scoring heuristic (Java port of ExecutableSelectionUtils.kt) ──────
 
     private static final Pattern UE_SHIPPING =

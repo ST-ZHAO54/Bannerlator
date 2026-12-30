@@ -8,8 +8,7 @@ import com.winlator.star.container.Container
 import com.winlator.star.container.ContainerManager
 import com.winlator.star.store.EaSupport
 import com.winlator.star.store.SteamInstallPaths
-import com.winlator.star.store.UbisoftInstallerDownload
-import com.winlator.star.store.UbisoftSupport
+import com.winlator.star.store.SteamPrefs
 import com.winlator.star.core.FileUtils
 import com.winlator.star.core.WinePath
 import com.winlator.star.core.WineRegistryEditor
@@ -88,7 +87,7 @@ object InstallScriptExecutor {
         try {
             val installDir = locateInstallDir(File(exePath)) ?: return false
             // (EA's clean-up is EA-only; a Ubisoft title decides on the launcher files in execute().)
-            if (retryRunProcess && !UbisoftSupport.detect(installDir) && !clientInstalled(context, container, installDir)) {
+            if (retryRunProcess && !clientInstalled(context, container, installDir)) {
                 unmark(container, "runproc", steamAppId)
                 // A previous attempt may have died mid-install (wizard abort, killed session): burn then
                 // "resumes" the half-registered bundle and fails. Start the retry from a clean slate.
@@ -141,7 +140,7 @@ object InstallScriptExecutor {
         val scriptFile = locateScript(installDir)
         // A Ubisoft depot that bundles its launcher installer still gets it run when it has no script at all. Without a
         // script only that run could do anything, so the launch-time pass (no Run Process) stops here, on the root listing.
-        if (scriptFile == null && (!allowRunProcess || UbisoftSupport.bundledInstaller(installDir) == null)) return Result.NoScript
+        if (scriptFile == null) return Result.NoScript
         val model = try {
             InstallScriptModel.parse(scriptFile?.readText() ?: "")
         } catch (e: Exception) {
@@ -162,23 +161,8 @@ object InstallScriptExecutor {
 
         if (!allowRunProcess) return Result.LocalApplied
 
-        // The depot's bundled launcher installer is added unless the script already runs one (the gate answers BUNDLED
-        // from it). Looked for only here: the launch-time pass above never runs a process, so it never searches the depot.
-        val scriptProcesses = UbisoftSupport.withBundledInstaller(model.runProcesses, installDir)
-        // The Run-Process stage only runs the first entry, so Ubisoft's launcher installer has to be that one.
-        val ubisoftRun = scriptProcesses.any { UbisoftSupport.isInstaller(it.process) }
-        val runProcesses = if (ubisoftRun) UbisoftSupport.installerFirst(scriptProcesses) else scriptProcesses
-
-        // Ubisoft's launcher installer is judged by the launcher files in the prefix, never by the "already ran" mark or
-        // the script's registry guard: a session that was killed mid-install leaves both behind with nothing installed.
-        val needRun = if (ubisoftRun) !UbisoftSupport.launcherInstalled(container)
-            else runProcesses.isNotEmpty() && !runProcDone(container, appId) && !runGuardSatisfied(model, tokens)
-        if (needRun && ubisoftRun && !UbisoftSupport.isModernInstaller(runProcesses.first().process)) {
-            // Only the current Ubisoft Connect installer is run from a depot (UplayInstaller.exe and the like install a
-            // 2019 client that cannot start here): the Games tab offers Ubisoft's own download for these.
-            Log.w(TAG, "appId $appId: the depot's Ubisoft installer '${runProcesses.first().process}' is a legacy one - not run")
-            return Result.LegacyUbisoftInstaller
-        }
+        val runProcesses = model.runProcesses
+        val needRun = runProcesses.isNotEmpty() && !runProcDone(container, appId) && !runGuardSatisfied(model, tokens)
         if (needRun) {
             // Prerequisite: EA's bundled installer (EAappInstaller.exe -> EA Desktop MSI) runs MANAGED
             // .NET custom actions, which need wine-mono in the prefix — without it the MSI dies with
@@ -330,7 +314,7 @@ object InstallScriptExecutor {
      */
     fun locateScript(installDir: File): File? {
         val script = locateScriptByName(installDir) ?: return null
-        if (INSTALL_VDF_BY_APP.matches(script.name) && !UbisoftSupport.hasLauncherFiles(installDir)) return null
+        if (INSTALL_VDF_BY_APP.matches(script.name)) return null
         return script
     }
 
@@ -544,11 +528,6 @@ object InstallScriptExecutor {
             lines += "timeout /t 5 /nobreak >nul 2>&1"
             lines += "goto bl_wait"
             lines += ":bl_done"
-            // Ubisoft's own installer, downloaded by the app (never a game's bundled one): delete it now that the wait
-            // above is over, success or not. This line is only reached after `start /wait` returned AND no installer
-            // process was seen for 60 s (or the guard / the 15 minute cap ended the wait), and the session closes right
-            // after this batch, so the delete cannot cut the install short.
-            lines += UbisoftInstallerDownload.cleanupBatchLines(winProcess)
             lines += "echo Installer finished. Closing this window..."
             bat.writeText(lines.joinToString("\r\n") + "\r\n", Charsets.US_ASCII.takeIf { lines.all { l -> l.all { c -> c.code < 128 } } } ?: Charsets.UTF_8)
 
@@ -619,7 +598,7 @@ object InstallScriptExecutor {
             val srcDir = srcExe.parentFile!!; val dstDir = dstExe.parentFile!!
             dstDir.mkdirs()
             // Ubisoft's installer sits in the game root next to the multi-GB archives: copy just the installer.
-            val onlyInstaller = UbisoftSupport.isInstaller(process)
+            val onlyInstaller = false
             for (f in srcDir.listFiles() ?: emptyArray()) {
                 if (!f.isFile || (onlyInstaller && f != srcExe)) continue
                 val d = File(dstDir, f.name)

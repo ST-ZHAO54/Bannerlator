@@ -11197,17 +11197,7 @@ internal fun ShortcutBadgeOverlay(
  * true once a scan finds EOS markers. Source-agnostic: works for any store origin.
  */
 @Composable
-internal fun rememberEosBadge(shortcut: Shortcut): Boolean {
-    var eos by remember(shortcut.path) { mutableStateOf(shortcut.getExtra("eos") == "1") }
-    LaunchedEffect(shortcut.path) {
-        if (!shortcut.hasExtra("eos")) {
-            com.winlator.star.store.EpicEosDetector.scanShortcutIfNeeded(shortcut) {
-                eos = shortcut.getExtra("eos") == "1"
-            }
-        }
-    }
-    return eos
-}
+internal fun rememberEosBadge(shortcut: Shortcut): Boolean = false
 
 @Composable
 internal fun SdCardBadge(modifier: Modifier = Modifier) {
