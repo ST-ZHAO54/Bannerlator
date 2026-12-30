@@ -61,7 +61,6 @@ import com.winlator.star.container.Shortcut;
 import com.winlator.star.core.CustomSaveVault;
 import com.winlator.star.store.AchievementWatcher;
 import com.winlator.star.store.SteamLiteAchievementWatcher;
-import com.winlator.star.store.SteamPrefs;
 import com.winlator.star.store.GoldbergDiag;
 import com.winlator.star.store.GoldbergMode;
 import com.winlator.star.store.GoldbergPatcher;
