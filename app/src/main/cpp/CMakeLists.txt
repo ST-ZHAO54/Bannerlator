@@ -373,5 +373,11 @@ add_subdirectory(waylandcomp)
 add_subdirectory(neuralscale/layer)
 target_link_options(VkLayer_winlator_fsr4_npu PRIVATE -Wl,-Bsymbolic)
 
+# PocketDeck X++ Stage 1: standalone Vulkan frame-pacing implicit layer ported from Winlator-Ludashi 5.0.
+add_library(VkLayer_vulkan_pacer SHARED vulkan_pacer/pacer_layer.cpp)
+set_target_properties(VkLayer_vulkan_pacer PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+target_compile_options(VkLayer_vulkan_pacer PRIVATE -Wall -Wextra -fvisibility=hidden)
+target_link_options(VkLayer_vulkan_pacer PRIVATE -Wl,-Bsymbolic)
+
 # proot is not built here: the Linux runtime carries its own (tools/linuxfs/prebuilt/proot/README.md);
 # the old tree in proot/ could not exec on current Android.

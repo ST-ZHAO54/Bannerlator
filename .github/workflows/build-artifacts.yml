@@ -8,7 +8,7 @@ on:
   # Every push to main builds too (log-only "[skip ci]" commits and docs don't), so main's caches
   # stay fresh: branches can only restore main's caches, and setup-gradle writes only on main.
   push:
-    branches: [main, pocketdeck-3.5]
+    branches: [main, pocketdeck-3.5, pocketdeck-xpp]
     paths-ignore:
       - 'PROGRESS_LOG.md'
       - '**/*.md'
