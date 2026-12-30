@@ -5690,14 +5690,20 @@ internal fun ShortcutSettingsDialogScreen(
     // displays (and saves) as X11, and "Use container default" resolves to the container's EFFECTIVE
     // backend — X11 when the container says wayland but its layer can't drive it. Keyed on the wine
     // version so the cached probe only re-runs when the layer changes.
-    var displayBackendOverride by remember { mutableStateOf(shortcut.getExtra("displayBackend", "")) }
+    var displayBackendOverride by remember {
+        mutableStateOf(
+            shortcut.getExtra("displayBackend", "").let {
+                if (it == "x11") Container.DISPLAY_BACKEND_XPP else it
+            }
+        )
+    }
     val containerWaylandCapable = remember(shortcut.container.wineVersion) {
         com.winlator.star.core.WineWaylandSupport.isWaylandCapable(context, shortcut.container.wineVersion)
     }
     val containerWaylandDefault = shortcut.container.isWaylandBackend && containerWaylandCapable
     val effectiveWaylandShortcut = when (displayBackendOverride) {
         Container.DISPLAY_BACKEND_WAYLAND -> containerWaylandCapable
-        Container.DISPLAY_BACKEND_X11 -> false
+        Container.DISPLAY_BACKEND_XPP -> false
         else -> containerWaylandDefault
     }
     // Sync per-game override (extra "syncMode"; core.SyncSupport). null = follow the container. The
@@ -6432,7 +6438,7 @@ internal fun ShortcutSettingsDialogScreen(
             // Not for a Linux entry: its backend isn't shown as a choice and the launch path pins
             // Wayland regardless, so saving must hand back exactly what the entry already carried.
             putExtra("displayBackend",
-                if (!isLinuxEntry && displayBackendOverride == Container.DISPLAY_BACKEND_WAYLAND && !containerWaylandCapable) Container.DISPLAY_BACKEND_X11
+                if (!isLinuxEntry && displayBackendOverride == Container.DISPLAY_BACKEND_WAYLAND && !containerWaylandCapable) Container.DISPLAY_BACKEND_XPP
                 else displayBackendOverride.ifEmpty { null })
             // Wayland game driver override: "" clears the extra (container default).
             putExtra("waylandGameDriver", waylandGameDriverOverride.ifEmpty { null })
@@ -7030,15 +7036,14 @@ internal fun ShortcutSettingsDialogScreen(
                         // gamescope is a Wayland client and the launch path pins the backend to Wayland
                         // for a Linux entry whatever this says, so there is no choice left to offer.
                         if (!isLinuxEntry) {
-                            val dbLabels = listOf("跟随容器默认", "强制 X11", "强制 Wayland", "强制 X++")
+                            val dbLabels = listOf("跟随容器默认", "强制 X++", "强制 Wayland")
                             val dbValues = listOf(
                                 "",
-                                Container.DISPLAY_BACKEND_X11,
-                                Container.DISPLAY_BACKEND_WAYLAND,
-                                Container.DISPLAY_BACKEND_XPP
+                                Container.DISPLAY_BACKEND_XPP,
+                                Container.DISPLAY_BACKEND_WAYLAND
                             )
                             // A stored "Force Wayland" the container's layer can't honour shows as the
-                            // effective backend (Force X11); see containerWaylandCapable above.
+                            // effective backend (Force X++); see containerWaylandCapable above.
                             val waylandStoredUnusable =
                                 displayBackendOverride == Container.DISPLAY_BACKEND_WAYLAND && !containerWaylandCapable
                             val dbIdx = if (waylandStoredUnusable) 1
@@ -7052,7 +7057,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 onSelect = {
                                     val picked = dbValues[dbLabels.indexOf(it)]
                                     displayBackendOverride =
-                                        if (picked == Container.DISPLAY_BACKEND_WAYLAND && !containerWaylandCapable) Container.DISPLAY_BACKEND_X11
+                                        if (picked == Container.DISPLAY_BACKEND_WAYLAND && !containerWaylandCapable) Container.DISPLAY_BACKEND_XPP
                                         else picked
                                 }
                             )
@@ -7061,14 +7066,13 @@ internal fun ShortcutSettingsDialogScreen(
                                     "Wayland（实验性）：通过内置合成器（winewayland）渲染。需要 " +
                                         com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
                                         "。游戏使用 Proton 自带的 Turnip 渲染，下方的图形驱动选项仅影响合成器。" +
-                                        "DX 包装器（DXVK/VKD3D）设置与 X11 相同，下方的渲染器选项不生效。",
+                                        "DX 包装器（DXVK/VKD3D）设置与 X++ 相同，下方的渲染器选项不生效。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else if (displayBackendOverride == Container.DISPLAY_BACKEND_XPP) {
                                 Text(
-                                    "X++（实验性）：为当前游戏强制启用原生 C++ 显示服务（libludashix11），" +
-                                        "不影响容器默认的 X11 或 Wayland 设置。",
+                                    "X++：为当前游戏强制启用原生 C++ 显示服务（libludashix11）。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -7082,9 +7086,9 @@ internal fun ShortcutSettingsDialogScreen(
                                 if (waylandStoredUnusable || shortcut.container.isWaylandBackend) {
                                     Text(
                                         if (waylandStoredUnusable)
-                                            "此游戏设为强制 Wayland，但容器的 Proton 层不支持 Wayland：将按 X11 运行并保存为强制 X11。"
+                                            "此游戏设为强制 Wayland，但容器的 Proton 层不支持 Wayland：将按 X++ 运行并保存为强制 X++。"
                                         else
-                                            "容器设为 Wayland，但它的 Proton 层不支持 Wayland：游戏将按 X11 运行。",
+                                            "容器设为 Wayland，但它的 Proton 层不支持 Wayland：游戏将按 X++ 运行。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error
                                     )

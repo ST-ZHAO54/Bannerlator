@@ -231,7 +231,7 @@ internal object SettingsRegistry {
     private val LOCALE = Regex("""^[a-z]{2,3}_[A-Z]{2}(\.[A-Za-z0-9-]+)?$""")
 
     private fun x11(env: SettingsEnv, values: (String) -> String) = !env.isLinuxEntry && !env.wayland(values)
-    private fun vulkanRenderer(env: SettingsEnv, values: (String) -> String) = x11(env, values) && values("graphics.renderer") == "vulkan"
+    private fun vulkanRenderer(env: SettingsEnv, values: (String) -> String) = x11(env, values)
     private fun gameScope(env: SettingsEnv) = env.scope == EditorScope.GAME
 
     // ── Driver config ("k=v;k=v"): only its "version" key is edited here ────────────────────────
@@ -632,26 +632,25 @@ internal object SettingsRegistry {
         SettingDef(
             id = SettingsEnv.ID_BACKEND, category = "display", group = T("Screen"), level = ADVANCED,
             label = T("Display system"), hint = T("Wayland needs a Proton layer built for it."), tech = T("Display backend"),
-            help = T("X11 is the classic path and works everywhere. Wayland hands game frames to the screen more directly on the layers built for it."),
+            help = T("X++ is the native C++ display server. Wayland hands game frames to the screen more directly on the layers built for it."),
             control = { env, _ ->
                 Control.Segmented(listOf(
-                    Opt(Container.DISPLAY_BACKEND_X11, "X11"),
+                    Opt(Container.DISPLAY_BACKEND_XPP, "X++"),
                     Opt(Container.DISPLAY_BACKEND_WAYLAND, "Wayland",
                         disabledReason = if (env.waylandCapable) null else T("This container's Wine layer can't drive Wayland.")),
-                    Opt(Container.DISPLAY_BACKEND_XPP, "X++"),
                 ))
             },
             vm = vmString({ it.displayBackend }, { vm, v -> vm.onDisplayBackendChanged(v) }),
             game = key("displayBackend") {
                 when (it) {
-                    Container.DISPLAY_BACKEND_WAYLAND, Container.DISPLAY_BACKEND_XPP -> it
-                    else -> Container.DISPLAY_BACKEND_X11
+                    Container.DISPLAY_BACKEND_WAYLAND -> it
+                    else -> Container.DISPLAY_BACKEND_XPP
                 }
             },
             // Lab: Classic's notes under the backend picker of a container whose layer can't drive Wayland.
             note = { env, _ ->
                 if (!com.winlator.star.ui.theme.AppThemeState.simpleLook || env.waylandCapable || env.scope == EditorScope.GAME) null
-                else if (env.vm?.isWaylandStored == true) T("This container was saved on Wayland, but its Proton layer is no longer Wayland-capable: it runs on X11 and will be saved as X11.")
+                else if (env.vm?.isWaylandStored == true) T("This container was saved on Wayland, but its Proton layer is no longer Wayland-capable: it runs on X++ and will be saved as X++.")
                 else T("Wayland needs ") + com.winlator.star.core.WineWaylandSupport.LAYER_HINT + T(". The selected layer does not include winewayland and its Wayland Turnip.")
             },
         ),
@@ -855,52 +854,12 @@ internal object SettingsRegistry {
             game = key10(FastOpenGL.VSYNC_OFF.extra),
         ),
         SettingDef(
-            id = "graphics.renderer", category = "graphics", group = T("How the picture reaches the screen"), level = ADVANCED,
-            label = T("Screen renderer"), hint = T("Draws the Windows desktop onto Android. Wayland always uses Vulkan."), tech = T("Renderer"),
-            control = { _, _ -> seg("opengl" to "OpenGL", "vulkan" to "Vulkan", "surfaceflinger" to T("SurfaceFlinger")) },
-            vm = VmBinding(get = { _, vm -> idOf(vm.selectedRenderer) }, set = { _, vm, v -> vm.selectedRenderer = displayFor(v, RENDERERS) }),
-            game = key("renderer"),
-            visible = { env, values -> x11(env, values) },
-            confirm = { v ->
-                if (v == "surfaceflinger") Confirm(
-                    T("SurfaceFlinger renderer — Experimental"),
-                    T("SurfaceFlinger hands game frames straight to Android's compositor. It can be faster, but on some devices it shows a black screen or wrong colours. Switch back to Vulkan or OpenGL if that happens."),
-                    T("Use it anyway"),
-                ) else null
-            },
-        ),
-        SettingDef(
-            id = "graphics.sfColours", category = "graphics", group = T("How the picture reaches the screen"), level = ADVANCED,
-            label = T("Fix swapped colours"), hint = T("Swaps red and blue back (BGRA to RGBA)."), tech = T("Correct SurfaceFlinger colours"),
-            control = { _, _ -> Control.Toggle },
-            vm = vmBool({ it.rendererSfCompatMode }, { vm, v -> vm.rendererSfCompatMode = v }),
-            game = key10("sfCompatMode"),
-            visible = { env, values -> x11(env, values) && values("graphics.renderer") == "surfaceflinger" },
-        ),
-        SettingDef(
-            id = "graphics.nativeRenderer", category = "graphics", group = T("How the picture reaches the screen"), level = ADVANCED,
-            label = T("Direct to screen (native renderer)"), hint = T("Skips the compositor for lower lag. Turns off screen effects."), tech = T("Native Renderer"),
-            control = { _, _ -> Control.Toggle },
-            vm = vmBool({ it.rendererNative }, { vm, v -> vm.rendererNative = v }),
-            game = keyTF("native"),
-            visible = { env, values -> vulkanRenderer(env, values) },
-        ),
-        SettingDef(
-            id = "graphics.nativeBackend", category = "graphics", group = T("How the picture reaches the screen"), level = EXPERT,
-            label = T("Direct-to-screen method"), tech = T("Native backend"),
-            control = { _, _ -> seg("auto" to T("Auto"), "asr" to T("SurfaceFlinger"), "flip" to T("Vulkan scan-out")) },
-            vm = vmString({ it.rendererNativeBackend }, { vm, v -> vm.rendererNativeBackend = v }),
-            game = key("nativeBackend"),
-            visible = { env, values -> vulkanRenderer(env, values) && values("graphics.nativeRenderer") == "1" },
-        ),
-        SettingDef(
             id = "graphics.presentMode", category = "graphics", group = T("How the picture reaches the screen"), level = ADVANCED,
             label = T("Frame presentation"), hint = T("Locked to Fast V-Sync while frame generation runs."), tech = T("Present Mode"),
             control = { _, _ -> seg("fifo" to T("V-Sync"), "mailbox" to T("Fast V-Sync"), "immediate" to T("Off")) },
             vm = vmString({ it.rendererPresentMode }, { vm, v -> vm.rendererPresentMode = v }),
             game = key("presentMode"),
             visible = { env, values -> vulkanRenderer(env, values) },
-            disabled = { _, values -> if (values("graphics.nativeRenderer") == "1") T("Ignored while the native renderer is on.") else null },
         ),
         SettingDef(
             id = "graphics.swapColours", category = "graphics", group = T("How the picture reaches the screen"), level = EXPERT,
@@ -975,10 +934,7 @@ internal object SettingsRegistry {
             },
             vm = vmString({ if (it.frameGenEngine == "lsfg") "lsfg-native" else it.frameGenEngine }, { vm, v -> vm.frameGenEngine = v }),
             game = key("frameGenEngine") { if (it == "lsfg") "lsfg-native" else it },
-            disabled = { env, values ->
-                if (env.wayland(values) || values("graphics.renderer") == "vulkan") null
-                else T("Needs the Vulkan screen renderer (Graphics) or Wayland.")
-            },
+            disabled = { _, _ -> null },
             worlds = WINE_LINUX,
         ),
         SettingDef(

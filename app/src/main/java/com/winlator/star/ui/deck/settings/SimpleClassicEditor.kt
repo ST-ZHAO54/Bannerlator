@@ -182,16 +182,13 @@ private fun graphicsItems(game: Boolean): List<CItem> = listOf(
     CRow(COMPOSITOR_DRIVER, L("Graphics Driver")),
     CPage(L("Driver settings"), listOf(CMatch(pre("graphics.gdc.")))),
     CPage(L("Wayland game driver"), listOf(CInline("graphics") { it == WAYLAND_ADAPTER_REPORT }, CMatch(pre("graphics.wl.")))),
-    CRow("graphics.renderer", L("Renderer")),
     CPage(
-        L("Vulkan settings"),
+        L("X++ display settings"),
         listOf(
-            CRow("graphics.nativeRenderer", L("Native Renderer")), CRow("graphics.nativeBackend", L("Native backend")),
-            CRow("graphics.presentMode", L("Present Mode")), CRow("graphics.rendererDriver", L("Renderer Driver")),
+            CRow("graphics.presentMode", L("Present Mode")),
             CRow("graphics.swapColours", L("Colors")),
         ),
     ),
-    CRow("graphics.sfColours", L("Correct SurfaceFlinger colours")),
     CRow("performance.syncMode", L("Sync")),
     CRow("graphics.dxWrapper", L("DX Wrapper")),
     CPage(L("DX wrapper settings"), listOf(CMatch { d -> d.id.startsWith("graphics.dx.") && d.id != GraphicsRows.ID_VKD3D && d.id != VKD3D_LEVEL })),

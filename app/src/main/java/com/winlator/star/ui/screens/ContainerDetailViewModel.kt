@@ -157,7 +157,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
     // only when the selected Proton layer can actually drive it (WineWaylandSupport). A container
     // saved as "wayland" whose layer was since removed/replaced therefore edits (and saves) as X11,
     // and every Wayland-only greying in the editor follows the effective backend.
-    var displayBackend by mutableStateOf(Container.DISPLAY_BACKEND_X11)
+    var displayBackend by mutableStateOf(Container.DISPLAY_BACKEND_XPP)
     val isWaylandStored get() = displayBackend == Container.DISPLAY_BACKEND_WAYLAND
     val isWaylandBackend get() = isWaylandStored && isWineWaylandCapable(selectedWineVersion)
     val isXppBackend get() = displayBackend == Container.DISPLAY_BACKEND_XPP
@@ -382,7 +382,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
 
     // ── Renderer ──────────────────────────────────────────────────────────────
     var rendererEntries by mutableStateOf(emptyList<String>()); private set
-    var selectedRenderer by mutableStateOf("OpenGL")
+    var selectedRenderer by mutableStateOf("Vulkan")
 
     var lcAll by mutableStateOf("")
     var lcAllEntries by mutableStateOf(emptyList<String>()); private set
@@ -584,7 +584,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         // (refreshGraphicsDriverEntries below re-reads the wrapper part after an import/delete.)
         audioDriverEntries = res.getStringArray(R.array.audio_driver_entries).toList()
         emulatorEntries   = res.getStringArray(R.array.emulator_entries).toList()
-        rendererEntries = listOf("OpenGL", "Vulkan", "SurfaceFlinger")
+        rendererEntries = listOf("Vulkan")
         lcAllEntries      = res.getStringArray(R.array.some_lc_all).toList()
         startupSelectionEntries = res.getStringArray(R.array.startup_selection_entries).toList()
         mouseWarpEntries  = listOf(
@@ -701,7 +701,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         rendererFilterMode       = seed?.getRendererFilterMode() ?: 0
         rendererSwapRB           = seed?.getRendererSwapRB() ?: false
         rendererSfCompatMode     = seed?.getRendererSfCompatMode() ?: true
-        displayBackend           = seed?.getDisplayBackend() ?: Container.DISPLAY_BACKEND_X11
+        displayBackend           = seed?.getDisplayBackend() ?: Container.DISPLAY_BACKEND_XPP
         // A container (or defaults profile) that never chose keeps Auto when edited, but a NEW one —
         // and the New Container Defaults form — starts on the adapter (one driver pick on Wayland).
         waylandGameDriver        = seed?.getExtra("waylandGameDriver", "")?.ifEmpty { null }
@@ -769,7 +769,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         // Map the stored identifier ("opengl"/"vulkan") to its display label ("OpenGL"/"Vulkan") so
         // the dropdown shows the proper case AND the Vulkan-settings gear (gated on == "Vulkan") shows
         // on load — not only after the user re-picks from the list.
-        selectedRenderer = identifierToDisplay(seed?.renderer ?: "opengl", rendererEntries)
+        selectedRenderer = "Vulkan"
 
         val locale = java.util.Locale.getDefault()
         lcAll = seed?.getLC_ALL() ?: "${locale.language}_${locale.country}.UTF-8"
@@ -1162,8 +1162,8 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         val keptBox64 = selectedBox64Version
         selectedWineVersion = version
         coerceAudioDriverForWine()      // a switch to an unsupported layer drops a stale DirectAudio pick
-        // Wayland is only offered on a layer that ships winewayland + its Wayland Turnip: snap back to X11.
-        if (isWaylandStored && !isWineWaylandCapable(version)) displayBackend = Container.DISPLAY_BACKEND_X11
+        // Wayland is only offered on a layer that ships winewayland + its Wayland Turnip: snap back to X++.
+        if (isWaylandStored && !isWineWaylandCapable(version)) displayBackend = Container.DISPLAY_BACKEND_XPP
         refreshWineDependent(version)   // updates isArm64EC + swaps the box64/wowbox64 list
         // Same architecture (arm64ec → arm64ec, x86_64 → x86_64): the list is the same, so the Box64 /
         // WOWBox64 pick stays instead of falling back to the first built-in version.
@@ -1492,11 +1492,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         // displayed as X11 in the editor, so X11 is what gets saved. Because create goes through
         // here too, a container can never be BORN claiming a Wayland its layer cannot do either.
         c.setDisplayBackend(
-            when {
-                isWaylandBackend -> Container.DISPLAY_BACKEND_WAYLAND
-                isXppBackend -> Container.DISPLAY_BACKEND_XPP
-                else -> Container.DISPLAY_BACKEND_X11
-            }
+            if (isWaylandBackend) Container.DISPLAY_BACKEND_WAYLAND else Container.DISPLAY_BACKEND_XPP
         )
         c.setWaylandGameDriver(waylandGameDriver)
         c.setWaylandHdr(waylandHdr)                 // off clears the extra

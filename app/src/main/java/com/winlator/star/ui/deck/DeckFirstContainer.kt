@@ -205,7 +205,7 @@ internal class FirstContainerSetup(private val app: Application) {
                 fexPreset.fill(fexPresets, fexPresets.firstOrNull { it.builtIn == FEXCorePreset.PERFORMANCE_TSO })
                 val audios = app.resources.getStringArray(R.array.audio_driver_entries).map { FcChoice(it) }
                 audio.fill(audios, audios.firstOrNull { StringUtils.parseIdentifier(it.label) == "directaudio" })
-                val backends = listOf(FcChoice("Wayland", builtIn = Container.DISPLAY_BACKEND_WAYLAND), FcChoice("X11", builtIn = Container.DISPLAY_BACKEND_X11))
+                val backends = listOf(FcChoice("Wayland", builtIn = Container.DISPLAY_BACKEND_WAYLAND), FcChoice("X++", builtIn = Container.DISPLAY_BACKEND_XPP))
                 backend.fill(backends, backends.first())
                 if (name.isBlank()) name = withContext(Dispatchers.IO) {
                     runCatching { "${app.getString(R.string.container)}-${ContainerManager(app).nextContainerId}" }.getOrDefault("")
@@ -346,7 +346,7 @@ internal class FirstContainerSetup(private val app: Application) {
         name.trim().takeIf { it.isNotEmpty() }?.let { vm.containerName = it }
         when (backend.chosen?.builtIn) {
             Container.DISPLAY_BACKEND_WAYLAND -> if (vm.isWineWaylandCapable(wine)) vm.onDisplayBackendChanged(Container.DISPLAY_BACKEND_WAYLAND)
-            Container.DISPLAY_BACKEND_X11 -> vm.onDisplayBackendChanged(Container.DISPLAY_BACKEND_X11)
+            Container.DISPLAY_BACKEND_XPP -> vm.onDisplayBackendChanged(Container.DISPLAY_BACKEND_XPP)
         }
         box64Preset.chosen?.builtIn?.let { vm.selectBox64PresetById(it) }
         fexPreset.chosen?.builtIn?.let { vm.selectFEXCorePresetById(it) }

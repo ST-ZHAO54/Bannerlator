@@ -224,7 +224,7 @@ object SetAsDefault {
                             }
                             if (c.getDisplayBackend() == Container.DISPLAY_BACKEND_WAYLAND &&
                                 !WineWaylandSupport.isWaylandCapable(context, cm, item.value)) {
-                                c.setDisplayBackend(Container.DISPLAY_BACKEND_X11); touched = true
+                                c.setDisplayBackend(Container.DISPLAY_BACKEND_XPP); touched = true
                             }
                             if (touched) c.saveData()
                             cUndo += ContainerUndo(c.id, if (touched) before else emptyMap(), snap)

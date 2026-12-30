@@ -971,20 +971,15 @@ private fun TopLevelFields(
         // removed/replaced, which the save path then persists as X11. Keyed on the wine version so the
         // cached probe only re-runs when the layer changes.
         run {
-            val backendLabels = listOf("X11", "Wayland", "X++")
+            val backendLabels = listOf("X++", "Wayland")
             val backendValues = listOf(
-                Container.DISPLAY_BACKEND_X11,
-                Container.DISPLAY_BACKEND_WAYLAND,
-                Container.DISPLAY_BACKEND_XPP
+                Container.DISPLAY_BACKEND_XPP,
+                Container.DISPLAY_BACKEND_WAYLAND
             )
             val waylandCapable = remember(viewModel.selectedWineVersion) {
                 viewModel.isWineWaylandCapable(viewModel.selectedWineVersion)
             }
-            val selIdx = when {
-                viewModel.isWaylandBackend -> 1
-                viewModel.isXppBackend -> 2
-                else -> 0
-            }
+            val selIdx = if (viewModel.isWaylandBackend) 1 else 0
             LabeledDropdown(
                 label = "显示后端",
                 options = backendLabels,
@@ -993,7 +988,7 @@ private fun TopLevelFields(
                 onSelect = {
                     val picked = backendValues[backendLabels.indexOf(it)]
                     viewModel.onDisplayBackendChanged(
-                        if (picked == Container.DISPLAY_BACKEND_WAYLAND && !waylandCapable) Container.DISPLAY_BACKEND_X11
+                        if (picked == Container.DISPLAY_BACKEND_WAYLAND && !waylandCapable) Container.DISPLAY_BACKEND_XPP
                         else picked
                     )
                 }
@@ -1004,15 +999,8 @@ private fun TopLevelFields(
                         "(winewayland). Needs " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
                         ". Games render on the Turnip bundled with that Proton — the " +
                         "graphics-driver picker only affects the compositor. DX wrapper " +
-                        "(DXVK/VKD3D) settings apply as on X11. The Renderer options below " +
+                        "(DXVK/VKD3D) settings apply as on X++. The Renderer options below " +
                         "don't apply and are disabled.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else if (viewModel.isXppBackend) {
-                Text(
-                    "X++（实验性）：使用原生 C++ 显示服务（libludashix11）替代 Java X11，" +
-                        "提供更低的协议开销与更稳的帧同步。与 X11 相同，保留原有 X11 与 Wayland 选项可随时切换。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1025,7 +1013,7 @@ private fun TopLevelFields(
                 )
                 if (viewModel.isWaylandStored) {
                     Text(
-                        "This container was saved on Wayland, but its Proton layer is no longer Wayland-capable: it runs on X11 and will be saved as X11.",
+                        "此容器原本保存为 Wayland，但当前 Proton 兼容层不支持 Wayland：将按 X++ 运行并保存为 X++。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -1389,94 +1377,21 @@ private fun TopLevelFields(
         }
         Spacer(Modifier.height(8.dp))
 
-        // Renderer — the X11-side compositor stage. Greyed under the Wayland backend, which
-        // replaces it with the embedded compositor.
-        val rendererEnabled = !viewModel.isWaylandBackend
-        // Display only while greyed: the compositor is always Vulkan, so don't show the stored X11
-        // choice (it is kept untouched and comes back when the backend returns to X11).
-        val rendererShown = if (rendererEnabled) viewModel.selectedRenderer else "Vulkan (Wayland compositor)"
-        var showSfWarning by remember { mutableStateOf(false) }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            LabeledDropdown(
-                label = stringResource(R.string.renderer),
-                options = if (rendererEnabled) viewModel.rendererEntries else listOf(rendererShown),
-                selectedOption = rendererShown,
-                onSelect = {
-                    // SurfaceFlinger is experimental and can reboot some devices — require opt-in.
-                    if (it == "SurfaceFlinger" && viewModel.selectedRenderer != "SurfaceFlinger") showSfWarning = true
-                    else viewModel.selectedRenderer = it
-                },
-                enabled = rendererEnabled,
-                modifier = Modifier.weight(1f)
-            )
-            IconButton(onClick = { helpRes = R.string.help_renderer }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-            }
-            if (rendererEnabled && viewModel.selectedRenderer == "Vulkan") {
+        // Legacy Java X11 renderer options (OpenGL / SurfaceFlinger / renderScale) removed.
+        // X++ still reads presentMode and swapRB from the Vulkan display config dialog.
+        if (!viewModel.isWaylandBackend) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "X++ 显示设置（帧呈递 / 颜色通道）",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f)
+                )
                 IconButton(onClick = onShowVulkanConfig) {
                     Icon(Icons.Default.Settings, contentDescription = null)
                 }
             }
-        }
-        if (showSfWarning) {
-            SurfaceFlingerWarningDialog(
-                onConfirm = { viewModel.selectedRenderer = "SurfaceFlinger"; showSfWarning = false },
-                onDismiss = { showSfWarning = false }
-            )
-        }
-        // SurfaceFlinger colour correction (ASR-only, GN #1620) — surfaced inline under the renderer
-        // choice, only when SurfaceFlinger is selected (mirrors the per-game shortcut editor). The
-        // renderer-settings gear only appears for Vulkan, so this toggle would otherwise be
-        // unreachable for the very renderer it applies to.
-        if (rendererEnabled && viewModel.selectedRenderer == "SurfaceFlinger") {
             Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.renderer_sf_compat))
-                    Text(
-                        stringResource(R.string.renderer_sf_compat_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                IconButton(onClick = { helpRes = R.string.help_renderer_sf_compat }) {
-                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
-                }
-                Switch(
-                    checked = viewModel.rendererSfCompatMode,
-                    onCheckedChange = { viewModel.rendererSfCompatMode = it }
-                )
-            }
         }
-        Spacer(Modifier.height(8.dp))
-
-        // Render scale (supersampling) — pre-launch override stored via the "renderScale" extra.
-        // The game renders at this multiple of the display res; the Vulkan compositor then does a
-        // quality downscale. "1.0" = Off.
-        // Greyed on Wayland (the Lanczos downscale lives in the X11 Vulkan renderer only); the
-        // control then DISPLAYS "Not used on Wayland" — the stored value is left untouched.
-        run {
-            val renderScaleValues = listOf("1.0", "1.25", "1.5", "2.0")
-            val renderScaleLabels = listOf("Off", "1.25x", "1.5x", "2x")
-            val rsIdx = renderScaleValues.indexOf(viewModel.renderScale).coerceAtLeast(0)
-            val rsEnabled = !viewModel.isWaylandBackend
-            val rsShown = if (rsEnabled) renderScaleLabels[rsIdx] else "Not used on Wayland"
-            LabeledDropdown(
-                label = "渲染缩放（超采样）",
-                options = if (rsEnabled) renderScaleLabels else listOf(rsShown),
-                selectedOption = rsShown,
-                onSelect = { viewModel.renderScale = renderScaleValues[renderScaleLabels.indexOf(it)] },
-                enabled = rsEnabled
-            )
-            if (!rsEnabled) {
-                Text(
-                    "Not used on Wayland: the compositor has no supersampling downscale. The stored value returns on X11.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Spacer(Modifier.height(8.dp))
 
         // Auto-close the session when the launched game exits (default ON). Avoids being left on the
         // empty Wine desktop (black screen) after quitting. Applies to game-shortcut launches.

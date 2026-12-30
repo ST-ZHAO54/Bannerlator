@@ -554,27 +554,22 @@ public class Container {
     }
 
     // --- Display backend (per-container), stored in extraData ---
-    // "x11" (default) = the Java X server + libwinlator compositor (winex11.drv).
+    // "xpp" (default) = native C++ X11 display server (libludashix11 / NativeX11View).
     // "wayland" = the embedded Wayland compositor (winewayland.drv). Wayland mode
     // bypasses the whole Renderer group (the compositor replaces that stage) and
     // needs a Wayland-capable Proton layer (winewayland.so + the bundled Wayland Turnip; see
-    // WineWaylandSupport). Consumed by the launch path, which falls back to X11 when the
-    // container's layer can't do it.
-    public static final String DISPLAY_BACKEND_X11 = "x11";
+    // WineWaylandSupport). Legacy "x11" values are normalized to "xpp".
     public static final String DISPLAY_BACKEND_WAYLAND = "wayland";
     public static final String DISPLAY_BACKEND_XPP = "xpp";
 
     public String getDisplayBackend() {
-        return getExtra("displayBackend", DISPLAY_BACKEND_X11);
+        return DISPLAY_BACKEND_WAYLAND.equals(getExtra("displayBackend", DISPLAY_BACKEND_XPP))
+                ? DISPLAY_BACKEND_WAYLAND : DISPLAY_BACKEND_XPP;
     }
 
     public void setDisplayBackend(String value) {
-        String normalized = DISPLAY_BACKEND_X11;
-        if (DISPLAY_BACKEND_WAYLAND.equals(value)) {
-            normalized = DISPLAY_BACKEND_WAYLAND;
-        } else if (DISPLAY_BACKEND_XPP.equals(value)) {
-            normalized = DISPLAY_BACKEND_XPP;
-        }
+        String normalized = DISPLAY_BACKEND_WAYLAND.equals(value)
+                ? DISPLAY_BACKEND_WAYLAND : DISPLAY_BACKEND_XPP;
         putExtra("displayBackend", normalized);
     }
 
