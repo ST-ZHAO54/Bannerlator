@@ -9,12 +9,6 @@
 #include "core/atom_catalog.h"
 #include <string_view>
 #include <X11/extensions/presentproto.h>
-#if defined(__ANDROID__) || defined(__linux__)
-#include <pthread.h>
-#endif
-#ifdef __ANDROID__
-#include <sys/resource.h>
-#endif
 
 namespace ludashi::x11 {
 namespace {
@@ -787,13 +781,6 @@ void NativeScreen::ProtocolError(int client, u8 opcode, u8 minor, u8 code, u32 r
                         client, opcode, minor, code, resource);
 }
 void NativeScreen::Worker() {
-#if defined(__ANDROID__) || defined(__linux__)
-    pthread_setname_np(pthread_self(), "XppRender");
-#endif
-#ifdef __ANDROID__
-    // Match Android THREAD_PRIORITY_DISPLAY (-4) to reduce preemption on the present thread.
-    setpriority(PRIO_PROCESS, 0, -4);
-#endif
     const auto info = server.Dimensions();
     auto renderer = CreateNativeRenderer(info.width, info.height, server.ValidationEnabled(), server.RendererConfig());
     // Frames retain the AHBs until the corresponding GPU sampling fences signal.
