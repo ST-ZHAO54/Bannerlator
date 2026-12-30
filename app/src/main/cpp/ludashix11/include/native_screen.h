@@ -294,6 +294,11 @@ private:
     std::atomic<vulkan_pacer::State*> pacerState{nullptr};
     int pacerDxvkLimit{};
     std::atomic<float> refresh{60};
+    // Present UST is in microseconds. Keep the fractional cycle across mode
+    // changes. Accessed under DisplayRuntime::Lock, like Present itself.
+    u64 mscOriginUs{};
+    double mscOrigin{};
+    double MscAt(u64 ust) const;
     std::vector<u16> randrRates{60};
     std::atomic<u16> randrRate{60};
     std::vector<std::string> unviewableWMClasses;

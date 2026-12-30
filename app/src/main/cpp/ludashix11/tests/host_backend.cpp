@@ -770,6 +770,7 @@ int main(int argc, char** argv) {
             else if (command == "button") mouse.SetButton(a, b != 0);
             else if (command == "raw") mouse.SetRawInputEnabled(a != 0);
             else if (command == "cursor") server.GetScreen().SetOptions(false, a != 0, 0, 60.f);
+            else if (command == "refresh") server.GetScreen().SetOptions(false, false, 0, static_cast<float>(a));
         }
         std::cout << "input" << std::endl;
     }

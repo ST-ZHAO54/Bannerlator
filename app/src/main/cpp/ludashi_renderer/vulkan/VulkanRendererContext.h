@@ -7,6 +7,7 @@
 #include "native_pipeline_store.h"
 #include "native_composition.h"
 #include "native_command_cache.h"
+#include "native_present_timing.h"
 #endif
 #include <cstddef>
 #include <vulkan/vulkan_android.h>
@@ -217,6 +218,7 @@ public:
         if (nativeDiagnosticsEnabled == enabled) return;
         nativeDiagnosticsEnabled = enabled;
         nativeMetrics = {};
+        nativeTiming = {};
     }
     bool nativeDiagnosticsEnabled{};
     NativeVulkanMetrics nativeMetrics;
@@ -239,7 +241,9 @@ public:
     bool nativeSceneReplay{};
     std::array<VkCommandBuffer, MAX_FRAMES_IN_FLIGHT> nativeCursorCommands{};
     uint64_t nativeTextureEpoch{};
-    ludashi::metrics::FrameGapTracker nativeFrameGap{};
+    NativePresentTiming nativeTiming;
+    VkPresentModeKHR nativePresentMode = VK_PRESENT_MODE_FIFO_KHR;
+    uint32_t nativeSwapchainGeneration{};
 #else
     void setDiagnosticsEnabled(bool enabled) {
         diagnosticsEnabled.store(enabled, std::memory_order_relaxed);

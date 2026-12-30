@@ -761,6 +761,12 @@ void VulkanRendererContext::createSwapchain() {
         throw std::runtime_error("swapchain");
     }
     swapchain = newSwapchain;
+#ifdef LUDASHI_NATIVE_X11
+    nativePresentMode = ci.presentMode;
+    ++nativeSwapchainGeneration;
+    nativeTiming.lastFeedback = 0;
+    nativeTiming.display.previous = 0;
+#endif
     RLOG("swapchain created: %dx%d format=%d presentMode=%d compositeAlpha=%d imgCount=%u",
         swapchainExt.width,swapchainExt.height,(int)swapchainFmt,(int)presentMode,(int)compositeAlpha,imgCount);
     if (oldSwapchain!=VK_NULL_HANDLE) vk_.DestroySwapchainKHR(device,oldSwapchain,nullptr);
@@ -2015,6 +2021,8 @@ void VulkanRendererContext::reportNativeMetrics() {
     const double seconds = std::chrono::duration<double>(now - m.window).count();
     if (seconds < 1.) return;
     const auto& s = m.stages;
+    const auto queue = nativeTiming.queue.take();
+    const auto display = nativeTiming.display.take();
     __android_log_print(ANDROID_LOG_INFO, "Winlator_NativeX11",
         "X11VulkanMetrics seconds=%.2f frames=%llu opaque=%llu no_clear=%llu "
         "slot_us(avg/max)=%.1f/%.1f acquire_us(avg/max)=%.1f/%.1f "
@@ -2023,7 +2031,8 @@ void VulkanRendererContext::reportNativeMetrics() {
         "gpu_span_us(avg/max)=%.1f/%.1f gpu_samples=%llu gpu_unavailable=%llu "
         "cmd_cache_hit=%llu cmd_cache_miss=%llu cmd_cache_bypass=%llu cmd_cache_enabled=%d "
         "cache_layers=%llu cache_upload=%llu cache_transition=%llu cache_non_ahb=%llu cache_effect=%llu cache_layer_limit=4 "
-        "frame_gap_max_ms=%.2f p95_ms=%u",
+        "mode=%d chain=%u queue_n=%u frame_gap_max_ms=%.2f p95_ms=%.2f p99_ms=%.2f over20_ms=%u "
+        "display_n=%u display_max_ms=%.2f display_p95_ms=%.2f display_p99_ms=%.2f display_over20_ms=%u feedback_holes=%u",
         seconds, (unsigned long long)m.frames, (unsigned long long)m.opaque, (unsigned long long)m.noClear,
         s[0].AverageUs(), s[0].MaximumUs(), s[1].AverageUs(), s[1].MaximumUs(),
         s[2].AverageUs(), s[2].MaximumUs(), s[3].AverageUs(), s[3].MaximumUs(),
@@ -2035,10 +2044,11 @@ void VulkanRendererContext::reportNativeMetrics() {
         (unsigned long long)m.bypassLayers, (unsigned long long)m.bypassUploads,
         (unsigned long long)m.bypassTransitions, (unsigned long long)m.bypassNonAHB,
         (unsigned long long)m.bypassEffects,
-        nativeFrameGap.maxMs(), nativeFrameGap.percentileMs(0.95));
+        int(nativePresentMode), nativeSwapchainGeneration, queue.count, queue.max, queue.p95, queue.p99, queue.over20ms,
+        display.count, display.max, display.p95, display.p99, display.over20ms, nativeTiming.missing);
     m = {};
     m.window = now;
-    nativeFrameGap.resetWindow();
+    nativeTiming.missing = 0;
 }
 #else
 void VulkanRendererContext::reportVulkanMetrics() {
@@ -2102,13 +2112,16 @@ void VulkanRendererContext::renderFrame([[maybe_unused]] bool slotRetired) {
         catch(const std::exception& e){
             if (!swapchainRetryPending.exchange(true)) RLOG_E("swapchain recreate failed: %s",e.what());
         }
-        if (ok) {
-            fbResized.store(false);
-            swapchainRetryPending.store(false);
-            needsRender.store(true);
-            dirtyCV.notify_one();
-        }
+        if (!ok) return;
+        fbResized.store(false);
+        swapchainRetryPending.store(false);
+        // X++ consumes a scene wake in NativeScreen::Worker. Its context has
+        // no renderLoop listening on dirtyCV, so finish this draw in place.
+#ifndef LUDASHI_NATIVE_X11
+        needsRender.store(true);
+        dirtyCV.notify_one();
         return;
+#endif
     }
 
     if (swapchain==VK_NULL_HANDLE || cmdBufs.empty()) {
@@ -2506,6 +2519,17 @@ void VulkanRendererContext::renderFrame([[maybe_unused]] bool slotRetired) {
     pi.waitSemaphoreCount=1; pi.pWaitSemaphores=sSem; pi.swapchainCount=1; pi.pSwapchains=scs; pi.pImageIndices=&imgIdx;
 
 #ifdef LUDASHI_NATIVE_X11
+    // ZeroFG owns timing feedback when active. For plain X++ attach an ID
+    // only in diagnostics mode, with no requested display deadline.
+    const bool readTiming = nativeTrace && !frameGenRequested && displayTimingSupported &&
+                            vk_.GetPastPresentationTimingGOOGLE;
+    VkPresentTimeGOOGLE timing;
+    VkPresentTimesInfoGOOGLE times;
+    if (readTiming) {
+        timing = {++nativeTiming.presentID, 0};
+        times = {VK_STRUCTURE_TYPE_PRESENT_TIMES_INFO_GOOGLE, nullptr, 1, &timing};
+        pi.pNext = &times;
+    }
     const auto nativePresentStart = nativeTrace ? NativeClock::now() : NativeClock::time_point{};
 #else
     const auto vkPresentStart = vkTrace ? VkClock::now() : VkClock::time_point{};
@@ -2516,10 +2540,13 @@ void VulkanRendererContext::renderFrame([[maybe_unused]] bool slotRetired) {
     }
 #ifdef LUDASHI_NATIVE_X11
     if (nativeTrace) {
-        const auto nativeNow = NativeClock::now();
         nativeMetrics.RecordStage(NativeVulkanMetrics::Present, nativePresentStart);
-        nativeFrameGap.record(nativeNow);
-        ++nativeMetrics.frames;
+        if (res == VK_SUCCESS || res == VK_SUBOPTIMAL_KHR) {
+            nativeTiming.queue.record(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                nativePresentStart.time_since_epoch()).count());
+            if (readTiming) nativeTiming.collect(vk_.GetPastPresentationTimingGOOGLE, device, swapchain);
+            ++nativeMetrics.frames;
+        }
         reportNativeMetrics();
     }
 #else

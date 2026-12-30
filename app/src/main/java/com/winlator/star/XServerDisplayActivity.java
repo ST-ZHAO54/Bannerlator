@@ -2828,8 +2828,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 container.saveData();
             }
         };
-        // VRR / refresh-rate matching toggle. Persists to the container and re-votes the panel
-        // refresh rate live (applyVrr). Independent of frame-gen; works on all 3 host renderers.
+        // X++ reads shortcut overrides first. Keep in-game edits scoped to that shortcut.
         state.onMatchRefreshChange = () -> {
             boolean on = XServerDrawerState.INSTANCE.getMatchRefreshRate().getValue();
             if (nativeFgLocksHeld) {
@@ -2849,8 +2848,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 reapplyFpsLimit();
                 return;
             }
-            container.setMatchRefreshRate(on);
-            container.saveData();
+            if (xppMode && shortcut != null) {
+                shortcut.putExtra("matchRefreshRate", on ? "1" : "0");
+                shortcut.saveData();
+            } else {
+                container.setMatchRefreshRate(on);
+                container.saveData();
+            }
             // reapplyFpsLimit, not just reapplyVrr: under native frame gen the display
             // rate decides whether the cap is an exact fit, which sets the pacer slack.
             reapplyFpsLimit();
@@ -2859,8 +2863,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // live (reapplyVrr reads the limiter state; applyVrr uses the manual rate when Auto is off).
         state.onManualRefreshChange = () -> {
             int rate = XServerDrawerState.INSTANCE.getManualRefreshRate().getValue();
-            container.setManualRefreshRate(rate);
-            container.saveData();
+            if (xppMode && shortcut != null) {
+                shortcut.putExtra("manualRefreshRate", String.valueOf(rate));
+                shortcut.saveData();
+            } else {
+                container.setManualRefreshRate(rate);
+                container.saveData();
+            }
             reapplyFpsLimit();   // display rate feeds the native-FG pacer slack too
         };
         // Drawer HUD/FPS tab opened — refresh the live display-rate readout.
@@ -13532,8 +13541,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             nativeX11View.setDiagnosticsEnabled(
                     "1".equals(envVars.get("WINLATOR_X11")),
                     !"0".equals(envVars.get("WINLATOR_X11_CMD_CACHE")));
-            int initialFpsLimit = resolvedFpsLimiterEnabled() ? resolvedFpsLimiterValue() : 0;
-            if (initialFpsLimit > 0) nativeX11View.setFpsLimit(initialFpsLimit);
             environment.addComponent(new NativeX11Component(nativeX11View));
             envVars.put("WINLATOR_NATIVE_X11", "1");
             Log.i("XServerDisplayActivity", "X++: NativeX11Component attached");
@@ -13852,8 +13859,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 }
             }
             try {
-                // Honor the container/game present mode, defaulting to MAILBOX (1) like Ludashi 5.0.
-                // Hardcoded FIFO (2) snaps 60fps games like PES 2017 straight to 30fps slow-motion on replays.
+                // Respect the shortcut/container choice. Driver support is checked by Vulkan.
                 String xppPresentModeStr = resolvedRendererPresentMode();
                 int xppPresentMode = "fifo".equalsIgnoreCase(xppPresentModeStr) ? 2 : 1;
                 Log.i("LudashiX11", "X++ presentMode=" + xppPresentMode
@@ -13880,8 +13886,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (shortcut != null) {
                     nativeX11View.setUnviewableWMClasses("explorer.exe");
                 }
-                int initFps = resolvedFpsLimiterEnabled() ? resolvedFpsLimiterValue() : 0;
-                if (initFps > 0) nativeX11View.setFpsLimit(initFps);
                 rootView.addView(nativeX11View);
                 XServerDrawerState.INSTANCE.setRendererIsVulkan(false);
                 XServerDrawerState.INSTANCE.setNativeRenderingEnabled(false);
@@ -18953,10 +18957,8 @@ return true;
     //   Auto OFF, manual rate > 0          -> vote that rate (lock, independent of the FPS cap)
     //   Auto OFF, manual rate == 0         -> vote 0f (no lock; panel runs free)
     private void applyVrr(int cap) {
-        // The policy below is backend-agnostic; only routeVrrVote() knows where the vote goes.
-        // X11 needs the X view (it owns the presenting surface); Wayland presents through the
-        // embedded compositor's SurfaceView instead, so it must not bail out here.
-        if (xServerView == null && !waylandMode) return;
+        // X++ has its own SurfaceView and never creates a Java XServerView.
+        if (xServerView == null && !waylandMode && !(xppMode && nativeX11View != null)) return;
         float vrrRate = 0.0f;
         // LSFG Native / Win-FG Native generating with Auto on: fit the display to
         // cap x multiplier, picked from the display's own rates (exact, else the
@@ -19024,7 +19026,7 @@ return true;
                 Log.w("XServerDisplayActivity", "wayland: layer frame-rate vote unavailable", t);
             }
         } else if (xppMode && nativeX11View != null) {
-            applySurfaceFrameRate(nativeX11View, vrrRate);
+            nativeX11View.setDisplayFrameRate(vrrRate);
         } else if (xServerView != null) {
             xServerView.setDisplayFrameRate(vrrRate, VRR_FRAME_RATE_COMPATIBILITY);
         }

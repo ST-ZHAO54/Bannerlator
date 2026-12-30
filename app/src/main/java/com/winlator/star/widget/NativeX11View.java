@@ -92,7 +92,8 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
     private final DisplayManager displayManager;
     private boolean displayListenerRegistered, diagnosticsEnabled;
     private Surface votedSurface;
-    private float votedRate, reportedRefresh = -1f, reportedRequest = -1f;
+    private float displayFrameRate, peakRate, votedRate;
+    private float reportedRefresh = -1f, reportedMode = -1f, reportedRequest = -1f;
     private boolean displayTimelineActive;
 
     private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
@@ -242,7 +243,10 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
 
     public synchronized void setDiagnosticsEnabled(boolean enabled, boolean commandCacheEnabled) {
         diagnosticsEnabled = enabled;
-        if (enabled) reportedRefresh = reportedRequest = -1f;
+        if (enabled) {
+            reportedRefresh = reportedMode = reportedRequest = -1f;
+            post(this::updateOptions);
+        }
         if (handle != 0) nativeDiagnostics(handle, enabled, commandCacheEnabled);
     }
 
@@ -284,11 +288,43 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
         post(startupCheck);
     }
 
+    // A single writer owns both the Activity vote and the optional peak-rate
+    // preference. Keep the request even if the Surface has not been created.
+    public synchronized void setDisplayFrameRate(float rate) {
+        if (destroyed) return;
+        displayFrameRate = rate;
+        applyFrameRate();
+    }
+
+    private void applyFrameRate() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
+        Surface surface = getHolder().getSurface();
+        if (surface == null || !surface.isValid()) return;
+        float requested = paused ? 0f : (displayFrameRate > 0f ? displayFrameRate : peakRate);
+        if (surface == votedSurface && requested == votedRate) return;
+        if (requested == 0f && votedSurface == null) return;
+        try {
+            if (Build.VERSION.SDK_INT >= 31 && displayFrameRate > 0f && !paused) {
+                surface.setFrameRate(requested, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT,
+                        Surface.CHANGE_FRAME_RATE_ALWAYS);
+            } else {
+                surface.setFrameRate(requested, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
+            }
+            votedSurface = surface;
+            votedRate = requested;
+            if (diagnosticsEnabled) Log.i(TAG, "X11FrameRate applied=" + requested
+                    + " source=" + (requested == 0f ? "clear" : displayFrameRate > 0f ? "activity" : "peak"));
+        } catch (IllegalArgumentException | IllegalStateException error) {
+            // Only successful writes are cached. A later callback can retry.
+            Log.w(TAG, "Surface refresh-rate vote failed", error);
+        }
+    }
+
     private synchronized void updateOptions() {
         if (handle == 0) return;
         Display display = getDisplay();
         float refresh = display != null ? display.getRefreshRate() : 60f;
-        float requested = 0f;
+        peakRate = 0f;
         TreeSet<Integer> rates = new TreeSet<>(Collections.reverseOrder());
         if (display != null) {
             Display.Mode current = display.getMode();
@@ -296,26 +332,19 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
                 rates.add(Math.round(mode.getRefreshRate()));
                 if (highRefreshRate && mode.getPhysicalWidth() == current.getPhysicalWidth()
                         && mode.getPhysicalHeight() == current.getPhysicalHeight()) {
-                    requested = Math.max(requested, mode.getRefreshRate());
+                    peakRate = Math.max(peakRate, mode.getRefreshRate());
                 }
             }
         }
-        Surface surface = getHolder().getSurface();
-        if (requested > 0f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                && surface != null && surface.isValid() && (surface != votedSurface || requested != votedRate)) {
-            try {
-                surface.setFrameRate(requested, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
-                votedSurface = surface;
-                votedRate = requested;
-            } catch (IllegalArgumentException | IllegalStateException error) {
-                Log.w(TAG, "Surface refresh-rate vote failed", error);
-            }
-        }
-        if (diagnosticsEnabled && (refresh != reportedRefresh || requested != reportedRequest)) {
-            Log.i(TAG, "X11Refresh active=" + refresh + " requested=" + requested
-                    + " high_refresh=" + highRefreshRate);
+        applyFrameRate();
+        float modeHz = display != null ? display.getMode().getRefreshRate() : 0f;
+        if (diagnosticsEnabled && (refresh != reportedRefresh || modeHz != reportedMode
+                || displayFrameRate != reportedRequest)) {
+            Log.i(TAG, "X11Refresh active=" + refresh + " mode=" + modeHz
+                    + " requested=" + displayFrameRate + " peak=" + peakRate + " applied=" + votedRate);
             reportedRefresh = refresh;
-            reportedRequest = requested;
+            reportedMode = modeHz;
+            reportedRequest = displayFrameRate;
         }
         if (rates.isEmpty()) rates.add(Math.round(refresh));
         int[] supported = new int[rates.size()];
@@ -358,6 +387,7 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
 
     public synchronized void onPause() {
         paused = true;
+        applyFrameRate();
         stopDisplayTimeline();
         stopDisplayListener();
         removeCallbacks(frameGenCheck);

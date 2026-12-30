@@ -44,6 +44,15 @@ def run(binary):
                     time.sleep(.005)
                 time.sleep(.05)
                 count = path.read_text().count('HostScene')
+                # Same options as repeated DisplayListener callbacks. No new
+                # scene or pointer changes, so the old pixmap must not be resubmitted.
+                for _ in range(20):
+                    process.stdin.write('cursor 0\n'); process.stdin.flush()
+                    assert process.stdout.readline().strip() == 'input'
+                    time.sleep(.005)
+                time.sleep(.05)
+                duplicates = path.read_text().count('HostScene') - count
+                assert duplicates == 0, f'{duplicates} duplicate draws for identical options'
                 for n in range(32):
                     c.send(41, payload=struct.pack('<IIhhHHhh', 0, c.root, 0, 0, 0, 0, 400+n, 200+n))
                     c.barrier()

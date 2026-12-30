@@ -12,6 +12,11 @@
 
 namespace ludashi::x11 {
 namespace {
+u64 PresentUst() {
+    return std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
 bool TrackFrameRequests([[maybe_unused]] bool diagnostics) {
 #ifdef LUDASHI_HOST_TEST
     // Host renderers use serials to synchronize injected acquire and fence waits.
@@ -47,17 +52,34 @@ void NativeScreen::SetFrameTimeline(int64_t id) {
     if (dirty) cv.notify_one();
 }
 void NativeScreen::SetOptions(bool fs, bool visible, int limit, float rate) {
+    const float hz = std::isfinite(rate) ? std::clamp(rate, 24.f, 1000.f) : 60.f;
+    bool limitChanged;
     {
         auto serverLock = server.Lock();
         std::lock_guard lock(state);
+        const bool visualChange = fullscreen != fs || cursorVisible != visible;
+        limitChanged = fps != vulkan_pacer::EffectiveLimit(limit, pacerDxvkLimit);
+        const bool rateChanged = refresh.load(std::memory_order_relaxed) != hz;
+        if (!visualChange && !limitChanged && !rateChanged) return;
+        if (rateChanged) {
+            // Advance to the switch at the old rate. Multiplying all uptime
+            // by the new rate makes the guest's MSC jump or run backwards.
+            const auto now = PresentUst();
+            mscOrigin = MscAt(now);
+            mscOriginUs = now;
+            refresh = hz;
+        }
         fullscreen = fs;
         cursorVisible = visible;
-        refresh = std::isfinite(rate) ? std::clamp(rate, 24.f, 1000.f) : 60.f;
-        UpdateFpsLimit(limit);
-        optionsDirty = true; dirty = true; cv.notify_one();
+        if (limitChanged) UpdateFpsLimit(limit);
+        // The Vulkan renderer uses only fullscreen and cursor visibility here.
+        // Clock/limiter updates must not insert a copy of the last game frame.
+        if (visualChange || server.RendererConfig().backend != NativeRendererConfig::Backend::Vulkan) {
+            optionsDirty = true; dirty = true; cv.notify_one();
+        }
     }
     // Wake X11 to release deferred IDLEs when the limiter is switched off.
-    server.NotifyScreen();
+    if (limitChanged) server.NotifyScreen();
 }
 bool NativeScreen::EnableVulkanPacer(const char* path, int requestedLimit, int dxvkLimit) {
     auto serverLock = server.Lock();
@@ -608,9 +630,12 @@ bool NativeScreen::FenceTriggered(u32 id) const {
     if (!r || r->GetType() != ObjectKind::Fence) return true;
     return r->As<NativeFence>()->triggered;
 }
+double NativeScreen::MscAt(u64 ust) const {
+    return mscOrigin + (ust - mscOriginUs) * double(refresh.load(std::memory_order_relaxed)) / 1000000.0;
+}
 u64 NativeScreen::MSC() const {
-    auto now = std::chrono::steady_clock::now().time_since_epoch();
-    return u64(std::chrono::duration_cast<std::chrono::microseconds>(now).count() * double(refresh.load()) / 1000000.0);
+    auto lock = server.Lock();
+    return u64(MscAt(PresentUst()));
 }
 bool NativeScreen::PrepareIdle(const sp<PresentTicket>& t) {
     if (!t || t->idle) return false;
@@ -717,7 +742,7 @@ void NativeScreen::Complete(const sp<PresentTicket>& t, bool idleFirst, u8 mode)
             if (ust == 0) {
                 if (!trace) now = Clock::now();
                 ust = std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
-                msc = u64(ust * double(refresh.load(std::memory_order_relaxed)) / 1000000.0);
+                msc = u64(MscAt(ust));
             }
             e.ust = ust; e.msc = msc;
         }
