@@ -161,10 +161,20 @@ public class TouchpadView extends View {
     }
 
     private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-        int fullscreenMode = xServer.getRenderer().getFullscreenMode();
-        // Screen alignment (#413): read it the same way as the mode so the touch->guest map tracks the
-        // letterbox bar. Miss this and touch input is vertically offset from the image on TOP/BOTTOM.
-        int screenAlignment = xServer.getRenderer().getScreenAlignment();
+        com.winlator.star.renderer.HostRenderer renderer = xServer.getRenderer();
+        int fullscreenMode = Container.FULLSCREEN_FIT;
+        int screenAlignment = Container.ALIGN_CENTER;
+        if (renderer != null) {
+            fullscreenMode = renderer.getFullscreenMode();
+            // Screen alignment (#413): read it the same way as the mode so the touch->guest map tracks the
+            // letterbox bar. Miss this and touch input is vertically offset from the image on TOP/BOTTOM.
+            screenAlignment = renderer.getScreenAlignment();
+        } else if (xServer instanceof NativeX11InputProxy) {
+            NativeX11View view = ((NativeX11InputProxy) xServer).getNativeX11View();
+            if (view != null) {
+                fullscreenMode = view.isFullscreen() ? Container.FULLSCREEN_STRETCH : Container.FULLSCREEN_FIT;
+            }
+        }
         ViewTransformation viewTransformation = new ViewTransformation();
         viewTransformation.update(outerWidth, outerHeight, innerWidth, innerHeight, fullscreenMode, screenAlignment);
 

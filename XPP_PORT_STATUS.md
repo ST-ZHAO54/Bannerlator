@@ -41,3 +41,8 @@
 - `app/src/main/java/com/winlator/star/XServerDisplayActivity.java`：接入 `xppMode` 与 `NativeX11View` 生命周期（创建、Surface、前后台 pause/resume、销毁、窗口映射回调 `assignYserverTaskAffinity`、失败自动回退到 Java X11），并为 `xServerView.getRenderer()` 补充 NPE 保护；不改变原有 Java X11 与 Wayland 执行路径。
 - **CI Run `52693584603`（`e6a58138`）**：全部 C++ 原生库、全部 Kotlin 代码及新增 Java 胶水/容器类 0 错误通过；仅 `XServerDisplayActivity.java` 4 处（`14444`/`14456`/`14503`/`14506`）因 `renderer` 局部变量被包入 `if (!xppMode)` 作用域而报找不到符号。
 - **修复**：在 `setupUI()` 下方重新通过 `final HostRenderer renderer = xServerView != null ? xServerView.getRenderer() : null;` 安全获取并判空（`xppMode` 下同步全屏模式至 `nativeX11View`）。
+- **CI Run `52696042817`（`3d179c26`）**：已产出 APK，实机（一加 SM8850）点击进入游戏闪退。
+- **静态排查结论与修复**：
+  - 【确定性启动闪退根因】`TouchpadView.java` 第 164/167 行 `updateXform()` 无条件调用 `xServer.getRenderer().getFullscreenMode()` 与 `getScreenAlignment()`；`xppMode` 下未调用 `xServer.setRenderer(...)`，导致首次布局 `onSizeChanged()` / `toggleFullscreen()` 必抛 `NullPointerException`。已改为判空（`xppMode` 下读取 `NativeX11View.isFullscreen()` 映射 `FULLSCREEN_STRETCH` / `FULLSCREEN_FIT`）。
+  - 【防御性修复】`XServerDisplayActivity.java` 第 2910 行 `state.onToggleFullscreen` 无条件调用 `xServerView.getRenderer().getFullscreenMode()`，已补齐判空（回退读取 `XServerDrawerState`）。
+  - 【已核验无问题】`ludashix11/src/native_jni.cpp` 无 `cmod` 残留（`ludashi_renderer/renderer_jni.*`、`vulkan_jni.cpp` 未参与 `libludashix11.so` 编译）；`minifyEnabled false`（无 R8 混淆问题）。

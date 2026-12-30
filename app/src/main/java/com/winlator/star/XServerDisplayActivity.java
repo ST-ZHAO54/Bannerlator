@@ -2906,8 +2906,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
         state.onRootReadoutPoll = this::refreshRootReadouts;
         // Cycle OFF -> FIT -> STRETCH -> FILL -> INTEGER -> OFF (legacy path; kept for any
         // cycle-style trigger). The drawer selector uses onSetFullscreenMode below instead.
-        state.onToggleFullscreen       = () ->
-            applyFullscreenMode(Container.nextFullscreenMode(xServerView.getRenderer().getFullscreenMode()));
+        state.onToggleFullscreen       = () -> {
+            int curMode = (xServerView != null && xServerView.getRenderer() != null)
+                    ? xServerView.getRenderer().getFullscreenMode()
+                    : XServerDrawerState.INSTANCE.getFullscreenMode().getValue();
+            applyFullscreenMode(Container.nextFullscreenMode(curMode));
+        };
         // Drawer segmented selector (#71 Stage 2): set the picked mode directly, live, without
         // closing the drawer so the user can compare modes before dismissing it.
         state.onSetFullscreenMode      = this::applyFullscreenMode;
