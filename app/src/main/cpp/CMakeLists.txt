@@ -379,5 +379,8 @@ set_target_properties(VkLayer_vulkan_pacer PROPERTIES CXX_STANDARD 17 CXX_STANDA
 target_compile_options(VkLayer_vulkan_pacer PRIVATE -Wall -Wextra -fvisibility=hidden)
 target_link_options(VkLayer_vulkan_pacer PRIVATE -Wl,-Bsymbolic)
 
+# PocketDeck X++ Stage 2b: isolated Ludashi native C++20 X11 server (libludashix11.so).
+add_subdirectory(ludashix11)
+
 # proot is not built here: the Linux runtime carries its own (tools/linuxfs/prebuilt/proot/README.md);
 # the old tree in proot/ could not exec on current Android.
