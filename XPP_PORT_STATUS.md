@@ -39,3 +39,5 @@
   - `ShortcutsScreen.kt`：游戏快捷方式覆盖下拉增加 `强制 X++`（第 4 项）。
   - `SettingsRegistry.kt`：Deck 设置分段控件增加 `X++`。
 - `app/src/main/java/com/winlator/star/XServerDisplayActivity.java`：接入 `xppMode` 与 `NativeX11View` 生命周期（创建、Surface、前后台 pause/resume、销毁、窗口映射回调 `assignYserverTaskAffinity`、失败自动回退到 Java X11），并为 `xServerView.getRenderer()` 补充 NPE 保护；不改变原有 Java X11 与 Wayland 执行路径。
+- **CI Run `52693584603`（`e6a58138`）**：全部 C++ 原生库、全部 Kotlin 代码及新增 Java 胶水/容器类 0 错误通过；仅 `XServerDisplayActivity.java` 4 处（`14444`/`14456`/`14503`/`14506`）因 `renderer` 局部变量被包入 `if (!xppMode)` 作用域而报找不到符号。
+- **修复**：在 `setupUI()` 下方重新通过 `final HostRenderer renderer = xServerView != null ? xServerView.getRenderer() : null;` 安全获取并判空（`xppMode` 下同步全屏模式至 `nativeX11View`）。

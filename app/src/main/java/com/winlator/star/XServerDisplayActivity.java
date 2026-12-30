@@ -14441,7 +14441,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         // Apply to the renderer. FIT and STRETCH are both fullscreen-immersive (bars already hidden
         // for the whole session via AppUtils.hideSystemUI); OFF is the default windowed letterbox.
-        renderer.setFullscreenMode(fullscreenMode);
+        final HostRenderer renderer = xServerView != null ? xServerView.getRenderer() : null;
+        if (renderer != null) {
+            renderer.setFullscreenMode(fullscreenMode);
+        } else if (xppMode && nativeX11View != null) {
+            boolean wantFs = fullscreenMode == Container.FULLSCREEN_STRETCH || fullscreenMode == Container.FULLSCREEN_FILL;
+            if (nativeX11View.isFullscreen() != wantFs) nativeX11View.toggleFullscreen();
+        }
         XServerDrawerState.INSTANCE.setFullscreenMode(fullscreenMode);
 
         // Resolve the screen alignment (#413) the same way as the mode: per-game shortcut override wins,
@@ -14453,7 +14459,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         } else if (container != null) {
             screenAlignment = container.getScreenAlignment();
         }
-        renderer.setScreenAlignment(screenAlignment);
+        if (renderer != null) renderer.setScreenAlignment(screenAlignment);
         XServerDrawerState.INSTANCE.setScreenAlignment(screenAlignment);
         inputControlsView.setScreenAlignment(screenAlignment); // #413: size the OSC overlay to its half (TOP/BOTTOM)
         // Wayland: the compositor fits the desktop with the same mode + alignment (the X renderer above
@@ -14500,10 +14506,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         }
 
-        AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
+        if (renderer != null) {
+            AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
 
-        // Initialize inline tab states (Graphics, Controls, HUD)
-        initInlineTabStates(renderer);
+            // Initialize inline tab states (Graphics, Controls, HUD)
+            initInlineTabStates(renderer);
+        }
 
         // Epic Friends Overlay pill — added last so it sits above the HUD/controls (only for an Epic
         // shortcut with the overlay toggle on).
