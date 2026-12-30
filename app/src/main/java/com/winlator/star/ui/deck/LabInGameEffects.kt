@@ -113,7 +113,7 @@ internal fun LabEffectsPanel(state: XServerDrawerState) {
     if (effectsSupported) LabFxGlBlock(glEnabled, waylandFxBlocked, game)
     if (vulkanSupported) LabFxVkBlock(vkEnabled, waylandFxBlocked, game)
     if (!effectsSupported && !vulkanSupported) {
-        IgCard { IgInfo(L("No graphics enhancements are available with the SurfaceFlinger renderer.")) }
+        IgCard { IgInfo(L("No graphics enhancements are available with the X++ display backend.")) }
     }
 
     val nativeRenderingSupported by state.nativeRenderingSupported.collectAsState()

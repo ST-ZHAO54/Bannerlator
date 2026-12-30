@@ -710,7 +710,7 @@
     <string name="lab_2ec97d85">Xbox games talk to Xbox services through xgameruntime.dll. This game brings Microsoft\'s copy in its folder, and Wine would load it before the app\'s (Xodus Nexus). Microsoft\'s copy needs Windows\' Gaming Services, which Wine doesn\'t have, so the game usually stops at start (Cyberpunk 2077 did). On: each launch uses the app\'s copy; the game\'s files are not changed. Off: the game\'s own copy is used.</string>
     <string name="lab_2ed04089">Force sysmem rendering (sysmem)</string>
     <string name="lab_2efc848c">Copy: %1$s</string>
-    <string name="lab_2f2153a3">No graphics enhancements are available with the SurfaceFlinger renderer.</string>
+    <string name="lab_2f2153a3">No graphics enhancements are available with the X++ display backend.</string>
     <string name="lab_2f23b6d1">Type six hex digits, e.g. #1E88E5.</string>
     <string name="lab_2f2c80fc">Locked to 60 Hz</string>
     <string name="lab_2f37e81f">Frame pacing</string>

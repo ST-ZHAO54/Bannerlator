@@ -1418,10 +1418,9 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
     }
 
     if (!effectsSupported && !vulkanSupported) {
-        // ---- SurfaceFlinger: direct scanout bypasses the compositor, so no
-        //      post-process / scaling controls apply. ----
+        // ---- X++ / non-compositor host: post-process / scaling controls are not wired here. ----
         Text(
-            "No graphics enhancements are available with the SurfaceFlinger renderer.",
+            "当前 X++ 显示后端暂不支持这些画质增强选项。",
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             fontSize = 12.sp,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
