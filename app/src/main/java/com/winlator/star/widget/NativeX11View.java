@@ -47,6 +47,8 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
     private final boolean presentAtRefreshRate;
     private boolean fullscreen, cursorVisible, destroyed;
     private int fpsLimit;
+    private boolean guestRefreshUnlocked = true;
+    private int guestRefreshCap;
     private volatile float zoom = 1f;
     private int filterMode, postFXMode, stretchMode;
     private float sharpness = 0.5f;
@@ -320,6 +322,14 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
         }
     }
 
+    // The X++ guest reads native RandR. The Java XServer is only its input proxy.
+    public synchronized void setGuestRefreshRates(boolean unlocked, int maxHz) {
+        if (destroyed || (guestRefreshUnlocked == unlocked && guestRefreshCap == maxHz)) return;
+        guestRefreshUnlocked = unlocked;
+        guestRefreshCap = maxHz;
+        updateOptions();
+    }
+
     private synchronized void updateOptions() {
         if (handle == 0) return;
         Display display = getDisplay();
@@ -329,7 +339,10 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
         if (display != null) {
             Display.Mode current = display.getMode();
             for (Display.Mode mode : display.getSupportedModes()) {
-                rates.add(Math.round(mode.getRefreshRate()));
+                int hz = Math.round(mode.getRefreshRate());
+                if (guestRefreshUnlocked && hz > 0 && (guestRefreshCap <= 0 || hz <= guestRefreshCap)) {
+                    rates.add(hz);
+                }
                 if (highRefreshRate && mode.getPhysicalWidth() == current.getPhysicalWidth()
                         && mode.getPhysicalHeight() == current.getPhysicalHeight()) {
                     peakRate = Math.max(peakRate, mode.getRefreshRate());
@@ -346,7 +359,12 @@ public final class NativeX11View extends SurfaceView implements SurfaceHolder.Ca
             reportedMode = modeHz;
             reportedRequest = displayFrameRate;
         }
-        if (rates.isEmpty()) rates.add(Math.round(refresh));
+        // Locked always advertises one virtual 60 Hz mode, even on high-refresh-only panels.
+        // Keep the physical panel cadence for Present timestamps and frame generation.
+        if (!guestRefreshUnlocked) rates.add(60);
+        if (rates.isEmpty()) {
+            rates.add(guestRefreshCap > 0 ? Math.min(60, guestRefreshCap) : Math.round(refresh));
+        }
         int[] supported = new int[rates.size()];
         int index = 0;
         for (int hz : rates) supported[index++] = hz;

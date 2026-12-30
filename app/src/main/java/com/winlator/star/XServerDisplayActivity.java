@@ -13717,6 +13717,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         6,
                         xppCacheDir
                 );
+                nativeX11View.setGuestRefreshRates(resolvedUnlockGameRefreshRate(), resolvedMaxGameRefreshRate());
                 nativeX11View.setWindowMappedListener((pid, className, wow64) ->
                         runOnUiThread(() -> assignYserverTaskAffinity(className, pid, wow64)));
                 nativeX11View.setReadyCallback(() -> runOnUiThread(() -> {
