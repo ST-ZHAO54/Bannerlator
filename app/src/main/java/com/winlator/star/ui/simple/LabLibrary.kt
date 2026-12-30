@@ -29,7 +29,7 @@ import com.winlator.star.container.Shortcut
 import com.winlator.star.linux.LinuxRuntimeInstaller
 import com.winlator.star.linux.LinuxRuntimeUpdate
 import com.winlator.star.linux.LinuxShortcuts
-import com.winlator.star.store.xbox.XboxCloudShortcuts
+import com.winlator.star.store.SteamPrefs
 import com.winlator.star.ui.deck.DeckStore
 import com.winlator.star.ui.deck.LibrarySort
 import com.winlator.star.ui.deck.setupSummary
@@ -48,10 +48,6 @@ internal object LabLibrary {
     val FILTERS: List<Triple<String, String, (Shortcut) -> Boolean>> = listOf(
         Triple("windows_steam", "Windows Steam", { s: Shortcut -> com.winlator.star.store.WindowsSteamClient.isWindowsSteamShortcut(s) }),
         Triple("steam", "Steam", DeckStore.STEAM.owns),
-        Triple("epic", "Epic Games", DeckStore.EPIC.owns),
-        Triple("gog", "GOG", DeckStore.GOG.owns),
-        Triple("amazon", "Amazon Games", DeckStore.AMAZON.owns),
-        Triple("xbox", "Xbox", DeckStore.XBOX.owns),
         Triple("custom", T("Added by me"), { s: Shortcut -> isCustomOriginShortcut(s) }),
         Triple("linux", "Linux", { s: Shortcut -> LinuxShortcuts.isLinuxEntry(s) }),
         Triple("android", "Android", { s: Shortcut -> AndroidGames.isAndroidEntry(s) }),
@@ -130,7 +126,6 @@ internal fun LabCardLabelsSheet(onDismiss: () -> Unit) {
  * an Xbox game not downloaded yet says so either way.
  */
 internal fun labCardLine(s: Shortcut): String? = when {
-    XboxCloudShortcuts.isNotInstalled(s) -> L("Not installed · Stream")
     AndroidGames.isAndroidEntry(s) -> null
     !LabArt.shows(LabArt.LABEL_CONTAINER) -> null
     else -> s.container?.name?.takeIf { it.isNotBlank() }

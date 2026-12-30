@@ -29,11 +29,6 @@ class BannerlatorApp : Application() {
         com.winlator.star.core.DirectAudioSupport.init(this)
         com.winlator.star.core.SaveBackupLocation.init(this)
 
-        // The Xbox sign-in window and the cloud player run in their own process (":xboxlogin", isolated WebView data). None of
-        // the start-up work below belongs there; the xinput restore in particular must never run beside a
-        // live game session in the main process.
-        if (com.winlator.star.store.xbox.XboxLoginActivity.isLoginProcess()) return
-
         // Crash reporting first and on its own: it must be installed before anything below can throw,
         // and it must not be inside the try/catch that swallows perf-init failures. It chains to the
         // handler already in place, so the perf safety nets installed just after still run.

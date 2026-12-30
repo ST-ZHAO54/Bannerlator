@@ -150,8 +150,7 @@ private fun foundLabel(f: NeuralScaleGameScan.Found): String =
 /** The games the page lists: Wine games that are on the device (the Windows Steam client and Xbox games not downloaded left out). */
 private fun npuGames(all: List<Shortcut>): List<Shortcut> = all.filter {
     com.winlator.star.ui.screens.isWineEntry(it) &&
-        !com.winlator.star.store.WindowsSteamClient.isWindowsSteamShortcut(it) &&
-        !com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(it)
+        !com.winlator.star.store.WindowsSteamClient.isWindowsSteamShortcut(it)
 }.distinctBy { it.file.path }.sortedBy { LabTitles.of(it).lowercase(Locale.ROOT) }
 
 /**

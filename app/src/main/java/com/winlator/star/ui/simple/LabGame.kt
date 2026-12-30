@@ -197,7 +197,7 @@ internal fun LabGamePage(path: String, onNavigate: (String) -> Unit, onBack: () 
     val wine = remember(shortcut.file.path) { isWineEntry(shortcut) }
     // An Xbox entry not downloaded yet: its settings apply to the installed copy, so, as in the Classic editor, the tiles
     // that change something (settings, Mods, the container, Properties) are greyed out and only say so.
-    val locked = remember(shortcut.file.path) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val locked = false
     val lockNotice = L("Not installed yet: these settings apply once the game is downloaded (launch options › Download).")
     fun lockedToast() = Toast.makeText(context, lockNotice, Toast.LENGTH_SHORT).show()
     // The Classic editor's Mods state, read again when the page comes back or the game is renamed (not on every save).

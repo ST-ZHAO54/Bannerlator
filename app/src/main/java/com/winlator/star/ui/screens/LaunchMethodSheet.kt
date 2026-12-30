@@ -272,13 +272,8 @@ fun LaunchMethodSheet(
     var streams by remember(shortcut) { mutableStateOf(false) }
     // A not-installed Xbox entry (added to Games before download): Raw .exe becomes Download, or "Not on PC"
     // for a console-only game.
-    val notInstalled = remember(shortcut) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val notInstalled = false
     var hasPc by remember(shortcut) { mutableStateOf(true) }
-    LaunchedEffect(shortcut) {
-        if (source == GameSource.XBOX) withContext(Dispatchers.IO) {
-            com.winlator.star.store.xbox.XboxCloudShortcuts.cachedGame(context, shortcut.getExtra("xboxProductId", ""))
-        }.let { game -> streams = game?.cloud == true; hasPc = game?.pc ?: true }
-    }
     val enabledMethods = remember(shortcut, streams, hasPc) {
         when {
             isSteam -> listOf(LaunchMethod.STEAMLITE, LaunchMethod.APPSTEAM, LaunchMethod.GOLDBERG, LaunchMethod.RAW)

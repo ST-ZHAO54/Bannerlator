@@ -4106,7 +4106,7 @@ private fun ShortcutItemLayoutL(
     val backendLabel = spec.backendLabel
     // An Android game has no Wine components to show; its package name says what it is instead.
     val isAndroid = remember(shortcut) { AndroidGames.isAndroidEntry(shortcut) }
-    val xboxNotInstalled = remember(shortcut) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val xboxNotInstalled = false
     val subtitle = if (isAndroid) AndroidGames.packageOf(shortcut).orEmpty()
         else if (xboxNotInstalled) "Not installed · Stream now, or Download from its launch options" else spec.meta
 
@@ -4437,7 +4437,7 @@ private fun ShortcutGridItem(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val isAndroidTile = remember(shortcut) { AndroidGames.isAndroidEntry(shortcut) }
-    val xboxNotInstalled = remember(shortcut) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val xboxNotInstalled = false
     val installed = !xboxNotInstalled
 
     Box(
@@ -5559,7 +5559,7 @@ internal fun ShortcutSettingsDialogScreen(
     val res = context.resources
     // An Xbox entry not downloaded yet: its settings apply to the installed copy, so they are shown greyed out,
     // ignore touches, and OK stores nothing.
-    val xboxNotInstalled = remember(shortcut) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val xboxNotInstalled = false
     // Controller / D-pad state for this editor (see the SettingsDpad model above).
     val dp = remember { SettingsDpad() }
 
@@ -5583,12 +5583,8 @@ internal fun ShortcutSettingsDialogScreen(
     // Windows Steam client: start in Big Picture. null = not a Windows Steam shortcut.
     var steamBigPicture by remember { mutableStateOf(if (com.winlator.star.store.WindowsSteamClient.isWindowsSteamShortcut(shortcut)) shortcut.getExtra(com.winlator.star.store.WindowsSteamClient.EXTRA_BIG_PICTURE) == "1" else null) }
     // Xbox game whose install ships Microsoft's xgameruntime.dll: use the app's (Xodus Nexus) instead. Default ON.
-    val xboxShipsRuntime = remember {
-        shortcut.getExtra("storeSource") == "xbox" && shortcut.getExtra("xboxProductId").let { id ->
-            !id.isNullOrEmpty() && runCatching { com.winlator.star.store.xbox.XboxRuntime.shipsOwnRuntime(context, id) }.getOrDefault(false)
-        }
-    }
-    var xboxNexusRuntime by remember { mutableStateOf(shortcut.getExtra(com.winlator.star.store.xbox.XboxRuntime.NEXUS_RUNTIME_EXTRA, "1") != "0") }
+    val xboxShipsRuntime = false
+    var xboxNexusRuntime by remember { mutableStateOf(false) }
 
     // Async-loaded state
     var isArm64EC by remember { mutableStateOf(false) }
@@ -6425,7 +6421,6 @@ internal fun ShortcutSettingsDialogScreen(
             if (isEpicShortcut) putExtra("epicOffline", if (epicOffline) "1" else "0")
             if (isEpicShortcut) putExtra("epicOverlay", if (epicOverlayEnabled) "1" else "0")
             steamBigPicture?.let { putExtra(com.winlator.star.store.WindowsSteamClient.EXTRA_BIG_PICTURE, if (it) "1" else "0") }
-            if (xboxShipsRuntime) putExtra(com.winlator.star.store.xbox.XboxRuntime.NEXUS_RUNTIME_EXTRA, if (xboxNexusRuntime) "1" else "0")
             putExtra("screenSize", screenSize)
             // #413: "" (Container Default) -> null -> putExtra removes the key, so launch re-inherits the
             // container each time (true inherit, not a snapshot). "0"/"1"/"2" store the Center/Top/Bottom override.

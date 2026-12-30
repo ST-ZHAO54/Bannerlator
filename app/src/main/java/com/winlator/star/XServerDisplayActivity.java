@@ -342,8 +342,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // spec. Null ⇒ every non-RealSteam (or failed-prep) launch is byte-for-byte unchanged.
     private RealSteamLauncher.Plan realSteamPlan;
     // Xbox store game (shortcut storeSource=xbox): the licensed launch prepared before Wine starts
-    // (XboxRuntime.prepare) — the materialised exe to run, its environment, and the lease/bridge to close.
-    private com.winlator.star.store.xbox.XboxRuntime.Launch xboxLaunch;
+    // Xbox store removed.
+    private Object xboxLaunch;
     /** EA launcher-chain title (EA Desktop) — set by maybeStageRealSteam(); drives the FEX preset clamp + overlay hints. */
     private boolean realSteamEaChain = false;
     // True while THIS activity has the app's own Steam CM session suspended for the in-container
@@ -6270,11 +6270,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     /** Ends the Xbox lease (removes the launch view) and the bridge, then the account service, and puts the
      *  container's own system32 modules back. No-op when this is not an Xbox session. */
     private void closeXboxSession() {
-        if (xboxLaunch == null) return;
-        xboxLaunch.close();
         xboxLaunch = null;
-        com.winlator.star.store.xbox.XboxRuntime.INSTANCE.stop();
-        com.winlator.star.store.xbox.XboxRuntime.restoreSystem32(new File(imageFs.wineprefix, "drive_c/windows/system32"));
     }
 
     @Override
@@ -6304,7 +6300,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // from the wine prefix now that the session is ending. No-op for non-Epic games.
         // Xbox with cloud saves on: the save helper's final upload needs the game ended first and our bridge and
         // account service still up, so that session is closed after the sync, just before the teardown (below).
-        final boolean xboxSaveSync = xboxLaunch != null && com.winlator.star.store.xbox.XboxMainActivity.Companion.cloudSaves(this);
+        final boolean xboxSaveSync = false;
         try {
             if (shortcut != null) com.winlator.star.store.EpicLaunchArgs.cleanupOwnershipToken(this, shortcut);
             if (!xboxSaveSync) closeXboxSession();
@@ -6550,25 +6546,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         final com.winlator.star.linux.LinuxProgramLauncherComponent linuxLauncher = gamescopeMode && environment != null
                 ? environment.getComponent(com.winlator.star.linux.LinuxProgramLauncherComponent.class) : null;
         final File steamStopDir = linuxLiveDir;
-        if (xboxSaveSync) {
-            final long teardownAt = android.os.SystemClock.uptimeMillis() + 1000;
-            final String exeName = xboxLaunch.getExe().getName();
-            final long savesSince = xboxLaunch.getPreparedAt();
-            final File saveRoot = new File(imageFs.wineprefix, "drive_c/users/xuser/AppData/Local/XodusGameSave");
-            final com.winlator.star.store.xbox.XboxSaveSync.Uploader uploader = winHandler == null ? null
-                    : new com.winlator.star.store.xbox.XboxSaveSync.Uploader(new File(imageFs.wineprefix), imageFs.getRootDir(),
-                            xboxLaunch.getProductId(), path -> winHandler.execRaw(path, ""));
-            preloaderDialog.hint(getString(R.string.xbox_saving_on_exit));
-            new Thread(() -> {
-                try {
-                    com.winlator.star.store.xbox.XboxSaveSync.finish(getApplicationContext(), exeName, 25000L, saveRoot, savesSince, 30000L, uploader);
-                } catch (Throwable t) {
-                    Log.w("XServerDisplayActivity", "Xbox save sync on exit failed", t);
-                } finally {
-                    try { closeXboxSession(); } catch (Throwable ignored) {}
-                    handler.postAtTime(teardown, teardownAt);
-                }
-            }, "xbox-save-sync").start();
+        if (false) {
         } else if (linuxLauncher != null && steamStopDir != null && linuxLauncher.steamStopArmed(steamStopDir)) {
             final long teardownAt = android.os.SystemClock.uptimeMillis() + 1000;
             preloaderDialog.hint(getString(R.string.linux_steam_closing_saving_hint));
@@ -13357,14 +13335,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.star.store.UbisoftSupport.applyEpicPreLaunch(this, container, shortcut);
             }
 
-            // Xbox store game: the bridge port/key, service socket, save-sync mode and PlayFab token for the
-            // game's Xbox runtime modules, and those modules forced native (they sit next to the exe).
-            if (xboxLaunch != null) {
-                for (java.util.Map.Entry<String, String> e : xboxLaunch.getEnv().entrySet()) envVars.put(e.getKey(), e.getValue());
-                String overrides = envVars.has("WINEDLLOVERRIDES") ? envVars.get("WINEDLLOVERRIDES") : "";
-                String xbox = xboxLaunch.getOverrides();
-                envVars.put("WINEDLLOVERRIDES", overrides.isEmpty() ? xbox : xbox + ";" + overrides);
-            }
+            // Xbox store removed.
 
             // Real-Steam (VAC) launch (feature M3) — ENV injection. The staging + plan was built above by
             // maybeStageRealSteam() (before getWineStartCommand()). Merge the plan's WN_STEAM_* +
@@ -17685,19 +17656,7 @@ return true;
                 execArgs = com.winlator.star.store.WindowsSteamClient.withoutCefDisableGpu(execArgs);
             execArgs = !execArgs.isEmpty() ? " " + execArgs : "";
 
-            if (xboxLaunch != null) {
-                // Xbox: run the licensed launch view's executable (inside imagefs, so on Z:), not the
-                // encrypted package file the shortcut points at.
-                String rel;
-                try {
-                    rel = imageFs.getRootDir().getCanonicalFile().toPath().relativize(xboxLaunch.getExe().getCanonicalFile().toPath()).toString();
-                } catch (java.io.IOException e) {
-                    rel = imageFs.getRootDir().toPath().relativize(xboxLaunch.getExe().toPath()).toString();
-                }
-                String win = "Z:\\" + rel.replace('/', '\\');
-                Log.i("BannerXbox", "start command exe: " + win + " (exists=" + xboxLaunch.getExe().isFile() + ")");
-                args += "/dir " + StringUtils.escapeDOSPath(FileUtils.getDirname(win)) + " \"" + FileUtils.getName(win) + "\"" + execArgs;
-            } else if (shortcut.path.endsWith(".lnk")) {
+            if (shortcut.path.endsWith(".lnk")) {
                 args += "\"" + shortcut.path + "\"" + execArgs;
             } else {
                 String exeDir = FileUtils.getDirname(shortcut.path);
@@ -19440,31 +19399,6 @@ return true;
      * Runs on the launch worker; a failure stops the launch with the reason on the loading card.
      */
     private void prepareXboxLaunch() throws Exception {
-        File system32 = new File(imageFs.wineprefix, "drive_c/windows/system32");
-        if (shortcut == null || !"xbox".equals(shortcut.getExtra("storeSource"))) {
-            // An Xbox session that did not end cleanly may have left its modules in this container.
-            com.winlator.star.store.xbox.XboxRuntime.restoreSystem32(system32);
-            return;
-        }
-        String id = shortcut.getExtra("xboxProductId");
-        if (id == null || id.isEmpty()) throw new IllegalStateException("This Xbox shortcut has no product id; add the game again from the Xbox store.");
-        com.winlator.star.store.xbox.XboxServiceStatus.Check status =
-                com.winlator.star.store.xbox.XboxServiceStatus.INSTANCE.begin(getApplicationContext());
-        // Windows Runtime classes only the 32-bit registry view has (PropertySet: Xbox sign-in), added to the 64-bit view.
-        com.winlator.star.store.xbox.XboxWinRt.ensure(getApplicationContext(), new File(imageFs.wineprefix));
-        // What the game's MicrosoftGame.config declares (VC14), installed offline when this container lacks it.
-        com.winlator.star.store.xbox.XboxDependencies.ensure(getApplicationContext(), container, id, wineInfo != null && wineInfo.isArm64EC(), label -> {
-            preloaderDialog.step(2, label);
-            return kotlin.Unit.INSTANCE;
-        });
-        preloaderDialog.step(2, "Checking Xbox sign-in…");
-        if (status.signInDown()) askXboxSignInDown();
-        preloaderDialog.step(2, "Checking the Xbox license…");
-        xboxLaunch = com.winlator.star.store.xbox.XboxRuntime.INSTANCE.prepare(getApplicationContext(), id,
-                java.util.UUID.randomUUID().toString(), imageFs.getRootDir(),
-                system32,
-                com.winlator.star.store.xbox.XboxMainActivity.Companion.cloudSaves(this),
-                !"0".equals(shortcut.getExtra(com.winlator.star.store.xbox.XboxRuntime.NEXUS_RUNTIME_EXTRA)));
     }
 
     /** The user closed the launch from a question on the loading card: end the setup without a failure card. */

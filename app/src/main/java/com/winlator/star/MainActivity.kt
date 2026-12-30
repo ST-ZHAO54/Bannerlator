@@ -358,10 +358,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun launchStore(screen: Screen) {
         val cls = when (screen) {
-            Screen.Gog    -> GogMainActivity::class.java
-            Screen.Epic   -> EpicMainActivity::class.java
-            Screen.Amazon -> AmazonMainActivity::class.java
-            Screen.Xbox   -> com.winlator.star.store.xbox.XboxMainActivity::class.java
             Screen.Steam  -> SteamMainActivity::class.java
             Screen.SteamClient -> com.winlator.star.steamclient.SteamClientActivity::class.java
             else          -> return

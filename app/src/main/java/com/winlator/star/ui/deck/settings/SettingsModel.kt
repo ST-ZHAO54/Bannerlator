@@ -248,9 +248,7 @@ internal class SettingsEnv(
     val isEpic: Boolean = shortcut?.getExtra("storeSource") == "epic"
     val isWindowsSteam: Boolean = shortcut?.let { com.winlator.star.store.WindowsSteamClient.isWindowsSteamShortcut(it) } == true
     /** An Xbox game whose install ships Microsoft's xgameruntime.dll (the "Xbox runtime" setting applies). */
-    val xboxShipsRuntime: Boolean = shortcut?.takeIf { it.getExtra("storeSource") == "xbox" }?.getExtra("xboxProductId")
-        ?.takeIf { it.isNotEmpty() }
-        ?.let { id -> runCatching { com.winlator.star.store.xbox.XboxRuntime.shipsOwnRuntime(context, id) }.getOrDefault(false) } == true
+    val xboxShipsRuntime: Boolean = false
     val world: World = when {
         isAndroid -> World.ANDROID
         isLinuxEntry -> World.LINUX

@@ -159,13 +159,7 @@ internal class DownloadActions(
                     },
                 )
             }
-            Store.XBOX -> {
-                // Installed record first (title, art, market), then the entry's own fields.
-                val g = com.winlator.star.store.xbox.XboxInstallState.get(activity, entry.id)
-                activity.startActivity(com.winlator.star.store.xbox.XboxMainActivity.detailIntent(activity,
-                    com.winlator.star.store.xbox.XboxGame(entry.id, g?.title ?: entry.name, g?.heroUrl, g?.posterUrl ?: entry.cover,
-                        market = g?.market ?: com.winlator.star.store.xbox.Xodus.market(), access = g?.access ?: "")))
-            }
+            Store.XBOX -> Unit
             Store.EPIC -> {
                 // Hydrate the detail extras from epic_cache; fall back to the entry's own fields so
                 // the page still opens even if the cache is unavailable.
@@ -195,10 +189,7 @@ internal class DownloadActions(
             return
         }
         if (entry.store == Store.XBOX) {
-            // Xbox: the launch exe comes from MicrosoftGame.config and the shortcut carries the product id.
-            val g = com.winlator.star.store.xbox.XboxInstallState.get(activity, entry.id)
-            if (g == null) { notice = "This Xbox game is not installed"; return }
-            StarLaunchBridge.addToLauncher(activity, g.title, File(g.folder, g.exe).path, g.posterUrl ?: g.heroUrl, "xbox:${g.id}", false)
+            notice = "Xbox store was removed"
             return
         }
         // Only a Steam entry's id is a Steam app ID; GOG ids are numeric too and must not be stamped as Steam.
@@ -350,7 +341,7 @@ internal class DownloadActions(
             Store.AMAZON -> AmazonInstallState.purge(activity, entry.id)
             Store.GOG -> GogInstallState.purge(activity, entry.id)
             Store.EPIC -> EpicInstallState.purge(activity, entry.id)
-            Store.XBOX -> com.winlator.star.store.xbox.XboxInstallState.remove(activity, entry.id)
+            Store.XBOX -> Unit
             Store.STEAM -> Unit   // handled via SteamRepository.markUninstalled in `mark`
         }
     }
@@ -429,7 +420,6 @@ internal class DownloadActions(
             AmazonLibrarySync.seed(context)
             GogLibrarySync.seed(context)
             EpicLibrarySync.seed(context)
-            com.winlator.star.store.xbox.XboxDownloads.seed(context)
             // Games installed in a Steam library folder by something else show in Downloads like a downloaded game (on a worker
             // thread: the records' folders and manifests are checked on disk). A user opening the page asks for it: the throttle
             // is skipped, so a game installed a moment ago is not hidden by a scan that ran just before it.

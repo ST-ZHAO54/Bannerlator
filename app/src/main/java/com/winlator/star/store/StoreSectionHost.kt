@@ -283,10 +283,6 @@ internal fun StoreSwitcher(storeName: String, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     val stores = listOf(
         "Steam" to SteamMainActivity::class.java,
-        "GOG" to GogMainActivity::class.java,
-        "Epic Games" to EpicMainActivity::class.java,
-        "Amazon Games" to AmazonMainActivity::class.java,
-        "Xbox" to com.winlator.star.store.xbox.XboxMainActivity::class.java,
     )
     Box(modifier) {
         Row(Modifier.labTile(onClick = { open = true }).padding(horizontal = 6.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {

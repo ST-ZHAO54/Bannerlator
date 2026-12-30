@@ -20,7 +20,6 @@ import com.winlator.star.container.ShortcutOrder
 import com.winlator.star.contents.ContentsManager
 import com.winlator.star.linux.LinuxShortcuts
 import com.winlator.star.store.UbisoftSupport
-import com.winlator.star.store.xbox.XboxCloudShortcuts
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -98,7 +97,6 @@ object MoveGameToContainer {
         if (AndroidGames.isAndroidEntry(shortcut) || LinuxShortcuts.isLinuxEntry(shortcut)) {
             return "Only Windows games can change container."
         }
-        if (XboxCloudShortcuts.isNotInstalled(shortcut)) return "Finish downloading \"${shortcut.name}\" first."
         val info = CopyGameToDriveC.parse(shortcut)
         if (info.exeAndroid == null) return "Couldn't find where \"${shortcut.name}\" is installed."
         if (info.onDriveC && !options.gameFolder) {

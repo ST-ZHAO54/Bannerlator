@@ -538,7 +538,7 @@ internal fun DeckGameMenuList(
 ) {
     val groups = remember(s) { gameMenuGroups(s) }
     // An Xbox entry not downloaded yet: options that need the installed game say so and do nothing.
-    val notInstalled = remember(s) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(s) }
+    val notInstalled = false
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         groups.forEachIndexed { gi, group ->
             DeckCard {

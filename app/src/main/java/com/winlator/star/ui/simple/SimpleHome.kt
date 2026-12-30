@@ -122,10 +122,6 @@ internal class SimpleItem(
 /** The stores' logos and brand colours, the same as the XMB store cards use. */
 internal fun storeLogo(st: DeckStore): Triple<Int, List<Color>, Boolean> = when (st) {
     DeckStore.STEAM -> Triple(R.drawable.store_logo_steam, listOf(Color(0xFF171A21), Color(0xFF1B2838)), false)
-    DeckStore.EPIC -> Triple(R.drawable.store_logo_epic, listOf(Color(0xFF121212), Color(0xFF202020)), false)
-    DeckStore.GOG -> Triple(R.drawable.store_logo_gog, listOf(Color(0xFF5C2D91), Color(0xFF3B1C60)), false)
-    DeckStore.AMAZON -> Triple(R.drawable.store_logo_amazon, listOf(Color(0xFF232F3E), Color(0xFF131A22)), false)
-    DeckStore.XBOX -> Triple(R.drawable.store_logo_xbox, listOf(Color(0xFF107C10), Color(0xFF0B5A0B)), true)
 }
 
 /** Everything the layouts show and do, rebuilt on each composition of [SimpleHome]. */

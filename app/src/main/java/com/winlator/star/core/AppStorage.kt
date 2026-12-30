@@ -14,7 +14,6 @@ import com.winlator.star.store.SteamLibraryLocations
 import com.winlator.star.store.download.DownloadEntry
 import com.winlator.star.store.download.DownloadRegistry
 import com.winlator.star.store.download.Store
-import com.winlator.star.store.xbox.XboxInstallState
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -346,19 +345,11 @@ object AppStorage {
 
     private fun buildInside(app: Context, b: Buckets, refs: References, apkBytes: Long): List<Item> {
         val out = ArrayList<Item>()
-        val xbox = runCatching { XboxInstallState.all(app) }.getOrDefault(emptyList())
         val entries = installedEntries(app)
 
-        // Games kept inside the app (Xbox, Steam to internal storage).
+        // Games kept inside the app (Steam to internal storage).
         for ((key, bucket) in b.map) {
-            if (key.startsWith("xbox:")) {
-                val id = key.removePrefix("xbox:")
-                val rec = xbox.firstOrNull { it.id == id }
-                val name = rec?.title ?: xboxNameFromManifest(bucket.paths.firstOrNull()) ?: id
-                out += Item(key, name, "Xbox", bucket.bytes, GROUP_GAMES, Kind.GAMES, bucket.paths.firstOrNull(),
-                    ops = if (rec != null) listOf(Op.UninstallXbox(id)) else listOf(Op.Delete(bucket.paths)),
-                    game = norm(name), gameTitle = name)
-            } else if (key.startsWith("steamint:")) {
+            if (key.startsWith("steamint:")) {
                 val dir = bucket.paths.firstOrNull()
                 val e = dir?.let { d -> entries.firstOrNull { same(it.installPath, d) } }
                 val name = e?.name ?: key.removePrefix("steamint:")
@@ -760,10 +751,7 @@ object AppStorage {
                     AdrenotoolsManager(app).removeDriver(op.id)
                     null
                 }
-                is Op.UninstallXbox -> {
-                    com.winlator.star.store.xbox.XboxDownloads.uninstall(app, op.id)
-                    null
-                }
+                is Op.UninstallXbox -> L("Xbox store was removed.")
                 is Op.DeleteGameFolder -> deleteGameFolder(app, File(op.dir))
                 is Op.UninstallStore, is Op.MoveSteam -> L("Not here.")
             }

@@ -242,7 +242,7 @@ private fun DeckGameSettings(path: String, navController: NavHostController) {
     // Lab: an Xbox entry not downloaded yet is locked as in the Classic editor (its settings apply to the installed copy):
     // every row greyed out with the notice as its reason, nothing stored, no program, drive C or container moves, and
     // the pages' own lists left out.
-    val xboxNotInstalled = remember(path) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(loaded) }
+    val xboxNotInstalled = false
     val xboxLocked = AppThemeState.simpleLook && xboxNotInstalled
     val lockedSource = remember(source, xboxLocked) { if (xboxLocked) ReadOnlySource(source) else null }
     val lockedDefs = remember(xboxLocked) { if (xboxLocked) SettingsRegistry.defs.map { it.copyWith(disabled = { _, _ -> L(XBOX_NOT_INSTALLED) }) } else null }

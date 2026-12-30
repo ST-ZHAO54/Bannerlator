@@ -86,7 +86,7 @@ internal fun LabGameMenu(
         }
     }
     val groups = remember(shortcut) { gameMenuGroups(shortcut) }
-    val notInstalled = remember(shortcut) { com.winlator.star.store.xbox.XboxCloudShortcuts.isNotInstalled(shortcut) }
+    val notInstalled = false
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(140); runCatching { first.requestFocus() } }
 

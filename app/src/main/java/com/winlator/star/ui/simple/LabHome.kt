@@ -66,7 +66,7 @@ import com.winlator.star.container.ContainerManager
 import com.winlator.star.container.Shortcut
 import com.winlator.star.contents.AdrenotoolsManager
 import com.winlator.star.store.download.ContentDownloadRegistry
-import com.winlator.star.store.xbox.XboxCloudShortcuts
+import com.winlator.star.store.SteamPrefs
 import com.winlator.star.ui.deck.LibrarySort
 import com.winlator.star.ui.deck.LocalDeckActions
 import com.winlator.star.ui.deck.SoraFamily
@@ -269,7 +269,6 @@ internal fun LabHome(
             // The setup as Classic's list card and the launch screen read it (the driver's version, Wayland only when it really runs on it).
             val chips = remember(game.file.path, LabArt.tick, resumeTick) { labSetupChips(context, game) }
             val meta = listOfNotNull(
-                if (XboxCloudShortcuts.isNotInstalled(game)) L("Not installed") else null,
                 playtimeLabel(st?.ms ?: 0L), lastPlayedLabel(context, st?.lastPlayed ?: 0L), storeLabelOf(game),
             ).joinToString(" · ")
             // Art and previews: the tile becomes the game's art with its trailer behind the logo, info and buttons.
