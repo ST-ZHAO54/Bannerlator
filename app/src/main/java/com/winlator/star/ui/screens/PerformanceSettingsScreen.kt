@@ -69,7 +69,7 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
 
     val scope = rememberCoroutineScope()
     var showRootDisclaimer by remember { mutableStateOf(false) }
-    // Per-toggle "?" info dialog: (title, body). And the consolidated "Explain toggles" sheet.
+    // Per-toggle "?" info dialog: (title, body). And the consolidated "选项说明" sheet.
     var info by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showExplainAll by remember { mutableStateOf(false) }
 
@@ -170,8 +170,8 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
                     onClick = { PerfRootApplier.freeMemoryNow() },
                     enabled = granted,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Drop file caches", color = MaterialTheme.colorScheme.onPrimary) }
-                Text("Frees cached files. Little visible RAM; the system reclaims cache automatically.",
+                ) { Text("清理文件缓存", color = MaterialTheme.colorScheme.onPrimary) }
+                Text("清理文件缓存。可用内存变化通常不大，系统会自动回收。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
 
                 // TIER 2 — deep clean (root-only; the real RAM free via `am kill-all`).
@@ -179,8 +179,8 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
                     onClick = { PerfRootApplier.deepCleanMemory() },
                     enabled = granted,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Deep clean (free app memory)", color = MaterialTheme.colorScheme.onPrimary) }
-                Text("Force-closes background apps to free real memory. Won't touch your game or system.",
+                ) { Text("深度清理（释放应用内存）", color = MaterialTheme.colorScheme.onPrimary) }
+                Text("强关后台应用释放可用内存，不会影响游戏和系统。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
 
                 // AUTO toggle — persists like the other root defaults; fires at game launch.
@@ -192,7 +192,7 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
 
             // ── Temperature watchdog (device-wide; not root-gated). Shared control block, identical
             // and synced with the in-game surface (both bind the one TempWatchdog singleton). ──
-            PerfCard(title = "Temperature watchdog") {
+            PerfCard(title = "温度保护监控") {
                 Text(
                     "Auto-reverts all performance settings before the device gets too hot, anchored to " +
                         "your device's own thermal trip points. Keep this on unless you know what you're doing.",
@@ -207,7 +207,7 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
             )
 
             Button(onClick = { showExplainAll = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Explain toggles", color = MaterialTheme.colorScheme.onPrimary)
+                Text("选项说明", color = MaterialTheme.colorScheme.onPrimary)
             }
 
             Spacer(Modifier.height(24.dp))
@@ -219,12 +219,12 @@ fun PerformanceSettingsScreen(onClose: () -> Unit) {
     }
 
     if (showExplainAll) {
-        PerfInfoDialog(title = "What the toggles do", body = explainAllBody(), onDismiss = { showExplainAll = false })
+        PerfInfoDialog(title = "各开关作用说明", body = explainAllBody(), onDismiss = { showExplainAll = false })
     }
 
     if (showRootDisclaimer) {
         PerfDisclaimerDialog(
-            title = "Power-user performance — read first",
+            title = "进阶性能控制 — 使用前必读",
             body = PerfDisclaimerCopy.ROOT_RISK,
             confirmLabel = "Grant Root",
             onDismiss = { showRootDisclaimer = false },

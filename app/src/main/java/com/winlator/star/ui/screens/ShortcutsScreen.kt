@@ -6921,7 +6921,7 @@ internal fun ShortcutSettingsDialogScreen(
                                     dp, "customW",
                                     value = customWidth,
                                     onValueChange = { customWidth = it },
-                                    label = "Width",
+                                    label = "宽度",
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     onRightId = "customH"
@@ -6930,7 +6930,7 @@ internal fun ShortcutSettingsDialogScreen(
                                     dp, "customH",
                                     value = customHeight,
                                     onValueChange = { customHeight = it },
-                                    label = "Height",
+                                    label = "高度",
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     onLeftId = "customW"
@@ -7264,7 +7264,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     DpDrop(
                                         dp, "linuxVulkanDriver",
-                                        label = "Draw driver (Linux runtime)",
+                                        label = "绘图驱动（Linux 运行时）",
                                         options = linuxLabels,
                                         selected = linuxLabels[linuxValues.indexOf(linuxVulkanDriverOverride).coerceAtLeast(0)],
                                         onSelect = { linuxVulkanDriverOverride = linuxValues[linuxLabels.indexOf(it)] },
@@ -7345,7 +7345,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 }
                                 DpDrop(
                                     dp, com.winlator.star.linux.LinuxTuning.EXTRA_STEAM_CHANNEL,
-                                    label = "Steam client update channel",
+                                    label = "Steam 客户端更新通道",
                                     options = channelLabels,
                                     selected = channelLabels[com.winlator.star.linux.LinuxTuning.STEAM_CHANNELS.indexOf(linuxSteamChannel).coerceAtLeast(0)],
                                     onSelect = { linuxSteamChannel = com.winlator.star.linux.LinuxTuning.STEAM_CHANNELS[channelLabels.indexOf(it).coerceAtLeast(0)] }
@@ -7353,7 +7353,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 val scalerLabels = com.winlator.star.linux.LinuxTuning.SCALERS.map { if (it.isEmpty()) "Default" else it.replaceFirstChar(Char::uppercase) }
                                 DpDrop(
                                     dp, com.winlator.star.linux.LinuxTuning.EXTRA_SCALER,
-                                    label = "Scaling mode",
+                                    label = "缩放模式",
                                     options = scalerLabels,
                                     selected = scalerLabels[com.winlator.star.linux.LinuxTuning.SCALERS.indexOf(linuxScaler).coerceAtLeast(0)],
                                     onSelect = { linuxScaler = com.winlator.star.linux.LinuxTuning.SCALERS[scalerLabels.indexOf(it).coerceAtLeast(0)] }
@@ -7367,7 +7367,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 }
                                 DpDrop(
                                     dp, com.winlator.star.linux.LinuxTuning.EXTRA_FILTER,
-                                    label = "Scaling filter",
+                                    label = "缩放滤镜",
                                     options = filterLabels,
                                     selected = filterLabels[com.winlator.star.linux.LinuxTuning.FILTERS.indexOf(linuxFilter).coerceAtLeast(0)],
                                     onSelect = { linuxFilter = com.winlator.star.linux.LinuxTuning.FILTERS[filterLabels.indexOf(it).coerceAtLeast(0)] }
@@ -7430,7 +7430,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 val sysmemLabels = listOf("Automatic (A710/A720/A722 drivers)", "On", "Off")
                                 DpDrop(
                                     dp, com.winlator.star.linux.LinuxTuning.EXTRA_TU_SYSMEM,
-                                    label = "Turnip sysmem rendering (TU_DEBUG=sysmem)",
+                                    label = "Turnip 系统内存渲染（TU_DEBUG=sysmem）",
                                     options = sysmemLabels,
                                     selected = sysmemLabels[com.winlator.star.linux.LinuxTuning.TU_SYSMEM_CHOICES.indexOf(linuxTurnipSysmem).coerceAtLeast(0)],
                                     onSelect = { linuxTurnipSysmem = com.winlator.star.linux.LinuxTuning.TU_SYSMEM_CHOICES[sysmemLabels.indexOf(it).coerceAtLeast(0)] }
@@ -7580,7 +7580,7 @@ internal fun ShortcutSettingsDialogScreen(
                                     )
                                     DpDrop(
                                         dp, "waylandGameDriver",
-                                        label = "Wayland game driver",
+                                        label = "Wayland 游戏驱动",
                                         options = labels,
                                         selected = selectedLabel,
                                         onSelect = { waylandGameDriverOverride = values[labels.indexOf(it)] },
@@ -7878,7 +7878,7 @@ internal fun ShortcutSettingsDialogScreen(
                             val rsShown = if (effectiveWaylandShortcut) "Not used on Wayland" else renderScaleLabels[rsIdx]
                             DpDrop(
                                 dp, "renderScale",
-                                label = "Render scale (supersampling)",
+                                label = "渲染缩放（超采样）",
                                 options = if (effectiveWaylandShortcut) listOf(rsShown) else renderScaleLabels,
                                 selected = rsShown,
                                 onSelect = { renderScale = renderScaleValues[renderScaleLabels.indexOf(it)] },
@@ -8204,7 +8204,7 @@ internal fun ShortcutSettingsDialogScreen(
                             else EmulatorLabels.display(selectedEmulator, isArm64EC)
                         DpDrop(
                             dp, "emulator",
-                            label = "Emulator (32-bit)",
+                            label = "转译器（32 位）",
                             options = EmulatorLabels.options(emulatorEntries, isArm64EC),
                             selected = emulatorShown,
                             onSelect = {
@@ -8219,7 +8219,7 @@ internal fun ShortcutSettingsDialogScreen(
                         if (isArm64EC && box64ECInstalled) {
                             DpDrop(
                                 dp, "emulator64",
-                                label = "Emulator (64-bit)",
+                                label = "转译器（64 位）",
                                 options = emulator64Entries,
                                 selected = selectedEmulator64,
                                 onSelect = { selectedEmulator64 = it }
@@ -8231,7 +8231,7 @@ internal fun ShortcutSettingsDialogScreen(
                             val midiDisplay = midiList.firstOrNull { it == selectedMidi } ?: midiList.first()
                             DpDrop(
                                 dp, "midi",
-                                label = "MIDI Sound Font",
+                                label = "MIDI 音色库",
                                 options = midiList,
                                 selected = midiDisplay,
                                 onSelect = { selectedMidi = it }
@@ -8421,7 +8421,7 @@ internal fun ShortcutSettingsDialogScreen(
                             if (!isLinuxEntry) {
                                 DpDrop(
                                     dp, "numControllers",
-                                    label = "Num Controllers",
+                                    label = "手柄数量",
                                     options = numControllersEntries,
                                     selected = selectedNumControllers,
                                     onSelect = { selectedNumControllers = it }
@@ -8435,7 +8435,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 val autoHideIdx = when (autoHideControlsOnPad) { "1" -> 1; "0" -> 2; else -> 0 }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     LabeledDropdown(
-                                        label = "Hide on-screen controls when a controller connects",
+                                        label = "连接手柄时隐藏虚拟按键",
                                         options = autoHideLabels,
                                         selectedOption = autoHideLabels[autoHideIdx],
                                         onSelect = {
@@ -9035,7 +9035,7 @@ private fun ScTvTab(
                 modes.map { com.winlator.star.display.ExternalDisplay.modeLabel(it) }
             DpDrop(
                 dp, "tvModeId",
-                label = "Output mode",
+                label = "输出模式",
                 options = labels,
                 selected = labels[values.indexOf(tvModeId).coerceAtLeast(0)],
                 onSelect = { onTvModeIdChange(values[labels.indexOf(it)]) },
@@ -9700,7 +9700,7 @@ private fun ScAdvancedTab(
                 val ecOptions = listOf(containerDefault) + box64ECVersions
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     LabeledDropdown(
-                        label = "Box64EC Version",
+                        label = "Box64EC 版本",
                         options = ecOptions,
                         selectedOption = if (selectedBox64ECVersion.isEmpty() || selectedBox64ECVersion !in box64ECVersions)
                             containerDefault else selectedBox64ECVersion,
@@ -9826,7 +9826,7 @@ private fun ScAdvancedTab(
         profileNames.addAll(controlsProfiles.map { it.getName() })
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             LabeledDropdown(
-                label = "Controls Profile",
+                label = "控制方案",
                 options = profileNames,
                 selectedOption = profileNames.getOrElse(selectedControlsProfileIndex) { profileNames.first() },
                 onSelect = { opt -> onControlsProfileChange(profileNames.indexOf(opt).coerceAtLeast(0)) },
@@ -9941,7 +9941,7 @@ private fun ScAdvancedTab(
         if (!isLinuxEntry) {
         SectionBox(title = "Sharpness (VKBasalt)") {
             LabeledDropdown(
-                label = "Effect",
+                label = "特效",
                 options = sharpnessEffectEntries,
                 selectedOption = selectedSharpnessEffect,
                 onSelect = onSharpnessEffectChange

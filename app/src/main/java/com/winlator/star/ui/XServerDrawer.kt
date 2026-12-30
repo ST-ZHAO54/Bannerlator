@@ -1471,7 +1471,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
         AccentButton("Steam menu", Modifier.weight(1f)) { state.onLinuxSteamGuide?.run() }
         AccentButton("Quick Access", Modifier.weight(1f)) { state.onLinuxSteamQam?.run() }
     }
-    HelperText("Presses the Steam button, or opens Steam's Quick Access Menu, on player one's controller.")
+    HelperText("在玩家 1 手柄上模拟按下 Steam 键或打开快捷菜单。")
 
     Spacer(Modifier.height(6.dp))
     val touch by state.linuxTouch.collectAsState()
@@ -1601,7 +1601,7 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
     var pick by rememberSaveable { mutableStateOf<String?>(null) }
     val view = s.protons.firstOrNull { it.proton.id == pick } ?: running.firstOrNull() ?: s.protons.firstOrNull()
     if (view == null) {
-        HelperText("No Proton is installed yet. Start the Steam client once so it downloads its ARM64 Proton.")
+        HelperText("尚未安装 Proton，请先启动一次 Steam 客户端以下载 ARM64 Proton。")
         return
     }
     val p = view.proton
@@ -1673,7 +1673,7 @@ private fun WaylandHdrOutputRow(state: XServerDrawerState) {
         state.setWaylandHdrOutput(it)
         state.onWaylandHdrOutputToggle?.accept(it)
     }
-    HelperText("On: HDR games show real HDR on this screen. Off: the same picture tone-mapped to SDR. " +
+    HelperText("开：HDR 游戏在当前屏幕显示真 HDR。关：色调映射到 SDR。" +
         "Applies immediately, for this session only; the game's own HDR setting is left alone.")
     HelperText(
         when {
@@ -4261,7 +4261,7 @@ internal fun ControlsContent(
             // On-screen controls opacity — live, applied to the visible overlay as you drag.
             var overlayOpacity by remember(initOverlayOpacity) { mutableFloatStateOf(initOverlayOpacity) }
             LabeledSlider(
-                label = "Overlay Opacity",
+                label = "浮层透明度",
                 value = overlayOpacity,
                 valueRange = 0f..1f,
                 onValueChange = {
@@ -5202,7 +5202,7 @@ private fun AdvancedContent(state: XServerDrawerState) {
     AdvancedActionRow(
         "Performance",
         R.drawable.ic_sidebar_performance,
-        subtitle = "CPU / GPU clocks, thermal, memory — live gauges, root-aware.",
+        subtitle = "实时显示 CPU / GPU 频率、温度和内存（支持 Root 增强）。",
     ) { showPerfDialog = true }
 
     if (showPerfDialog) {
@@ -5328,12 +5328,12 @@ private fun RootPerformanceSection(state: XServerDrawerState) {
         // TIER 1 — light, honest label. Drops file caches; the system reclaims cache automatically.
         AdvancedActionRow(
             "Drop file caches", R.drawable.icon_task_manager,
-            subtitle = "Frees cached files. Little visible RAM; the system reclaims cache automatically.",
+            subtitle = "清理文件缓存。可用内存变化通常不大，系统会自动回收。",
         ) { state.onFreeMemory?.run() }
         // TIER 2 — the real RAM free (root-only). `am kill-all` never touches the running game/system.
         AdvancedActionRow(
             "Deep clean (free app memory)", R.drawable.icon_task_manager,
-            subtitle = "Force-closes background apps to free real memory. Won't touch your game or system.",
+            subtitle = "强关后台应用释放可用内存，不会影响游戏和系统。",
         ) { state.onDeepClean?.run() }
     }
 

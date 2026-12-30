@@ -246,7 +246,7 @@ internal object KnownEnvVars {
 }
 
 /**
- * Helpers for the "Prefer game-folder DLLs" toggle, which is a *view* over the
+ * Helpers for the "优先使用游戏目录 DLL" toggle, which is a *view* over the
  * WINEDLLOVERRIDES environment variable rather than a field of its own — there is
  * exactly one source of truth and hand-editing the variable keeps working.
  *
@@ -427,7 +427,7 @@ internal fun EnvVarsEditor(
     modifier: Modifier = Modifier,
     gameDir: File? = null,
     /**
-     * Help text for the "Prefer game-folder DLLs" toggle, shown behind a "?" beside it. Null (every
+     * Help text for the "优先使用游戏目录 DLL" toggle, shown behind a "?" beside it. Null (every
      * caller but the Linux-entry shortcut editor) draws no button, so the toggle reads as it always has.
      * Passed as text rather than a resource id because what it has to say depends on the caller.
      */
@@ -527,7 +527,7 @@ internal fun EnvVarsEditor(
                 )
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Prefer game-folder DLLs")
+                    Text("优先使用游戏目录 DLL")
                     Text(
                         "Loads the game's own copies of " + DllOverrides.PREFER_GAME_FOLDER.joinToString(", ") +
                             " instead of Wine's. Needed by many wrappers and mod loaders. Graphics DLLs are " +
@@ -596,7 +596,7 @@ internal fun EnvVarsEditor(
         }
 
         // ── Variables ────────────────────────────────────────────────────────
-        SectionBox(title = "Environment Variables") {
+        SectionBox(title = "环境变量") {
             if (rawMode) {
                 // Escape hatch: edit the whole string by hand. Same format that gets stored,
                 // so anything the typed controls can't express can still be entered here.
@@ -618,7 +618,7 @@ internal fun EnvVarsEditor(
                         lastEmitted = it
                         onValueChange(it)
                     },
-                    label = { Text("NAME=VALUE, separated by spaces") },
+                    label = { Text("格式：NAME=VALUE，多个用空格分隔") },
                     isError = malformed.isNotEmpty(),
                     supportingText = if (malformed.isEmpty()) null else {
                         {
@@ -656,7 +656,7 @@ internal fun EnvVarsEditor(
             Button(onClick = { showAddPicker = true }, modifier = Modifier.weight(1f)) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Add Variable")
+                Text("添加变量")
             }
             TextButton(onClick = { rawMode = !rawMode }) {
                 Text(if (rawMode) "Done" else "Edit as text")
@@ -1015,14 +1015,14 @@ private fun AddEnvVarPicker(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add environment variable") },
+        title = { Text("添加环境变量") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = nameQuery,
                     onValueChange = { nameQuery = it },
-                    label = { Text("Name (search or type)") },
-                    placeholder = { Text("e.g. DXVK_FRAME_RATE") },
+                    label = { Text("变量名（搜索或输入）") },
+                    placeholder = { Text("例如 DXVK_FRAME_RATE") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -1030,8 +1030,8 @@ private fun AddEnvVarPicker(
                 OutlinedTextField(
                     value = valueQuery,
                     onValueChange = { valueQuery = it },
-                    label = { Text("Value (optional)") },
-                    placeholder = { Text("e.g. 60") },
+                    label = { Text("变量值（可选）") },
+                    placeholder = { Text("例如 60") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )

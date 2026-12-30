@@ -88,7 +88,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The game actions that are not tied to a list on screen: the "Add games" flows (one exe, a games
+ * The game actions that are not tied to a list on screen: the "添加游戏" flows (one exe, a games
  * folder scanned for its games with the review and Confirm game dialogs, Android games), and the
  * one-shot requests other screens post (GamesScreenRequests, AccountUiBus's My account, the
  * component-install return to a game's settings). Lifted out of the Games screen so the Deck shell
@@ -115,10 +115,10 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
     // The + flow asks WHAT to add first; only the two Wine imports then ask for a container, and
     // this holds which of them the container pick is for (null = none pending).
     var pendingImportKind by remember { mutableStateOf<ImportKind?>(null) }
-    // "Add Android game": the picker, and the write that follows its Add.
+    // "添加 Android 游戏": the picker, and the write that follows its Add.
     var showAndroidPicker by remember { mutableStateOf(false) }
     var androidAddRunning by remember { mutableStateOf(false) }
-    // "Add Windows Steam client x64": the container it goes into (the storage is asked first, -1 = none), the
+    // "添加 Windows Steam 客户端 (x64)": the container it goes into (the storage is asked first, -1 = none), the
     // storages offered and the one picked, and the download's progress (null = not running).
     var windowsSteamConfirmIndex by remember { mutableStateOf(-1) }
     var windowsSteamPlaces by remember { mutableStateOf<List<WindowsSteamClient.Place>>(emptyList()) }
@@ -263,7 +263,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         }?.let { settingsShortcut = it }
     }
 
-    // One-shot requests (see GamesScreenRequests): the + button, the Deck's "Add games", and the game
+    // One-shot requests (see GamesScreenRequests): the + button, the Deck's "添加游戏", and the game
     // actions the Deck settings pages hand over (Game details, Copy to Drive C, Change executable, Move).
     LaunchedEffect(GamesScreenRequests.pending) {
         val req = GamesScreenRequests.pending ?: return@LaunchedEffect
@@ -301,7 +301,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         if (oldKey in folderScanSelected) folderScanSelected = folderScanSelected - oldKey + newKey
     }
 
-    // "Browse…" result from the exe-override dialog: any file the user points at wins outright.
+    // "浏览…" result from the exe-override dialog: any file the user points at wins outright.
     val importExeBrowseLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -360,7 +360,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
             onDismissRequest = { exePickerFor = null },
             title = {
                 Column {
-                    Text("Choose the game's .exe")
+                    Text("选择游戏的 .exe 文件")
                     Text(
                         target.name,
                         color = OnSurfaceVariant,
@@ -430,7 +430,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     importExeBrowseLauncher.launch(
                         InAppFilePicker.buildIntent(context, InAppFilePicker.SHORTCUT, "Select the game's .exe")
                     )
-                }) { Text("Browse…") }
+                }) { Text("浏览…") }
             },
             dismissButton = {
                 TextButton(onClick = { exePickerFor = null }) { Text("取消") }
@@ -520,12 +520,12 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
     } else if (showImportMethodPicker) {
         OutlinedAlertDialog(
             onDismissRequest = { showImportMethodPicker = false },
-            title = { Text("Add games") },
+            title = { Text("添加游戏") },
             text = {
                 Column {
                     MenuOptionCard(
-                        title = "Add game EXE",
-                        subtitle = "Pick one game's .exe file",
+                        title = "添加游戏 EXE",
+                        subtitle = "选择单个游戏的 .exe 文件",
                         icon = Icons.Default.InsertDriveFile,
                     ) {
                         showImportMethodPicker = false
@@ -533,8 +533,8 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                         showImportContainerPicker = true
                     }
                     MenuOptionCard(
-                        title = "Add games folder",
-                        subtitle = "Pick the folder holding all your games — each one is scanned for its .exe",
+                        title = "添加游戏文件夹",
+                        subtitle = "选择存放游戏的文件夹 — 会自动扫描其中的 .exe",
                         icon = Icons.Default.Folder,
                     ) {
                         showImportMethodPicker = false
@@ -543,8 +543,8 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     }
                     // No container: Android games live in their own home (see AndroidGames).
                     MenuOptionCard(
-                        title = "Add Android game",
-                        subtitle = "Pick games installed on this phone — they open as normal Android apps",
+                        title = "添加 Android 游戏",
+                        subtitle = "选择手机已安装的游戏 — 会像普通 Android 应用一样启动",
                         icon = Icons.Filled.Android,
                     ) {
                         showImportMethodPicker = false
@@ -552,8 +552,8 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     }
                     // Valve's 64-bit Windows Steam, downloaded from Valve onto the storage picked after the container.
                     MenuOptionCard(
-                        title = "Add Windows Steam client x64",
-                        subtitle = "Valve's 64-bit Steam for Windows, downloaded from Steam",
+                        title = "添加 Windows Steam 客户端 (x64)",
+                        subtitle = "Valve 官方 64 位 Windows Steam 客户端",
                         icon = Icons.Filled.DesktopWindows,
                     ) {
                         showImportMethodPicker = false
@@ -650,7 +650,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     }
                 } else {
                     Column {
-                        Text("Where should Steam go?", color = OnSurfaceVariant)
+                        Text("Steam 安装位置？", color = OnSurfaceVariant)
                         Spacer(Modifier.height(8.dp))
                         windowsSteamPlaces.forEachIndexed { i, place ->
                             Row(
@@ -696,7 +696,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         )
     }
 
-    // After a Windows Steam shortcut is removed (any layout): "Also uninstall Steam?".
+    // After a Windows Steam shortcut is removed (any layout): "是否同时卸载 Steam？".
     val steamUninstallOffers by WindowsSteamClient.uninstallOffers.collectAsState()
     steamUninstallOffers.firstOrNull()?.let { offer -> WindowsSteamUninstallDialog(offer) }
 
@@ -749,7 +749,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
     } else if (folderScanRunning) {
         OutlinedAlertDialog(
             onDismissRequest = {},
-            title = { Text("Scanning for games") },
+            title = { Text("正在扫描游戏") },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
@@ -961,7 +961,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         val containers = vm.containers()
         if (xmb) {
             XmbContainerPickerDialog(
-                title = "Select container",
+                title = "选择容器",
                 subtitle = when (pendingImportKind) {
                     ImportKind.EXE -> "The game's .exe goes into this container"
                     ImportKind.FOLDER -> "The games found in the folder go into this container"
@@ -975,7 +975,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                             .joinToString(" · ").ifEmpty { null },
                     )
                 },
-                emptyText = "No containers found.",
+                emptyText = "未找到容器。",
                 onPick = { index ->
                     showImportContainerPicker = false
                     pendingImportContainerIndex = index
@@ -1019,11 +1019,11 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 showImportContainerPicker = false
                 pendingImportKind = null
             },
-            title = { Text("Select container") },
+            title = { Text("选择容器") },
             text = {
                 Column {
                     if (containers.isEmpty()) {
-                        Text("No containers found.", color = OnSurfaceVariant)
+                        Text("未找到容器。", color = OnSurfaceVariant)
                     } else {
                         // Scroll the container list so it can't be clipped when there are many
                         // containers and vertical space is tight (landscape). "Pick via system…"
@@ -1075,7 +1075,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         vm.consumeImportedNameUpdate()
     }
 
-    // Confirm game after import: editable name + "Search Steam" picker (fixes launcher-named
+    // Confirm game after import: editable name + "搜索 Steam" picker (fixes launcher-named
     // shortcuts + wrong cover art). Reuses the existing rename mechanism on Save.
     if (showRenameDialog) {
         val confirmContainer = vm.containers().getOrNull(renameDialogContainerIndex)
@@ -1209,7 +1209,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
         } else
         OutlinedAlertDialog(
             onDismissRequest = { showRenameDialog = false },
-            title = { Text("Confirm game") },
+            title = { Text("确认游戏") },
             text = {
                 Column(
                     modifier = Modifier
@@ -1231,7 +1231,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     OutlinedTextField(
                         value = confirmNameField,
                         onValueChange = { confirmNameField = it; confirmNameEdited = true },
-                        label = { Text("Game name") },
+                        label = { Text("游戏名称") },
                         singleLine = true,
                         trailingIcon = {
                             if (confirmNameField.isNotEmpty()) {
@@ -1263,11 +1263,11 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                         if (steamSearching) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(8.dp))
-                            Text("Searching…")
+                            Text("正在搜索…")
                         } else {
                             Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Search Steam")
+                            Text("搜索 Steam")
                         }
                     }
 
@@ -1356,13 +1356,13 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                 TextButton(onClick = confirmSave) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = confirmSkip) { Text("Skip") }
+                TextButton(onClick = confirmSkip) { Text("跳过") }
             },
         )
     }
 }
 
-/** "Also uninstall Steam?" for a removed Windows Steam shortcut whose client folder nothing else uses. */
+/** "是否同时卸载 Steam？" for a removed Windows Steam shortcut whose client folder nothing else uses. */
 @Composable
 private fun WindowsSteamUninstallDialog(offer: WindowsSteamClient.UninstallOffer) {
     val context = LocalContext.current
@@ -1410,7 +1410,7 @@ private fun WindowsSteamUninstallDialog(offer: WindowsSteamClient.UninstallOffer
     }
     OutlinedAlertDialog(
         onDismissRequest = { if (!running) keep() },
-        title = { Text("Also uninstall Steam?") },
+        title = { Text("是否同时卸载 Steam？") },
         text = {
             val p = plan
             if (running || p == null) {
@@ -1460,13 +1460,13 @@ private fun WindowsSteamUninstallDialog(offer: WindowsSteamClient.UninstallOffer
             }) { Text("卸载") }
         },
         dismissButton = {
-            if (!running) TextButton(onClick = keep) { Text("Keep Steam") }
+            if (!running) TextButton(onClick = keep) { Text("保留 Steam") }
         },
     )
 }
 
 /**
- * The Deck shell's game actions, mounted once over every Deck page: "Add games", My account and the
+ * The Deck shell's game actions, mounted once over every Deck page: "添加游戏", My account and the
  * game actions the Deck settings pages hand over open in place, never on the classic All games list.
  * Its list refreshes reach every other library on screen (the Deck home, a game page), so a game added
  * or renamed here shows up there at once.

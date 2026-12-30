@@ -97,7 +97,7 @@ import java.io.File
  * runs to keep) and leaves the viewer only. Classic and Lab keep the default (true) and show the whole screen.
  *
  * [inDeckTools] is the Deck shell's Tools > Logs tab: all the recording options live here and nowhere in Settings, folded
- * into a collapsible "Recording options" section at the top (collapsed until opened, and remembered) so the per-game list
+ * into a collapsible "录制选项" section at the top (collapsed until opened, and remembered) so the per-game list
  * gets the room, the games sit two to a row as fixed-size tiles, and the store download-engine switches and speed tier are
  * left out (they are in Settings > Storage & data). Everything else about the screen is unchanged; default false.
  */
@@ -456,7 +456,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
             LogCard {
                 if (showOptions && optionsVisible) Box {
                     PickRow(
-                        label = "Keep last",
+                        label = "仅保留最近",
                         sub = if (keepLast == 0) "No history — each run replaces the last"
                               else "$keepLast launch${if (keepLast == 1) "" else "es"} per game",
                         action = "▾",
@@ -484,19 +484,19 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
                 Row(verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Total size", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                        Text("总大小", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                         Text(
                             LogInventory.humanBytes(LogInventory.totalBytes(entries)) +
                                 " across ${entries.size} " + if (entries.size == 1) "folder" else "folders",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp
                         )
                     }
-                    Text("Browse", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
+                    Text("浏览", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
                         modifier = Modifier
                             .xmbStop(RoundedCornerShape(8.dp))
                             .clickable { browseDir = LogLocation.resolveLogDir(context) }
                             .padding(horizontal = 8.dp, vertical = 6.dp))
-                    Text("Clear all", color = DangerRed, fontSize = 12.sp,
+                    Text("清空全部", color = DangerRed, fontSize = 12.sp,
                         modifier = Modifier
                             .xmbStop(RoundedCornerShape(8.dp))
                             .clickable { if (entries.isNotEmpty()) confirmClearAll = true }
@@ -509,7 +509,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
             SectionLabel("Logs by game")
             if (entries.isEmpty()) {
                 LogCard {
-                    Text("No logs yet.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                    Text("暂无日志。", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                 }
             } else if (inDeckTools) {
                 // Two equal tiles per row; a long game name is cut to one line, so it never makes its tile bigger.
@@ -566,7 +566,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
         }
     }
 
-    // The File Manager, opened at a log folder. This host block is what "Browse" needs to do
+    // The File Manager, opened at a log folder. This host block is what "浏览" needs to do
     // anything at all — without it browseDir is written and never read, which is exactly how the
     // button ended up dead. It also re-scans on close, since the File Manager can delete or move.
     browseDir?.let { dir ->
@@ -602,7 +602,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
     exitReport?.let { report ->
         OutlinedAlertDialog(
             onDismissRequest = { exitReport = null },
-            title = { Text("Last crash / exit reasons") },
+            title = { Text("最近崩溃 / 退出原因") },
             text = {
                 Column(modifier = Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState())) {
                     Text(
@@ -678,7 +678,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
         val count = remember(refreshTick) { entries.sumOf { LogInventory.deletableCount(it) } }
         OutlinedAlertDialog(
             onDismissRequest = { confirmClearAll = false },
-            title = { Text("Clear all logs?") },
+            title = { Text("确定清空所有日志？") },
             text = {
                 Text(
                     "Deletes $count log file${if (count == 1) "" else "s"} across ${entries.size} " +
@@ -697,7 +697,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
                         context, "Deleted $n file${if (n == 1) "" else "s"}",
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
-                }) { Text("Delete all", color = DangerRed) }
+                }) { Text("删除全部", color = DangerRed) }
             },
             dismissButton = { TextButton(onClick = { confirmClearAll = false }) { Text("取消") } }
         )
@@ -705,7 +705,7 @@ fun LogManagerScreen(onClose: () -> Unit, showOptions: Boolean = true, inDeckToo
 
     info?.let { (title, body) -> PerfInfoDialog(title = title, body = body, onDismiss = { info = null }) }
     if (showExplainAll) {
-        PerfInfoDialog(title = "What each log is for", body = LogCopy.explainAll(),
+        PerfInfoDialog(title = "各日志用途说明", body = LogCopy.explainAll(),
             onDismiss = { showExplainAll = false })
     }
 }
@@ -851,7 +851,7 @@ private fun WineChannelGroup(
             // Static labels, not chips: a tap that silently deselected a channel from a summary
             // view would be a destructive action hidden behind a collapsed control.
             if (selected.isEmpty()) {
-                Text("None selected", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
+                Text("未选择", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                     modifier = Modifier.padding(vertical = 4.dp))
             } else {
                 FlowRow(
@@ -944,7 +944,7 @@ private fun WineChannelGroup(
  *
  * Grouped by family rather than listed alphabetically: 521 names in one column is technically "all
  * of them" and practically unreadable, whereas "Sound" holding 15 entries is something a user can
- * actually shop from. "What's this?" turns on a one-line explanation under every row, which is the
+ * actually shop from. "这是什么？" turns on a one-line explanation under every row, which is the
  * difference between a list of names and a reference — it is off by default because with it on each
  * row is three lines tall and scanning gets slower.
  */
@@ -1016,7 +1016,7 @@ private fun AllChannelsDialog(
                 Column(modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("All Wine channels", style = MaterialTheme.typography.titleMedium)
+                            Text("全部 Wine 通道", style = MaterialTheme.typography.titleMedium)
                             Text(
                                 "${all.size} available · ${selected.size} on",
                                 fontSize = 11.sp,
@@ -1027,7 +1027,7 @@ private fun AllChannelsDialog(
                             selected = showHelp,
                             onClick = { showHelp = !showHelp },
                             modifier = Modifier.xmbBtn(RoundedCornerShape(8.dp)),
-                            label = { Text("What's this?", fontSize = 11.sp) },
+                            label = { Text("这是什么？", fontSize = 11.sp) },
                             leadingIcon = {
                                 Icon(Icons.Outlined.HelpOutline, null, modifier = Modifier.size(14.dp))
                             },
@@ -1037,7 +1037,7 @@ private fun AllChannelsDialog(
                             selected = selectedOnly,
                             onClick = { selectedOnly = !selectedOnly },
                             modifier = Modifier.xmbBtn(RoundedCornerShape(8.dp)),
-                            label = { Text("On only", fontSize = 11.sp) },
+                            label = { Text("仅看已开启", fontSize = 11.sp) },
                         )
                         IconButton(onClick = onDismiss, modifier = Modifier.xmbBtn(CircleShape)) {
                             Icon(Icons.Default.Close, "Close", tint = MaterialTheme.colorScheme.onSurface)
@@ -1264,7 +1264,7 @@ private fun CardAction(
 }
 
 /**
- * The Deck's "Recording options" header: one row that folds the whole recording-options block (where logs go, what to
+ * The Deck's "录制选项" header: one row that folds the whole recording-options block (where logs go, what to
  * record, Wine debug channels, how many runs to keep) away so the per-game tiles get the room.
  */
 @Composable
@@ -1281,7 +1281,7 @@ private fun OptionsHeader(open: Boolean, onToggle: () -> Unit) {
                 .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Recording options", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+                Text("录制选项", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Text(
                     "What to record, Wine debug channels, log folder, runs to keep",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, maxLines = 2
@@ -1348,7 +1348,7 @@ private fun LogToggle(
 @Composable
 private fun InfoDot(onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.size(28.dp).xmbBtn(CircleShape)) {
-        Icon(Icons.Outlined.HelpOutline, "What's this?",
+        Icon(Icons.Outlined.HelpOutline, "这是什么？",
             tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
     }
 }

@@ -919,7 +919,7 @@ private fun TopLevelFields(
             val archLabels = listOf("x86-64", "arm64ec")
             val archIdx = archValues.indexOf(viewModel.defaultsArch).coerceAtLeast(0)
             LabeledDropdown(
-                label = "Architecture",
+                label = "架构",
                 options = archLabels,
                 selectedOption = archLabels[archIdx],
                 onSelect = { viewModel.selectDefaultsArch(archValues[archLabels.indexOf(it)]) }
@@ -978,7 +978,7 @@ private fun TopLevelFields(
             }
             val selIdx = if (viewModel.isWaylandBackend) 1 else 0
             LabeledDropdown(
-                label = "Display backend",
+                label = "显示后端",
                 options = backendLabels,
                 selectedOption = backendLabels[selIdx],
                 disabledOptions = if (waylandCapable) emptySet() else setOf(backendLabels[1]),
@@ -1197,7 +1197,7 @@ private fun TopLevelFields(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     LabeledDropdown(
-                        label = "Wayland game driver",
+                        label = "Wayland 游戏驱动",
                         options = labels,
                         selectedOption = labels[values.indexOf(shown)],
                         onSelect = { viewModel.waylandGameDriver = values[labels.indexOf(it)] },
@@ -1447,7 +1447,7 @@ private fun TopLevelFields(
             val rsEnabled = !viewModel.isWaylandBackend
             val rsShown = if (rsEnabled) renderScaleLabels[rsIdx] else "Not used on Wayland"
             LabeledDropdown(
-                label = "Render scale (supersampling)",
+                label = "渲染缩放（超采样）",
                 options = if (rsEnabled) renderScaleLabels else listOf(rsShown),
                 selectedOption = rsShown,
                 onSelect = { viewModel.renderScale = renderScaleValues[renderScaleLabels.indexOf(it)] },
@@ -1627,7 +1627,7 @@ private fun TopLevelFields(
         // StringUtils.parseIdentifier() persists as "box64". See EmulatorLabels.
         if (viewModel.isArm64EC) {
             LabeledDropdown(
-                label = "Emulator (32-bit)",
+                label = "转译器（32 位）",
                 options = EmulatorLabels.options(viewModel.emulatorEntries, true),
                 selectedOption = EmulatorLabels.display(viewModel.selectedEmulator, true),
                 enabled = viewModel.emulatorEnabled,
@@ -1643,7 +1643,7 @@ private fun TopLevelFields(
             // offered once a Box64EC component is installed (Advanced tab).
             val box64ECInstalled = viewModel.box64ECVersionEntries.isNotEmpty()
             LabeledDropdown(
-                label = "Emulator (64-bit)",
+                label = "转译器（64 位）",
                 options = viewModel.emulator64Entries,
                 selectedOption = viewModel.selectedEmulator64,
                 enabled = box64ECInstalled,
@@ -2201,7 +2201,7 @@ private fun WineConfigTab(
 
                 Spacer(Modifier.height(8.dp))
                 LabeledDropdown(
-                    label = "Apply wallpaper to",
+                    label = "壁纸应用于",
                     options = scopeOptions,
                     selectedOption = scopeOptions.getOrElse(viewModel.desktopWallpaperScopeIndex) { scopeOptions[0] },
                     onSelect = { opt -> viewModel.desktopWallpaperScopeIndex = scopeOptions.indexOf(opt).coerceAtLeast(0) }
@@ -2543,7 +2543,7 @@ private fun AdvancedTab(
             SectionBox(title = "Box64EC") {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     LabeledDropdown(
-                        label = "Box64EC Version",
+                        label = "Box64EC 版本",
                         options = viewModel.box64ECVersionEntries,
                         selectedOption = viewModel.selectedBox64ECVersion,
                         enabled = viewModel.box64ECVersionEntries.isNotEmpty(),
@@ -2812,7 +2812,7 @@ private fun AdvancedTab(
             // On-screen priority: what happens to the on-screen pad when a physical pad connects mid-game.
             val onScreenModeLabels = listOf("Keep on-screen player", "Yield Player 1 to pad", "Share the player")
             LabeledDropdown(
-                label = "On-screen priority",
+                label = "虚拟按键优先级",
                 options = onScreenModeLabels,
                 selectedOption = onScreenModeLabels.getOrElse(viewModel.onScreenControllerMode) { onScreenModeLabels[0] },
                 onSelect = { viewModel.onScreenControllerMode = onScreenModeLabels.indexOf(it).coerceAtLeast(0) },
@@ -3524,14 +3524,14 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_PRESENT, it) }
                     )
                     WaylandTriStateRow(
-                        label = "Wayland engine",
+                        label = "Wayland 引擎",
                         help = "Rust (default): the Rust compositor and adapter pair. Classic: the older C compositor and adapter.",
                         options = listOf("" to defaultWord, "classic" to "Classic", "rust" to "Rust"),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_ENGINE] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ENGINE, it) }
                     )
                     WaylandTriStateRow(
-                        label = "Asynchronous copy",
+                        label = "异步拷贝",
                         help = "The compositor keeps frames in flight instead of waiting for each screen blit. Turn off if " +
                             "frames arrive out of order or a game stutters only on Wayland.",
                         options = triState(defaultWord),
@@ -3539,7 +3539,7 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ASYNC_COPY, it) }
                     )
                     WaylandTriStateRow(
-                        label = "Zero-copy presentation",
+                        label = "零拷贝直出",
                         help = "The game's own buffer goes on screen without a copy (lowest latency, less heat). Needs " +
                             "sync-file fences in the driver (see the report). Turn off if you see tearing or stale frames.",
                         options = triState(defaultWord),
@@ -3547,7 +3547,7 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ZERO_COPY, it) }
                     )
                     WaylandTriStateRow(
-                        label = "Client render fences",
+                        label = "客户端渲染栅栏",
                         help = "With zero-copy, the game's driver tells the compositor when a frame is finished. Turn off " +
                             "only to compare; off can show half-drawn frames.",
                         options = triState(defaultWord),
@@ -3555,7 +3555,7 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_CLIENT_FENCE, it) }
                     )
                     WaylandTriStateRow(
-                        label = "UBWC / compressed buffers",
+                        label = "UBWC / 压缩缓冲区",
                         help = "Frames travel as compressed GPU buffers (less bandwidth). Turn off if the picture shows " +
                             "garbled blocks or stripes.",
                         options = triState(defaultWord),
@@ -3563,7 +3563,7 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_UBWC, it) }
                     )
                     WaylandTriStateRow(
-                        label = "DRM format modifiers",
+                        label = "DRM 格式修饰符",
                         help = "Lets the game's driver and the compositor agree on buffer layouts. Off makes the game use " +
                             "plain linear buffers (BANNER_WSI_NO_MODIFIERS=1); try it for a black screen or corrupt frames.",
                         options = triState(defaultWord),
@@ -3571,7 +3571,7 @@ internal fun WaylandDriverSettingsDialog(
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_MODIFIERS, it) }
                     )
                     WaylandTriStateRow(
-                        label = "KGSL timing shim",
+                        label = "KGSL 时序垫片",
                         help = "Works around a Turnip bug where asking \"is the GPU done?\" waits for the whole frame " +
                             "(the report's timing bug). Default lets the adapter detect it; On forces it, Off disables it.",
                         options = triState(defaultWord),
@@ -4494,14 +4494,14 @@ internal fun GraphicsDriverConfigDialog(
                     Spacer(Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = turnipForceCb, onCheckedChange = { turnipForceCb = it })
-                        Text("forcecb — force concurrent binning", modifier = Modifier.weight(1f))
+                        Text("forcecb — 强制并发分块", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_concurrent_binning }) {
                             Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = turnipNoCb, onCheckedChange = { turnipNoCb = it })
-                        Text("nocb — disable concurrent binning", modifier = Modifier.weight(1f))
+                        Text("nocb — 禁用并发分块", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_concurrent_binning }) {
                             Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
                         }

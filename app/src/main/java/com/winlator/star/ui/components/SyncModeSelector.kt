@@ -38,7 +38,7 @@ import com.winlator.star.core.SyncCaps
 import com.winlator.star.core.SyncMode
 
 /**
- * The "Sync" row shared by the container editor and the game shortcut editor: a label, a segmented
+ * The "同步模式" row shared by the container editor and the game shortcut editor: a label, a segmented
  * pill group (esync | ntsync | fsync | wineserver, exactly one selected) and one helper line.
  * Unavailable pills are dimmed, struck through and not clickable. [caps] null = the layer is still
  * being probed: only wineserver and the current pick stay live until it lands.
@@ -56,7 +56,7 @@ fun SyncModeSelector(
     onPick: (String) -> Unit,
     modifier: Modifier = Modifier,
     focused: Boolean = false,
-    // Non-null (game editor, while this game overrides the container) → a "Use container's" action.
+    // Non-null (game editor, while this game overrides the container) → a "跟随容器" action.
     onUseContainer: (() -> Unit)? = null,
     onHelp: (() -> Unit)? = null,
 ) {
@@ -82,7 +82,7 @@ fun SyncModeSelector(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.align(Alignment.CenterVertically).padding(end = 10.dp),
             ) {
-                Text("Sync", fontSize = 14.sp, color = cs.onSurfaceVariant)
+                Text("同步模式", fontSize = 14.sp, color = cs.onSurfaceVariant)
                 if (onHelp != null) {
                     IconButton(onClick = onHelp, modifier = Modifier.size(44.dp)) {
                         Icon(Icons.Default.Help, contentDescription = "What is Sync?", modifier = Modifier.size(18.dp))
@@ -142,7 +142,7 @@ fun SyncModeSelector(
             )
             if (onUseContainer != null) {
                 TextButton(onClick = onUseContainer, modifier = Modifier.heightIn(min = 32.dp)) {
-                    Text("Use container's", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("跟随容器", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

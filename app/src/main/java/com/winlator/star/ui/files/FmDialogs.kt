@@ -75,7 +75,7 @@ internal fun DeleteDialog(names: List<String>, onDismiss: () -> Unit, onConfirm:
         title = { Text(if (names.size == 1) "Delete \"${names[0]}\"?" else "Delete ${names.size} items?") },
         text = {
             Column {
-                Text("This can't be undone.", color = cs.onSurfaceVariant, fontSize = 13.sp)
+                Text("此操作无法撤销。", color = cs.onSurfaceVariant, fontSize = 13.sp)
                 if (names.size > 1) {
                     Spacer(Modifier.height(6.dp))
                     names.take(5).forEach { Text("• $it", color = cs.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -100,7 +100,7 @@ internal fun ConflictDialog(name: String, isDir: Boolean, batch: Boolean, onAnsw
                 if (batch) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = all, onCheckedChange = { all = it })
-                        Text("Apply to all", fontSize = 13.sp)
+                        Text("全部应用", fontSize = 13.sp)
                     }
                 }
                 listOf(
@@ -149,10 +149,10 @@ internal fun PasswordDialog(archiveName: String, wrong: Boolean, onDismiss: () -
         title = { Text(archiveName) },
         text = {
             Column {
-                if (wrong) Text("Wrong password", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+                if (wrong) Text("密码错误", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                 OutlinedTextField(
                     value = pw, onValueChange = { pw = it }, singleLine = true,
-                    label = { Text("Password") },
+                    label = { Text("密码") },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     modifier = Modifier.fillMaxWidth(),
@@ -177,7 +177,7 @@ internal fun CompressDialog(defaultName: String, onDismiss: () -> Unit, onConfir
     var format by remember { mutableStateOf(PackFormat.ZIP) }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Compress") },
+        title = { Text("压缩") },
         text = {
             Column {
                 OutlinedTextField(
@@ -198,7 +198,7 @@ internal fun CompressDialog(defaultName: String, onDismiss: () -> Unit, onConfir
             }
         },
         confirmButton = {
-            TextButton(enabled = name.isNotBlank() && !name.contains('/'), onClick = { onConfirm(name.trim(), format) }) { Text("Compress") }
+            TextButton(enabled = name.isNotBlank() && !name.contains('/'), onClick = { onConfirm(name.trim(), format) }) { Text("压缩") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
@@ -295,7 +295,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                 Spacer(Modifier.height(4.dp))
                 val st = attrs
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text("Read-only", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Text("只读", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     Switch(
                         checked = st?.readOnly == true,
                         enabled = st != null && !busy,
@@ -311,7 +311,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text("Hidden", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Text("隐藏", fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     Switch(
                         checked = st?.hidden == true,
                         enabled = st != null && st.hiddenSupported && !busy,
@@ -365,10 +365,10 @@ internal fun SortDialog(sort: FmSort, onDismiss: () -> Unit, onApply: (FmSort) -
     var s by remember { mutableStateOf(sort) }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Sort") },
+        title = { Text("排序") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text("Folders", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Text("文件夹", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 listOf(FmSortKey.NAME, FmSortKey.DATE).forEach { k ->
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { s = s.copy(folders = k) }) {
                         RadioButton(selected = s.folders == k, onClick = { s = s.copy(folders = k) })
@@ -377,10 +377,10 @@ internal fun SortDialog(sort: FmSort, onDismiss: () -> Unit, onApply: (FmSort) -
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { s = s.copy(foldersDesc = !s.foldersDesc) }) {
                     Checkbox(checked = s.foldersDesc, onCheckedChange = { s = s.copy(foldersDesc = it) })
-                    Text("Reverse")
+                    Text("倒序")
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Files", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Text("文件", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 FmSortKey.entries.forEach { k ->
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { s = s.copy(files = k) }) {
                         RadioButton(selected = s.files == k, onClick = { s = s.copy(files = k) })
@@ -389,7 +389,7 @@ internal fun SortDialog(sort: FmSort, onDismiss: () -> Unit, onApply: (FmSort) -
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { s = s.copy(filesDesc = !s.filesDesc) }) {
                     Checkbox(checked = s.filesDesc, onCheckedChange = { s = s.copy(filesDesc = it) })
-                    Text("Reverse")
+                    Text("倒序")
                 }
             }
         },

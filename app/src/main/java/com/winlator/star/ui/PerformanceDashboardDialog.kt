@@ -210,7 +210,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     ) { Text("⚡", fontSize = 17.sp) }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Performance", color = cs.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text("性能", color = cs.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         Text(
                             "Applies live to this session · auto-reverts on exit",
                             color = cs.onSurfaceVariant, fontSize = 11.sp,
@@ -230,7 +230,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
-                    Text("Panel opacity", color = cs.onSurfaceVariant, fontSize = 12.sp)
+                    Text("面板透明度", color = cs.onSurfaceVariant, fontSize = 12.sp)
                     Slider(
                         value = opacity,
                         onValueChange = { PerformanceSettings.setDialogOpacity(it) },
@@ -290,7 +290,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                         ) {
                             Column(Modifier.weight(1f)) {
-                                Text("Enable Galaxy Performance", color = cs.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text("启用 Galaxy 性能增强", color = cs.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
                                     "No-root CPU/GPU/RAM control via Samsung's SDK. Off by default; saved per game.",
                                     color = cs.onSurfaceVariant, fontSize = 11.sp,
@@ -511,7 +511,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
     }
     if (showGrantGate) {
         PerfDisclaimerDialog(
-            title = "Power-user performance — read first",
+            title = "进阶性能控制 — 使用前必读",
             body = PerfDisclaimerCopy.ROOT_RISK,
             confirmLabel = "Grant Root",
             onConfirm = { showGrantGate = false; scope.launch { RootManager.requestGrant() } },
@@ -522,7 +522,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
         AlertDialog(
             onDismissRequest = { pickGameCores = false },
             confirmButton = { TextButton(onClick = { pickGameCores = false }) { Text("完成") } },
-            title = { Text("Cores the game may use") },
+            title = { Text("游戏可用的 CPU 核心") },
             text = {
                 com.winlator.star.ui.deck.settings.CoresControl(gameCores, enabled = true) { v ->
                     state.setGameCpuList(v); state.onGameCoresChange?.accept(v)
@@ -535,7 +535,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
     if (showGalaxyOffPrompt) {
         AlertDialog(
             onDismissRequest = { showGalaxyOffPrompt = false },
-            title = { Text("Let Galaxy control performance?") },
+            title = { Text("是否让 Galaxy 接管性能控制？") },
             text = {
                 Text(
                     "Galaxy Performance and the Power profile above both drive the CPU/GPU clocks, " +
@@ -547,11 +547,11 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
             },
             confirmButton = {
                 TextButton(onClick = { applyProfile("Off"); showGalaxyOffPrompt = false }) {
-                    Text("Set Power profile to Off")
+                    Text("将电源档位设为关闭")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showGalaxyOffPrompt = false }) { Text("Keep both") }
+                TextButton(onClick = { showGalaxyOffPrompt = false }) { Text("两者都保留") }
             },
         )
     }
@@ -721,7 +721,7 @@ private fun ToggleRowLocal(
                     modifier = Modifier.weight(1f),
                 )
                 if (overridden) {
-                    Text("Reset to global", color = cs.primary, fontSize = 10.sp,
+                    Text("恢复全局默认", color = cs.primary, fontSize = 10.sp,
                         modifier = Modifier.clickable { onReset() })
                 }
             }
@@ -867,8 +867,8 @@ fun PerformanceDashboardDialogPerGame(
                     ) { Text("⚡", fontSize = 17.sp) }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Performance", color = cs.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                        Text("Per-game preset · saved on OK · honored at launch",
+                        Text("性能", color = cs.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text("按游戏保存 · 点确定生效 · 启动时应用",
                             color = cs.onSurfaceVariant, fontSize = 11.sp)
                     }
                     Box(
@@ -940,7 +940,7 @@ fun PerformanceDashboardDialogPerGame(
 
                     // Root & danger — settable as presets regardless of the current grant.
                     SectionHead("Root & danger")
-                    Text("Saved for this game · applied at launch when root is available.",
+                    Text("已为此游戏保存 · 有 Root 时启动应用。",
                         color = cs.onSurfaceVariant, fontSize = 11.sp,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
                     PerfCard {
@@ -987,7 +987,7 @@ fun PerformanceDashboardDialogPerGame(
             onConfirm = { pd.enable(); pendingDanger = null }, onDismiss = { pendingDanger = null })
     }
     if (showGrantGate) {
-        PerfDisclaimerDialog(title = "Power-user performance — read first", body = PerfDisclaimerCopy.ROOT_RISK,
+        PerfDisclaimerDialog(title = "进阶性能控制 — 使用前必读", body = PerfDisclaimerCopy.ROOT_RISK,
             confirmLabel = "Grant Root", onConfirm = { showGrantGate = false; scope.launch { RootManager.requestGrant() } },
             onDismiss = { showGrantGate = false })
     }
