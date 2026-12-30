@@ -11,15 +11,18 @@
 - 提交 `c371470f`：将 Ludashi 5.0 的 `winlator/renderer/` 隔离复制到 **`app/src/main/cpp/ludashi_renderer/`**（1.7 MB），修改 `ludashix11/` 中全部 6 处相对路径引用指向 `../../ludashi_renderer/`，并将 `native_jni.cpp` 中 JNI 宏改为 `com_winlator_star_widget_NativeX11View_`。
 - CI Run `52683964483`：`conclusion = success`。
 
-## 阶段 2b（已完成提交，待 CI 验证 `libludashix11.so`）
+## 阶段 2b（进行中：修复 `vkr_wfg` 接口冲突，待 CI 验证 `libludashix11.so` 完整链接）
 - `.github/workflows/_build.yml`：在 `Build with Gradle` 前补充无条件安装 `glslang-tools`（保证 `glslangValidator` 可用），仍保持仅编 `standard` 单版本。
 - `app/src/main/cpp/ludashix11/CMakeLists.txt`：完整重写为独立隔离目标，不覆盖 Bannerlator 现有 `vulkan_renderer` / `wfg`：
   - `FetchContent` 拉取 `zerofg`（带 SHA256 校验）
   - `ludashi_effectcomposer_shaders`（编译 15 个 `effectcomposer/shaders/*.comp` → `*_spv.h`）
   - `ludashi_window_shaders`（编译 8 个 `window*.vert/frag` → `window_*_h`）
   - `ludashi_zerofg_host`（静态库）
-  - 生成隔离的 `VulkanRendererContext_legacy.cpp` 并编译 `ludashix11`（`libludashix11.so`），复用 Bannerlator 现有的 `wfg` 与 `dxbc` 静态库
+  - `ludashi_wfg`（静态库，从 `ludashi_renderer/wfg/` 编译 Ludashi 原版 `vkr_dis.c`、`vk_dispatch.c`、`../vulkan/wfg/vkr_wfg.cpp`）
+  - 生成隔离的 `VulkanRendererContext_legacy.cpp` 并编译 `ludashix11`（`libludashix11.so`），复用 Bannerlator 现有的 `dxbc` 静态库
 - `app/src/main/cpp/CMakeLists.txt`：挂载 `add_subdirectory(ludashix11)`。
+- **CI Run `52686122825`**：推进到 `[274/299]`（`glslangValidator`、`zerofg`、`effectcomposer`、`lsfg_dxbc.cpp`、`native_displayx_bridge.cpp` 全部通过）；唯一报错为复用了 Bannerlator `winlator/wfg/vkr_dis.h` 导致 `ludashi_renderer/vulkan/wfg/vkr_wfg.cpp` 找不到 `vkr_dis_bind_dispatch` / `vkr_dis_create_with_cache` / `vkr_dis_set_direct_output`。
+- **修复**：引入隔离的 `app/src/main/cpp/ludashi_renderer/wfg/`（重命名目标为 `ludashi_wfg`），移除 `ludashix11/CMakeLists.txt` 中残留的 `../winlator/wfg` include 与 `wfg` 链接；确认 `wfg_vkd_*` 与 `vkd_*` 符号无冲突。
 
 ## 阶段 3（待完成：接入第三个显示后端选项 `X++`）
 - 仅需适配 3 个 Java 胶水文件（共 618 行）：`NativeX11Component.java`、`NativeX11View.java`、`NativeX11InputProxy.java`。

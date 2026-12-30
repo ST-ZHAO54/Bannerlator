@@ -194,6 +194,10 @@ if(ANDROID)
 
     file(WRITE ${LUDASHI_VULKAN_CONTEXT_LEGACY} "${VULKAN_CONTEXT_TEXT}")
 
+    # Isolated Ludashi WFG static library (ludashi_wfg): provides vkr_dis_* and vkr_wfg_*
+    # without colliding with Bannerlator's own winlator/wfg target.
+    add_subdirectory(${LUDASHI_RENDERER_DIR}/wfg ${CMAKE_CURRENT_BINARY_DIR}/ludashi_wfg)
+
     set(LUDASHI_RENDERER_SOURCES
         ${LUDASHI_VULKAN_CONTEXT_LEGACY}
         ${LUDASHI_VULKAN_DIR}/VulkanRendererLsr.cpp
@@ -202,7 +206,6 @@ if(ANDROID)
         ${LUDASHI_VULKAN_DIR}/zerofg/vkr_zerofg.cpp
         ${LUDASHI_VULKAN_DIR}/VulkanRendererPipelineOpt.cpp
         ${LUDASHI_VULKAN_DIR}/vk_dispatch.c
-        ${LUDASHI_VULKAN_DIR}/wfg/vkr_wfg.cpp
         ${LUDASHI_VULKAN_DIR}/lsfg/lsfg_dll.c
         ${LUDASHI_VULKAN_DIR}/lsfg/lsfg_dxbc.cpp
         ${LUDASHI_VULKAN_DIR}/lsfg/lsfg_common.cpp
@@ -254,7 +257,6 @@ if(ANDROID)
     target_include_directories(ludashix11 PRIVATE
         ${LUDASHI_RENDERER_DIR}
         ${LUDASHI_VULKAN_DIR}
-        ${CMAKE_CURRENT_SOURCE_DIR}/../winlator/wfg
         ${CMAKE_CURRENT_SOURCE_DIR}/../vulkan_pacer
         ${CMAKE_CURRENT_BINARY_DIR}
     )
@@ -267,7 +269,7 @@ if(ANDROID)
         adrenotools
         dl
         atomic
-        wfg
+        ludashi_wfg
         dxbc
         ludashi_zerofg_host
     )
