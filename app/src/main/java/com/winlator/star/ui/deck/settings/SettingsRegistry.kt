@@ -638,10 +638,16 @@ internal object SettingsRegistry {
                     Opt(Container.DISPLAY_BACKEND_X11, "X11"),
                     Opt(Container.DISPLAY_BACKEND_WAYLAND, "Wayland",
                         disabledReason = if (env.waylandCapable) null else T("This container's Wine layer can't drive Wayland.")),
+                    Opt(Container.DISPLAY_BACKEND_XPP, "X++"),
                 ))
             },
             vm = vmString({ it.displayBackend }, { vm, v -> vm.onDisplayBackendChanged(v) }),
-            game = key("displayBackend") { if (it == Container.DISPLAY_BACKEND_WAYLAND) it else Container.DISPLAY_BACKEND_X11 },
+            game = key("displayBackend") {
+                when (it) {
+                    Container.DISPLAY_BACKEND_WAYLAND, Container.DISPLAY_BACKEND_XPP -> it
+                    else -> Container.DISPLAY_BACKEND_X11
+                }
+            },
             // Lab: Classic's notes under the backend picker of a container whose layer can't drive Wayland.
             note = { env, _ ->
                 if (!com.winlator.star.ui.theme.AppThemeState.simpleLook || env.waylandCapable || env.scope == EditorScope.GAME) null

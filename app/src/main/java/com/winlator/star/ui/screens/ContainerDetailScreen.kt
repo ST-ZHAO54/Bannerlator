@@ -971,12 +971,20 @@ private fun TopLevelFields(
         // removed/replaced, which the save path then persists as X11. Keyed on the wine version so the
         // cached probe only re-runs when the layer changes.
         run {
-            val backendLabels = listOf("X11", "Wayland")
-            val backendValues = listOf(Container.DISPLAY_BACKEND_X11, Container.DISPLAY_BACKEND_WAYLAND)
+            val backendLabels = listOf("X11", "Wayland", "X++")
+            val backendValues = listOf(
+                Container.DISPLAY_BACKEND_X11,
+                Container.DISPLAY_BACKEND_WAYLAND,
+                Container.DISPLAY_BACKEND_XPP
+            )
             val waylandCapable = remember(viewModel.selectedWineVersion) {
                 viewModel.isWineWaylandCapable(viewModel.selectedWineVersion)
             }
-            val selIdx = if (viewModel.isWaylandBackend) 1 else 0
+            val selIdx = when {
+                viewModel.isWaylandBackend -> 1
+                viewModel.isXppBackend -> 2
+                else -> 0
+            }
             LabeledDropdown(
                 label = "显示后端",
                 options = backendLabels,
@@ -998,6 +1006,13 @@ private fun TopLevelFields(
                         "graphics-driver picker only affects the compositor. DX wrapper " +
                         "(DXVK/VKD3D) settings apply as on X11. The Renderer options below " +
                         "don't apply and are disabled.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else if (viewModel.isXppBackend) {
+                Text(
+                    "X++（实验性）：使用原生 C++ 显示服务（libludashix11）替代 Java X11，" +
+                        "提供更低的协议开销与更稳的帧同步。与 X11 相同，保留原有 X11 与 Wayland 选项可随时切换。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

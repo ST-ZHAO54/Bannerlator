@@ -7035,8 +7035,13 @@ internal fun ShortcutSettingsDialogScreen(
                         // gamescope is a Wayland client and the launch path pins the backend to Wayland
                         // for a Linux entry whatever this says, so there is no choice left to offer.
                         if (!isLinuxEntry) {
-                            val dbLabels = listOf("跟随容器默认", "强制 X11", "强制 Wayland")
-                            val dbValues = listOf("", Container.DISPLAY_BACKEND_X11, Container.DISPLAY_BACKEND_WAYLAND)
+                            val dbLabels = listOf("跟随容器默认", "强制 X11", "强制 Wayland", "强制 X++")
+                            val dbValues = listOf(
+                                "",
+                                Container.DISPLAY_BACKEND_X11,
+                                Container.DISPLAY_BACKEND_WAYLAND,
+                                Container.DISPLAY_BACKEND_XPP
+                            )
                             // A stored "Force Wayland" the container's layer can't honour shows as the
                             // effective backend (Force X11); see containerWaylandCapable above.
                             val waylandStoredUnusable =
@@ -7062,6 +7067,13 @@ internal fun ShortcutSettingsDialogScreen(
                                         com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
                                         "。游戏使用 Proton 自带的 Turnip 渲染，下方的图形驱动选项仅影响合成器。" +
                                         "DX 包装器（DXVK/VKD3D）设置与 X11 相同，下方的渲染器选项不生效。",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else if (displayBackendOverride == Container.DISPLAY_BACKEND_XPP) {
+                                Text(
+                                    "X++（实验性）：为当前游戏强制启用原生 C++ 显示服务（libludashix11），" +
+                                        "不影响容器默认的 X11 或 Wayland 设置。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

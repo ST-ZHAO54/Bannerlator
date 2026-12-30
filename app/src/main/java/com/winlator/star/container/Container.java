@@ -562,18 +562,28 @@ public class Container {
     // container's layer can't do it.
     public static final String DISPLAY_BACKEND_X11 = "x11";
     public static final String DISPLAY_BACKEND_WAYLAND = "wayland";
+    public static final String DISPLAY_BACKEND_XPP = "xpp";
 
     public String getDisplayBackend() {
         return getExtra("displayBackend", DISPLAY_BACKEND_X11);
     }
 
     public void setDisplayBackend(String value) {
-        putExtra("displayBackend", DISPLAY_BACKEND_WAYLAND.equals(value)
-                ? DISPLAY_BACKEND_WAYLAND : DISPLAY_BACKEND_X11);
+        String normalized = DISPLAY_BACKEND_X11;
+        if (DISPLAY_BACKEND_WAYLAND.equals(value)) {
+            normalized = DISPLAY_BACKEND_WAYLAND;
+        } else if (DISPLAY_BACKEND_XPP.equals(value)) {
+            normalized = DISPLAY_BACKEND_XPP;
+        }
+        putExtra("displayBackend", normalized);
     }
 
     public boolean isWaylandBackend() {
         return DISPLAY_BACKEND_WAYLAND.equals(getDisplayBackend());
+    }
+
+    public boolean isXppBackend() {
+        return DISPLAY_BACKEND_XPP.equals(getDisplayBackend());
     }
 
     // --- Runtime (per-container, overridable per shortcut) ---

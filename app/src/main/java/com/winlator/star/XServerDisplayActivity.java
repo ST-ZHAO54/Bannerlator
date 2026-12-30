@@ -135,6 +135,8 @@ import com.winlator.star.widget.InputControlsView;
 import com.winlator.star.widget.LogView;
 import com.winlator.star.widget.PerfHudView;
 import com.winlator.star.widget.TouchpadView;
+import com.winlator.star.widget.NativeX11InputProxy;
+import com.winlator.star.widget.NativeX11View;
 import com.winlator.star.widget.XServerView;
 import com.winlator.star.winhandler.MouseEventFlags;
 import com.winlator.star.winhandler.OnGetProcessInfoListener;
@@ -151,6 +153,7 @@ import com.winlator.star.xenvironment.components.GuestProgramLauncherComponent;
 import com.winlator.star.xenvironment.components.PulseAudioComponent;
 import com.winlator.star.xenvironment.components.SysVSharedMemoryComponent;
 import com.winlator.star.xenvironment.components.XServerComponent;
+import com.winlator.star.xenvironment.components.NativeX11Component;
 import com.winlator.star.xenvironment.components.YServerComponent;
 import com.winlator.star.xserver.Pointer;
 import com.winlator.star.xserver.Atom;
@@ -1934,6 +1937,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // our embedded compositor instead of the X11 server. All branches are guarded by this flag,
     // so the X11 path is unchanged when it's false. See WAYLAND_RUNTIME.md.
     private boolean waylandMode = false;
+    // Experimental X++ (ludashix11) native C++ display server backend (third option alongside X11/Wayland).
+    private boolean xppMode = false;
+    private NativeX11View nativeX11View;
     // Test (feat/yserver-spike): BANNER_YSERVER runs yserver instead of the Java X server. Hosted: the
     // guest stays on winex11 and yserver shows its windows through the Wayland compositor, so the
     // display side is Wayland mode (waylandMode true) while the guest side is X11 (guestWayland()).
@@ -2571,6 +2577,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // GL Native Rendering is disabled for now (bespoke GL scanout path has an unresolved
             // brightness issue; frame-pacing fix parked on fix/gl-native-frame-pacing). Vulkan only.
             // The drawer toggle is hidden on GL, but guard here too so it can never engage on GL.
+            if (xppMode || xServerView == null || xServerView.getRenderer() == null) {
+                showToast(this, "X++ 模式下不支持切换原生渲染");
+                return;
+            }
             if (xServerView.getRenderer() instanceof GLRenderer) {
                 XServerDrawerState.INSTANCE.setNativeRenderingEnabled(false);
                 showToast(this, "Native Rendering isn't available on the OpenGL renderer yet — use the Vulkan renderer");
@@ -3182,6 +3192,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             String backend = shortcut != null ? shortcut.getExtra("displayBackend", "") : "";
             if (backend.isEmpty()) backend = container.getDisplayBackend();
             waylandMode = Container.DISPLAY_BACKEND_WAYLAND.equals(backend);
+            xppMode = !waylandMode && Container.DISPLAY_BACKEND_XPP.equals(backend);
+            if (xppMode) {
+                Log.i("XServerDisplayActivity", "display backend: X++ (libludashix11)");
+            }
         }
 
         // Runtime: the game's override, else the container's. gamescope is a Wayland client of our
@@ -3191,6 +3205,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         gamescopeMode = Container.RUNTIME_GAMESCOPE.equals(runtime);
         if (gamescopeMode) {
             waylandMode = true;
+            xppMode = false;
             Log.i("XServerDisplayActivity", "runtime: gamescope (Linux), display server: Wayland");
         }
 
@@ -3216,9 +3231,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (YServerComponent.MODE_HOSTED.equals(yserverModeName)) {
                 yserverHosted = true;
                 waylandMode = true;
+                xppMode = false;
                 Log.i("XServerDisplayActivity", "yserver: hosted - guest on X11 (winex11), windows shown by the Wayland compositor");
             } else if (YServerComponent.MODE_RECORD.equals(yserverModeName)) {
                 waylandMode = false;
+                xppMode = false;
                 Log.i("XServerDisplayActivity", "yserver: record - headless, no picture");
             }
         }
@@ -3653,7 +3670,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
 
         inputControlsManager = new InputControlsManager(this);
-        xServer = new XServer(new ScreenInfo(screenSize));
+        xServer = xppMode
+                ? new NativeX11InputProxy(new ScreenInfo(screenSize))
+                : new XServer(new ScreenInfo(screenSize));
         xServer.setWinHandler(winHandler);
         // Windows Steam: Wine's offscreen surfaces sit in a fully transparent window; drawn, they cover Steam's menus.
         if (windowsSteamSession) xServer.hideTransparentWindows = true;
@@ -4014,7 +4033,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
         pipSuspendDeferred = false;
 
         if (environment != null) {
-            xServerView.onResume();
+            if (xppMode && nativeX11View != null) {
+                nativeX11View.onResume();
+            } else if (xServerView != null) {
+                xServerView.onResume();
+            }
             environment.onResume();
             // Re-assert the Samsung Galaxy performance profile (released while backgrounded).
             com.winlator.star.perf.galaxy.GalaxyPerfManager.resume();
@@ -4146,7 +4169,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // Only pause environment and xServerView if not in PiP mode
             if (environment != null) {
                 environment.onPause();
-                xServerView.onPause();
+                if (xppMode && nativeX11View != null) {
+                    nativeX11View.onPause();
+                } else if (xServerView != null) {
+                    xServerView.onPause();
+                }
                 // Drop the Samsung Galaxy boost while backgrounded (the guest is frozen anyway).
                 // Guarded by the same non-PiP check so PiP playback keeps its profile.
                 com.winlator.star.perf.galaxy.GalaxyPerfManager.pause();
@@ -6047,12 +6074,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
         fgResetPulseInProgress = true;
         // --- background half (mirrors the onPause path) ---
         environment.onPause();
-        if (xServerView != null) xServerView.onPause();
+        if (xppMode && nativeX11View != null) nativeX11View.onPause();
+        else if (xServerView != null) xServerView.onPause();
         ProcessHelper.pauseAllWineProcesses();
         // --- resume half ~0.5s later (mirrors the onResume path) ---
         handler.postDelayed(() -> {
             if (!isPaused) {
-                if (xServerView != null) xServerView.onResume();
+                if (xppMode && nativeX11View != null) nativeX11View.onResume();
+                else if (xServerView != null) xServerView.onResume();
                 environment.onResume();
                 ProcessHelper.resumeAllWineProcesses();
                 reapplyVrr();
@@ -8424,6 +8453,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (waylandHudThread != null) { waylandHudThread.quitSafely(); waylandHudThread = null; waylandHudSampler = null; }
         if (waylandClipboard != null) { waylandClipboard.stop(); waylandClipboard = null; }
         if (waylandTextInput != null) { waylandTextInput.stop(); waylandTextInput = null; }
+        if (nativeX11View != null) {
+            try { nativeX11View.close(); } catch (Throwable t) { Log.w("XServerDisplayActivity", "NativeX11View close", t); }
+            nativeX11View = null;
+        }
         if (guestKeyboard != null) { guestKeyboard.release(); guestKeyboard = null; }
         super.onDestroy();
         // Power-user perf: stop the thermal watchdog and revert any privileged sysfs writes on game
@@ -13491,6 +13524,15 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.i("XServerDisplayActivity", "yserver: frame cap " + resolvedFpsLimiterValue() + " fps (FPS limiter at launch)");
             }
             yserverMode = true;
+        } else if (xppMode && nativeX11View != null) {
+            nativeX11View.setDiagnosticsEnabled(
+                    "1".equals(envVars.get("WINLATOR_X11")),
+                    !"0".equals(envVars.get("WINLATOR_X11_CMD_CACHE")));
+            int initialFpsLimit = resolvedFpsLimiterEnabled() ? resolvedFpsLimiterValue() : 0;
+            if (initialFpsLimit > 0) nativeX11View.setFpsLimit(initialFpsLimit);
+            environment.addComponent(new NativeX11Component(nativeX11View));
+            envVars.put("WINLATOR_NATIVE_X11", "1");
+            Log.i("XServerDisplayActivity", "X++: NativeX11Component attached");
         } else if (!waylandMode) {
             environment.addComponent(
                     new XServerComponent(
@@ -13776,6 +13818,76 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // Under the Deck layers, which are added after it, so a menu is always on top of the keyboard.
         setupXmbGuestKeyboard();
         setupDeckInGame();
+        if (xppMode) {
+            String xppDriverPath = "";
+            String xppLibraryName = "";
+            String xppNativeLibDir = getApplicationInfo().nativeLibraryDir != null
+                    ? getApplicationInfo().nativeLibraryDir : "";
+            if (rendererDriverId != null && !rendererDriverId.isEmpty()
+                    && !rendererDriverId.equalsIgnoreCase("system")) {
+                try {
+                    AdrenotoolsManager adm = new AdrenotoolsManager(this);
+                    if (adm.enumarateInstalledDrivers().contains(rendererDriverId)) {
+                        String rp = adm.getDriverPath(rendererDriverId);
+                        String rl = adm.getLibraryName(rendererDriverId);
+                        if (rp != null && rl != null && !rl.isEmpty()) {
+                            xppDriverPath = rp;
+                            xppLibraryName = rl;
+                            Log.i("LudashiX11", "X++ driver = " + rendererDriverId + " (" + rl + ")");
+                        }
+                    }
+                } catch (Exception e) {
+                    Log.w("LudashiX11", "X++ driver lookup failed for '" + rendererDriverId + "', using system", e);
+                }
+            }
+            String xppCacheDir = "";
+            if (container != null) {
+                File dir = new File(getCacheDir(), "xpp_pipeline_cache/" + container.id);
+                if (dir.isDirectory() || dir.mkdirs()) {
+                    xppCacheDir = dir.getAbsolutePath();
+                }
+            }
+            try {
+                nativeX11View = new NativeX11View(
+                        this,
+                        xServer,
+                        false,
+                        xppDriverPath,
+                        xppLibraryName,
+                        xppNativeLibDir,
+                        2,
+                        resolvedRendererSwapRB(),
+                        0,
+                        6,
+                        xppCacheDir
+                );
+                nativeX11View.setWindowMappedListener((pid, className, wow64) ->
+                        runOnUiThread(() -> assignYserverTaskAffinity(className, pid, wow64)));
+                nativeX11View.setReadyCallback(() -> runOnUiThread(() -> {
+                    preloaderDialog.closeOnUiThread();
+                    cancelLaunchTimers();
+                }));
+                if (shortcut != null) {
+                    nativeX11View.setUnviewableWMClasses("explorer.exe");
+                }
+                int initFps = resolvedFpsLimiterEnabled() ? resolvedFpsLimiterValue() : 0;
+                if (initFps > 0) nativeX11View.setFpsLimit(initFps);
+                rootView.addView(nativeX11View);
+                XServerDrawerState.INSTANCE.setRendererIsVulkan(false);
+                XServerDrawerState.INSTANCE.setNativeRenderingEnabled(false);
+                XServerDrawerState.INSTANCE.setNativeRenderingSupported(false);
+                Log.i("LudashiX11", "X++ NativeX11View initialized and attached");
+            } catch (Throwable t) {
+                Log.e("LudashiX11", "Failed to initialize X++ NativeX11View, falling back to Java X11", t);
+                Toast.makeText(this, "X++ 初始化失败，已回退到 X11", Toast.LENGTH_LONG).show();
+                if (nativeX11View != null) {
+                    try { nativeX11View.close(); } catch (Throwable ignored) {}
+                    nativeX11View = null;
+                }
+                xppMode = false;
+            }
+        }
+        if (!xppMode) {
         xServerView = new XServerView(this, xServer);
         String rendererType = container != null ? resolvedRenderer() : "vulkan";
         // Native Rendering now routes to the hardened SurfaceFlinger (ASR) renderer instead of the
@@ -14014,6 +14126,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         xServer.setRenderer(renderer);
         rootView.addView(xServerView);
+        }
 
         // Wayland mode: overlay the embedded compositor's SurfaceView on top of the (idle) X view,
         // and start the compositor rendering into it. winewayland.drv connects to its socket.
@@ -14407,7 +14520,22 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // override if launched from one, else the container. Shared by the drawer's segmented selector
     // (direct pick, drawer stays open) and the legacy cycle trigger.
     private void applyFullscreenMode(int mode) {
-        HostRenderer r = xServerView.getRenderer();
+        if (xppMode && nativeX11View != null) {
+            boolean wantFs = mode == Container.FULLSCREEN_STRETCH || mode == Container.FULLSCREEN_FILL;
+            if (nativeX11View.isFullscreen() != wantFs) nativeX11View.toggleFullscreen();
+            XServerDrawerState.INSTANCE.setFullscreenMode(mode);
+            if (shortcut != null) {
+                shortcut.putExtra("fullscreenMode", String.valueOf(mode));
+                shortcut.putExtra("fullscreenStretched", null);
+                shortcut.saveData();
+            } else if (container != null) {
+                container.setFullscreenMode(mode);
+                container.saveData();
+            }
+            return;
+        }
+        HostRenderer r = xServerView != null ? xServerView.getRenderer() : null;
+        if (r == null) return;
         r.setFullscreenMode(mode);
         touchpadView.toggleFullscreen();          // recompute touch->guest map for the new mode
         if (waylandMode) com.winlator.star.wayland.WaylandCompositor.nativeSetScaleMode(mode, r.getScreenAlignment());
@@ -14426,7 +14554,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // launched from one, else the container). Mirrors applyFullscreenMode. Only moves the letterbox bar
     // position — CENTER reproduces today's output.
     private void applyScreenAlignment(int alignment) {
-        HostRenderer r = xServerView.getRenderer();
+        HostRenderer r = xServerView != null ? xServerView.getRenderer() : null;
+        if (r == null) return;
         r.setScreenAlignment(alignment);
         touchpadView.toggleFullscreen();          // recompute touch->guest map for the new alignment
         if (waylandMode) com.winlator.star.wayland.WaylandCompositor.nativeSetScaleMode(r.getFullscreenMode(), alignment);
@@ -14583,8 +14712,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private void disableNativeRenderingForPreset() {
         if (!XServerDrawerState.INSTANCE.getNativeRenderingEnabled()) return;
         // ASR bypasses the compositor entirely and can't be switched to a preset mode live; leave it on.
-        if (xServerView.getRenderer() instanceof com.winlator.star.renderer.ASurfaceRenderer) return;
+        if (xServerView == null || xServerView.getRenderer() instanceof com.winlator.star.renderer.ASurfaceRenderer) return;
         HostRenderer r = xServerView.getRenderer();
+        if (r == null) return;
         if (r instanceof com.winlator.star.renderer.vulkan.VulkanRenderer)
             ((com.winlator.star.renderer.vulkan.VulkanRenderer) r).setNativeMode(false);
         else if (r instanceof GLRenderer)

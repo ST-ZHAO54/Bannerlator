@@ -11,7 +11,7 @@
 - 提交 `c371470f`：将 Ludashi 5.0 的 `winlator/renderer/` 隔离复制到 **`app/src/main/cpp/ludashi_renderer/`**（1.7 MB），修改 `ludashix11/` 中全部 6 处相对路径引用指向 `../../ludashi_renderer/`，并将 `native_jni.cpp` 中 JNI 宏改为 `com_winlator_star_widget_NativeX11View_`。
 - CI Run `52683964483`：`conclusion = success`。
 
-## 阶段 2b（进行中：修复 `vkr_wfg` 接口冲突，待 CI 验证 `libludashix11.so` 完整链接）
+## 阶段 2b（已完成并 CI 绿过）
 - `.github/workflows/_build.yml`：在 `Build with Gradle` 前补充无条件安装 `glslang-tools`（保证 `glslangValidator` 可用），仍保持仅编 `standard` 单版本。
 - `app/src/main/cpp/ludashix11/CMakeLists.txt`：完整重写为独立隔离目标，不覆盖 Bannerlator 现有 `vulkan_renderer` / `wfg`：
   - `FetchContent` 拉取 `zerofg`（带 SHA256 校验）
@@ -24,9 +24,18 @@
 - **CI Run `52686122825`**：推进到 `[274/299]`（`glslangValidator`、`zerofg`、`effectcomposer`、`lsfg_dxbc.cpp`、`native_displayx_bridge.cpp` 全部通过）；唯一报错为复用了 Bannerlator `winlator/wfg/vkr_dis.h` 导致 `ludashi_renderer/vulkan/wfg/vkr_wfg.cpp` 找不到 `vkr_dis_bind_dispatch` / `vkr_dis_create_with_cache` / `vkr_dis_set_direct_output`。
 - **修复 1（`82ad2a99`）**：引入隔离的 `app/src/main/cpp/ludashi_renderer/wfg/`（重命名目标为 `ludashi_wfg`），移除 `ludashix11/CMakeLists.txt` 中残留的 `../winlator/wfg` include 与 `wfg` 链接；确认 `wfg_vkd_*` 与 `vkd_*` 符号无冲突。
 - **CI Run `52688009197`**：推进到 `[323/324]`，仅在最终链接 `libludashix11.so` 时报唯一未定义符号 `vkGetAndroidHardwareBufferPropertiesANDROID`（`native_displayx_effects.cpp:536`）。
-- **修复 2**：在 `native_displayx_effects.cpp` 中改为通过 `vkGetDeviceProcAddr(device, "vkGetAndroidHardwareBufferPropertiesANDROID")` 动态获取函数指针并判空调用（兼容 `minSdk 26` 且避免设备重建时复用旧指针）；已确认 `ludashix11/src/` 无其他直调 `vk*ANDROID` 符号。
+- **修复 2（`c944d47e`）**：在 `native_displayx_effects.cpp` 中改为通过 `vkGetDeviceProcAddr(device, "vkGetAndroidHardwareBufferPropertiesANDROID")` 动态获取函数指针并判空调用（兼容 `minSdk 26` 且避免设备重建时复用旧指针）。
+- **CI Run `52690400956`**：`conclusion = success`，已产出 `Bannerlator-main-standard` APK artifact（约 604 MB），`libludashix11.so` 与 `libVkLayer_vulkan_pacer.so` 均已编译链接通过。
 
-## 阶段 3（待完成：接入第三个显示后端选项 `X++`）
-- 仅需适配 3 个 Java 胶水文件（共 618 行）：`NativeX11Component.java`、`NativeX11View.java`、`NativeX11InputProxy.java`。
-- `Container.java` 新增 `DISPLAY_BACKEND_XPP`，设置界面增加 `X++` 下拉项（保留 `X11` 与 `Wayland`）。
-- `XServerDisplayActivity.java` 接入 `X++` 生命周期、Surface 与输入回调。
+## 阶段 3（已完成：接入第三个显示后端选项 `X++`，待 CI 验证）
+- 新增 3 个 Java 胶水文件（包名适配为 `com.winlator.star`，移除 Ludashi 私有类依赖）：
+  - `app/src/main/java/com/winlator/star/xenvironment/components/NativeX11Component.java`
+  - `app/src/main/java/com/winlator/star/widget/NativeX11InputProxy.java`（含空指针回退到 `super.injectPointerMove*`）
+  - `app/src/main/java/com/winlator/star/widget/NativeX11View.java`（含 `System.loadLibrary("ludashix11")`，全部 30 个 `native` 方法签名与 `native_jni.cpp` 100% 对齐，已通过脚本校验）
+- `app/src/main/java/com/winlator/star/container/Container.java`：新增 `DISPLAY_BACKEND_XPP = "xpp"` 与 `isXppBackend()`，保持默认值仍为 `DISPLAY_BACKEND_X11`。
+- UI 选项（保留原有 `X11` 与 `Wayland`，新增简体中文说明）：
+  - `ContainerDetailViewModel.kt`：新增 `isXppBackend` 并正确持久化 `DISPLAY_BACKEND_XPP`。
+  - `ContainerDetailScreen.kt`：容器设置下拉增加 `X++`（第 3 项）。
+  - `ShortcutsScreen.kt`：游戏快捷方式覆盖下拉增加 `强制 X++`（第 4 项）。
+  - `SettingsRegistry.kt`：Deck 设置分段控件增加 `X++`。
+- `app/src/main/java/com/winlator/star/XServerDisplayActivity.java`：接入 `xppMode` 与 `NativeX11View` 生命周期（创建、Surface、前后台 pause/resume、销毁、窗口映射回调 `assignYserverTaskAffinity`、失败自动回退到 Java X11），并为 `xServerView.getRenderer()` 补充 NPE 保护；不改变原有 Java X11 与 Wayland 执行路径。

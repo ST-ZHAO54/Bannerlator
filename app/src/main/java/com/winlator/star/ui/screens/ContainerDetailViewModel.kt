@@ -160,6 +160,7 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
     var displayBackend by mutableStateOf(Container.DISPLAY_BACKEND_X11)
     val isWaylandStored get() = displayBackend == Container.DISPLAY_BACKEND_WAYLAND
     val isWaylandBackend get() = isWaylandStored && isWineWaylandCapable(selectedWineVersion)
+    val isXppBackend get() = displayBackend == Container.DISPLAY_BACKEND_XPP
     // Wayland GAME driver (extra "waylandGameDriver": adapter | auto | bundled | bundled-a7xx | bundled-a8xx | bundled-a8xx-perf |
     // imported:<id>). Only shown/used on the Wayland backend; kept as stored on X11 so flipping the
     // backend back and forth doesn't lose it. See core.WaylandGameDriver.
@@ -1490,7 +1491,13 @@ class ContainerDetailViewModel(app: Application) : AndroidViewModel(app) {
         // Persist the EFFECTIVE backend: a stored "wayland" on a layer that can no longer drive it
         // displayed as X11 in the editor, so X11 is what gets saved. Because create goes through
         // here too, a container can never be BORN claiming a Wayland its layer cannot do either.
-        c.setDisplayBackend(if (isWaylandBackend) Container.DISPLAY_BACKEND_WAYLAND else Container.DISPLAY_BACKEND_X11)
+        c.setDisplayBackend(
+            when {
+                isWaylandBackend -> Container.DISPLAY_BACKEND_WAYLAND
+                isXppBackend -> Container.DISPLAY_BACKEND_XPP
+                else -> Container.DISPLAY_BACKEND_X11
+            }
+        )
         c.setWaylandGameDriver(waylandGameDriver)
         c.setWaylandHdr(waylandHdr)                 // off clears the extra
         c.setUnrealHdr(unrealHdr)                   // off clears the extra
