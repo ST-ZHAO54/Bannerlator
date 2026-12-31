@@ -2491,7 +2491,7 @@
     <string name="lab_adcb307d">Windows DirectX 呼叫如何轉換為適用於你 GPU 的 Vulkan。</string>
     <string name="lab_adcc969d">方式</string>
     <string name="lab_add714f7">未安裝</string>
-    <string name="lab_adf82850">顯示伺服器（X11）</string>
+    <string name="lab_adf82850">顯示伺服器（X++）</string>
     <string name="lab_adfa74ef">開啟 Steam Deck 模式？</string>
     <string name="lab_ae2c9b74">從 Steam 商店偵測</string>
     <string name="lab_ae483014">正在安裝</string>

@@ -2563,7 +2563,7 @@
     <string name="lab_adcb307d">How Windows DirectX calls are turned into Vulkan for your GPU.</string>
     <string name="lab_adcc969d">How</string>
     <string name="lab_add714f7">Not installed</string>
-    <string name="lab_adf82850">Display server (X11)</string>
+    <string name="lab_adf82850">Display server (X++)</string>
     <string name="lab_adfa74ef">Turn on Steam Deck mode?</string>
     <string name="lab_ae2c9b74">Detect from the Steam store</string>
     <string name="lab_ae483014">Installing</string>

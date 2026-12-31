@@ -61,9 +61,9 @@ internal const val WAYLAND_RENDERER_CHIP = "Vulkan (Wayland)"
 // on both sides and two cards can be told apart at a glance.
 internal fun rendererLabelOf(renderer: String, wayland: Boolean): String =
     if (wayland) WAYLAND_RENDERER_CHIP else when (renderer.lowercase()) {
-        "vulkan" -> "Vulkan (X11)"
-        "surfaceflinger" -> "SurfaceFlinger (X11)"
-        "opengl" -> "OpenGL (X11)"
+        "vulkan" -> "Vulkan (X++)"
+        "surfaceflinger" -> "SurfaceFlinger (X++)"
+        "opengl" -> "OpenGL (X++)"
         else -> ""
     }
 

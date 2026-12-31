@@ -13767,7 +13767,22 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // phone keeps their CPU clocks up. Snapdragon 8 Elite only; global switch in Performance settings.
         Log.i("XServerDisplayActivity", com.winlator.star.perf.GameThreadHints.start(this,
             new com.winlator.star.perf.GameThreadHints.Pace() {
-                @Override public float fps() { return sessionFpsOn ? sessionFps.getCurrentFPS() : 0f; }
+                private long lastFrames = -1L;
+                private long lastNs = 0L;
+                @Override public float fps() {
+                    if (xppMode && nativeX11View != null) {
+                        long frames = nativeX11View.getPresentedFrameCount();
+                        long now = android.os.SystemClock.elapsedRealtimeNanos();
+                        if (frames >= 0L) {
+                            float rate = (lastFrames >= 0L && frames >= lastFrames && lastNs > 0L && now > lastNs)
+                                ? (frames - lastFrames) * 1e9f / (now - lastNs) : 0f;
+                            lastFrames = frames;
+                            lastNs = now;
+                            return rate;
+                        }
+                    }
+                    return sessionFpsOn ? sessionFps.getCurrentFPS() : 0f;
+                }
                 @Override public int refreshHz() { return XServerDrawerState.INSTANCE.getCurrentRefreshRate().getValue(); }
             }));
 

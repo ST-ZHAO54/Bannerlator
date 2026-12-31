@@ -386,8 +386,8 @@ internal object AppSettingsRegistry {
                 set = { c, v -> prefs(c).edit().putString("downloadable_contents_url", v.trim().ifEmpty { ContentsManager.REMOTE_PROFILES }).apply() },
             ),
         ),
-        toggle("app.advanced.dri3", "app.advanced", T("Display server (X11)"), T("Use DRI3"), ADVANCED, "use_dri3", true),
-        toggle("app.advanced.xr", "app.advanced", T("Display server (X11)"), T("Allow XR / VR headsets"), ADVANCED, "use_xr", true),
+        toggle("app.advanced.dri3", "app.advanced", T("Display server (X++)"), T("Use DRI3"), ADVANCED, "use_dri3", true),
+        toggle("app.advanced.xr", "app.advanced", T("Display server (X++)"), T("Allow XR / VR headsets"), ADVANCED, "use_xr", true),
 
         // The FPS saver (XServerDisplayActivity.saveSessionFps): counts frames with the overlay off and keeps each session's FPS.
         toggle("app.performance.saveSessionFps", "app.performance", T("FPS history"), T("Save FPS of each session"), SIMPLE, "save_session_fps", true),
