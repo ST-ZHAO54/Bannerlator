@@ -58,21 +58,22 @@ import com.winlator.star.communityconfigs.AccountManager
 import com.winlator.star.core.StorageRoots
 import com.winlator.star.ui.theme.AppThemeState
 import com.winlator.star.ui.theme.LocalAccentDim
+import com.winlator.star.ui.theme.PocketDeckIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private fun iconFor(screen: Screen): Int = when (screen) {
-    Screen.Containers    -> R.drawable.icon_menu_container
-    Screen.Games         -> R.drawable.icon_games
-    Screen.Contents      -> R.drawable.icon_menu_contents
-    Screen.InputControls -> R.drawable.icon_gamepad
-    Screen.AdrenoTools   -> R.drawable.icon_menu_gpu
-    Screen.Saves         -> R.drawable.icon_save
-    Screen.SaveManager   -> R.drawable.icon_save
-    Screen.FileManager   -> R.drawable.icon_menu_file_manager
-    Screen.Settings      -> R.drawable.icon_settings
-    Screen.Appearance    -> R.drawable.icon_palette
-    else                 -> R.drawable.icon_container
+private fun vectorIconFor(screen: Screen): ImageVector = when (screen) {
+    Screen.Containers    -> PocketDeckIcons.Container
+    Screen.Games         -> PocketDeckIcons.Games
+    Screen.Contents      -> PocketDeckIcons.Contents
+    Screen.InputControls -> PocketDeckIcons.Input
+    Screen.AdrenoTools   -> PocketDeckIcons.Display
+    Screen.Saves         -> PocketDeckIcons.Save
+    Screen.SaveManager   -> PocketDeckIcons.Save
+    Screen.FileManager   -> PocketDeckIcons.Folder
+    Screen.Settings      -> PocketDeckIcons.Settings
+    Screen.Appearance    -> PocketDeckIcons.Palette
+    else                 -> PocketDeckIcons.Container
 }
 
 @Composable
@@ -101,8 +102,8 @@ fun AppDrawerContent(
         modifier = Modifier
             .fillMaxHeight()
             .width(280.dp)
-            .background(MaterialTheme.colorScheme.background)
-            .border(0.5.dp, Color(0xFF2E2E2E))
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.90f))
+            .border(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
             .verticalScroll(rememberScrollState()),
     ) {
         Spacer(Modifier.height(18.dp))
@@ -407,10 +408,10 @@ private fun DrawerItem(
             modifier = Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
         ) {
             Icon(
-                painter = painterResource(iconFor(screen)),
+                imageVector = vectorIconFor(screen),
                 contentDescription = null,
                 tint = accent,
-                modifier = Modifier.size(25.dp),
+                modifier = Modifier.size(22.dp),
             )
             Spacer(Modifier.width(13.dp))
             Text(

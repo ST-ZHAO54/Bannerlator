@@ -118,6 +118,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.winlator.star.ui.theme.OnSurface
 import com.winlator.star.ui.theme.OnSurfaceVariant
+import com.winlator.star.ui.theme.PocketDeckIcons
 import com.winlator.star.ui.theme.SurfaceVariant as SurfaceVariantColor
 import com.winlator.star.xenvironment.ImageFs
 
@@ -210,13 +211,13 @@ fun ContainersScreen(
             // the field state as the seed for future new containers) via the EDIT_DEFAULTS_ID sentinel.
             // Containers screen only. Sits next to the import action.
             IconButton(onClick = { onNavigateToDetail(ContainerDetailViewModel.EDIT_DEFAULTS_ID) }) {
-                Icon(Icons.Filled.Settings, contentDescription = "Defaults for new containers", tint = androidx.compose.ui.graphics.Color.White)
+                Icon(PocketDeckIcons.Settings, contentDescription = "Defaults for new containers", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(22.dp))
             }
             IconButton(onClick = { showImportPicker = true }) {
-                Icon(Icons.Filled.FileDownload, contentDescription = "Import container", tint = androidx.compose.ui.graphics.Color.White)
+                Icon(PocketDeckIcons.Downloads, contentDescription = "Import container", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(22.dp))
             }
             IconButton(onClick = { showLayerBackups = true }) {
-                Icon(Icons.Filled.SettingsBackupRestore, contentDescription = "Layer update backups", tint = androidx.compose.ui.graphics.Color.White)
+                Icon(PocketDeckIcons.Refresh, contentDescription = "Layer update backups", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -847,8 +848,8 @@ private fun ContainerItem(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
         shape = RoundedCornerShape(12.dp),
-        classicColor = MaterialTheme.colorScheme.surfaceVariant,
-        classicBorder = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        classicColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f),
+        classicBorder = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -861,12 +862,12 @@ private fun ContainerItem(
             Box(
                 modifier = Modifier
                     .size(width = 48.dp, height = 64.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(SurfaceVariantColor),
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.icon_menu_container),
+                    imageVector = PocketDeckIcons.Container,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(26.dp),
@@ -963,10 +964,10 @@ private fun ContainerItem(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.icon_popup_menu_run),
+                    imageVector = PocketDeckIcons.Play,
                     contentDescription = "Run",
                     tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(24.dp),
                 )
             }
 
@@ -976,9 +977,10 @@ private fun ContainerItem(
             Box {
                 IconButton(onClick = { menuExpanded = true }, modifier = Modifier.xmbBtn(CircleShape)) {
                     Icon(
-                        imageVector = Icons.Filled.Settings,
+                        imageVector = PocketDeckIcons.Settings,
                         contentDescription = "Settings",
                         tint = xmbOnSurfaceVariant(),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
                 ScrollingDropdownMenu(

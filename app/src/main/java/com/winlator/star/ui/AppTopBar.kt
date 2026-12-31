@@ -14,9 +14,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import com.winlator.star.ui.theme.PocketDeckIcons
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,11 +52,15 @@ fun AppTopBar(
     transparent: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    androidx.compose.foundation.layout.Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(if (transparent) Color.Transparent else MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)),
+    ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (transparent) Color.Transparent else MaterialTheme.colorScheme.surface)
             .padding(horizontal = 4.dp, vertical = 2.dp),
     ) {
         Box(
@@ -76,7 +82,7 @@ fun AppTopBar(
                     modifier = Modifier.semantics { contentDescription = "Open menu" },
                 )
                 else -> Icon(
-                    imageVector = Icons.Filled.Menu,
+                    imageVector = PocketDeckIcons.Menu,
                     contentDescription = "Open menu",
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
@@ -105,5 +111,9 @@ fun AppTopBar(
             }
         }
         actions()
+    }
+    if (!transparent) {
+        HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+    }
     }
 }

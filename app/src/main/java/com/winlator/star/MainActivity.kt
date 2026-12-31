@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -864,6 +865,7 @@ private fun ClassicAppShell(
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
+            containerColor = if (isFullBleed) MaterialTheme.colorScheme.background else androidx.compose.ui.graphics.Color.Transparent,
             topBar = {
                 if (!isFullBleed) {
                     AppTopBar(
@@ -900,6 +902,27 @@ private fun ClassicAppShell(
                 else -> innerPadding
             }
             CompositionLocalProvider(LocalTopBarOverlayInset provides if (barOverlay) innerPadding.calculateTopPadding() else 0.dp) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                if (!isFullBleed && !barOverlay) {
+                    val glow = MaterialTheme.colorScheme.primary
+                    androidx.compose.foundation.Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                            .blur(90.dp),
+                    ) {
+                        drawCircle(
+                            color = glow.copy(alpha = 0.20f),
+                            radius = size.minDimension * 0.52f,
+                            center = androidx.compose.ui.geometry.Offset(size.width * 0.18f, size.height * 0.14f),
+                        )
+                        drawCircle(
+                            color = glow.copy(alpha = 0.12f),
+                            radius = size.minDimension * 0.45f,
+                            center = androidx.compose.ui.geometry.Offset(size.width * 0.88f, size.height * 0.72f),
+                        )
+                    }
+                }
             Box(modifier = Modifier.padding(contentPadding)) {
             Column(modifier = Modifier.fillMaxSize()) {
                 AppNavGraph(
@@ -937,6 +960,7 @@ private fun ClassicAppShell(
                 )
             }
             } // end Box
+            } // end ambient blur Box
             } // end LocalTopBarOverlayInset
         }
     }
