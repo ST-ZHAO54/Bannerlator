@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_section_title">语言</string>
+    <string name="language_system_default">跟随系统语言</string>
+    <string name="language_restart_hint">应用将重启以应用语言设置。</string>
+</resources>
