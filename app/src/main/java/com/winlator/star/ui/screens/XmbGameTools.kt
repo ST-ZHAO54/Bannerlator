@@ -501,7 +501,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
             },
         ) {
             if (deleting) {
-                listOf(XmbRow.Info("deleting", com.winlator.star.ui.simple.T("Deleting the original folder…"), Icons.Filled.HourglassEmpty))
+                listOf<XmbRow>(XmbRow.Info("deleting", com.winlator.star.ui.simple.T("Deleting the original folder…"), Icons.Filled.HourglassEmpty))
             } else {
                 listOf<XmbRow>(
                     XmbRow.Action(key = "keep", label = com.winlator.star.ui.simple.T("Keep original"), icon = Icons.Filled.Check) {
@@ -524,8 +524,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                     },
                 ) + XmbTools.para(
                     "msg",
-                    com.winlator.star.ui.simple.T("\"%1\$s\" now runs from Drive C. Delete the original folder to free ", name) +
-                        "${sourceSize?.let { fmt(it) } ?: "空间com.winlator.star.ui.simple.T("}, or keep it as a backup?"),
+                    com.winlator.star.ui.simple.T("\"%1\$s\" now runs from Drive C. Delete the original folder to free %2\$s, or keep it as a backup?", name, sourceSize?.let { fmt(it) } ?: "space"),
                     Icons.Filled.Info, ctx,
                 )
             }
@@ -581,7 +580,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                         xmb.toast(com.winlator.star.ui.simple.T("Copy cancelled — nothing was changed."))
                     } else {
                         Log.e("CopyToDriveC", "copy/repoint failed for $name", e)
-                        xmb.toast("复制失败：${e.message ?: "未知错误com.winlator.star.ui.simple.T("}. Nothing was changed."))
+                        xmb.toast(com.winlator.star.ui.simple.T("Copy failed: %1\$s. Nothing was changed.", e.message ?: "unknown error"))
                     }
                     // The dialog ended the whole flow here; do the same unless the user already backed out.
                     if (onTop) {
@@ -608,7 +607,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                 },
             ) + XmbTools.para(
                 "msg",
-                com.winlator.star.ui.simple.T("A folder named \"%1\$s\" already exists under C:\\%2$s. ", sourceRoot.name, CopyGameToDriveC.GAMES_SUBDIR) +
+                com.winlator.star.ui.simple.T("A folder named \"%1\$s\" already exists under C:\\%2\$s. ", sourceRoot.name, CopyGameToDriveC.GAMES_SUBDIR) +
                     com.winlator.star.ui.simple.T("Overwrite it, or keep both by copying to a new folder?"),
                 Icons.Filled.Info, ctx,
             )

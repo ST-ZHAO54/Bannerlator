@@ -8965,8 +8965,8 @@ private fun ScTvTab(
                 val tvRes = com.winlator.star.display.ExternalDisplay.resolutionOf(
                     com.winlator.star.display.ExternalDisplay.effectiveMode(display, tvModeId))
                 if (tvRes.isEmpty()) com.winlator.star.display.ExternalDisplay.HELP_MATCH_RES
-                else "改用 ${tvRes.replace("x", "×com.winlator.star.ui.simple.T(")} instead of this game's ") +
-                     "${gameScreenSize.replace("x", "×com.winlator.star.ui.simple.T(")}. More pixels costs frame rate.")
+                else com.winlator.star.ui.simple.T("Render at %1\$s instead of this game's ", tvRes.replace("x", "×")) +
+                     com.winlator.star.ui.simple.T("%1\$s. More pixels costs frame rate.", gameScreenSize.replace("x", "×"))
             },
         ) {
             DpSwitch(dp, "tvMatchRes", checked = tvMatchRes, onCheckedChange = onTvMatchResChange)
@@ -10717,7 +10717,7 @@ private fun CopyToDriveCCoordinator(
                         android.util.Log.e("CopyToDriveC", "copy/repoint failed for ${target.name}", e)
                         Toast.makeText(
                             context,
-                            "复制失败：${e.message ?: "未知错误com.winlator.star.ui.simple.T("}. Nothing was changed."),
+                            com.winlator.star.ui.simple.T("Copy failed: %1\$s. Nothing was changed.", e.message ?: "unknown error"),
                             Toast.LENGTH_LONG,
                         ).show()
                     }

@@ -1119,9 +1119,9 @@ private fun TopLevelFields(
                 compositorDriverUnusable(compositorVersion, compositorChoices, compositorChoicesLoaded) -> {
                     Text(
                         if (viewModel.compositorDriverNoneUsable)
-                            ""com.winlator.star.ui.simple.T("No installed driver can import the game's frames, so this runs on ")Systemcom.winlator.star.ui.simple.T(" and shows a black screen. Wayland needs a Turnip driver here.")""
+                            com.winlator.star.ui.simple.T("No installed driver can import the game's frames, so this runs on \"System\" and shows a black screen. Wayland needs a Turnip driver here.")
                         else
-                            ""com.winlator.star.ui.simple.T("Wayland needs a Turnip driver here. ")Systemcom.winlator.star.ui.simple.T(" or a missing driver cannot import the game's frames and shows a black screen.")"",
+                            com.winlator.star.ui.simple.T("Wayland needs a Turnip driver here. \"System\" or a missing driver cannot import the game's frames and shows a black screen."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -3270,7 +3270,7 @@ internal fun withGraphicsDriverKeys(config: String, values: Map<String, String>)
  */
 internal val WAYLAND_PRESENT_MODES = listOf("mailbox", "fifo")
 
-internal const val WAYLAND_DRIVER_SETTINGS_HELP =
+internal val WAYLAND_DRIVER_SETTINGS_HELP =
     com.winlator.star.ui.simple.T("How the Wayland adapter puts the game's frames on screen. The report says what your graphics driver ") +
         com.winlator.star.ui.simple.T("can do; the profile picks sensible switches from it (Auto) or forces a known set. The GPU name, ") +
         com.winlator.star.ui.simple.T("memory and UBWC-hint settings at the bottom are the X11 driver configuration's, so they follow the ") +
@@ -3804,7 +3804,7 @@ internal fun compositorDriverUnusable(version: String, choices: List<String>, ch
 internal fun compositorDriverMaliSystem(version: String, choices: List<String>): Boolean =
     version == "System" && "System" in choices && com.winlator.star.core.MaliPanvk.isMaliGpu()
 
-internal const val MALI_SYSTEM_DRIVER_NOTE =
+internal val MALI_SYSTEM_DRIVER_NOTE =
     com.winlator.star.ui.simple.T("\"System\" uses your phone's own Mali Vulkan driver. Experimental on Wayland: it may show a black ") +
         com.winlator.star.ui.simple.T("screen. Try it with the Mali (PanVK) switches in the driver gear; if it stays black, pick a PanVK driver or use X11.")
 

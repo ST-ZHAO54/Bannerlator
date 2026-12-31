@@ -73,7 +73,7 @@ fun ComponentInstallResume(onNavigateToGames: () -> Unit = {}) {
     OutlinedAlertDialog(
         onDismissRequest = { /* keep until the user chooses */ },
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("完成$name的安装", color = cs.onSurface) },
+        title = { Text(com.winlator.star.ui.simple.T("Finish installing %1\$s", name), color = cs.onSurface) },
         text = {
             Column {
                 Text(

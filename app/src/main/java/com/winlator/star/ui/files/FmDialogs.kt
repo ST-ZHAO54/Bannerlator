@@ -281,7 +281,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                     val t = tree
                     PropLine("大小", if (t == null) com.winlator.star.ui.simple.T("Counting…") else "${StringUtils.formatBytes(t.first)} · ${t.second} 个文件")
                 } else {
-                    PropLine("大小", "${StringUtils.formatBytes(file.length())}（${"%,dcom.winlator.star.ui.simple.T(".format(file.length())} bytes)"))
+                    PropLine("大小", com.winlator.star.ui.simple.T("%1\$s (%2\$s bytes)", StringUtils.formatBytes(file.length()), "%,d".format(file.length())))
                 }
                 PropLine(com.winlator.star.ui.simple.T("Modified"), fmDateTime(file.lastModified()))
                 if (created > 0 && created != file.lastModified()) PropLine(com.winlator.star.ui.simple.T("Created"), fmDateTime(created))

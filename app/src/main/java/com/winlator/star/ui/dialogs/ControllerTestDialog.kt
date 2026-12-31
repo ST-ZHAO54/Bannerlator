@@ -456,7 +456,7 @@ private fun InGameBindPanel(state: XServerDialogState, modifier: Modifier) {
         AlertDialog(
             onDismissRequest = { deleting = false },
             title = { Text(com.winlator.star.ui.simple.T("Delete profile")) },
-            text = { Text("确定删除「${p?.name ?: "com.winlator.star.ui.simple.T("}\"? This can't be undone.")) },
+            text = { Text(com.winlator.star.ui.simple.T("Delete “%1\$s”? This can't be undone.", p?.name ?: "")) },
             confirmButton = {
                 TextButton(onClick = {
                     if (p != null) {

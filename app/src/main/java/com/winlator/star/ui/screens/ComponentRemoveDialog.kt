@@ -51,7 +51,7 @@ internal fun ComponentRemoveDialog(
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = containerColor,
-        title = { Text("要从$where移除$name吗？") },
+        title = { Text(com.winlator.star.ui.simple.T("Remove %1\$s from %2\$s?", name, where)) },
         text = {
             Column {
                 Text(

@@ -103,18 +103,18 @@ private const val HELP_CLOUD =
     "先将最新的云存档拉取到游戏目录，避免在旧存档上游玩。较新的本地存档绝不会被覆盖。"
 private const val HELP_NETWORK =
     "检测当前网络处理联机游戏流量的能力。Steam 登录与下载在任何 NAT 下都能工作；但自带服务器的游戏（如 Brawlhalla）在严格/对称型 NAT（如手机热点或部分 VPN）下可能失败。解决方法：使用家庭 Wi-Fi、支持端口映射的热点或支持端口转发的 VPN。"
-private const val HELP_UPDATE =
+private val HELP_UPDATE =
     com.winlator.star.ui.simple.T("Checks whether Steam has a newer build of the game; you choose whether to update before playing.")
-private const val HELP_NEED_SIGN_IN =
+private val HELP_NEED_SIGN_IN =
     com.winlator.star.ui.simple.T("Sign in — open the Steam login, then launch again.\n") +
         com.winlator.star.ui.simple.T("Launch with Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n") +
         com.winlator.star.ui.simple.T("Cancel — go back without launching.")
-private const val HELP_OFFLINE =
+private val HELP_OFFLINE =
     com.winlator.star.ui.simple.T("Retry — try to reach Steam again.\n") +
         com.winlator.star.ui.simple.T("Launch anyway — start the game and let its own Steam client try to sign in.\n") +
         com.winlator.star.ui.simple.T("Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n") +
         com.winlator.star.ui.simple.T("Cancel — go back without launching.")
-private const val HELP_UPDATE_OFFER =
+private val HELP_UPDATE_OFFER =
     com.winlator.star.ui.simple.T("Update — download the newer build now; launch again when it's done.\n") +
         com.winlator.star.ui.simple.T("Launch anyway — play the build you have (real Steam may refuse it online).\n") +
         com.winlator.star.ui.simple.T("Cancel — go back without launching.")
@@ -122,7 +122,7 @@ private const val HELP_CLIENT =
     "Bannerlator 用于正版联机（VAC）启动的轻量 Steam 客户端。新版本提供应用所需的实时启动状态与游戏内好友功能。更新需下载约 18 MB 并重新部署到容器中。"
 private const val HELP_CLIENT_APPSTEAM =
     "从 Valve 下载的官方 Steam 客户端库文件，用于无头 Steam 启动。应用会使用你自己的 Steam 会话将其作为独立进程运行，且仅使用经过本应用验证的版本。"
-private const val HELP_CLIENT_OFFER =
+private val HELP_CLIENT_OFFER =
     com.winlator.star.ui.simple.T("Update — download the newest SteamLite package, then launch.\n") +
         com.winlator.star.ui.simple.T("Launch anyway — play with the installed SteamLite; newer app features stay off.\n") +
         com.winlator.star.ui.simple.T("Cancel — go back without launching.")

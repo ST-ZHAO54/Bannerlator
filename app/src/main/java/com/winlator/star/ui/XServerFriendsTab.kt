@@ -84,7 +84,7 @@ import kotlinx.coroutines.delay
 
 private val UnreadDot = Color(0xFFE53935)
 
-internal const val FRIENDS_HELP_TEXT =
+internal val FRIENDS_HELP_TEXT =
     com.winlator.star.ui.simple.T("Chat with Steam friends while you play. Shown when friends/chat is enabled; during SteamLite ") +
         com.winlator.star.ui.simple.T("games it works through the in-game Steam client.")
 
