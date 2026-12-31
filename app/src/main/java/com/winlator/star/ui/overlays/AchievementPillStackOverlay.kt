@@ -251,7 +251,7 @@ private fun PillBody(pill: AchievementPill) {
 
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = "ACHIEVEMENT UNLOCKED",
+                    text = com.winlator.star.ui.simple.T("ACHIEVEMENT UNLOCKED"),
                     color = Gold,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,

@@ -340,7 +340,7 @@ private fun LabFxGlBlock(glEnabled: Boolean, waylandFxBlocked: Boolean, game: Sa
                 listOf(
                     LabFxToggle("FXAA", localFxaa) { localFxaa = it; XServerDialogState.setSeFxaa(it); lookTouched(); applySe() },
                     LabFxToggle("CRT", localCrt) { localCrt = it; XServerDialogState.setSeCrt(it); lookTouched(); applySe() },
-                    LabFxToggle("Toon", localToon) { localToon = it; XServerDialogState.setSeToon(it); lookTouched(); applySe() },
+                    LabFxToggle(com.winlator.star.ui.simple.T("Toon"), localToon) { localToon = it; XServerDialogState.setSeToon(it); lookTouched(); applySe() },
                     LabFxToggle("NTSC", localNtsc) { localNtsc = it; XServerDialogState.setSeNtsc(it); lookTouched(); applySe() },
                 ),
                 enabled = glEnabled,
@@ -536,7 +536,7 @@ private fun LabFxVkBlock(vkEnabled: Boolean, waylandFxBlocked: Boolean, game: Sa
             LabFxToggleChips(
                 listOf(
                     LabFxToggle("FXAA", vkFxaa) { vkFxaa = it; XServerDialogState.setVkFxaa(it); lookTouched(); applyVkSe() },
-                    LabFxToggle("Toon", vkToon) { vkToon = it; XServerDialogState.setVkToon(it); lookTouched(); applyVkSe() },
+                    LabFxToggle(com.winlator.star.ui.simple.T("Toon"), vkToon) { vkToon = it; XServerDialogState.setVkToon(it); lookTouched(); applyVkSe() },
                     LabFxToggle("CRT", vkCrt) { vkCrt = it; XServerDialogState.setVkCrt(it); lookTouched(); applyVkSe() },
                     LabFxToggle("NTSC", vkNtsc) { vkNtsc = it; XServerDialogState.setVkNtsc(it); lookTouched(); applyVkSe() },
                 ),

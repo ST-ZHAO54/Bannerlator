@@ -74,7 +74,7 @@ class AppSettingsLayoutTest {
 
     @Test
     fun advancedHoldsTheExperimentalSwitchesAndTheMouseAndKeyboardRowsOfWineGames() {
-        for (id in listOf("app.advanced.fileProvider", "app.advanced.androidBrowser", "app.advanced.clipboard", "app.advanced.contentsUrl", "app.advanced.dri3", "app.advanced.xr")) {
+        for (id in listOf("app.advanced.fileProvider", "app.advanced.androidBrowser", "app.advanced.clipboard", "app.advanced.contentsUrl", "app.advanced.dri3")) {
             assertEquals(id, EditorTabs.APP_ADVANCED, tab(id))
         }
         // The three controller rows that have no other home are re-homed here, not deleted.
@@ -91,7 +91,7 @@ class AppSettingsLayoutTest {
         }
         // After the experimental switches and the mouse and keyboard rows.
         assertTrue(AppSettingsLayout.rankOf("app.controllers.cursorSpeed") < AppSettingsLayout.rankOf("app.performance.box64Preset"))
-        assertTrue(AppSettingsLayout.rankOf("app.advanced.xr") < AppSettingsLayout.rankOf("app.library.midiDefault"))
+        assertTrue(AppSettingsLayout.rankOf("app.advanced.dri3") < AppSettingsLayout.rankOf("app.library.midiDefault"))
     }
 
     @Test
@@ -114,7 +114,7 @@ class AppSettingsLayoutTest {
     fun everyTabARowCanLandOnIsOneOfTheSevenAppTabs() {
         val ids = listOf(
             "app.general.landing", "app.appearance.style", "app.library.steamGridKey", "app.steam.region", "app.performance.sustained",
-            "app.downloads.speedTier", "app.saves.steamCollect", "app.advanced.xr", "app.controllers.trueMouse", "app.contents.keepRaw", "app.sounds.on",
+            "app.downloads.speedTier", "app.saves.steamCollect", "app.advanced.dri3", "app.controllers.trueMouse", "app.contents.keepRaw", "app.sounds.on",
         )
         for (id in ids) assertTrue(id, tab(id) in EditorTabs.APP_IDS)
         assertEquals(7, EditorTabs.APP_IDS.size)
@@ -129,6 +129,6 @@ class AppSettingsLayoutTest {
         // Storage: download engines, then saves.
         assertTrue(AppSettingsLayout.rankOf("app.downloads.speedTier") < AppSettingsLayout.rankOf("app.saves.steamCollect"))
         // Advanced: the experimental switches, then mouse and keyboard.
-        assertTrue(AppSettingsLayout.rankOf("app.advanced.xr") < AppSettingsLayout.rankOf("app.controllers.cursorSpeed"))
+        assertTrue(AppSettingsLayout.rankOf("app.advanced.dri3") < AppSettingsLayout.rankOf("app.controllers.cursorSpeed"))
     }
 }

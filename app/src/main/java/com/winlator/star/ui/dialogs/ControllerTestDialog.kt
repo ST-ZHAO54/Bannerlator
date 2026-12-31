@@ -206,10 +206,10 @@ private fun PlayerRail(
     }
 
     Column(modifier.fillMaxSize()) {
-        Text("Player slots", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(com.winlator.star.ui.simple.T("Player slots"), color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(2.dp))
         Text(
-            "Pads emulate as Xbox 360 to the game; the picture shows the physical pad you're holding.",
+            com.winlator.star.ui.simple.T("Pads emulate as Xbox 360 to the game; the picture shows the physical pad you're holding."),
             style = MaterialTheme.typography.bodySmall,
             color = cs.onSurfaceVariant
         )
@@ -218,7 +218,7 @@ private fun PlayerRail(
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
             if (rows.isEmpty()) {
                 Text(
-                    "No input devices detected.",
+                    com.winlator.star.ui.simple.T("No input devices detected."),
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.onSurfaceVariant
                 )
@@ -239,9 +239,9 @@ private fun PlayerRail(
             },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(10.dp),
-        ) { Text("Reset Input") }
+        ) { Text(com.winlator.star.ui.simple.T("Reset Input")) }
         Text(
-            "Re-handshake controllers & on-screen if input stops responding.",
+            com.winlator.star.ui.simple.T("Re-handshake controllers & on-screen if input stops responding."),
             style = MaterialTheme.typography.bodySmall,
             color = cs.onSurfaceVariant
         )
@@ -258,10 +258,10 @@ private fun PlayerCard(
     val cs = MaterialTheme.colorScheme
     val accent = cs.primary
     val subtitle = when {
-        row.currentSlot >= 0 -> "Currently Player ${row.currentSlot + 1}"
-        row.override == XServerDialogState.SLOT_IGNORE -> "Ignored"
-        else -> "Unassigned"
-    } + if (row.isOnScreen) " · on-screen" else ""
+        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1$s", row.currentSlot + 1)
+        row.override == XServerDialogState.SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
+        else -> com.winlator.star.ui.simple.T("Unassigned")
+    } + if (row.isOnScreen) com.winlator.star.ui.simple.T(" · on-screen") else ""
 
     Column(
         Modifier
@@ -294,7 +294,7 @@ private fun PlayerCard(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
-                ) { Text("Identify", fontSize = 12.sp) }
+                ) { Text(com.winlator.star.ui.simple.T("Identify"), fontSize = 12.sp) }
                 OutlinedButton(
                     onClick = {
                         // Per-card reset: clear this device's override → Auto, then rebuild the pipeline.
@@ -315,12 +315,12 @@ private fun PlayerCard(
 private fun SlotPicker(row: XServerDialogState.PlayerSlotRow, state: XServerDialogState) {
     val options = remember {
         buildList {
-            add("Auto" to XServerDialogState.SLOT_AUTO)
-            for (i in 0 until 4) add("Player ${i + 1}" to i)
-            add("Ignore" to XServerDialogState.SLOT_IGNORE)
+            add(com.winlator.star.ui.simple.T("Auto") to XServerDialogState.SLOT_AUTO)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            add(com.winlator.star.ui.simple.T("Ignore") to XServerDialogState.SLOT_IGNORE)
         }
     }
-    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: "Auto"
+    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: com.winlator.star.ui.simple.T("Auto")
     var expanded by remember(row.descriptor, row.override) { mutableStateOf(false) }
 
     Box {
@@ -328,7 +328,7 @@ private fun SlotPicker(row: XServerDialogState.PlayerSlotRow, state: XServerDial
             onClick = { expanded = true },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(9.dp),
-        ) { Text("Slot: $selectedLabel", fontSize = 12.sp) }
+        ) { Text(com.winlator.star.ui.simple.T("Slot: %1$s", selectedLabel), fontSize = 12.sp) }
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
@@ -357,8 +357,8 @@ private fun TestPanel(state: XServerDialogState, selected: String?, modifier: Mo
 
     ControllerTestPanel(
         snapshot = snap,
-        title = "Controller Test",
-        subtitle = selectedRow?.displayName ?: "No controller selected",
+        title = com.winlator.star.ui.simple.T("Controller Test"),
+        subtitle = selectedRow?.displayName ?: com.winlator.star.ui.simple.T("No controller selected"),
         resetKey = selected,
         manualArt = manualArt,
         onArtChange = { manualArt = it },
@@ -428,7 +428,7 @@ private fun InGameBindPanel(state: XServerDialogState, modifier: Modifier) {
     if (renaming) {
         AlertDialog(
             onDismissRequest = { renaming = false },
-            title = { Text("Rename profile") },
+            title = { Text(com.winlator.star.ui.simple.T("Rename profile")) },
             text = {
                 OutlinedTextField(
                     value = renameText,
@@ -455,8 +455,8 @@ private fun InGameBindPanel(state: XServerDialogState, modifier: Modifier) {
         val p = selectedProfile
         AlertDialog(
             onDismissRequest = { deleting = false },
-            title = { Text("Delete profile") },
-            text = { Text("Delete \"${p?.name ?: ""}\"? This can't be undone.") },
+            title = { Text(com.winlator.star.ui.simple.T("Delete profile")) },
+            text = { Text("确定删除「${p?.name ?: "com.winlator.star.ui.simple.T("}\"? This can't be undone.")) },
             confirmButton = {
                 TextButton(onClick = {
                     if (p != null) {

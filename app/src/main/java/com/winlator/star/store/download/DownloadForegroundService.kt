@@ -108,7 +108,7 @@ class DownloadForegroundService : Service() {
                 val n = Notification.Builder(app, CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.stat_sys_download_done)
                     .setContentTitle(name)
-                    .setContentText("Download complete")
+                    .setContentText(com.winlator.star.ui.simple.T("Download complete"))
                     .setAutoCancel(true)
                     .setContentIntent(tap)
                     .build()
@@ -123,10 +123,10 @@ class DownloadForegroundService : Service() {
             if (nm.getNotificationChannel(CHANNEL_ID) != null) return
             val ch = NotificationChannel(
                 CHANNEL_ID,
-                "Downloads",
+                com.winlator.star.ui.simple.T("Downloads"),
                 NotificationManager.IMPORTANCE_LOW,   // quiet: no sound/heads-up for a progress bar
             ).apply {
-                description = "Shows game download progress and keeps downloads running in the background"
+                description = com.winlator.star.ui.simple.T("Shows game download progress and keeps downloads running in the background")
                 setShowBadge(false)
             }
             nm.createNotificationChannel(ch)
@@ -175,8 +175,8 @@ class DownloadForegroundService : Service() {
      */
     private fun buildNotification(): Notification {
         val count = active.size
-        val recent = active.values.maxByOrNull { it.seq }?.text ?: "Preparing…"
-        val title = if (count > 1) "$count downloads" else "Downloading"
+        val recent = active.values.maxByOrNull { it.seq }?.text ?: com.winlator.star.ui.simple.T("Preparing…")
+        val title = if (count > 1) "正在下载 $count 项" else com.winlator.star.ui.simple.T("Downloading")
 
         val tapIntent = PendingIntent.getActivity(
             this, 0,

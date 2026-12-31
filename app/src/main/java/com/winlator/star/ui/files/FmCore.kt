@@ -132,10 +132,10 @@ internal fun List<FmItem>.sortedFor(sort: FmSort): List<FmItem> {
 }
 
 internal fun FmSortKey.label(): String = when (this) {
-    FmSortKey.NAME -> "Name"
-    FmSortKey.DATE -> "Date"
-    FmSortKey.SIZE -> "Size"
-    FmSortKey.TYPE -> "Type"
+    FmSortKey.NAME -> com.winlator.star.ui.simple.T("Name")
+    FmSortKey.DATE -> com.winlator.star.ui.simple.T("Date")
+    FmSortKey.SIZE -> com.winlator.star.ui.simple.T("Size")
+    FmSortKey.TYPE -> com.winlator.star.ui.simple.T("Type")
 }
 
 /** Browse settings kept between visits (the old file manager's keys where they still mean the same). */
@@ -240,7 +240,7 @@ internal fun fmDate(ms: Long): String = if (ms <= 0) "" else dateFmt.get()!!.for
 internal fun fmTime(ms: Long): String = if (ms <= 0) "" else timeFmt.get()!!.format(Date(ms))
 internal fun fmDateTime(ms: Long): String = if (ms <= 0) "—" else "${fmDate(ms)} ${fmTime(ms)}"
 
-internal fun itemCountLabel(n: Int): String = if (n == 1) "1 item" else "$n items"
+internal fun itemCountLabel(n: Int): String = "$n 项"
 
 /** Shortens a path from the left, keeping whole segments (the deepest part says where you are). */
 internal fun elidePathStart(path: String, max: Int): String {
@@ -324,21 +324,21 @@ fun describeLocation(file: File, containers: List<Container>, imagefsDir: File):
         val driveC = File(container.rootDir, ".wine/drive_c").absolutePath
         if (abs == driveC || abs.startsWith("$driveC/")) {
             val remainder = abs.removePrefix(driveC).replace('/', '\\')
-            return FavLocation(FavStorage.CONTAINER, container.name, "Drive C:", "C:$remainder")
+            return FavLocation(FavStorage.CONTAINER, container.name, com.winlator.star.ui.simple.T("Drive C:"), "C:$remainder")
         }
     }
     val imagefs = imagefsDir.absolutePath
     if (abs == imagefs || abs.startsWith("$imagefs/")) {
         val remainder = abs.removePrefix(imagefs).replace('/', '\\')
-        return FavLocation(FavStorage.CONTAINER, null, "Drive Z:", "Z:$remainder")
+        return FavLocation(FavStorage.CONTAINER, null, com.winlator.star.ui.simple.T("Drive Z:"), "Z:$remainder")
     }
     val internal = "/storage/emulated/0"
-    if (abs == internal || abs.startsWith("$internal/")) return FavLocation(FavStorage.INTERNAL, null, "Internal", abs)
+    if (abs == internal || abs.startsWith("$internal/")) return FavLocation(FavStorage.INTERNAL, null, com.winlator.star.ui.simple.T("Internal"), abs)
     if (abs.startsWith("/storage/")) {
         val name = abs.removePrefix("/storage/").substringBefore('/')
-        if (name.isNotEmpty() && name != "emulated" && name != "self") return FavLocation(FavStorage.SD, null, "SD card", abs)
+        if (name.isNotEmpty() && name != "emulated" && name != "self") return FavLocation(FavStorage.SD, null, com.winlator.star.ui.simple.T("SD card"), abs)
     }
-    return FavLocation(FavStorage.OTHER, null, "Storage", abs)
+    return FavLocation(FavStorage.OTHER, null, "存储空间", abs)
 }
 
 /** Badge colours per storage (identity colours, not the theme). */
@@ -347,7 +347,7 @@ internal fun badgeColors(loc: FavLocation): Pair<Color, Color> {
     return when {
         loc.storage == FavStorage.INTERNAL -> Color(0xFF2E5FB0) to white
         loc.storage == FavStorage.SD -> Color(0xFF2E7D32) to white
-        loc.driveLabel == "Drive Z:" -> Color(0xFF6A3FB0) to white
+        loc.driveLabel == com.winlator.star.ui.simple.T("Drive Z:") -> Color(0xFF6A3FB0) to white
         loc.storage == FavStorage.CONTAINER -> Color(0xFF8F6A00) to white
         else -> Color(0xFF555555) to white
     }

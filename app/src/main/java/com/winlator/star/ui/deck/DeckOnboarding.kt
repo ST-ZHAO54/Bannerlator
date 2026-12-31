@@ -89,14 +89,14 @@ import com.winlator.star.ui.theme.themePresets
 
 /** The seven first-run steps, in order. */
 private val ONBOARDING_STEPS = listOf(
-    "Welcome to Bannerlator",
-    "Access to your files",
-    "Notifications",
-    "Make it yours",
-    "Installing the base system",
-    "Your first container",
-    "Sign in to your stores (optional)",
-    "You're ready",
+    com.winlator.star.ui.simple.T("Welcome to Bannerlator"),
+    com.winlator.star.ui.simple.T("Access to your files"),
+    com.winlator.star.ui.simple.T("Notifications"),
+    com.winlator.star.ui.simple.T("Make it yours"),
+    com.winlator.star.ui.simple.T("Installing the base system"),
+    com.winlator.star.ui.simple.T("Your first container"),
+    com.winlator.star.ui.simple.T("Sign in to your stores (optional)"),
+    com.winlator.star.ui.simple.T("You're ready"),
 )
 
 /** The interface sizes the first run offers: Standard (100 %, the default) and Compact (80 %). The full slider stays in Appearance. */
@@ -285,7 +285,7 @@ private fun DeckOnboardingContent(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OnboardingMark(40)
                     Spacer(Modifier.width(12.dp))
-                    Text("Set up Bannerlator", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                    Text(com.winlator.star.ui.simple.T("Set up Bannerlator"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
                 }
                 Spacer(Modifier.height(18.dp))
                 StepRow(step)
@@ -360,7 +360,7 @@ private fun StepPanel(step: Int, modifier: Modifier) {
     ) {
         OnboardingMark(64)
         Spacer(Modifier.height(24.dp))
-        Text("Set up Bannerlator", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 32.sp)
+        Text(com.winlator.star.ui.simple.T("Set up Bannerlator"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 32.sp)
         Spacer(Modifier.height(20.dp))
         ONBOARDING_STEPS.forEachIndexed { i, label ->
             val current = i == step
@@ -431,7 +431,7 @@ private fun StepBody(
 ) {
     val cs = MaterialTheme.colorScheme
     Text(
-        text = "STEP ${step + 1} OF ${ONBOARDING_STEPS.size}",
+        text = com.winlator.star.ui.simple.T("STEP %1$s OF %2$s", step + 1, ONBOARDING_STEPS.size),
         color = cs.primary,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 13.sp,
@@ -450,14 +450,14 @@ private fun StepBody(
     Spacer(Modifier.height(14.dp))
     Text(
         text = when (step) {
-            0 -> "Run Windows and Linux PC games on this device. Setup takes about a minute — the base system installs while you go through it."
-            1 -> "Bannerlator needs \"All files access\" to read games, installers and saves on internal storage, SD cards and USB drives. Nothing is uploaded."
-            2 -> "Get notified about finished downloads, unpacking progress, Steam chat and app updates."
-            3 -> "Pick a colour theme, the interface style and how big things are. All of it can be changed later in Settings › Appearance."
-            4 -> "Wait here if it isn't finished yet. You can't start games until this completes."
-            5 -> "Downloads Proton and the parts games need, then creates a container to install games into."
-            6 -> "Bring in games you own. Skip if you only play your own installers."
-            else -> "Add a game from a store, or install one from a file with \"Add a game\"."
+            0 -> com.winlator.star.ui.simple.T("Run Windows and Linux PC games on this device. Setup takes about a minute — the base system installs while you go through it.")
+            1 -> com.winlator.star.ui.simple.T("Bannerlator needs \"All files access\" to read games, installers and saves on internal storage, SD cards and USB drives. Nothing is uploaded.")
+            2 -> com.winlator.star.ui.simple.T("Get notified about finished downloads, unpacking progress, Steam chat and app updates.")
+            3 -> com.winlator.star.ui.simple.T("Pick a colour theme, the interface style and how big things are. All of it can be changed later in Settings › Appearance.")
+            4 -> com.winlator.star.ui.simple.T("Wait here if it isn't finished yet. You can't start games until this completes.")
+            5 -> com.winlator.star.ui.simple.T("Downloads Proton and the parts games need, then creates a container to install games into.")
+            6 -> com.winlator.star.ui.simple.T("Bring in games you own. Skip if you only play your own installers.")
+            else -> com.winlator.star.ui.simple.T("Add a game from a store, or install one from a file with \"Add a game\".")
         },
         color = cs.onSurfaceVariant,
         fontSize = 16.sp,
@@ -468,31 +468,31 @@ private fun StepBody(
 
     when (step) {
         0 -> DeckCard {
-            DeckRow(title = "Get started", subtitle = "Eight short steps; every one of them can be skipped.", trailing = {
-                DeckButton("Get started", null, onNext)
+            DeckRow(title = com.winlator.star.ui.simple.T("Get started"), subtitle = com.winlator.star.ui.simple.T("Eight short steps; every one of them can be skipped."), trailing = {
+                DeckButton(com.winlator.star.ui.simple.T("Get started"), null, onNext)
             })
         }
         1 -> DeckCard {
             DeckRow(
-                title = "Allow file access",
-                subtitle = if (filesOk) "Granted." else "Opens Android settings; come back and setup continues.",
-                trailing = { if (filesOk) GrantedMark() else DeckButton("Allow file access", null, onRequestFiles) },
+                title = com.winlator.star.ui.simple.T("Allow file access"),
+                subtitle = if (filesOk) com.winlator.star.ui.simple.T("Granted.") else com.winlator.star.ui.simple.T("Opens Android settings; come back and setup continues."),
+                trailing = { if (filesOk) GrantedMark() else DeckButton(com.winlator.star.ui.simple.T("Allow file access"), null, onRequestFiles) },
             )
             DeckRowDivider()
             DeckRow(
-                title = "Not now",
-                subtitle = "You can grant it later from Android's app settings. Games on shared storage won't open until you do.",
-                trailing = { DeckButton("Not now", null, onNext) },
+                title = com.winlator.star.ui.simple.T("Not now"),
+                subtitle = com.winlator.star.ui.simple.T("You can grant it later from Android's app settings. Games on shared storage won't open until you do."),
+                trailing = { DeckButton(com.winlator.star.ui.simple.T("Not now"), null, onNext) },
             )
         }
         2 -> DeckCard {
             DeckRow(
-                title = "Allow notifications",
-                subtitle = if (notifOk) "Granted." else null,
-                trailing = { if (notifOk) GrantedMark() else DeckButton("Allow notifications", null, onRequestNotifications) },
+                title = com.winlator.star.ui.simple.T("Allow notifications"),
+                subtitle = if (notifOk) com.winlator.star.ui.simple.T("Granted.") else null,
+                trailing = { if (notifOk) GrantedMark() else DeckButton(com.winlator.star.ui.simple.T("Allow notifications"), null, onRequestNotifications) },
             )
             DeckRowDivider()
-            DeckRow(title = "Skip", trailing = { DeckButton("Skip", null, onNext) })
+            DeckRow(title = com.winlator.star.ui.simple.T("Skip"), trailing = { DeckButton(com.winlator.star.ui.simple.T("Skip"), null, onNext) })
         }
         3 -> {
             val presetIndex by AppThemeState.presetIndex.collectAsState()
@@ -500,7 +500,7 @@ private fun StepBody(
             val uiScale by AppThemeState.uiScale.collectAsState()
             DeckCard {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Theme", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text(com.winlator.star.ui.simple.T("Theme"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         // The last slot is "Custom", which needs Appearance's colour picker.
                         themePresets.forEachIndexed { i, preset ->
@@ -512,10 +512,9 @@ private fun StepBody(
                 }
                 DeckRowDivider()
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Interface style", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text(com.winlator.star.ui.simple.T("Interface style"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                     Text(
-                        "Lab is a full-screen launcher for controllers; Deck has tabs across the top. Classic is the drawer " +
-                            "and top bar; choosing it closes this setup and switches straight away.",
+                        "Lab 是专为手柄打造的全屏启动器；Deck 在顶部提供标签页；Classic 为侧边抽屉与顶栏布局，选择后会直接关闭此引导并立即切换。",
                         color = cs.onSurfaceVariant,
                         fontSize = 13.5.sp,
                     )
@@ -530,7 +529,7 @@ private fun StepBody(
                             AppThemeState.setSimpleHome(false)
                             AppThemeState.setUiStyle(AppThemeState.UI_STYLE_DECK)
                         }
-                        DeckChoiceChip("Classic", uiStyle == AppThemeState.UI_STYLE_CLASSIC) {
+                        DeckChoiceChip(com.winlator.star.ui.simple.T("Classic"), uiStyle == AppThemeState.UI_STYLE_CLASSIC) {
                             AppThemeState.setUiStyle(AppThemeState.UI_STYLE_CLASSIC)
                             onFinish(false)
                         }
@@ -538,10 +537,10 @@ private fun StepBody(
                 }
                 DeckRowDivider()
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Interface size", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text(com.winlator.star.ui.simple.T("Interface size"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        DeckChoiceChip("Standard", kotlin.math.abs(uiScale - UI_SIZE_STANDARD) < 0.01f) { AppThemeState.setUiScale(UI_SIZE_STANDARD) }
-                        DeckChoiceChip("Compact", kotlin.math.abs(uiScale - UI_SIZE_COMPACT) < 0.01f) { AppThemeState.setUiScale(UI_SIZE_COMPACT) }
+                        DeckChoiceChip(com.winlator.star.ui.simple.T("Standard"), kotlin.math.abs(uiScale - UI_SIZE_STANDARD) < 0.01f) { AppThemeState.setUiScale(UI_SIZE_STANDARD) }
+                        DeckChoiceChip(com.winlator.star.ui.simple.T("Compact"), kotlin.math.abs(uiScale - UI_SIZE_COMPACT) < 0.01f) { AppThemeState.setUiScale(UI_SIZE_COMPACT) }
                     }
                 }
             }
@@ -549,11 +548,11 @@ private fun StepBody(
         4 -> {
             DeckCard {
                 DeckRow(
-                    title = if (installReady) "Base system installed" else "Installing…",
+                    title = if (installReady) com.winlator.star.ui.simple.T("Base system installed") else com.winlator.star.ui.simple.T("Installing…"),
                     subtitle = when {
-                        !installing -> "Everything the games need is already on this device."
-                        installReady -> "Done. Continue to finish setting up."
-                        else -> "$installProgress% — this runs once and takes about a minute."
+                        !installing -> com.winlator.star.ui.simple.T("Everything the games need is already on this device.")
+                        installReady -> com.winlator.star.ui.simple.T("Done. Continue to finish setting up.")
+                        else -> com.winlator.star.ui.simple.T("%1$s% — this runs once and takes about a minute.", installProgress)
                     },
                     trailing = { if (installReady) GrantedMark() },
                 )
@@ -575,28 +574,28 @@ private fun StepBody(
                     val signedIn = stores[store] == true
                     DeckRow(
                         title = store.label,
-                        subtitle = if (signedIn) "Signed in" else null,
+                        subtitle = if (signedIn) com.winlator.star.ui.simple.T("Signed in") else null,
                         trailing = {
                             if (signedIn) GrantedMark()
-                            else DeckButton("Sign in", null, { onLaunchStore(store) })
+                            else DeckButton(com.winlator.star.ui.simple.T("Sign in"), null, { onLaunchStore(store) })
                         },
                     )
                 }
                 DeckRowDivider()
                 DeckRow(
-                    title = "I don't use stores — hide them",
+                    title = com.winlator.star.ui.simple.T("I don't use stores — hide them"),
                     trailing = { Switch(checked = !showStores, onCheckedChange = { AppThemeState.setShowStores(!it) }) },
                 )
                 DeckRowDivider()
-                DeckRow(title = "Skip", trailing = { DeckButton("Skip", null, onNext) })
+                DeckRow(title = com.winlator.star.ui.simple.T("Skip"), trailing = { DeckButton(com.winlator.star.ui.simple.T("Skip"), null, onNext) })
             }
         }
         else -> DeckCard {
-            DeckRow(title = "Add a game", subtitle = "Pick an installer or a game folder on this device.", trailing = {
-                DeckButton("Add a game", null, { onFinish(true) })
+            DeckRow(title = com.winlator.star.ui.simple.T("Add a game"), subtitle = com.winlator.star.ui.simple.T("Pick an installer or a game folder on this device."), trailing = {
+                DeckButton(com.winlator.star.ui.simple.T("Add a game"), null, { onFinish(true) })
             })
             DeckRowDivider()
-            DeckRow(title = "Go to library", trailing = { DeckButton("Go to library", null, { onFinish(false) }) })
+            DeckRow(title = com.winlator.star.ui.simple.T("Go to library"), trailing = { DeckButton(com.winlator.star.ui.simple.T("Go to library"), null, { onFinish(false) }) })
         }
     }
 }
@@ -604,7 +603,7 @@ private fun StepBody(
 /** A small accent check used where a step's action is already done. */
 @Composable
 private fun GrantedMark() {
-    Icon(Icons.Filled.CheckCircle, contentDescription = "Done", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+    Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Done"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
 }
 
 @Composable
@@ -620,7 +619,7 @@ private fun NavButtons(
 ) {
     val cont: @Composable () -> Unit = {
         OnboardingButton(
-            label = if (step == last) "Start playing" else "Continue",
+            label = if (step == last) com.winlator.star.ui.simple.T("Start playing") else com.winlator.star.ui.simple.T("Continue"),
             icon = if (step == last) Icons.Filled.SportsEsports else Icons.AutoMirrored.Filled.ArrowForward,
             glyph = "A" to GlyphKind.A,
             primary = true,
@@ -631,8 +630,8 @@ private fun NavButtons(
     }
     val secondary: @Composable () -> Unit = {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (step > 0) OnboardingButton("Back", Icons.AutoMirrored.Filled.ArrowBack, "B" to GlyphKind.B, primary = false, onClick = onBack)
-            OnboardingButton("Skip setup", null, null, primary = false, onClick = onSkip)
+            if (step > 0) OnboardingButton(com.winlator.star.ui.simple.T("Back"), Icons.AutoMirrored.Filled.ArrowBack, "B" to GlyphKind.B, primary = false, onClick = onBack)
+            OnboardingButton(com.winlator.star.ui.simple.T("Skip setup"), null, null, primary = false, onClick = onSkip)
         }
     }
     if (compact) {

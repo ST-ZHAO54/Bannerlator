@@ -405,7 +405,7 @@ private fun StoreResults(
             ) { CircularProgressIndicator(color = MaterialTheme.colorScheme.primary) }
 
             results.isEmpty() -> StoreNotice(
-                title = "No matches",
+                title = com.winlator.star.ui.simple.T("No matches"),
                 body = "Nothing in Steam's catalog matched that. Try a shorter or different title.",
             )
 

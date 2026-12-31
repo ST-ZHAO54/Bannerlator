@@ -74,20 +74,20 @@ internal fun DeckMoreTools(
     val context = LocalContext.current
     var showHelp by remember { mutableStateOf(false) }
     val tools = listOf(
-        HubTile("Wrappers", "Manage graphics wrappers", Icons.Filled.Layers) { onNavigate(Screen.Wrappers.route) },
-        HubTile("Adrenotools", "GPU drivers for Adreno devices", Icons.Filled.Memory) { onNavigate(Screen.AdrenoTools.route) },
-        HubTile("Run setup again", "Walk through the Deck first-run: permissions, theme, stores", Icons.Filled.RestartAlt) { DeckSetup.requestRerun() },
+        HubTile(com.winlator.star.ui.simple.T("Wrappers"), com.winlator.star.ui.simple.T("Manage graphics wrappers"), Icons.Filled.Layers) { onNavigate(Screen.Wrappers.route) },
+        HubTile("Adrenotools", com.winlator.star.ui.simple.T("GPU drivers for Adreno devices"), Icons.Filled.Memory) { onNavigate(Screen.AdrenoTools.route) },
+        HubTile(com.winlator.star.ui.simple.T("Run setup again"), com.winlator.star.ui.simple.T("Walk through the Deck first-run: permissions, theme, stores"), Icons.Filled.RestartAlt) { DeckSetup.requestRerun() },
     )
     val more = listOf(
-        HubTile("My account", "Sign in to manage your shared configs", Icons.Filled.AccountCircle, onMyAccount),
-        HubTile("About", "Version, updates and credits", Icons.Filled.Info, onAbout),
-        HubTile("Help and Support", "GitHub, issue tracker and Discord", Icons.Filled.HelpOutline) { showHelp = true },
+        HubTile(com.winlator.star.ui.simple.T("My account"), com.winlator.star.ui.simple.T("Sign in to manage your shared configs"), Icons.Filled.AccountCircle, onMyAccount),
+        HubTile("关于", com.winlator.star.ui.simple.T("Version, updates and credits"), Icons.Filled.Info, onAbout),
+        HubTile(com.winlator.star.ui.simple.T("Help and Support"), com.winlator.star.ui.simple.T("GitHub, issue tracker and Discord"), Icons.Filled.HelpOutline) { showHelp = true },
     )
     DeckTileGrid {
         hubTiles(tools, focusFirst = true)
-        hubHeader("About and help")
+        hubHeader(com.winlator.star.ui.simple.T("About and help"))
         hubTiles(more, focusFirst = false)
-        hubHeader("Storage")
+        hubHeader(com.winlator.star.ui.simple.T("Storage"))
         item(span = { GridItemSpan(maxLineSpan) }) {
             // The drawer's storage cards (honours the Appearance toggles). They carry their own inset.
             Column { StorageWidget() }

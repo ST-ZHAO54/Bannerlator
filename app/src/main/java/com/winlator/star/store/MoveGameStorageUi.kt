@@ -55,9 +55,9 @@ internal fun MoveStorageDialog(
         title = {
             Text(
                 when {
-                    toSd -> "Move to SD card"
-                    toLibrary -> "Move to ${plan.to.label}"
-                    else -> "Move to internal storage"
+                    toSd -> com.winlator.star.ui.simple.T("Move to SD card")
+                    toLibrary -> com.winlator.star.ui.simple.T("Move to %1$s", plan.to.label)
+                    else -> com.winlator.star.ui.simple.T("Move to internal storage")
                 }
             )
         },
@@ -70,14 +70,14 @@ internal fun MoveStorageDialog(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Size: ${SteamSdInstall.fmtBytes(plan.sizeBytes)}   ·   " +
-                        "Free there: ${SteamSdInstall.fmtBytes(plan.to.freeBytes)}",
+                    text = com.winlator.star.ui.simple.T("Size: %1$s   ·   ", SteamSdInstall.fmtBytes(plan.sizeBytes)) +
+                        com.winlator.star.ui.simple.T("Free there: %1$s", SteamSdInstall.fmtBytes(plan.to.freeBytes)),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (!plan.fitsOnTarget) {
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        text = "⛔ There isn't enough free space for this game.",
+                        text = com.winlator.star.ui.simple.T("⛔ There isn't enough free space for this game."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                     )
@@ -86,16 +86,15 @@ internal fun MoveStorageDialog(
                 // What the user is really asking: "will my game still work afterwards?" Say it up
                 // front rather than making them find out.
                 Text(
-                    text = "Your saves, cloud saves and achievements are kept — they don't live in " +
-                        "the game folder. The game's shortcut" +
-                        (if (plan.shortcuts.size == 1) " is" else "s (${plan.shortcuts.size}) are") +
-                        " updated to the new location, so launching works exactly as before.",
+                    text = com.winlator.star.ui.simple.T("Your saves, cloud saves and achievements are kept — they don't live in ") +
+                        (if (plan.shortcuts.size == 1) "快捷方式" else com.winlator.star.ui.simple.T("s (%1$s) are", plan.shortcuts.size)) +
+                        com.winlator.star.ui.simple.T(" updated to the new location, so launching works exactly as before."),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (plan.shortcuts.isEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        text = "This game isn't in a container yet, so there's no shortcut to update.",
+                        text = com.winlator.star.ui.simple.T("This game isn't in a container yet, so there's no shortcut to update."),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -103,11 +102,9 @@ internal fun MoveStorageDialog(
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = if (toSd) {
-                            "⚠️ SD cards are slower than internal storage. If a game stalls, move it back, " +
-                                "or use Copy game to Drive C in its shortcut to run a copy from internal storage."
+                            "⚠️ SD 卡读写速度慢于内部存储。如果游戏出现卡顿，可将其移回，或在快捷方式中使用「将游戏复制到 C 盘」以从内部存储运行。"
                         } else {
-                            "⚠️ SD cards and shared folders are slower than internal storage. If a game stalls, move it " +
-                                "back, or use Copy game to Drive C in its shortcut to run a copy from internal storage."
+                            "⚠️ SD 卡和共享文件夹读写速度慢于内部存储。如果游戏出现卡顿，可将其移回，或在快捷方式中使用「将游戏复制到 C 盘」以从内部存储运行。"
                         },
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -115,27 +112,24 @@ internal fun MoveStorageDialog(
                 if (plan.isEaTitle) {
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        text = "⚠️ This is an EA game. EA's activation can treat a new install location " +
-                            "as a new computer and ask you to sign in and activate again, which uses up " +
-                            "one of your limited activations.",
+                        text = "⚠️ 这是一款 EA 游戏。EA 激活机制可能会将新的安装路径识别为新电脑，并要求您重新登录和激活，这会消耗一次有限的激活次数。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "The original copy is only deleted after the new one is checked, so a " +
-                        "failed move leaves the game exactly where it is.",
+                    text = "只有在校验完新副本后才会删除原文件，因此即使移动失败，原游戏也会完好保留。",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
         },
         confirmButton = {
             TextButton(onClick = onConfirm, enabled = plan.fitsOnTarget) {
-                Text(if (toSd) "Move to SD card" else if (toLibrary) "Move here" else "Move to internal")
+                Text(if (toSd) com.winlator.star.ui.simple.T("Move to SD card") else if (toLibrary) com.winlator.star.ui.simple.T("Move here") else com.winlator.star.ui.simple.T("Move to internal"))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
     )
 }
 
@@ -221,7 +215,7 @@ internal fun MoveProgressDialog(
             Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface) {
                 Column(modifier = Modifier.padding(22.dp)) {
                     Text(
-                        text = "Moving $gameName",
+                        text = com.winlator.star.ui.simple.T("Moving %1$s", gameName),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -239,11 +233,11 @@ internal fun MoveProgressDialog(
                     Text(
                         text = when (progress.phase) {
                             MoveGameStorage.Phase.COPYING ->
-                                "${progress.pct}%  ·  ${SteamSdInstall.fmtBytes(progress.copiedBytes)} of " +
+                                "${progress.pct}%  ·  ${SteamSdInstall.fmtBytes(progress.copiedBytes)} / " +
                                     SteamSdInstall.fmtBytes(progress.totalBytes)
-                            MoveGameStorage.Phase.VERIFYING -> "Checking the copy…"
-                            MoveGameStorage.Phase.REPOINTING -> "Updating shortcuts…"
-                            MoveGameStorage.Phase.CLEANING -> "Freeing the old copy…"
+                            MoveGameStorage.Phase.VERIFYING -> com.winlator.star.ui.simple.T("Checking the copy…")
+                            MoveGameStorage.Phase.REPOINTING -> com.winlator.star.ui.simple.T("Updating shortcuts…")
+                            MoveGameStorage.Phase.CLEANING -> com.winlator.star.ui.simple.T("Freeing the old copy…")
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -262,7 +256,7 @@ internal fun MoveProgressDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End,
                     ) {
-                        TextButton(onClick = onCancel, enabled = copying) { Text("Cancel") }
+                        TextButton(onClick = onCancel, enabled = copying) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                     }
                 }
             }

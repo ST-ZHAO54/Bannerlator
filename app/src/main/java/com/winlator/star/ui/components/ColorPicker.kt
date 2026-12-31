@@ -77,14 +77,14 @@ fun ColorPicker(initialColor: Color, onColorChanged: (Color) -> Unit) {
                     .border(1.dp, Divider, CircleShape)
             )
             Column {
-                Text("Preview", color = OnSurfaceVariant, fontSize = 12.sp)
+                Text(com.winlator.star.ui.simple.T("Preview"), color = OnSurfaceVariant, fontSize = 12.sp)
                 Text(hexInput, color = OnSurface, fontFamily = FontFamily.Monospace, fontSize = 14.sp)
             }
         }
 
         // Hue slider
         SliderRow(
-            label = "Hue",
+            label = com.winlator.star.ui.simple.T("Hue"),
             value = hue,
             valueRange = 0f..360f,
             trackBrush = Brush.horizontalGradient(
@@ -97,7 +97,7 @@ fun ColorPicker(initialColor: Color, onColorChanged: (Color) -> Unit) {
 
         // Saturation slider
         SliderRow(
-            label = "Saturation",
+            label = com.winlator.star.ui.simple.T("Saturation"),
             value = saturation,
             valueRange = 0f..1f,
             trackBrush = Brush.horizontalGradient(
@@ -111,7 +111,7 @@ fun ColorPicker(initialColor: Color, onColorChanged: (Color) -> Unit) {
 
         // Brightness slider
         SliderRow(
-            label = "Brightness",
+            label = com.winlator.star.ui.simple.T("Brightness"),
             value = value,
             valueRange = 0f..1f,
             trackBrush = Brush.horizontalGradient(
@@ -142,11 +142,11 @@ fun ColorPicker(initialColor: Color, onColorChanged: (Color) -> Unit) {
                     hexError = clean.length > 6
                 }
             },
-            label = { Text("Hex color (#RRGGBB)") },
+            label = { Text(com.winlator.star.ui.simple.T("Hex color (#RRGGBB)")) },
             isError = hexError,
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
-            supportingText = if (hexError) {{ Text("Enter a valid 6-digit hex color") }} else null
+            supportingText = if (hexError) {{ Text(com.winlator.star.ui.simple.T("Enter a valid 6-digit hex color")) }} else null
         )
     }
 }

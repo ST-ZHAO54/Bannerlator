@@ -126,18 +126,18 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
 
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    if (entry.isAppBucket) "App & crash logs" else entry.name,
+                    if (entry.isAppBucket) com.winlator.star.ui.simple.T("App & crash logs") else entry.name,
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, "Close", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Close, com.winlator.star.ui.simple.T("Close"), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
 
             if (files.isEmpty()) {
-                Text("This folder has no log files right now.",
+                Text(com.winlator.star.ui.simple.T("This folder has no log files right now."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 12.dp))
                 return@Column
@@ -151,7 +151,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                 ) {
                     runs.forEach { r ->
                         FileChip(
-                            if (r.current) "Current" else if (r.wayland) "Wayland" else runLabel(r.millis),
+                            if (r.current) com.winlator.star.ui.simple.T("Current") else if (r.wayland) "Wayland" else runLabel(r.millis),
                             r == selectedRun
                         ) {
                             selectedRun = r
@@ -190,7 +190,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                     )
                     Spacer(Modifier.width(5.dp))
                     Text(
-                        if (following) "following" else "follow",
+                        if (following) com.winlator.star.ui.simple.T("following") else com.winlator.star.ui.simple.T("follow"),
                         color = if (following) Color(0xFF5FBF6B) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp
                     )
@@ -225,7 +225,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                             // rather than emitted as a sibling.
                             Box {
                                 if (query.isEmpty()) {
-                                    Text("Find in this log…",
+                                    Text(com.winlator.star.ui.simple.T("Find in this log…"),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                                 }
                                 inner()
@@ -234,11 +234,11 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                         modifier = Modifier.weight(1f)
                     )
                     Text(
-                        if (query.isBlank()) "" else "${shown.size} line${if (shown.size == 1) "" else "s"}",
+                        if (query.isBlank()) "" else "${shown.size} 行",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp
                     )
                     IconButton(onClick = { findOpen = false; query = "" }, modifier = Modifier.size(24.dp)) {
-                        Icon(Icons.Default.Close, "Close search",
+                        Icon(Icons.Default.Close, com.winlator.star.ui.simple.T("Close search"),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
                     }
                 }
@@ -256,7 +256,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
             ) {
                 if (shown.isEmpty()) {
                     Text(
-                        if (query.isBlank()) "This log is empty." else "No lines match \"$query\".",
+                        if (query.isBlank()) com.winlator.star.ui.simple.T("This log is empty.") else "没有匹配“$query”的行。",
                         color = Color(0xFF8A7F7A), fontSize = 11.sp
                     )
                 } else {
@@ -264,8 +264,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                         if (truncatedFrom > 0) {
                             item {
                                 Text(
-                                    "… showing the last ${LogInventory.humanBytes(TAIL_BYTES)} of " +
-                                        LogInventory.humanBytes(truncatedFrom),
+                                    "… 仅显示最后 ${LogInventory.humanBytes(TAIL_BYTES)}（共 ${LogInventory.humanBytes(truncatedFrom)}）",
                                     color = Color(0xFF8A7F7A), fontSize = 10.5.sp,
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.padding(bottom = 4.dp)
@@ -295,22 +294,22 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
             ) {
-                ViewerAction("Wrap", active = wrap, modifier = Modifier.weight(1f)) { wrap = !wrap }
-                ViewerAction("Find", active = findOpen, modifier = Modifier.weight(1f)) {
+                ViewerAction(com.winlator.star.ui.simple.T("Wrap"), active = wrap, modifier = Modifier.weight(1f)) { wrap = !wrap }
+                ViewerAction(com.winlator.star.ui.simple.T("Find"), active = findOpen, modifier = Modifier.weight(1f)) {
                     findOpen = !findOpen
                     if (!findOpen) query = ""
                 }
-                ViewerAction("Copy", modifier = Modifier.weight(1f)) {
+                ViewerAction(com.winlator.star.ui.simple.T("Copy"), modifier = Modifier.weight(1f)) {
                     clipboard.setText(AnnotatedString(shown.joinToString("\n")))
-                    Toast.makeText(context, "Copied ${shown.size} lines", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Copied %1$s lines", shown.size), Toast.LENGTH_SHORT).show()
                 }
-                ViewerAction("Share", primary = true, modifier = Modifier.weight(1f)) {
+                ViewerAction(com.winlator.star.ui.simple.T("Share"), primary = true, modifier = Modifier.weight(1f)) {
                     selected?.let { shareLogFile(context, it) }
                 }
             }
 
             ViewerAction(
-                "Report a problem",
+                com.winlator.star.ui.simple.T("Report a problem"),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
             ) { reportOpen = true }
         }
@@ -343,13 +342,13 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
 
     OutlinedAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        title = { Text("Report a problem") },
+        title = { Text(com.winlator.star.ui.simple.T("Report a problem")) },
         text = {
             Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("What went wrong?") },
+                    label = { Text(com.winlator.star.ui.simple.T("What went wrong?")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -357,12 +356,12 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Any detail that helps (optional)") },
+                    label = { Text(com.winlator.star.ui.simple.T("Any detail that helps (optional)")) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(10.dp))
-                Text("Will be attached", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                Text(com.winlator.star.ui.simple.T("Will be attached"), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                 willAttach.forEach {
                     Text("• $it", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
@@ -371,15 +370,11 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
                     modifier = Modifier.fillMaxWidth().clickable { includeApp = !includeApp }
                 ) {
                     Checkbox(checked = includeApp, onCheckedChange = { includeApp = it })
-                    Text("Also app logcat and crash reports",
+                    Text(com.winlator.star.ui.simple.T("Also app logcat and crash reports"),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
                 Text(
-                    "Saved as a zip in Downloads. E-mail addresses, auth tokens and your Steam " +
-                        "account name are stripped; file paths are kept so they stay useful for " +
-                        "debugging, so glance over them if a folder name identifies you. GitHub " +
-                        "can't receive a file from a link, so attach the zip with 📎 once the " +
-                        "form opens.",
+                    "将打包为 zip 保存在“下载”目录。邮箱、认证令牌及 Steam 账号名会自动脱敏；为便于排查，文件路径会保留（若文件夹名包含个人信息请自行留意）。GitHub 无法通过链接自动附带文件，打开表单后请点击 📎 手动上传该 zip 包。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                     modifier = Modifier.padding(top = 8.dp)
                 )
@@ -397,14 +392,14 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
                         }
                         busy = false
                         if (bundle == null) {
-                            Toast.makeText(context, "Couldn't build the report.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't build the report."), Toast.LENGTH_SHORT).show()
                             return@launch
                         }
                         onDismiss()
                         openLogReportIssue(context, bundle, title, description)
                     }
                 }
-            ) { Text(if (busy) "Working…" else "Continue on GitHub") }
+            ) { Text(if (busy) "正在生成…" else com.winlator.star.ui.simple.T("Continue on GitHub")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text("取消") } }
     )
@@ -413,7 +408,7 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
 /** After the report zip is built: says where it went, then opens GitHub's new-issue form filled in (Classic and Lab). */
 internal fun openLogReportIssue(context: Context, bundle: LogReport.Bundle, title: String, description: String) {
     Toast.makeText(
-        context, "Saved ${bundle.zip.name} to Downloads", Toast.LENGTH_LONG
+        context, com.winlator.star.ui.simple.T("Saved %1$s to Downloads", bundle.zip.name), Toast.LENGTH_LONG
     ).show()
     try {
         context.startActivity(
@@ -421,7 +416,7 @@ internal fun openLogReportIssue(context: Context, bundle: LogReport.Bundle, titl
                 android.net.Uri.parse(LogReport.issueUrl(title, description, bundle.facts)))
         )
     } catch (e: Exception) {
-        Toast.makeText(context, "No browser to open GitHub with.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, com.winlator.star.ui.simple.T("No browser to open GitHub with."), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -477,14 +472,14 @@ private fun ViewerAction(
  * "6 days ago" is not something anyone can line up against when a game broke.
  */
 internal fun runLabel(millis: Long): String {
-    if (millis <= 0) return "earlier"
+    if (millis <= 0) return com.winlator.star.ui.simple.T("earlier")
     val mins = (System.currentTimeMillis() - millis) / 60000
     return when {
-        mins < 1 -> "just now"
-        mins < 60 -> "$mins min ago"
-        mins < 60 * 24 -> "${mins / 60} hr ago"
-        mins < 60 * 48 -> "yesterday"
-        else -> java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.US)
+        mins < 1 -> com.winlator.star.ui.simple.T("just now")
+        mins < 60 -> com.winlator.star.ui.simple.T("%1$s min ago", mins)
+        mins < 60 * 24 -> com.winlator.star.ui.simple.T("%1$s hr ago", mins / 60)
+        mins < 60 * 48 -> com.winlator.star.ui.simple.T("yesterday")
+        else -> java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.US)
             .format(java.util.Date(millis))
     }
 }
@@ -523,7 +518,7 @@ internal fun readTail(f: File): Pair<List<String>, Long> {
         val capped = if (all.size > MAX_LINES) all.subList(all.size - MAX_LINES, all.size) else all
         capped to (if (from > 0) len else 0L)
     } catch (e: Exception) {
-        listOf("Could not read this file: ${e.message}") to 0L
+        listOf(com.winlator.star.ui.simple.T("Could not read this file: %1$s", e.message)) to 0L
     }
 }
 
@@ -545,9 +540,9 @@ internal fun shareLogFile(context: Context, file: File) {
             putExtra(Intent.EXTRA_SUBJECT, file.name)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Share log"))
+        context.startActivity(Intent.createChooser(send, com.winlator.star.ui.simple.T("Share log")))
     } catch (e: Exception) {
-        Toast.makeText(context, "Couldn't share that log.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't share that log."), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -555,7 +550,7 @@ internal fun shareLogFile(context: Context, file: File) {
 fun shareLogGroup(context: Context, entry: LogInventory.Entry) {
     val files = LogInventory.filesIn(entry.dir)
     if (files.isEmpty()) {
-        Toast.makeText(context, "Nothing to share yet.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, com.winlator.star.ui.simple.T("Nothing to share yet."), Toast.LENGTH_SHORT).show()
         return
     }
     if (files.size == 1) {
@@ -574,12 +569,12 @@ fun shareLogGroup(context: Context, entry: LogInventory.Entry) {
         val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
             type = "text/plain"
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
-            putExtra(Intent.EXTRA_SUBJECT, if (entry.isAppBucket) "App & crash logs" else entry.name)
+            putExtra(Intent.EXTRA_SUBJECT, if (entry.isAppBucket) com.winlator.star.ui.simple.T("App & crash logs") else entry.name)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Share logs"))
+        context.startActivity(Intent.createChooser(send, com.winlator.star.ui.simple.T("Share logs")))
     } catch (e: Exception) {
-        Toast.makeText(context, "Couldn't share those logs.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't share those logs."), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -592,11 +587,11 @@ fun shareGameLogs(context: Context, gameName: String) {
     val entry = LogInventory.forGame(context, gameName)
     if (entry == null) {
         val msg = if (!com.winlator.star.core.LogLocation.isPerGameEnabled(context))
-            "Per-game log folders are off in Settings › Logs." else "No logs for $gameName yet."
+            com.winlator.star.ui.simple.T("Per-game log folders are off in Settings › Logs.") else "暂无 $gameName 的日志。"
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
         return
     }
-    Toast.makeText(context, "Zipping logs…", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, com.winlator.star.ui.simple.T("Zipping logs…"), Toast.LENGTH_SHORT).show()
     val app = context.applicationContext
     val main = android.os.Handler(android.os.Looper.getMainLooper())
     Thread {
@@ -608,7 +603,7 @@ fun shareGameLogs(context: Context, gameName: String) {
             val count = LogInventory.zipFolder(entry.dir, zip)
             main.post {
                 if (count == 0) {
-                    Toast.makeText(context, "Nothing to share yet.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Nothing to share yet."), Toast.LENGTH_SHORT).show()
                     return@post
                 }
                 try {
@@ -620,15 +615,15 @@ fun shareGameLogs(context: Context, gameName: String) {
                         clipData = android.content.ClipData.newRawUri(zip.name, uri)
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
-                    val chooser = Intent.createChooser(send, "Share logs")
+                    val chooser = Intent.createChooser(send, com.winlator.star.ui.simple.T("Share logs"))
                     if (context !is android.app.Activity) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(chooser)
                 } catch (e: Exception) {
-                    Toast.makeText(context, "Couldn't share the logs.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't share the logs."), Toast.LENGTH_SHORT).show()
                 }
             }
         } catch (e: Exception) {
-            main.post { Toast.makeText(context, "Couldn't zip the logs.", Toast.LENGTH_SHORT).show() }
+            main.post { Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't zip the logs."), Toast.LENGTH_SHORT).show() }
         }
     }.start()
 }

@@ -74,18 +74,18 @@ object SteamSessionManager {
             repo.initialize(ctx.applicationContext)
             if (repo.isSessionLoggedOn) return SessionResult.Ok
             SteamPrefs.init(ctx)
-            if (!SteamPrefs.isLoggedIn) return SessionResult.NeedsSignIn("Not signed in to Steam")
+            if (!SteamPrefs.isLoggedIn) return SessionResult.NeedsSignIn(com.winlator.star.ui.simple.T("Not signed in to Steam"))
             if (repo.isSuspendedForRealSteam) {
                 // A previous real-Steam game still holds the account (or its release is in flight).
-                progress("Releasing the previous game's Steam session…")
+                progress(com.winlator.star.ui.simple.T("Releasing the previous game's Steam session…"))
                 repo.resumeAfterRealSteam(0L)
             }
             when (repo.status) {
                 SteamRepository.SteamStatus.SIGNED_OUT ->
-                    return SessionResult.NeedsSignIn("Steam rejected the saved sign-in")
+                    return SessionResult.NeedsSignIn(com.winlator.star.ui.simple.T("Steam rejected the saved sign-in"))
                 else -> {}
             }
-            progress("Connecting to Steam…")
+            progress(com.winlator.star.ui.simple.T("Connecting to Steam…"))
             // Bring the service up (initialises + connects if it isn't running) and re-drive the
             // token logon through the same entry point the status pill uses. Both are safe from a
             // worker thread — CM I/O is posted to the pump / engine thread.
@@ -100,19 +100,19 @@ object SteamSessionManager {
                     lastStatus = st
                     progress(
                         when (st) {
-                            SteamRepository.SteamStatus.CONNECTING -> "Signing in to Steam…"
-                            SteamRepository.SteamStatus.OFFLINE -> "Waiting for a Steam connection…"
-                            SteamRepository.SteamStatus.SIGNED_IN_ELSEWHERE -> "Account is signed in elsewhere…"
-                            else -> "Connecting to Steam…"
+                            SteamRepository.SteamStatus.CONNECTING -> com.winlator.star.ui.simple.T("Signing in to Steam…")
+                            SteamRepository.SteamStatus.OFFLINE -> com.winlator.star.ui.simple.T("Waiting for a Steam connection…")
+                            SteamRepository.SteamStatus.SIGNED_IN_ELSEWHERE -> com.winlator.star.ui.simple.T("Account is signed in elsewhere…")
+                            else -> com.winlator.star.ui.simple.T("Connecting to Steam…")
                         },
                     )
                 }
                 if (st == SteamRepository.SteamStatus.SIGNED_OUT) {
-                    return SessionResult.NeedsSignIn("Steam rejected the saved sign-in (${repo.lastSessionStatus})")
+                    return SessionResult.NeedsSignIn(com.winlator.star.ui.simple.T("Steam rejected the saved sign-in (%1$s)", repo.lastSessionStatus))
                 }
                 try { Thread.sleep(200) } catch (_: InterruptedException) { break }
             }
-            return SessionResult.Offline("Couldn't reach Steam in ${timeoutMs / 1000}s (${repo.status})")
+            return SessionResult.Offline(com.winlator.star.ui.simple.T("Couldn't reach Steam in %1$ss (%2$s)", timeoutMs / 1000, repo.status))
         } catch (t: Throwable) {
             Log.w(TAG, "ensureSession errored", t)
             return SessionResult.Offline("${t.javaClass.simpleName}: ${t.message}")
@@ -256,15 +256,15 @@ object SteamSessionManager {
 
                 // 1. Session -------------------------------------------------------------------
                 if (skipSession) {
-                    step(Step.SESSION, StepState.SKIPPED, "Launching without a live Steam session")
+                    step(Step.SESSION, StepState.SKIPPED, com.winlator.star.ui.simple.T("Launching without a live Steam session"))
                 } else {
-                    step(Step.SESSION, StepState.RUNNING, "Checking Steam sign-in…")
+                    step(Step.SESSION, StepState.RUNNING, com.winlator.star.ui.simple.T("Checking Steam sign-in…"))
                     val r = ensureSession(app) { msg -> step(Step.SESSION, StepState.RUNNING, msg) }
                     if (handle.isCancelled) { post { listener.onCancelled() }; return@Thread }
                     when (r) {
                         is SessionResult.Ok -> {
                             val renewed = maybeRenewRefreshToken(app)
-                            step(Step.SESSION, StepState.DONE, if (renewed) "Signed in (sign-in refreshed)" else "Signed in")
+                            step(Step.SESSION, StepState.DONE, if (renewed) com.winlator.star.ui.simple.T("Signed in (sign-in refreshed)") else com.winlator.star.ui.simple.T("Signed in"))
                         }
                         is SessionResult.NeedsSignIn -> {
                             step(Step.SESSION, StepState.WARN, r.reason)
@@ -283,11 +283,11 @@ object SteamSessionManager {
                 // Steam sign-in and downloads work on any NAT; this is for games with their own
                 // servers / P2P (Brawlhalla "Incorrect Version" on a hotspot or VPN), so the user
                 // sees the network verdict up front instead of guessing.
-                step(Step.NETWORK, StepState.RUNNING, "Checking network…")
+                step(Step.NETWORK, StepState.RUNNING, com.winlator.star.ui.simple.T("Checking network…"))
                 netLatch.await(NETWORK_PROBE_MS + 500L, TimeUnit.MILLISECONDS)
                 val verdict = net
                 if (verdict == null) {
-                    step(Step.NETWORK, StepState.DONE, "Couldn't check")
+                    step(Step.NETWORK, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check"))
                 } else {
                     Log.i(TAG, "network: ${verdict.logLine()}")
                     step(Step.NETWORK, if (verdict.isWarning) StepState.NOTICE else StepState.DONE, verdict.verdict())
@@ -300,18 +300,18 @@ object SteamSessionManager {
                 // same save files right before the client's own sync (cloud-conflict prompts), so the
                 // app leaves cloud saves to the client.
                 if (req.clientSyncsCloud) {
-                    step(Step.CLOUD, StepState.SKIPPED, "Cloud saves: synced by the Steam client")
+                    step(Step.CLOUD, StepState.SKIPPED, com.winlator.star.ui.simple.T("Cloud saves: synced by the Steam client"))
                 } else if (!req.pullCloudSaves || req.appId <= 0 || req.installDir.isEmpty()) {
-                    step(Step.CLOUD, StepState.SKIPPED, if (req.appId <= 0) "Cloud saves: game not resolved" else "Cloud saves: off")
+                    step(Step.CLOUD, StepState.SKIPPED, if (req.appId <= 0) com.winlator.star.ui.simple.T("Cloud saves: game not resolved") else com.winlator.star.ui.simple.T("Cloud saves: off"))
                 } else if (skipSession || !isLoggedOn()) {
-                    step(Step.CLOUD, StepState.SKIPPED, "Cloud saves: skipped (no Steam session)")
+                    step(Step.CLOUD, StepState.SKIPPED, com.winlator.star.ui.simple.T("Cloud saves: skipped (no Steam session)"))
                 } else {
                     // Engine-agnostic since Phase 3b-1: the same newest-wins pull runs on the
                     // JavaSteam handler or the Rust engine's ccloud calls (SteamCloudBackend).
-                    step(Step.CLOUD, StepState.RUNNING, "Syncing cloud saves…")
+                    step(Step.CLOUD, StepState.RUNNING, com.winlator.star.ui.simple.T("Syncing cloud saves…"))
                     val summary = runBounded(CLOUD_WAIT_MS) {
                         SteamCloudSaveManager.syncFromCloudNewestWins(app, req.appId, req.installDir)
-                    } ?: "Cloud saves: still syncing — launching with local saves"
+                    } ?: com.winlator.star.ui.simple.T("Cloud saves: still syncing — launching with local saves")
                     Log.i(TAG, "cloud pull (appId ${req.appId}): $summary")
                     step(Step.CLOUD, StepState.DONE, summary)
                 }
@@ -319,28 +319,28 @@ object SteamSessionManager {
 
                 // 4. Update check ----------------------------------------------------------------
                 if (skipUpdate || !req.checkForUpdates || req.appId <= 0) {
-                    step(Step.UPDATE, StepState.SKIPPED, if (skipUpdate) "Launching this build" else "Update check: off")
+                    step(Step.UPDATE, StepState.SKIPPED, if (skipUpdate) com.winlator.star.ui.simple.T("Launching this build") else com.winlator.star.ui.simple.T("Update check: off"))
                 } else {
-                    step(Step.UPDATE, StepState.RUNNING, "Checking for updates…")
+                    step(Step.UPDATE, StepState.RUNNING, com.winlator.star.ui.simple.T("Checking for updates…"))
                     val status = checkForUpdateBlocking(app, req.appId)
                     if (handle.isCancelled) { post { listener.onCancelled() }; return@Thread }
                     when (status?.state) {
                         SteamGameUpdater.State.UP_TO_DATE -> {
-                            val b = if (status.installedBuild > 0L) " (build ${status.installedBuild})" else ""
-                            step(Step.UPDATE, StepState.DONE, "Up to date$b")
+                            val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1$s)", status.installedBuild) else ""
+                            step(Step.UPDATE, StepState.DONE, com.winlator.star.ui.simple.T("Up to date%1$s", b))
                         }
                         SteamGameUpdater.State.NOT_INSTALLED ->
-                            step(Step.UPDATE, StepState.WARN, "Game files not found on disk")
+                            step(Step.UPDATE, StepState.WARN, com.winlator.star.ui.simple.T("Game files not found on disk"))
                         SteamGameUpdater.State.UPDATE_AVAILABLE -> {
                             step(Step.UPDATE, StepState.WARN,
                                 if (status.installedBuild > 0L && status.liveBuild > 0L)
-                                    "Update available: build ${status.installedBuild} → ${status.liveBuild}"
-                                else "A newer build is available")
+                                    com.winlator.star.ui.simple.T("Update available: build %1$s → %2$s", status.installedBuild, status.liveBuild)
+                                else com.winlator.star.ui.simple.T("A newer build is available"))
                             post { listener.onUpdateAvailable(status) }
                             return@Thread
                         }
                         SteamGameUpdater.State.UNKNOWN, null ->
-                            step(Step.UPDATE, StepState.DONE, "Couldn't check for updates — launching this build")
+                            step(Step.UPDATE, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check for updates — launching this build"))
                     }
                 }
 
@@ -354,41 +354,41 @@ object SteamSessionManager {
                     // a newer Valve build is never auto-installed here (the host is pinned to verified
                     // builds; the launch popup offers the update when the app supports it).
                     if (!SteamHostComponent.isInstalled(app)) {
-                        step(Step.CLIENT, StepState.SKIPPED, "Valve Steam client: downloaded by the launch")
+                        step(Step.CLIENT, StepState.SKIPPED, com.winlator.star.ui.simple.T("Valve Steam client: downloaded by the launch"))
                     } else {
-                        step(Step.CLIENT, StepState.RUNNING, "Checking Valve's Steam client…")
+                        step(Step.CLIENT, StepState.RUNNING, com.winlator.star.ui.simple.T("Checking Valve's Steam client…"))
                         val check = SteamHostComponent.checkUpdateBlocking(app)
                         if (handle.isCancelled) { post { listener.onCancelled() }; return@Thread }
                         val installed = SteamHostComponent.versionLabel(check.installed)
                         when {
                             !check.installedVerified ->
-                                step(Step.CLIENT, StepState.WARN, "Installed Valve client ($installed) isn't verified for this app — re-download it")
-                            !check.checked -> step(Step.CLIENT, StepState.DONE, "Couldn't check Valve's manifest — using installed $installed")
+                                step(Step.CLIENT, StepState.WARN, com.winlator.star.ui.simple.T("Installed Valve client (%1$s) isn't verified for this app — re-download it", installed))
+                            !check.checked -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check Valve's manifest — using installed %1$s", installed))
                             check.available && check.manifestVerified ->
-                                step(Step.CLIENT, StepState.NOTICE, "Valve has build ${check.manifest?.version} ($installed installed) — update from the launch popup")
+                                step(Step.CLIENT, StepState.NOTICE, com.winlator.star.ui.simple.T("Valve has build %1$s (%2$s installed) — update from the launch popup", check.manifest?.version, installed))
                             check.available ->
-                                step(Step.CLIENT, StepState.DONE, "Valve moved to build ${check.manifest?.version}; this app stays on $installed")
-                            else -> step(Step.CLIENT, StepState.DONE, "Up to date ($installed)")
+                                step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Valve moved to build %1$s; this app stays on %2$s", check.manifest?.version, installed))
+                            else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1$s)", installed))
                         }
                     }
                 } else if (!SteamLiteComponent.isInstalled(app)) {
-                    step(Step.CLIENT, StepState.SKIPPED, "SteamLite client: downloaded by the launch")
+                    step(Step.CLIENT, StepState.SKIPPED, com.winlator.star.ui.simple.T("SteamLite client: downloaded by the launch"))
                 } else {
-                    step(Step.CLIENT, StepState.RUNNING, "Checking for SteamLite updates…")
+                    step(Step.CLIENT, StepState.RUNNING, com.winlator.star.ui.simple.T("Checking for SteamLite updates…"))
                     val check = SteamLiteComponent.checkUpdateBlocking(app)
                     if (handle.isCancelled) { post { listener.onCancelled() }; return@Thread }
                     val installed = SteamLiteComponent.versionLabel(check.installed)
                     when {
                         !check.checked ->
-                            step(Step.CLIENT, StepState.DONE, "Couldn't check for SteamLite updates — using installed $installed")
+                            step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check for SteamLite updates — using installed %1$s", installed))
                         check.available -> {
                             step(Step.CLIENT, StepState.WARN,
-                                (if (check.required) "Update required" else "Update available") +
-                                    " ($installed → v${check.latestVersion})")
+                                (if (check.required) com.winlator.star.ui.simple.T("Update required") else com.winlator.star.ui.simple.T("Update available")) +
+                                    "（$installed → v${check.latestVersion}）")
                             post { listener.onClientUpdateAvailable(check) }
                             return@Thread
                         }
-                        else -> step(Step.CLIENT, StepState.DONE, "Up to date ($installed)")
+                        else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1$s)", installed))
                     }
                 }
                 post { listener.onReady() }

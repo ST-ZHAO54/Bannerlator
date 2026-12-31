@@ -1234,7 +1234,7 @@ private fun DeckSearchButton(onSearch: () -> Unit, dpad: Boolean = true) {
             .clickable(onClick = onSearch)
             .size(40.dp),
     ) {
-        Icon(Icons.Filled.Search, contentDescription = "Search", tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp))
+        Icon(Icons.Filled.Search, contentDescription = com.winlator.star.ui.simple.T("Search"), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp))
     }
 }
 
@@ -1910,7 +1910,7 @@ private fun DeckTitleLine(
                     .size(36.dp),
             ) {
                 XmbInk(backItem) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(20.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = com.winlator.star.ui.simple.T("Back"), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.width(6.dp))
@@ -1985,7 +1985,7 @@ private fun DeckPageBar(
     ) {
         if (showBack) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = cs.onSurface)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = com.winlator.star.ui.simple.T("Back"), tint = cs.onSurface)
             }
         }
         Text(

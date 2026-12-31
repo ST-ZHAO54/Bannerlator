@@ -317,7 +317,7 @@ private fun XmbDialogPanel(
                     horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
                 ) {
                     if (showHint) {
-                        DeckFloatingHint("B", GlyphKind.Y, "Back", onDismiss, compact = true)
+                        DeckFloatingHint("B", GlyphKind.Y, com.winlator.star.ui.simple.T("Back"), onDismiss, compact = true)
                         Spacer(Modifier.weight(1f))
                     }
                     footer?.invoke(this)

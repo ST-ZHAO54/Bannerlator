@@ -101,25 +101,25 @@ internal fun DeckComponentsPage() {
     val shown = buildList { add(0); add(1); add(2); if (linuxOffered) add(3); if (xmb) { add(DeckComponentsTabs.WRAPPERS); add(DeckComponentsTabs.ADRENOTOOLS) } }
     if (tab !in shown) tab = 0
     val tabs = buildList {
-        add(DeckTabItem("Browse", Icons.Filled.Download))
-        add(DeckTabItem("Installed", Icons.Filled.CheckCircle))
-        add(DeckTabItem("Saved archives", Icons.Filled.Folder))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Browse"), Icons.Filled.Download))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Installed"), Icons.Filled.CheckCircle))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Saved archives"), Icons.Filled.Folder))
         // No longer offered (the Steam screen took its place); kept where it is already installed.
-        if (linuxOffered) add(DeckTabItem("Linux runtime", Icons.Filled.DeveloperBoard))
+        if (linuxOffered) add(DeckTabItem(com.winlator.star.ui.simple.T("Linux runtime"), Icons.Filled.DeveloperBoard))
         if (xmb) {
-            add(DeckTabItem("Wrappers", Icons.Filled.Layers))
+            add(DeckTabItem(com.winlator.star.ui.simple.T("Wrappers"), Icons.Filled.Layers))
             add(DeckTabItem("Adrenotools", Icons.Filled.Memory))
         }
     }
     DeckHostedPage(
         icon = Icons.Filled.Extension,
-        title = "Components",
-        description = if (xmb) "Wine and Proton builds, graphics translation layers, wrappers, drivers and x86 translators. Install once, use in any container."
-        else "Wine and Proton builds, graphics translation layers, drivers and x86 translators. Install once, use in any container.",
+        title = com.winlator.star.ui.simple.T("Components"),
+        description = if (xmb) com.winlator.star.ui.simple.T("Wine and Proton builds, graphics translation layers, wrappers, drivers and x86 translators. Install once, use in any container.")
+        else com.winlator.star.ui.simple.T("Wine and Proton builds, graphics translation layers, drivers and x86 translators. Install once, use in any container."),
         tabs = tabs,
         selected = shown.indexOf(tab).coerceAtLeast(0),
         onSelect = { tab = shown.getOrElse(it) { 0 } },
-        tabLabel = "View",
+        tabLabel = com.winlator.star.ui.simple.T("View"),
     ) {
         when {
             xmb && tab == DeckComponentsTabs.WRAPPERS -> WrapperManagerScreen()
@@ -139,12 +139,12 @@ internal fun DeckComponentsPage() {
 internal fun DeckControlsPageHosted() {
     DeckHostedPage(
         icon = Icons.Filled.SportsEsports,
-        title = "Controls",
-        description = "On-screen control profiles, physical controller bindings and a controller test.",
+        title = com.winlator.star.ui.simple.T("Controls"),
+        description = com.winlator.star.ui.simple.T("On-screen control profiles, physical controller bindings and a controller test."),
         tabs = null,
         selected = 0,
         onSelect = {},
-        tabLabel = "Tab",
+        tabLabel = com.winlator.star.ui.simple.T("Tab"),
     ) {
         InputControlsScreen()
     }
@@ -183,20 +183,20 @@ internal fun DeckToolsPage(
         }
     }
     val tabs = buildList {
-        add(DeckTabItem("Files", Icons.Filled.FolderOpen))
-        add(DeckTabItem("Saves", Icons.Filled.Save))
-        add(DeckTabItem("Logs", Icons.Filled.Description))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Files"), Icons.Filled.FolderOpen))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Saves"), Icons.Filled.Save))
+        add(DeckTabItem(com.winlator.star.ui.simple.T("Logs"), Icons.Filled.Description))
         // Plain Deck only: the drawer's leftovers.
-        if (!xmb) add(DeckTabItem("More", Icons.Filled.GridView))
+        if (!xmb) add(DeckTabItem(com.winlator.star.ui.simple.T("More"), Icons.Filled.GridView))
     }
     DeckHostedPage(
         icon = Icons.Filled.Build,
-        title = "Tools",
-        description = "Files, saves, logs and archive unpacking — everything that used to live in separate drawer entries.",
+        title = com.winlator.star.ui.simple.T("Tools"),
+        description = com.winlator.star.ui.simple.T("Files, saves, logs and archive unpacking — everything that used to live in separate drawer entries."),
         tabs = tabs,
         selected = tab,
         onSelect = { tab = it },
-        tabLabel = "Tool",
+        tabLabel = com.winlator.star.ui.simple.T("Tool"),
         // Files and Saves bring their own side list, so the page tabs stay an icon rail on every Tools tab.
         compactTabs = true,
         // XMB only: no "Tools" title row (nor its info button), the tabs and the screen under them are all there is. The plain

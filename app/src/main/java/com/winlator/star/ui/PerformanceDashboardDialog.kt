@@ -212,7 +212,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     Column(Modifier.weight(1f)) {
                         Text("性能", color = cs.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "Applies live to this session · auto-reverts on exit",
+                            com.winlator.star.ui.simple.T("Applies live to this session · auto-reverts on exit"),
                             color = cs.onSurfaceVariant, fontSize = 11.sp,
                         )
                     }
@@ -255,23 +255,23 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     ) {
                         val gpu = leadingInt(readouts["gpuMhz"])
                         val temp = leadingInt(readouts["socTemp"])
-                        Gauge(Modifier.weight(1f), "GPU clock", readouts["gpuMhz"] ?: "—", "MHz",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("GPU clock"), readouts["gpuMhz"] ?: "—", "MHz",
                             frac = gpu?.let { (it / 1000f).coerceIn(0f, 1f) } ?: 0f, hot = false)
-                        Gauge(Modifier.weight(1f), "SoC temp", readouts["socTemp"] ?: "—", "°C",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("SoC temp"), readouts["socTemp"] ?: "—", "°C",
                             frac = temp?.let { ((it - 30f) / ((ceilingC - 30).coerceAtLeast(1))).coerceIn(0f, 1f) } ?: 0f,
                             hot = temp != null && temp >= ceilingC)
-                        Gauge(Modifier.weight(1f), "Governor", readouts["governor"] ?: "—", "",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("Governor"), readouts["governor"] ?: "—", "",
                             frac = 0f, hot = false, textOnly = true)
                     }
 
                     // Power profile
-                    SectionHead("Power profile")
+                    SectionHead(com.winlator.star.ui.simple.T("Power profile"))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     ) {
-                        listOf("Off", "Battery", "Balanced", "Performance", "Turbo").forEach { p ->
-                            Chip(p, profile == p, Modifier.weight(1f)) { applyProfile(p) }
+                        listOf("Off" to "关闭", "Battery" to "省电", "Balanced" to "均衡", "Performance" to "性能", "Turbo" to "狂暴").forEach { (p, label) ->
+                            Chip(label, profile == p, Modifier.weight(1f)) { applyProfile(p) }
                         }
                     }
 
@@ -283,7 +283,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                         mutableStateOf(GalaxyPerfManager.currentProfile?.name ?: GalaxyPowerProfile.DEFAULT.name)
                     }
                     if (galaxySupported) {
-                        SectionHead("Galaxy Performance · Samsung")
+                        SectionHead(com.winlator.star.ui.simple.T("Galaxy Performance · Samsung"))
                         // Master switch — OFF by default; nothing touches the SoC until turned on.
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -292,7 +292,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                             Column(Modifier.weight(1f)) {
                                 Text("启用 Galaxy 性能增强", color = cs.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    "No-root CPU/GPU/RAM control via Samsung's SDK. Off by default; saved per game.",
+                                    com.winlator.star.ui.simple.T("No-root CPU/GPU/RAM control via Samsung's SDK. Off by default; saved per game."),
                                     color = cs.onSurfaceVariant, fontSize = 11.sp,
                                 )
                             }
@@ -320,7 +320,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                                 }
                             }
                             Text(
-                                "Tip: set the Power profile above to \"Off\" so Galaxy alone controls the clocks (they otherwise conflict).",
+                                com.winlator.star.ui.simple.T("Tip: set the Power profile above to \"Off\" so Galaxy alone controls the clocks (they otherwise conflict)."),
                                 color = cs.onSurfaceVariant, fontSize = 10.sp,
                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp),
                             )
@@ -331,48 +331,48 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     RootStrip(granted, rootState) { showGrantGate = true }
 
                     // Quick toggles (no root)
-                    SectionHead("Quick controls · no root")
+                    SectionHead(com.winlator.star.ui.simple.T("Quick controls · no root"))
                     PerfCard {
                         ToggleRowLocal(
-                            "Sustained Performance Mode",
-                            "Holds a stable clock to avoid thermal throttling.",
+                            com.winlator.star.ui.simple.T("Sustained Performance Mode"),
+                            com.winlator.star.ui.simple.T("Holds a stable clock to avoid thermal throttling."),
                             checked = sustained, enabled = true,
                             overridden = "sustainedPerfMode" in overridden,
-                            onInfo = { info = "Sustained Performance Mode" to "Holds a stable clock so the SoC doesn't spike-and-throttle. No root required." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Sustained Performance Mode") to com.winlator.star.ui.simple.T("Holds a stable clock so the SoC doesn't spike-and-throttle. No root required.") },
                             onReset = { state.onResetPerfKey?.accept("sustainedPerfMode") },
                         ) { setSustained(it) }
                         Divider()
                         ToggleRowLocal(
-                            "Thread Priority Boost",
-                            "Raises emulator thread priority so the scheduler favours the game.",
+                            com.winlator.star.ui.simple.T("Thread Priority Boost"),
+                            com.winlator.star.ui.simple.T("Raises emulator thread priority so the scheduler favours the game."),
                             checked = priority, enabled = true,
                             overridden = "perfPriorityBoost" in overridden,
-                            onInfo = { info = "Thread Priority Boost" to "Raises the emulator's thread priority so the CPU scheduler favours the game over background work." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Thread Priority Boost") to com.winlator.star.ui.simple.T("Raises the emulator's thread priority so the CPU scheduler favours the game over background work.") },
                             onReset = { state.onResetPerfKey?.accept("perfPriorityBoost") },
                         ) { setPriority(it) }
                         Divider()
                         ToggleRowLocal(
-                            "Prefer Big Cores",
-                            "Routes emulator threads onto the big / prime cluster.",
+                            com.winlator.star.ui.simple.T("Prefer Big Cores"),
+                            com.winlator.star.ui.simple.T("Routes emulator threads onto the big / prime cluster."),
                             checked = bigCores, enabled = true,
                             overridden = "preferBigCores" in overridden,
-                            onInfo = { info = "Prefer Big Cores" to "Pins the emulator's hot threads onto the big / prime CPU cluster instead of the efficiency cores." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Prefer Big Cores") to com.winlator.star.ui.simple.T("Pins the emulator's hot threads onto the big / prime CPU cluster instead of the efficiency cores.") },
                             onReset = { state.onResetPerfKey?.accept("preferBigCores") },
                         ) { setBig(it) }
                         Divider()
                         // This game's core pick and Sync CPU topology: saved to the game, read at its next launch.
                         if (fromShortcut && gameCores.isNotEmpty()) {
                             ActionRowLocal(
-                                "Game cores",
-                                com.winlator.star.ui.deck.settings.coresLabel(gameCores) + " · next launch",
-                                button = "Change",
+                                com.winlator.star.ui.simple.T("Game cores"),
+                                com.winlator.star.ui.deck.settings.coresLabel(gameCores) + com.winlator.star.ui.simple.T(" · next launch"),
+                                button = com.winlator.star.ui.simple.T("Change"),
                             ) { pickGameCores = true }
                             Divider()
                             ToggleRowLocal(
-                                "Sync CPU topology",
-                                "Windows sees only the game's cores · next launch",
+                                com.winlator.star.ui.simple.T("Sync CPU topology"),
+                                com.winlator.star.ui.simple.T("Windows sees only the game's cores · next launch"),
                                 checked = gameTopology, enabled = true, overridden = false,
-                                onInfo = { info = "Sync CPU topology" to "Shows the game only the cores it may use, so it starts the right number of threads. Saved to this game; applies the next time it starts." },
+                                onInfo = { info = com.winlator.star.ui.simple.T("Sync CPU topology") to com.winlator.star.ui.simple.T("Shows the game only the cores it may use, so it starts the right number of threads. Saved to this game; applies the next time it starts.") },
                                 onReset = {},
                             ) { on -> state.setGameSyncTopology(on); state.onGameSyncTopologyChange?.accept(on) }
                             Divider()
@@ -381,66 +381,66 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                         val gpuKey = PerfRootApplier.KEY_GPU_CLOCK_LOCK
                         val gpuEnabled = granted || PerfGpuTurbo.isSupported
                         ToggleRowLocal(
-                            "Lock GPU to max clock",
-                            if (gpuEnabled) "Adreno: pinned via /dev/kgsl-3d0 — works without root."
-                            else "Needs an Adreno GPU, or root on other GPUs.",
+                            com.winlator.star.ui.simple.T("Lock GPU to max clock"),
+                            if (gpuEnabled) com.winlator.star.ui.simple.T("Adreno: pinned via /dev/kgsl-3d0 — works without root.")
+                            else com.winlator.star.ui.simple.T("Needs an Adreno GPU, or root on other GPUs."),
                             checked = toggles[gpuKey] ?: false, enabled = gpuEnabled,
                             overridden = gpuKey in overridden,
-                            onInfo = { info = "Lock GPU to max clock" to "Pins the GPU to its top power level. On Adreno this uses the app-owned KGSL turbo property (no root); other GPUs use the root sysfs pin." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Lock GPU to max clock") to com.winlator.star.ui.simple.T("Pins the GPU to its top power level. On Adreno this uses the app-owned KGSL turbo property (no root); other GPUs use the root sysfs pin.") },
                             onReset = { state.onResetPerfKey?.accept(gpuKey) },
                         ) { setRoot(gpuKey, it) }
                     }
 
                     // Root & danger
-                    SectionHead("Root & danger")
+                    SectionHead(com.winlator.star.ui.simple.T("Root & danger"))
                     if (!granted) {
                         Text(
                             "🔒 " + when (rootState) {
-                                RootManager.RootState.UNAVAILABLE -> "No root manager detected (Magisk / KernelSU / APatch)."
-                                else -> "Grant root above to unlock CPU governor, frequency, cores, thermal & fan."
+                                RootManager.RootState.UNAVAILABLE -> com.winlator.star.ui.simple.T("No root manager detected (Magisk / KernelSU / APatch).")
+                                else -> com.winlator.star.ui.simple.T("Grant root above to unlock CPU governor, frequency, cores, thermal & fan.")
                             },
                             color = cs.onSurfaceVariant, fontSize = 12.sp,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
                         )
                     }
                     PerfCard {
-                        RootToggle("CPU governor → performance", PerfRootApplier.KEY_CPU_GOVERNOR,
+                        RootToggle(com.winlator.star.ui.simple.T("CPU governor → performance"), PerfRootApplier.KEY_CPU_GOVERNOR,
                             toggles, overridden, granted, harnessProven,
-                            onInfo = { info = "CPU governor → performance" to "Forces every CPU cluster onto the performance governor for the session." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("CPU governor → performance") to com.winlator.star.ui.simple.T("Forces every CPU cluster onto the performance governor for the session.") },
                             onReset = { state.onResetPerfKey?.accept(PerfRootApplier.KEY_CPU_GOVERNOR) },
                             onEnableDanger = null, setRoot = { k, v -> setRoot(k, v) })
                         Divider()
-                        RootToggle("Lock CPU frequency to max", PerfRootApplier.KEY_CPU_FREQ_LOCK,
+                        RootToggle(com.winlator.star.ui.simple.T("Lock CPU frequency to max"), PerfRootApplier.KEY_CPU_FREQ_LOCK,
                             toggles, overridden, granted, harnessProven,
-                            onInfo = { info = "Lock CPU frequency to max" to "Sets scaling_min_freq = scaling_max_freq on every cluster." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Lock CPU frequency to max") to com.winlator.star.ui.simple.T("Sets scaling_min_freq = scaling_max_freq on every cluster.") },
                             onReset = { state.onResetPerfKey?.accept(PerfRootApplier.KEY_CPU_FREQ_LOCK) },
                             onEnableDanger = null, setRoot = { k, v -> setRoot(k, v) })
                         Divider()
-                        RootToggle("Keep all cores online", PerfRootApplier.KEY_CORES_ONLINE,
+                        RootToggle(com.winlator.star.ui.simple.T("Keep all cores online"), PerfRootApplier.KEY_CORES_ONLINE,
                             toggles, overridden, granted, harnessProven,
-                            onInfo = { info = "Keep all cores online" to "Prevents the kernel from hot-plugging CPU cores offline." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Keep all cores online") to com.winlator.star.ui.simple.T("Prevents the kernel from hot-plugging CPU cores offline.") },
                             onReset = { state.onResetPerfKey?.accept(PerfRootApplier.KEY_CORES_ONLINE) },
                             onEnableDanger = null, setRoot = { k, v -> setRoot(k, v) })
                         Divider()
-                        RootToggle("Disable thermal throttling", PerfRootApplier.KEY_THERMAL_DISABLE,
+                        RootToggle(com.winlator.star.ui.simple.T("Disable thermal throttling"), PerfRootApplier.KEY_THERMAL_DISABLE,
                             toggles, overridden, granted, harnessProven,
                             danger = true,
-                            onInfo = { info = "Disable thermal throttling" to "Stops the thermal engine from clamping clocks. The temperature watchdog stays armed and can revert it." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Disable thermal throttling") to com.winlator.star.ui.simple.T("Stops the thermal engine from clamping clocks. The temperature watchdog stays armed and can revert it.") },
                             onReset = { state.onResetPerfKey?.accept(PerfRootApplier.KEY_THERMAL_DISABLE) },
-                            onEnableDanger = { pendingDanger = PendingDanger("Disable thermal throttling") { setRoot(PerfRootApplier.KEY_THERMAL_DISABLE, true) } },
+                            onEnableDanger = { pendingDanger = PendingDanger(com.winlator.star.ui.simple.T("Disable thermal throttling")) { setRoot(PerfRootApplier.KEY_THERMAL_DISABLE, true) } },
                             setRoot = { k, v -> setRoot(k, v) })
                         Divider()
-                        RootToggle("Fan to maximum", PerfRootApplier.KEY_FAN_MAX,
+                        RootToggle(com.winlator.star.ui.simple.T("Fan to maximum"), PerfRootApplier.KEY_FAN_MAX,
                             toggles, overridden, granted, harnessProven,
                             danger = true,
-                            onInfo = { info = "Fan to maximum" to "Forces active cooling to full speed for the session." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Fan to maximum") to com.winlator.star.ui.simple.T("Forces active cooling to full speed for the session.") },
                             onReset = { state.onResetPerfKey?.accept(PerfRootApplier.KEY_FAN_MAX) },
-                            onEnableDanger = { pendingDanger = PendingDanger("Fan to maximum") { setRoot(PerfRootApplier.KEY_FAN_MAX, true) } },
+                            onEnableDanger = { pendingDanger = PendingDanger(com.winlator.star.ui.simple.T("Fan to maximum")) { setRoot(PerfRootApplier.KEY_FAN_MAX, true) } },
                             setRoot = { k, v -> setRoot(k, v) })
                     }
                     if (granted && !harnessProven) {
                         Text(
-                            "Thermal / fan stay locked until safety-revert is verified on this device.",
+                            com.winlator.star.ui.simple.T("Thermal / fan stay locked until safety-revert is verified on this device."),
                             color = cs.onSurfaceVariant, fontSize = 11.sp,
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp),
                         )
@@ -448,13 +448,13 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
 
                     // Free memory
                     if (granted) {
-                        SectionHead("Free memory")
+                        SectionHead(com.winlator.star.ui.simple.T("Free memory"))
                         PerfCard {
-                            ActionRowLocal("Drop file caches",
-                                "Frees cached files. The system reclaims cache automatically.") { state.onFreeMemory?.run() }
+                            ActionRowLocal(com.winlator.star.ui.simple.T("Drop file caches"),
+                                com.winlator.star.ui.simple.T("Frees cached files. The system reclaims cache automatically.")) { state.onFreeMemory?.run() }
                             Divider()
-                            ActionRowLocal("Deep clean (free app memory)",
-                                "Force-closes background apps. Won't touch your game or system.") { state.onDeepClean?.run() }
+                            ActionRowLocal(com.winlator.star.ui.simple.T("Deep clean (free app memory)"),
+                                com.winlator.star.ui.simple.T("Force-closes background apps. Won't touch your game or system.")) { state.onDeepClean?.run() }
                         }
                     }
 
@@ -477,7 +477,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                         Text("🛡", fontSize = 14.sp)
                         Spacer(Modifier.width(9.dp))
                         Text(
-                            "Auto-revert on exit / background / crash — always on, can't be disabled.",
+                            com.winlator.star.ui.simple.T("Auto-revert on exit / background / crash — always on, can't be disabled."),
                             color = cs.onSurfaceVariant, fontSize = 12.sp,
                         )
                     }
@@ -485,7 +485,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
                     // Reset all per-game overrides.
                     if (overridden.isNotEmpty()) {
                         Text(
-                            "↺ Reset all game overrides to global",
+                            com.winlator.star.ui.simple.T("↺ Reset all game overrides to global"),
                             color = cs.primary, fontSize = 13.sp,
                             modifier = Modifier
                                 .fillMaxWidth().padding(horizontal = 16.dp)
@@ -504,7 +504,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
         PerfDisclaimerDialog(
             title = pd.label,
             body = PerfDisclaimerCopy.ROOT_RISK,
-            confirmLabel = "Enable",
+            confirmLabel = com.winlator.star.ui.simple.T("Enable"),
             onConfirm = { pd.enable(); pendingDanger = null },
             onDismiss = { pendingDanger = null },
         )
@@ -513,7 +513,7 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
         PerfDisclaimerDialog(
             title = "进阶性能控制 — 使用前必读",
             body = PerfDisclaimerCopy.ROOT_RISK,
-            confirmLabel = "Grant Root",
+            confirmLabel = com.winlator.star.ui.simple.T("Grant Root"),
             onConfirm = { showGrantGate = false; scope.launch { RootManager.requestGrant() } },
             onDismiss = { showGrantGate = false },
         )
@@ -538,11 +538,8 @@ fun PerformanceDashboardDialog(state: XServerDrawerState, onDismiss: () -> Unit)
             title = { Text("是否让 Galaxy 接管性能控制？") },
             text = {
                 Text(
-                    "Galaxy Performance and the Power profile above both drive the CPU/GPU clocks, " +
-                        "by different mechanisms (Samsung's SDK vs. the root perf tier). Running both at " +
-                        "once lets them fight, so clock behaviour can be inconsistent.\n\n" +
-                        "Recommended: set the Power profile to \"Off\" so the Samsung SDK alone manages " +
-                        "the clocks. Keep both only if you know what you're doing.",
+                    com.winlator.star.ui.simple.T("Galaxy Performance and the Power profile above both drive the CPU/GPU clocks, ") +
+                        com.winlator.star.ui.simple.T("the clocks. Keep both only if you know what you're doing."),
                 )
             },
             confirmButton = {
@@ -665,8 +662,8 @@ private fun RootStrip(granted: Boolean, rootState: RootManager.RootState, onGran
             .background(if (granted) Color(0xFF37C26A) else cs.onSurface.copy(alpha = 0.35f)))
         Spacer(Modifier.width(10.dp))
         Text(
-            if (granted) "Root granted · full CPU/GPU control unlocked"
-            else "No root · no-root controls still available",
+            if (granted) com.winlator.star.ui.simple.T("Root granted · full CPU/GPU control unlocked")
+            else com.winlator.star.ui.simple.T("No root · no-root controls still available"),
             color = cs.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.weight(1f),
         )
         if (!granted && rootState != RootManager.RootState.UNAVAILABLE) {
@@ -675,7 +672,7 @@ private fun RootStrip(granted: Boolean, rootState: RootManager.RootState, onGran
                 Modifier.clip(RoundedCornerShape(9.dp)).background(cs.primary)
                     .clickable { onGrant() }.padding(horizontal = 13.dp, vertical = 8.dp),
             ) {
-                Text(if (rootState == RootManager.RootState.DENIED) "Grant Root (retry)" else "Grant Root",
+                Text(if (rootState == RootManager.RootState.DENIED) com.winlator.star.ui.simple.T("Grant Root (retry)") else com.winlator.star.ui.simple.T("Grant Root"),
                     color = cs.onPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -716,7 +713,7 @@ private fun ToggleRowLocal(
         if (enabled) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
                 Text(
-                    if (overridden) "● Per-game override" else "○ Using global default",
+                    if (overridden) com.winlator.star.ui.simple.T("● Per-game override") else com.winlator.star.ui.simple.T("○ Using global default"),
                     color = if (overridden) cs.primary else cs.onSurfaceVariant, fontSize = 10.sp,
                     modifier = Modifier.weight(1f),
                 )
@@ -743,7 +740,7 @@ private fun RootToggle(
     val enabled = granted && !gated
     ToggleRowLocal(
         label = label,
-        sub = if (danger) "Root · dangerous — auto-reverts on exit." else "Root control.",
+        sub = if (danger) com.winlator.star.ui.simple.T("Root · dangerous — auto-reverts on exit.") else com.winlator.star.ui.simple.T("Root control."),
         checked = toggles[key] ?: false, enabled = enabled,
         overridden = key in overridden, danger = danger,
         onInfo = onInfo, onReset = onReset,
@@ -754,7 +751,7 @@ private fun RootToggle(
 }
 
 @Composable
-private fun ActionRowLocal(label: String, sub: String, button: String = "Run", onClick: () -> Unit) {
+private fun ActionRowLocal(label: String, sub: String, button: String = com.winlator.star.ui.simple.T("Run"), onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -887,84 +884,84 @@ fun PerformanceDashboardDialogPerGame(
                     ) {
                         val gpu = leadingInt(readouts["gpuMhz"])
                         val temp = leadingInt(readouts["socTemp"])
-                        Gauge(Modifier.weight(1f), "GPU clock", readouts["gpuMhz"] ?: "—", "MHz",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("GPU clock"), readouts["gpuMhz"] ?: "—", "MHz",
                             frac = gpu?.let { (it / 1000f).coerceIn(0f, 1f) } ?: 0f, hot = false)
-                        Gauge(Modifier.weight(1f), "SoC temp", readouts["socTemp"] ?: "—", "°C",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("SoC temp"), readouts["socTemp"] ?: "—", "°C",
                             frac = temp?.let { ((it - 30f) / ((ceilingC - 30).coerceAtLeast(1))).coerceIn(0f, 1f) } ?: 0f,
                             hot = temp != null && temp >= ceilingC)
-                        Gauge(Modifier.weight(1f), "Governor", readouts["governor"] ?: "—", "",
+                        Gauge(Modifier.weight(1f), com.winlator.star.ui.simple.T("Governor"), readouts["governor"] ?: "—", "",
                             frac = 0f, hot = false, textOnly = true)
                     }
 
                     // Power profile
-                    SectionHead("Power profile")
+                    SectionHead(com.winlator.star.ui.simple.T("Power profile"))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     ) {
-                        listOf("Off", "Battery", "Balanced", "Performance", "Turbo").forEach { p ->
-                            Chip(p, profile == p, Modifier.weight(1f)) { applyProfile(p) }
+                        listOf("Off" to "关闭", "Battery" to "省电", "Balanced" to "均衡", "Performance" to "性能", "Turbo" to "狂暴").forEach { (p, label) ->
+                            Chip(label, profile == p, Modifier.weight(1f)) { applyProfile(p) }
                         }
                     }
 
                     RootStrip(granted, rootState) { showGrantGate = true }
 
                     // Quick controls (no root)
-                    SectionHead("Quick controls · no root")
+                    SectionHead(com.winlator.star.ui.simple.T("Quick controls · no root"))
                     PerfCard {
-                        ToggleRowLocal("Sustained Performance Mode",
-                            "Holds a stable clock to avoid thermal throttling.",
+                        ToggleRowLocal(com.winlator.star.ui.simple.T("Sustained Performance Mode"),
+                            com.winlator.star.ui.simple.T("Holds a stable clock to avoid thermal throttling."),
                             checked = sustained, enabled = true, overridden = sustained != globalOf("sustainedPerfMode"),
-                            onInfo = { info = "Sustained Performance Mode" to "Holds a stable clock so the SoC doesn't spike-and-throttle. No root required." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Sustained Performance Mode") to com.winlator.star.ui.simple.T("Holds a stable clock so the SoC doesn't spike-and-throttle. No root required.") },
                             onReset = { onSustained(globalOf("sustainedPerfMode")) }, onToggle = onSustained)
                         Divider()
-                        ToggleRowLocal("Thread Priority Boost",
-                            "Raises emulator thread priority so the scheduler favours the game.",
+                        ToggleRowLocal(com.winlator.star.ui.simple.T("Thread Priority Boost"),
+                            com.winlator.star.ui.simple.T("Raises emulator thread priority so the scheduler favours the game."),
                             checked = priority, enabled = true, overridden = priority != globalOf("perfPriorityBoost"),
-                            onInfo = { info = "Thread Priority Boost" to "Raises the emulator's thread priority so the CPU scheduler favours the game." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Thread Priority Boost") to com.winlator.star.ui.simple.T("Raises the emulator's thread priority so the CPU scheduler favours the game.") },
                             onReset = { onPriority(globalOf("perfPriorityBoost")) }, onToggle = onPriority)
                         Divider()
-                        ToggleRowLocal("Prefer Big Cores",
-                            "Routes emulator threads onto the big / prime cluster.",
+                        ToggleRowLocal(com.winlator.star.ui.simple.T("Prefer Big Cores"),
+                            com.winlator.star.ui.simple.T("Routes emulator threads onto the big / prime cluster."),
                             checked = bigCores, enabled = true, overridden = bigCores != globalOf("preferBigCores"),
-                            onInfo = { info = "Prefer Big Cores" to "Pins the emulator's hot threads onto the big / prime CPU cluster." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Prefer Big Cores") to com.winlator.star.ui.simple.T("Pins the emulator's hot threads onto the big / prime CPU cluster.") },
                             onReset = { onBigCores(globalOf("preferBigCores")) }, onToggle = onBigCores)
                         Divider()
                         val gk = PerfRootApplier.KEY_GPU_CLOCK_LOCK
-                        ToggleRowLocal("Lock GPU to max clock",
-                            "Adreno: no-root KGSL turbo; sysfs pin with root.",
+                        ToggleRowLocal(com.winlator.star.ui.simple.T("Lock GPU to max clock"),
+                            com.winlator.star.ui.simple.T("Adreno: no-root KGSL turbo; sysfs pin with root."),
                             checked = rootValue(gk), enabled = true, overridden = rootValue(gk) != globalOf(gk),
-                            onInfo = { info = "Lock GPU to max clock" to "Pins the GPU to its top power level (Adreno no-root; other GPUs need root)." },
+                            onInfo = { info = com.winlator.star.ui.simple.T("Lock GPU to max clock") to com.winlator.star.ui.simple.T("Pins the GPU to its top power level (Adreno no-root; other GPUs need root).") },
                             onReset = { onRoot(gk, globalOf(gk)) }, onToggle = { onRoot(gk, it) })
                     }
 
                     // Root & danger — settable as presets regardless of the current grant.
-                    SectionHead("Root & danger")
+                    SectionHead(com.winlator.star.ui.simple.T("Root & danger"))
                     Text("已为此游戏保存 · 有 Root 时启动应用。",
                         color = cs.onSurfaceVariant, fontSize = 11.sp,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
                     PerfCard {
-                        rootPresetRow("CPU governor → performance", PerfRootApplier.KEY_CPU_GOVERNOR,
-                            "Forces every cluster to the performance governor.", rootValue, onRoot, { k -> globalOf(k) },
+                        rootPresetRow(com.winlator.star.ui.simple.T("CPU governor → performance"), PerfRootApplier.KEY_CPU_GOVERNOR,
+                            com.winlator.star.ui.simple.T("Forces every cluster to the performance governor."), rootValue, onRoot, { k -> globalOf(k) },
                             setInfo = { info = it }, danger = false, arm = null)
                         Divider()
-                        rootPresetRow("Lock CPU frequency to max", PerfRootApplier.KEY_CPU_FREQ_LOCK,
-                            "scaling_min_freq = scaling_max_freq on every cluster.", rootValue, onRoot, { k -> globalOf(k) },
+                        rootPresetRow(com.winlator.star.ui.simple.T("Lock CPU frequency to max"), PerfRootApplier.KEY_CPU_FREQ_LOCK,
+                            com.winlator.star.ui.simple.T("scaling_min_freq = scaling_max_freq on every cluster."), rootValue, onRoot, { k -> globalOf(k) },
                             setInfo = { info = it }, danger = false, arm = null)
                         Divider()
-                        rootPresetRow("Keep all cores online", PerfRootApplier.KEY_CORES_ONLINE,
-                            "Prevents the kernel from hot-plugging cores offline.", rootValue, onRoot, { k -> globalOf(k) },
+                        rootPresetRow(com.winlator.star.ui.simple.T("Keep all cores online"), PerfRootApplier.KEY_CORES_ONLINE,
+                            com.winlator.star.ui.simple.T("Prevents the kernel from hot-plugging cores offline."), rootValue, onRoot, { k -> globalOf(k) },
                             setInfo = { info = it }, danger = false, arm = null)
                         Divider()
-                        rootPresetRow("Disable thermal throttling", PerfRootApplier.KEY_THERMAL_DISABLE,
-                            "Runtime watchdog still guards.", rootValue, onRoot, { k -> globalOf(k) },
+                        rootPresetRow(com.winlator.star.ui.simple.T("Disable thermal throttling"), PerfRootApplier.KEY_THERMAL_DISABLE,
+                            com.winlator.star.ui.simple.T("Runtime watchdog still guards."), rootValue, onRoot, { k -> globalOf(k) },
                             setInfo = { info = it }, danger = true,
-                            arm = { pendingDanger = PendingDanger("Disable thermal throttling") { onRoot(PerfRootApplier.KEY_THERMAL_DISABLE, true) } })
+                            arm = { pendingDanger = PendingDanger(com.winlator.star.ui.simple.T("Disable thermal throttling")) { onRoot(PerfRootApplier.KEY_THERMAL_DISABLE, true) } })
                         Divider()
-                        rootPresetRow("Fan to maximum", PerfRootApplier.KEY_FAN_MAX,
-                            "Forces active cooling to full at launch.", rootValue, onRoot, { k -> globalOf(k) },
+                        rootPresetRow(com.winlator.star.ui.simple.T("Fan to maximum"), PerfRootApplier.KEY_FAN_MAX,
+                            com.winlator.star.ui.simple.T("Forces active cooling to full at launch."), rootValue, onRoot, { k -> globalOf(k) },
                             setInfo = { info = it }, danger = true,
-                            arm = { pendingDanger = PendingDanger("Fan to maximum") { onRoot(PerfRootApplier.KEY_FAN_MAX, true) } })
+                            arm = { pendingDanger = PendingDanger(com.winlator.star.ui.simple.T("Fan to maximum")) { onRoot(PerfRootApplier.KEY_FAN_MAX, true) } })
                     }
 
                     val anyOverride = sustained != globalOf("sustainedPerfMode") ||
@@ -972,7 +969,7 @@ fun PerformanceDashboardDialogPerGame(
                         bigCores != globalOf("preferBigCores") ||
                         PerfRootApplier.ROOT_KEYS.any { rootValue(it) != globalOf(it) }
                     if (anyOverride) {
-                        Text("↺ Reset all performance toggles to global", color = cs.primary, fontSize = 13.sp,
+                        Text(com.winlator.star.ui.simple.T("↺ Reset all performance toggles to global"), color = cs.primary, fontSize = 13.sp,
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                                 .clip(RoundedCornerShape(10.dp)).clickable { onResetAll() }
                                 .padding(horizontal = 12.dp, vertical = 8.dp))
@@ -983,12 +980,12 @@ fun PerformanceDashboardDialogPerGame(
     }
 
     pendingDanger?.let { pd ->
-        PerfDisclaimerDialog(title = pd.label, body = PerfDisclaimerCopy.ROOT_RISK, confirmLabel = "Enable",
+        PerfDisclaimerDialog(title = pd.label, body = PerfDisclaimerCopy.ROOT_RISK, confirmLabel = com.winlator.star.ui.simple.T("Enable"),
             onConfirm = { pd.enable(); pendingDanger = null }, onDismiss = { pendingDanger = null })
     }
     if (showGrantGate) {
         PerfDisclaimerDialog(title = "进阶性能控制 — 使用前必读", body = PerfDisclaimerCopy.ROOT_RISK,
-            confirmLabel = "Grant Root", onConfirm = { showGrantGate = false; scope.launch { RootManager.requestGrant() } },
+            confirmLabel = com.winlator.star.ui.simple.T("Grant Root"), onConfirm = { showGrantGate = false; scope.launch { RootManager.requestGrant() } },
             onDismiss = { showGrantGate = false })
     }
     info?.let { (t, b) -> PerfInfoDialog(t, b) { info = null } }

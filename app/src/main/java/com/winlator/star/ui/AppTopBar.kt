@@ -73,17 +73,17 @@ fun AppTopBar(
             when {
                 showBack -> Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = com.winlator.star.ui.simple.T("Back"),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 avatarUrl != null -> AccountAvatar(
                     avatarUrl = avatarUrl,
                     size = 28.dp,
-                    modifier = Modifier.semantics { contentDescription = "Open menu" },
+                    modifier = Modifier.semantics { contentDescription = com.winlator.star.ui.simple.T("Open menu") },
                 )
                 else -> Icon(
                     imageVector = PocketDeckIcons.Menu,
-                    contentDescription = "Open menu",
+                    contentDescription = com.winlator.star.ui.simple.T("Open menu"),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

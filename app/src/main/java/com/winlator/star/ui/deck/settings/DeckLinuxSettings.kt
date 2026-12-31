@@ -558,7 +558,7 @@ internal class DeckLinuxSection(
         if (choosingProton) {
             val views = snapshot?.protons.orEmpty()
             LinuxPickDialog(
-                title = "Proton",
+                title = com.winlator.star.ui.simple.T("Proton"),
                 options = views.map { it.proton.id to "${it.proton.name} · ${it.proton.version}" },
                 current = currentView()?.proton?.id ?: "",
                 onDismiss = { choosingProton = false },

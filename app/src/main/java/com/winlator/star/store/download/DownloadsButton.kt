@@ -76,7 +76,7 @@ private fun DownloadsIcon(tint: Color) {
     ) {
         Icon(
             imageVector = Icons.Filled.Download,
-            contentDescription = "Downloads & Library",
+            contentDescription = com.winlator.star.ui.simple.T("Downloads & Library"),
             tint = tint,
         )
     }

@@ -85,8 +85,8 @@ import kotlinx.coroutines.delay
 private val UnreadDot = Color(0xFFE53935)
 
 internal const val FRIENDS_HELP_TEXT =
-    "Chat with Steam friends while you play. Shown when friends/chat is enabled; during SteamLite " +
-        "games it works through the in-game Steam client."
+    com.winlator.star.ui.simple.T("Chat with Steam friends while you play. Shown when friends/chat is enabled; during SteamLite ") +
+        com.winlator.star.ui.simple.T("games it works through the in-game Steam client.")
 
 /** Rail button: the TabIconButton look with a People glyph and an unread dot in the corner. */
 @Composable
@@ -123,7 +123,7 @@ internal fun FriendsTabButton(isSelected: Boolean, unread: Boolean, onClick: () 
         }
         Icon(
             imageVector = Icons.Filled.People,
-            contentDescription = "Friends",
+            contentDescription = com.winlator.star.ui.simple.T("Friends"),
             tint = tintColor,
             modifier = Modifier.size(22.dp),
         )
@@ -140,9 +140,9 @@ internal fun FriendsTabButton(isSelected: Boolean, unread: Boolean, onClick: () 
     }
 }
 
-internal const val FRIENDS_OFF_TEXT = "Friends & chat is off. Turn it on to see your Steam friends and chat here."
-internal const val FRIENDS_STARTING_TEXT = "Turning on… your friends show here in a moment."
-internal const val FRIENDS_NEXT_START_TEXT = "Friends & chat is on. Your friends show here the next time you start the game."
+internal const val FRIENDS_OFF_TEXT = "好友与聊天已关闭。开启后可在此查看 Steam 好友并聊天。"
+internal const val FRIENDS_STARTING_TEXT = "正在开启… 好友列表将很快显示在此处。"
+internal const val FRIENDS_NEXT_START_TEXT = "好友与聊天已开启。下次启动游戏时好友将显示在此处。"
 
 @Composable
 internal fun FriendsContent(state: XServerDrawerState) {
@@ -160,7 +160,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
         // Header: title + "?" help, and which session is feeding the tab.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
-                "Friends",
+                com.winlator.star.ui.simple.T("Friends"),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -170,8 +170,8 @@ internal fun FriendsContent(state: XServerDrawerState) {
             Spacer(Modifier.weight(1f))
             Text(
                 when (src.kind) {
-                    InGameFriendsSource.Kind.AGENT_RELAY -> "via in-game Steam"
-                    InGameFriendsSource.Kind.APP_SESSION -> "via app session"
+                    InGameFriendsSource.Kind.AGENT_RELAY -> com.winlator.star.ui.simple.T("via in-game Steam")
+                    InGameFriendsSource.Kind.APP_SESSION -> com.winlator.star.ui.simple.T("via app session")
                     else -> ""
                 },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -183,7 +183,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
         // (or keep their last-known state), never "Offline".
         if (src.kind == InGameFriendsSource.Kind.AGENT_RELAY && !relayPresence.complete) {
             Text(
-                "presence: ${relayPresence.known} of ${relayPresence.total} known",
+                com.winlator.star.ui.simple.T("presence: %1$s of %2$s known", relayPresence.known, relayPresence.total),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 10.sp,
                 modifier = Modifier.align(Alignment.End),
@@ -194,7 +194,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
         if (showHelp) {
             AlertDialog(
                 onDismissRequest = { showHelp = false },
-                title = { Text("Friends") },
+                title = { Text(com.winlator.star.ui.simple.T("Friends")) },
                 text = { Text(FRIENDS_HELP_TEXT) },
                 confirmButton = { TextButton(onClick = { showHelp = false }) { Text("确定") } },
             )
@@ -205,7 +205,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
                 val ctx = androidx.compose.ui.platform.LocalContext.current
                 Text(FRIENDS_OFF_TEXT, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                 Spacer(Modifier.height(10.dp))
-                androidx.compose.material3.Button(onClick = { InGameFriendsSource.turnOn(ctx) }) { Text("Turn on") }
+                androidx.compose.material3.Button(onClick = { InGameFriendsSource.turnOn(ctx) }) { Text(com.winlator.star.ui.simple.T("Turn on")) }
             }
             src.kind == InGameFriendsSource.Kind.STARTING -> Text(
                 FRIENDS_STARTING_TEXT,
@@ -262,7 +262,7 @@ private fun InGameFriendsList(
 
     if (friends.isEmpty()) {
         Text(
-            "Waiting for your friends list…",
+            com.winlator.star.ui.simple.T("Waiting for your friends list…"),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp,
         )
@@ -341,7 +341,7 @@ private fun InGameChatThread(friend: SteamFriendsStore.SteamFriend, onBack: () -
             IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back to friends",
+                    contentDescription = com.winlator.star.ui.simple.T("Back to friends"),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -357,7 +357,7 @@ private fun InGameChatThread(friend: SteamFriendsStore.SteamFriend, onBack: () -
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = if (isTyping) "typing…" else friend.statusText,
+                    text = if (isTyping) com.winlator.star.ui.simple.T("typing…") else friend.statusText,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isTyping) MaterialTheme.colorScheme.primary else dotColor(friend.presence),
                     maxLines = 1,
@@ -369,7 +369,7 @@ private fun InGameChatThread(friend: SteamFriendsStore.SteamFriend, onBack: () -
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (messages.isEmpty()) {
                 Text(
-                    text = "No messages yet. Say hello!",
+                    text = com.winlator.star.ui.simple.T("No messages yet. Say hello!"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center),
@@ -404,7 +404,7 @@ private fun InGameChatThread(friend: SteamFriendsStore.SteamFriend, onBack: () -
                 value = draft,
                 onValueChange = { draft = it; if (it.isNotEmpty()) SteamFriendsStore.sendTyping(friend.steamId) },
                 modifier = Modifier.weight(1f),
-                placeholder = { Text("Message", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                placeholder = { Text(com.winlator.star.ui.simple.T("Message"), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 maxLines = 3,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { send() }),
@@ -413,7 +413,7 @@ private fun InGameChatThread(friend: SteamFriendsStore.SteamFriend, onBack: () -
             IconButton(onClick = send, enabled = draft.isNotBlank()) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Send,
-                    contentDescription = "Send",
+                    contentDescription = com.winlator.star.ui.simple.T("Send"),
                     tint = if (draft.isNotBlank()) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )

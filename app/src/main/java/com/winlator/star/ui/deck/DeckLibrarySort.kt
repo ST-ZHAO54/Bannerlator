@@ -6,12 +6,12 @@ import com.winlator.star.container.Shortcut
 // drift; the comparisons work on plain keys, so they don't need a Shortcut.
 
 internal enum class LibrarySort(val label: String) {
-    NAME("Name A–Z"),
-    NAME_DESC("Name Z–A"),
-    RECENT("Last played"),
-    PLAYTIME("Most played"),
-    CONTAINER("Container"),
-    STORE("Store"),
+    NAME(com.winlator.star.ui.simple.T("Name A–Z")),
+    NAME_DESC(com.winlator.star.ui.simple.T("Name Z–A")),
+    RECENT(com.winlator.star.ui.simple.T("Last played")),
+    PLAYTIME(com.winlator.star.ui.simple.T("Most played")),
+    CONTAINER(com.winlator.star.ui.simple.T("Container")),
+    STORE(com.winlator.star.ui.simple.T("Store")),
 }
 
 /** What a sort compares for one game. Read once per game, so ordering a big library does no lookups inside the comparator. */

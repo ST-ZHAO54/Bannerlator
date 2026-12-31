@@ -79,7 +79,7 @@ fun StoreDetailHeader(
         IconButton(onClick = onBack) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = com.winlator.star.ui.simple.T("Back"),
                 tint = MaterialTheme.colorScheme.onBackground,
             )
         }

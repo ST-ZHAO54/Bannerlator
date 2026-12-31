@@ -143,7 +143,7 @@ fun padArtLabel(a: PadArt): String = when (a) {
     PadArt.DUALSHOCK4 -> "DualShock 4"
     PadArt.SWITCH_PRO -> "Switch Pro"
     PadArt.EIGHTBITDO -> "8BitDo"
-    PadArt.GENERIC -> "Generic"
+    PadArt.GENERIC -> com.winlator.star.ui.simple.T("Generic")
     PadArt.DUALSHOCK3 -> "DualShock 3"
     PadArt.STEAM -> "Steam"
     PadArt.GAMECUBE -> "GameCube"
@@ -215,9 +215,9 @@ internal fun friendlyName(id: String): String = when (id) {
     "a" -> "A / ✕"; "b" -> "B / ○"; "x" -> "X / □"; "y" -> "Y / △"
     "lb" -> "LB / L1"; "rb" -> "RB / R1"; "lt" -> "LT / L2"; "rt" -> "RT / R2"
     "back" -> "View / Share"; "start" -> "Menu / Options"
-    "l3" -> "L-stick click"; "r3" -> "R-stick click"
-    "dup" -> "D-Up"; "ddown" -> "D-Down"; "dleft" -> "D-Left"; "dright" -> "D-Right"
-    "guide" -> "Guide"; "qam" -> "… (Quick Access)"; else -> id
+    "l3" -> com.winlator.star.ui.simple.T("L-stick click"); "r3" -> com.winlator.star.ui.simple.T("R-stick click")
+    "dup" -> "方向键 上"; "ddown" -> com.winlator.star.ui.simple.T("D-Down"); "dleft" -> com.winlator.star.ui.simple.T("D-Left"); "dright" -> com.winlator.star.ui.simple.T("D-Right")
+    "guide" -> "Guide"; "qam" -> com.winlator.star.ui.simple.T("… (Quick Access)"); else -> id
 }
 
 internal fun pressedSet(snap: ControllerTestSnapshot?): Set<String> {
@@ -312,13 +312,13 @@ fun ControllerTestPanel(
             )
             Spacer(Modifier.width(6.dp))
             Text(
-                if (live) "Live input" else "Press a button on the pad…",
+                if (live) com.winlator.star.ui.simple.T("Live input") else com.winlator.star.ui.simple.T("Press a button on the pad…"),
                 fontSize = 12.sp,
                 color = if (live) Color(0xFF57C777) else cs.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
             val batt = snapshot?.batteryPct ?: -1
-            if (batt in 0..100) Text("Battery $batt%", fontSize = 11.sp, color = cs.onSurfaceVariant)
+            if (batt in 0..100) Text(com.winlator.star.ui.simple.T("Battery %1$s%", batt), fontSize = 11.sp, color = cs.onSurfaceVariant)
         }
         Spacer(Modifier.height(8.dp))
 
@@ -330,10 +330,10 @@ fun ControllerTestPanel(
         val rs = snapshot?.let { fmt2(it.thumbRX) + ", " + fmt2(it.thumbRY) } ?: "0.00, 0.00"
         val tr = snapshot?.let { pct(it.triggerL) + " · " + pct(it.triggerR) } ?: "0% · 0%"
         val readouts = listOf(
-            "Last input" to lastInput,
-            "Left stick" to ls,
-            "Right stick" to rs,
-            "Triggers L·R" to tr,
+            com.winlator.star.ui.simple.T("Last input") to lastInput,
+            com.winlator.star.ui.simple.T("Left stick") to ls,
+            com.winlator.star.ui.simple.T("Right stick") to rs,
+            com.winlator.star.ui.simple.T("Triggers L·R") to tr,
         )
         if (landscape) {
             Row(
@@ -374,8 +374,8 @@ fun ControllerTestPanel(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
             val done = seen.count { it in elements }
             Text(
-                if (done >= elements.size) "All inputs registering (${elements.size} tested)"
-                else "$done / ${elements.size} inputs verified",
+                if (done >= elements.size) com.winlator.star.ui.simple.T("All inputs registering (%1$s tested)", elements.size)
+                else com.winlator.star.ui.simple.T("%1$s / %2$s inputs verified", done, elements.size),
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (done >= elements.size) Color(0xFF57C777) else cs.onSurfaceVariant,
@@ -387,7 +387,7 @@ fun ControllerTestPanel(
                     enabled = identifyEnabled,
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent),
-                ) { Text("Identify", fontSize = 12.sp) }
+                ) { Text(com.winlator.star.ui.simple.T("Identify"), fontSize = 12.sp) }
             }
             if (onDone != null) {
                 Spacer(Modifier.width(8.dp))
@@ -405,13 +405,13 @@ private fun ArtSelector(effective: PadArt, manual: PadArt?, onChange: (PadArt?) 
             onClick = { open = true },
             shape = RoundedCornerShape(10.dp),
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-        ) { Text((if (manual == null) "Auto · " else "") + padArtLabel(effective), fontSize = 12.sp) }
+        ) { Text((if (manual == null) com.winlator.star.ui.simple.T("Auto · ") else "") + padArtLabel(effective), fontSize = 12.sp) }
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
             modifier = Modifier.outlinedMenuCard(),
         ) {
-            DropdownMenuItem(text = { Text("Auto-detect") }, onClick = { open = false; onChange(null) })
+            DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("Auto-detect")) }, onClick = { open = false; onChange(null) })
             for (a in PadArt.values()) {
                 MenuItemDivider()
                 DropdownMenuItem(text = { Text(padArtLabel(a)) }, onClick = { open = false; onChange(a) })

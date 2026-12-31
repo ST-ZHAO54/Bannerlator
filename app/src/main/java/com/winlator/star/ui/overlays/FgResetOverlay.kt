@@ -78,7 +78,7 @@ private fun FgResetCard(onResume: () -> Unit) {
             modifier = Modifier.padding(horizontal = 28.dp, vertical = 22.dp)
         ) {
             Text(
-                "Frame generation updated",
+                com.winlator.star.ui.simple.T("Frame generation updated"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -86,7 +86,7 @@ private fun FgResetCard(onResume: () -> Unit) {
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Restarting the display so the change applies cleanly.",
+                com.winlator.star.ui.simple.T("Restarting the display so the change applies cleanly."),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center
@@ -95,7 +95,7 @@ private fun FgResetCard(onResume: () -> Unit) {
             Button(onClick = onResume) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Resume", fontWeight = FontWeight.SemiBold)
+                Text(com.winlator.star.ui.simple.T("Resume"), fontWeight = FontWeight.SemiBold)
             }
         }
     }

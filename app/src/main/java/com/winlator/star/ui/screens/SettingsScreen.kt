@@ -79,6 +79,7 @@ import androidx.preference.PreferenceManager
 import com.winlator.star.R
 import com.winlator.star.SettingsFragment
 import com.winlator.star.ui.LocalXmbHintInset
+import com.winlator.star.ui.simple.LabLang
 import com.winlator.star.util.InAppFilePicker
 import com.winlator.star.box64.Box64Preset
 import com.winlator.star.box64.Box64PresetManager
@@ -127,7 +128,6 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
     var cursorLock by remember { mutableStateOf(prefs.getBoolean("cursor_lock", false)) }
     var xinputToggle by remember { mutableStateOf(prefs.getBoolean("xinput_toggle", false)) }
     var useDRI3 by remember { mutableStateOf(prefs.getBoolean("use_dri3", true)) }
-    var useXR by remember { mutableStateOf(prefs.getBoolean("use_xr", true)) }
     var cursorSpeed by remember { mutableFloatStateOf(prefs.getFloat("cursor_speed", 1.0f)) }
 
     // Updates
@@ -268,7 +268,6 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         editor.putBoolean("cursor_lock", cursorLock)
         editor.putBoolean("xinput_toggle", xinputToggle)
         editor.putBoolean("use_dri3", useDRI3)
-        editor.putBoolean("use_xr", useXR)
         editor.putFloat("cursor_speed", cursorSpeed)
         editor.putString(MidiManager.PREF_DEFAULT_SOUND_FONT, selectedSF)
         // NOTE: enable_wine_debug / wine_debug_channels / enable_box64_logs / log_location_mode /
@@ -407,12 +406,12 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
     // badge survives an app restart. The DLL file itself is still the single runtime source of truth;
     // this pref is purely cosmetic provenance. Cleared when the DLL is removed.
     fun lsfgDllStatusText(): String {
-        if (!(lsfgDllFile.isFile && lsfgDllFile.length() > 0)) return "Not set — LSFG Native will stay off"
+        if (!(lsfgDllFile.isFile && lsfgDllFile.length() > 0)) return com.winlator.star.ui.simple.T("Not set — LSFG Native will stay off")
         val mb = lsfgDllFile.length() / (1024 * 1024)
         return when (prefs.getString("lsfg_dll_source", null)) {
-            "store"  -> "Imported from Steam store (Lossless Scaling) — $mb MB"
-            "manual" -> "Imported manually — $mb MB"
-            else     -> "Imported ($mb MB)"
+            "store"  -> com.winlator.star.ui.simple.T("Imported from Steam store (Lossless Scaling) — %1$s MB", mb)
+            "manual" -> com.winlator.star.ui.simple.T("Imported manually — %1$s MB", mb)
+            else     -> com.winlator.star.ui.simple.T("Imported (%1$s MB)", mb)
         }
     }
     var lsfgDllStatus by remember { mutableStateOf(lsfgDllStatusText()) }
@@ -429,7 +428,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         val main = android.os.Handler(android.os.Looper.getMainLooper())
         val appCtx = context.applicationContext
         if ((lsfgDllFile.isFile && lsfgDllFile.length() > 0) || force)
-            lsfgShaderStatus = "Preparing shaders for LSFG Native… (one-time, can take a minute)"
+            lsfgShaderStatus = com.winlator.star.ui.simple.T("Preparing shaders for LSFG Native… (one-time, can take a minute)")
         Thread({
             val started = System.currentTimeMillis()
             val r = try { com.winlator.star.core.LosslessStore.sync(appCtx, force) } catch (e: Throwable) { com.winlator.star.core.LosslessStore.Result.FAILED }
@@ -440,8 +439,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             val text = when (status) {
                 null -> ""
                 com.winlator.star.core.LsfgNative.STATUS_OK ->
-                    if (took >= 2) "Shaders ready for LSFG Native (built in ${took}s)" else "Shaders ready for LSFG Native"
-                -1 -> "Shader preparation failed; it will be retried when a game launches"
+                    if (took >= 2) "LSFG Native 着色器已就绪（耗时 ${took} 秒）" else com.winlator.star.ui.simple.T("Shaders ready for LSFG Native")
+                -1 -> com.winlator.star.ui.simple.T("Shader preparation failed; it will be retried when a game launches")
                 else -> com.winlator.star.core.LsfgNative.explain(status ?: -1)
             }
             main.post {
@@ -462,7 +461,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             lsfgDllStatus = lsfgDllStatusText()
             buildLsfgShaderCache()
         } catch (e: Exception) {
-            lsfgDllStatus = "Import failed: " + e.message
+            lsfgDllStatus = com.winlator.star.ui.simple.T("Import failed: ") + e.message
         }
     }
     // Detect: the store copy wherever the store installed it (core.LosslessStore), taken even over a hand-picked one, checked first.
@@ -470,11 +469,11 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         buildLsfgShaderCache(force = true) { r ->
             val text = when (r) {
                 com.winlator.star.core.LosslessStore.Result.TAKEN, com.winlator.star.core.LosslessStore.Result.UNCHANGED ->
-                    "Lossless.dll set from Steam store install."
-                com.winlator.star.core.LosslessStore.Result.REFUSED -> "This Lossless Scaling can't be used: " +
+                    com.winlator.star.ui.simple.T("Lossless.dll set from Steam store install.")
+                com.winlator.star.core.LosslessStore.Result.REFUSED -> com.winlator.star.ui.simple.T("This Lossless Scaling can't be used: ") +
                     com.winlator.star.core.LsfgNative.explain(com.winlator.star.core.LosslessStore.refusedStatus(context) ?: -1)
-                com.winlator.star.core.LosslessStore.Result.FAILED -> "Detect failed"
-                else -> "No Steam-store Lossless Scaling found — download it from the store or import manually."
+                com.winlator.star.core.LosslessStore.Result.FAILED -> com.winlator.star.ui.simple.T("Detect failed")
+                else -> com.winlator.star.ui.simple.T("No Steam-store Lossless Scaling found — download it from the store or import manually.")
             }
             Toast.makeText(context, text, Toast.LENGTH_LONG).show()
         }
@@ -519,12 +518,12 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             com.winlator.star.core.AppDataBackup.archive(dataDir, backupFile)
                             (context as? Activity)?.runOnUiThread {
                                 isBackingUp = false
-                                AppUtils.showToast(context, "Backup completed: ${backupFile.path}")
+                                AppUtils.showToast(context, com.winlator.star.ui.simple.T("Backup completed: %1$s", backupFile.path))
                             }
                         } catch (_: Exception) {
                             (context as? Activity)?.runOnUiThread {
                                 isBackingUp = false
-                                AppUtils.showToast(context, "Backup failed.")
+                                AppUtils.showToast(context, com.winlator.star.ui.simple.T("Backup failed."))
                             }
                         }
                     }
@@ -568,8 +567,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             val latest = updateInfo
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Installed: V ${UpdateManager.installedVersionName()}" +
-                        (latest?.let { "   ·   Latest: V ${it.versionName}" } ?: ""),
+                    com.winlator.star.ui.simple.T("Installed: V %1$s", UpdateManager.installedVersionName()) +
+                        (latest?.let { com.winlator.star.ui.simple.T("   ·   Latest: V %1$s", it.versionName) } ?: ""),
                     color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f)
                 )
                 if (checkingUpdate) {
@@ -579,7 +578,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             if (latest != null && latest.isNewer) {
                 Text(
-                    "Update available", color = Color(0xFFFFC107), fontSize = 13.sp, // intentional: amber = update-available status, semantic not themeable
+                    com.winlator.star.ui.simple.T("Update available"), color = Color(0xFFFFC107), fontSize = 13.sp, // intentional: amber = update-available status, semantic not themeable
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 4.dp)
                 )
                 if (latest.highlights.isNotEmpty()) {
@@ -607,7 +606,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     onClick = { activity?.let { UpdateManager.downloadAndInstall(it, latest) {} } },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                ) { Text("Download & install V ${latest.versionName}", color = Color.White) } // intentional: high-contrast label on green fill
+                ) { Text(com.winlator.star.ui.simple.T("Download & install V %1$s", latest.versionName), color = Color.White) } // intentional: high-contrast label on green fill
             } else if (latest != null) {
                 Text("已是最新版本。", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
@@ -619,8 +618,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             updateInfo = info
                             checkingUpdate = false
                             when {
-                                info == null -> AppUtils.showToast(context, "Couldn't check for updates")
-                                !info.isNewer -> AppUtils.showToast(context, "You're on the latest version")
+                                info == null -> AppUtils.showToast(context, com.winlator.star.ui.simple.T("Couldn't check for updates"))
+                                !info.isNewer -> AppUtils.showToast(context, com.winlator.star.ui.simple.T("You're on the latest version"))
                                 else -> {}
                             }
                         }
@@ -628,7 +627,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 },
                 enabled = !checkingUpdate,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-            ) { Text(if (checkingUpdate) "Checking…" else "Check for updates", color = MaterialTheme.colorScheme.onPrimary) }
+            ) { Text(if (checkingUpdate) "正在检查…" else com.winlator.star.ui.simple.T("Check for updates"), color = MaterialTheme.colorScheme.onPrimary) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = notifyUpdates, onCheckedChange = {
                     notifyUpdates = it
@@ -661,14 +660,13 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Text("Steam 聊天通知", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
-                    steamHelp = "Steam chat notifications" to
-                        "Shows an Android notification when a Steam friend messages you and their chat " +
-                        "isn't open in the app. Tap it to open the chat. Off = messages still arrive, you " +
-                        "just aren't told until you open Friends."
-                }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    steamHelp = com.winlator.star.ui.simple.T("Steam chat notifications") to
+                        com.winlator.star.ui.simple.T("Shows an Android notification when a Steam friend messages you and their chat ") +
+                        com.winlator.star.ui.simple.T("just aren't told until you open Friends.")
+                }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Text(
-                "Show a notification when a Steam friend messages you while their chat isn't open.",
+                com.winlator.star.ui.simple.T("Show a notification when a Steam friend messages you while their chat isn't open."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(start = 12.dp),
             )
@@ -681,14 +679,13 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Text("离线启动时显示为游戏中", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
-                    steamHelp = "Show me as in-game" to
-                        "When you launch a Steam game with Goldberg or Raw, tell Steam you're playing it so " +
-                        "friends see it and your playtime counts — like the real Steam client. " +
-                        "Off = launch silently. SteamLite launches always show as in-game."
-                }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    steamHelp = com.winlator.star.ui.simple.T("Show me as in-game") to
+                        com.winlator.star.ui.simple.T("When you launch a Steam game with Goldberg or Raw, tell Steam you're playing it so ") +
+                        com.winlator.star.ui.simple.T("Off = launch silently. SteamLite launches always show as in-game.")
+                }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Text(
-                "When a Steam game launches with Goldberg or Raw (not SteamLite), report it to Steam as the game being played — friends see it and playtime counts, like the real client. Off = launch silently.",
+                com.winlator.star.ui.simple.T("When a Steam game launches with Goldberg or Raw (not SteamLite), report it to Steam as the game being played — friends see it and playtime counts, like the real client. Off = launch silently."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(start = 12.dp),
             )
@@ -734,16 +731,15 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Text("Steam 连接区域", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
-                    steamHelp = "Steam connection region" to
-                        "Which Steam datacenter to connect to. Auto pings each one and keeps the fastest " +
-                        "for a day, re-testing after a failed connect. Pick a specific one only if Auto " +
-                        "keeps choosing badly — the store applies it on its next connect."
-                }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    steamHelp = com.winlator.star.ui.simple.T("Steam connection region") to
+                        com.winlator.star.ui.simple.T("Which Steam datacenter to connect to. Auto pings each one and keeps the fastest ") +
+                        com.winlator.star.ui.simple.T("keeps choosing badly — the store applies it on its next connect.")
+                }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Box {
                 val regionLabel = if (steamRegionMode == SteamRegion.AUTO) {
                     val r = steamRegionRemembered
-                    "Auto (nearest by ping" + (if (r != null) " — ${SteamRegion.nameOf(r.dc)} ${r.dc}, ${r.ms} ms" else "") + ")"
+                    com.winlator.star.ui.simple.T("Auto (nearest by ping") + (if (r != null) " — ${SteamRegion.nameOf(r.dc)} ${r.dc}, ${r.ms} ms" else "") + "）"
                 } else "${SteamRegion.nameOf(steamRegionMode)} ($steamRegionMode)"
                 Button(onClick = { showSteamRegionDropdown = true },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -769,7 +765,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         DropdownMenuItem(
                             text = {
                                 Text(dc.name + "  (" + dc.code + ")" +
-                                    (if (ping != null) (if (ping < 0) "  — no response" else "  — $ping ms") else ""))
+                                    (if (ping != null) (if (ping < 0) com.winlator.star.ui.simple.T("  — no response") else "  — $ping ms") else ""))
                             },
                             onClick = {
                                 steamRegionMode = dc.code
@@ -798,7 +794,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         }, "steam-region-probe-ui").start()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) { Text(if (steamRegionProbing) "Testing…" else "Test regions", color = MaterialTheme.colorScheme.onSurface) }
+                ) { Text(if (steamRegionProbing) com.winlator.star.ui.simple.T("Testing…") else com.winlator.star.ui.simple.T("Test regions"), color = MaterialTheme.colorScheme.onSurface) }
                 if (steamRegionProbing) CircularProgressIndicator(modifier = Modifier.size(18.dp))
                 Button(
                     enabled = !steamNetProbing,
@@ -810,23 +806,20 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         }, "steam-net-probe-ui").start()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) { Text(if (steamNetProbing) "Testing…" else "Test network", color = MaterialTheme.colorScheme.onSurface) }
+                ) { Text(if (steamNetProbing) "检测中…" else com.winlator.star.ui.simple.T("Test network"), color = MaterialTheme.colorScheme.onSurface) }
                 if (steamNetProbing) CircularProgressIndicator(modifier = Modifier.size(18.dp))
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
-                    steamHelp = "Test regions / Test network" to
-                        "Test regions pings every Steam datacenter now and shows each one's response time " +
-                        "in the list above; Auto also remembers the fastest as its pick.\n\n" +
-                        "Test network checks how this network handles online game traffic (the same " +
-                        "check the SteamLite launch shows). Steam sign-in and downloads work on any NAT; " +
-                        "games with their own servers (e.g. Brawlhalla) can fail behind a strict/symmetric " +
-                        "NAT such as phone hotspots or many VPNs. Fix: home Wi-Fi, a hotspot with port " +
-                        "mapping, or a VPN with port forwarding."
-                }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    steamHelp = com.winlator.star.ui.simple.T("Test regions / Test network") to
+                        com.winlator.star.ui.simple.T("Test regions pings every Steam datacenter now and shows each one's response time ") +
+                        com.winlator.star.ui.simple.T("in the list above; Auto also remembers the fastest as its pick.\n\n") +
+                        com.winlator.star.ui.simple.T("Test network checks how this network handles online game traffic (the same ") +
+                        com.winlator.star.ui.simple.T("mapping, or a VPN with port forwarding.")
+                }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             steamNetResult?.let { net ->
                 Text(
-                    "Network: " + net.verdict() +
+                    com.winlator.star.ui.simple.T("Network: ") + net.verdict() +
                         (if (net.nat != NetworkProbe.Nat.OPEN_CONE && net.maskedIp != null) " (IP ${net.maskedIp})" else "") +
                         (if (net.ipv6) " · IPv6" else ""),
                     color = if (net.isWarning) Color(0xFFE1A100) else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -835,9 +828,9 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 )
             }
             Text(
-                "Which Steam datacenter to connect to for the store, downloads and the in-game Steam session. " +
-                "Auto pings each datacenter once and remembers the fastest for a day (re-tested after a failed connect). " +
-                "The store session applies it on its next connect.",
+                com.winlator.star.ui.simple.T("Which Steam datacenter to connect to for the store, downloads and the in-game Steam session. ") +
+                com.winlator.star.ui.simple.T("Auto pings each datacenter once and remembers the fastest for a day (re-tested after a failed connect). ") +
+                com.winlator.star.ui.simple.T("The store session applies it on its next connect."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(start = 12.dp),
             )
@@ -872,17 +865,17 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = { box64EditTarget = PresetEditTarget.New }) {
-                    Icon(Icons.Default.Add, "Add", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Add, com.winlator.star.ui.simple.T("Add"), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = { box64EditTarget = PresetEditTarget.Existing(selectedBox64Preset) }) {
-                    Icon(Icons.Default.Edit, "Edit", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Edit, com.winlator.star.ui.simple.T("Edit"), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = {
                     ContentDialog.confirm(context, R.string.do_you_want_to_duplicate_this_preset) {
                         Box64PresetManager.duplicatePreset("box64", context, selectedBox64Preset)
                         refreshBox64Presets()
                     }
-                }) { Icon(Icons.Default.ContentCopy, "Duplicate", tint = MaterialTheme.colorScheme.onSurface) }
+                }) { Icon(Icons.Default.ContentCopy, com.winlator.star.ui.simple.T("Duplicate"), tint = MaterialTheme.colorScheme.onSurface) }
                 IconButton(onClick = {
                     if (selectedBox64Preset.startsWith(Box64Preset.CUSTOM)) {
                         ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_preset) {
@@ -890,24 +883,24 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             refreshBox64Presets()
                         }
                     } else AppUtils.showToast(context, R.string.you_cannot_remove_this_preset)
-                }) { Icon(Icons.Default.Delete, "Remove", tint = MaterialTheme.colorScheme.onSurface) }
+                }) { Icon(Icons.Default.Delete, com.winlator.star.ui.simple.T("Remove"), tint = MaterialTheme.colorScheme.onSurface) }
                 IconButton(onClick = {
                     if (selectedBox64Preset.startsWith(Box64Preset.CUSTOM)) {
                         Box64PresetManager.exportPreset("box64", context, selectedBox64Preset)
-                    } else AppUtils.showToast(context, "Cannot export this preset")
-                }) { Icon(Icons.Default.FileUpload, "Export", tint = MaterialTheme.colorScheme.onSurface) }
+                    } else AppUtils.showToast(context, com.winlator.star.ui.simple.T("Cannot export this preset"))
+                }) { Icon(Icons.Default.FileUpload, com.winlator.star.ui.simple.T("Export"), tint = MaterialTheme.colorScheme.onSurface) }
                 ImportSourceIconButton(
                     icon = Icons.Default.FileDownload,
-                    contentDescription = "Import",
+                    contentDescription = com.winlator.star.ui.simple.T("Import"),
                     tint = MaterialTheme.colorScheme.onSurface,
-                    onInApp = { importBox64InAppLauncher.launch(InAppFilePicker.buildIntent(context, emptyArray(), "Select box64 preset")) },
+                    onInApp = { importBox64InAppLauncher.launch(InAppFilePicker.buildIntent(context, emptyArray(), com.winlator.star.ui.simple.T("Select box64 preset"))) },
                     onSystem = { importBox64Launcher.launch(arrayOf("*/*")) },
                 )
             }
         }
 
         // ── FEXCore Preset ────────────────────────────────────────────
-        FieldSetLabel("FEXCore Config")
+        FieldSetLabel(com.winlator.star.ui.simple.T("FEXCore Config"))
         FieldSet {
             Text("FEXCore 预设", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
@@ -935,17 +928,17 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = { fexEditTarget = PresetEditTarget.New }) {
-                    Icon(Icons.Default.Add, "Add", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Add, com.winlator.star.ui.simple.T("Add"), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = { fexEditTarget = PresetEditTarget.Existing(selectedFEXCorePreset) }) {
-                    Icon(Icons.Default.Edit, "Edit", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Edit, com.winlator.star.ui.simple.T("Edit"), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = {
                     ContentDialog.confirm(context, R.string.do_you_want_to_duplicate_this_preset) {
                         FEXCorePresetManager.duplicatePreset(context, selectedFEXCorePreset)
                         refreshFEXCorePresets()
                     }
-                }) { Icon(Icons.Default.ContentCopy, "Duplicate", tint = MaterialTheme.colorScheme.onSurface) }
+                }) { Icon(Icons.Default.ContentCopy, com.winlator.star.ui.simple.T("Duplicate"), tint = MaterialTheme.colorScheme.onSurface) }
                 IconButton(onClick = {
                     if (selectedFEXCorePreset.startsWith(FEXCorePreset.CUSTOM)) {
                         ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_preset) {
@@ -953,24 +946,24 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             refreshFEXCorePresets()
                         }
                     } else AppUtils.showToast(context, R.string.you_cannot_remove_this_preset)
-                }) { Icon(Icons.Default.Delete, "Remove", tint = MaterialTheme.colorScheme.onSurface) }
+                }) { Icon(Icons.Default.Delete, com.winlator.star.ui.simple.T("Remove"), tint = MaterialTheme.colorScheme.onSurface) }
                 IconButton(onClick = {
                     if (selectedFEXCorePreset.startsWith(FEXCorePreset.CUSTOM)) {
                         FEXCorePresetManager.exportPreset(context, selectedFEXCorePreset)
-                    } else AppUtils.showToast(context, "Cannot export this preset")
-                }) { Icon(Icons.Default.FileUpload, "Export", tint = MaterialTheme.colorScheme.onSurface) }
+                    } else AppUtils.showToast(context, com.winlator.star.ui.simple.T("Cannot export this preset"))
+                }) { Icon(Icons.Default.FileUpload, com.winlator.star.ui.simple.T("Export"), tint = MaterialTheme.colorScheme.onSurface) }
                 ImportSourceIconButton(
                     icon = Icons.Default.FileDownload,
-                    contentDescription = "Import",
+                    contentDescription = com.winlator.star.ui.simple.T("Import"),
                     tint = MaterialTheme.colorScheme.onSurface,
-                    onInApp = { importFEXCoreInAppLauncher.launch(InAppFilePicker.buildIntent(context, emptyArray(), "Select FEXCore preset")) },
+                    onInApp = { importFEXCoreInAppLauncher.launch(InAppFilePicker.buildIntent(context, emptyArray(), com.winlator.star.ui.simple.T("Select FEXCore preset"))) },
                     onSystem = { importFEXCoreLauncher.launch(arrayOf("*/*")) },
                 )
             }
         }
 
         // ── Sound ─────────────────────────────────────────────────────
-        FieldSetLabel("Sound")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Sound"))
         FieldSet {
             val uiSounds by com.winlator.star.sound.UiSoundPacks.state.collectAsState()
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -982,13 +975,13 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             }
             var showPackPicker by remember { mutableStateOf(false) }
             Button(onClick = { showPackPicker = true }) {
-                Text(com.winlator.star.sound.UiSoundPacks.choices().firstOrNull { it.first == uiSounds.selected }?.second ?: "Sound pack")
+                Text(com.winlator.star.sound.UiSoundPacks.choices().firstOrNull { it.first == uiSounds.selected }?.second ?: com.winlator.star.ui.simple.T("Sound pack"))
             }
             if (showPackPicker) com.winlator.star.ui.simple.SoundPackPicker(onDismiss = { showPackPicker = false })
             Spacer(Modifier.height(12.dp))
             Text("MIDI 音色库", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
-                "New containers start with this SoundFont. Existing containers keep their own MIDI choice.",
+                com.winlator.star.ui.simple.T("New containers start with this SoundFont. Existing containers keep their own MIDI choice."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
             )
             val sfDisabledLabel = "-- ${context.getString(R.string.disabled)} --"
@@ -1045,9 +1038,9 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 }
                 ImportSourceIconButton(
                     icon = Icons.Default.Add,
-                    contentDescription = "Install",
+                    contentDescription = com.winlator.star.ui.simple.T("Install"),
                     tint = MaterialTheme.colorScheme.onSurface,
-                    onInApp = { prepareSFInstall(); installSFInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SF2, "Select SoundFont")) },
+                    onInApp = { prepareSFInstall(); installSFInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SF2, com.winlator.star.ui.simple.T("Select SoundFont"))) },
                     onSystem = { prepareSFInstall(); installSFLauncher.launch(arrayOf("*/*")) },
                 )
                 IconButton(onClick = {
@@ -1059,12 +1052,12 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             } else AppUtils.showToast(context, R.string.sound_font_removed_failed)
                         }
                     } else AppUtils.showToast(context, R.string.cannot_remove_default_sound_font)
-                }) { Icon(Icons.Default.Delete, "Remove", tint = MaterialTheme.colorScheme.onSurface) }
+                }) { Icon(Icons.Default.Delete, com.winlator.star.ui.simple.T("Remove"), tint = MaterialTheme.colorScheme.onSurface) }
             }
         }
 
         // ── Path Settings ─────────────────────────────────────────────
-        FieldSetLabel("Path Settings")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Path Settings"))
         FieldSet {
             Text("Winlator 目录", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Spacer(Modifier.height(4.dp))
@@ -1106,7 +1099,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     saveBackupPathLauncher.launch(
                         InAppFilePicker.buildDirIntent(
                             context = context,
-                            title = "Select Save Backup Folder",
+                            title = com.winlator.star.ui.simple.T("Select Save Backup Folder"),
                             initialDir = com.winlator.star.core.SaveBackupLocation.customVaultRoot(context).absolutePath,
                         ),
                     )
@@ -1118,10 +1111,10 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         }
 
         // ── Default Screen on Launch ──────────────────────────────────
-        FieldSetLabel("Default Screen on Launch")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Default Screen on Launch"))
         FieldSet {
             Text(
-                "Which screen the app opens to.",
+                com.winlator.star.ui.simple.T("Which screen the app opens to."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp,
             )
@@ -1143,8 +1136,40 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             }
         }
 
+        // ── App language ──────────────────────────────────────────────
+        val languageTag = LabLang.tag(context)
+        FieldSetLabel(stringResource(R.string.language_section_title))
+        FieldSet {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = languageTag.isEmpty(),
+                    onClick = { activity?.let { LabLang.set(it, "") } },
+                )
+                Text(stringResource(R.string.language_system_default), color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = languageTag.startsWith("zh"),
+                    onClick = { activity?.let { LabLang.set(it, "zh-CN") } },
+                )
+                Text("简体中文", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = languageTag == "en",
+                    onClick = { activity?.let { LabLang.set(it, "en") } },
+                )
+                Text("English", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
+            }
+            Text(
+                stringResource(R.string.language_restart_hint),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.sp,
+            )
+        }
+
         // ── Big Picture Mode ──────────────────────────────────────────
-        FieldSetLabel("Big Picture Mode")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Big Picture Mode"))
         FieldSet {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = bigPictureMode, onCheckedChange = { bigPictureMode = it })
@@ -1159,7 +1184,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     IconButton(onClick = {
                         val url = "https://www.steamgriddb.com/profile/preferences/api"
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 if (customApiKeyEnabled) {
                     Spacer(Modifier.height(8.dp))
@@ -1193,10 +1218,6 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Text("使用 DRI3 扩展", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = useXR, onCheckedChange = { useXR = it })
-                Text("使用 XR", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = cursorLock, onCheckedChange = { cursorLock = it })
                 Text("真实鼠标控制（按音量减键退出）", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
@@ -1215,9 +1236,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSetLabel("日志")
         FieldSet {
             Text(
-                "Where logs are saved, which ones to record, how many past runs to keep, and what is " +
-                "on disk for each game. Two log types slow games down while enabled — the manager " +
-                "says which.",
+                com.winlator.star.ui.simple.T("Where logs are saved, which ones to record, how many past runs to keep, and what is ") +
+                com.winlator.star.ui.simple.T("says which."),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
@@ -1228,7 +1248,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         }
 
         // ── Experimental ──────────────────────────────────────────────
-        FieldSetLabel("Experimental")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Experimental"))
         FieldSet {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = enableFileProvider, onCheckedChange = { enableFileProvider = it })
@@ -1236,7 +1256,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = {
                     AppUtils.showHelpBox(context, android.view.View(context), R.string.help_file_provider)
-                }) { Icon(Icons.Default.Help, "Help", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }) { Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("Help"), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = openWithBrowser, onCheckedChange = { openWithBrowser = it })
@@ -1276,7 +1296,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
             ) { Text("备份数据", color = Color.White) } // intentional: high-contrast label on green fill
             Button(
-                onClick = { restoreFileInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, "Select backup")) },
+                onClick = { restoreFileInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, com.winlator.star.ui.simple.T("Select backup"))) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
             ) { Text("恢复数据", color = Color.White) } // intentional: high-contrast label on green fill
@@ -1287,22 +1307,21 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         }
 
         // ── Frame Generation: lsfg-vk (Lossless Scaling DLL) ─────────────
-        FieldSetLabel("Frame Generation — LSFG Native (Lossless Scaling)")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Frame Generation — LSFG Native (Lossless Scaling)"))
         FieldSet {
             Text(
-                "LSFG Native needs a Lossless Scaling \"Lossless.dll\". Download Lossless Scaling from the in-app " +
-                "Steam store and tap Detect below — or import your own copy. Either way it is copied into the " +
-                "app and reused by any container whose Frame Generation engine is set to LSFG Native.",
+                com.winlator.star.ui.simple.T("LSFG Native needs a Lossless Scaling \"Lossless.dll\". Download Lossless Scaling from the in-app ") +
+                com.winlator.star.ui.simple.T("app and reused by any container whose Frame Generation engine is set to LSFG Native."),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
             Text(
-                "Status: " + lsfgDllStatus, color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
+                com.winlator.star.ui.simple.T("Status: ") + lsfgDllStatus, color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
             if (lsfgShaderStatus.isNotEmpty()) {
                 Text(
-                    "LSFG Native: " + lsfgShaderStatus, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
+                    "LSFG Native：" + lsfgShaderStatus, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
             }
@@ -1312,12 +1331,12 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
             ) { Text("从 Steam 商店检测", color = Color.White) } // intentional: high-contrast label on green fill
             Text(
-                "Manual override — pick a Lossless.dll yourself:",
+                com.winlator.star.ui.simple.T("Manual override — pick a Lossless.dll yourself:"),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                 modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
             )
             Button(
-                onClick = { importLosslessDllInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DLL, "Select Lossless.dll")) },
+                onClick = { importLosslessDllInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DLL, com.winlator.star.ui.simple.T("Select Lossless.dll"))) },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
             ) { Text("导入 Lossless.dll", color = Color.White) } // intentional: high-contrast label on green fill
@@ -1341,19 +1360,16 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         }
 
         // ── Developer: frame-gen training capture (crowdsourced win-fg dataset) ──
-        FieldSetLabel("Developer — Frame-gen training capture")
+        FieldSetLabel(com.winlator.star.ui.simple.T("Developer — Frame-gen training capture"))
         FieldSet {
             Text(
-                "Help improve Bannerlator's open frame generation. When on, the win-fg frame-gen layer " +
-                "records raw in-game frames while you play and saves them to Download/win-fg for you to " +
-                "share with us. It records only the game's rendered image — no personal info, no " +
-                "account, no Android system data, no audio. It lowers FPS while recording.",
+                com.winlator.star.ui.simple.T("Help improve Bannerlator's open frame generation. When on, the win-fg frame-gen layer ") +
+                com.winlator.star.ui.simple.T("account, no Android system data, no audio. It lowers FPS while recording."),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
             Text(
-                "Only records when a game's Frame Generation engine is set to win-fg. It does not force " +
-                "frame generation on.",
+                com.winlator.star.ui.simple.T("frame generation on."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
@@ -1367,7 +1383,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         } else {
                             WinFgCapture.disable(context)
                             captureEnabled = false
-                            AppUtils.showToast(context, "Frame-gen training capture off")
+                            AppUtils.showToast(context, com.winlator.star.ui.simple.T("Frame-gen training capture off"))
                         }
                     }
                 )
@@ -1375,12 +1391,12 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 Spacer(Modifier.weight(1f))
                 // "?" — opens the contributor recording guide (covers the toggle + resolution below).
                 IconButton(onClick = { showCaptureHelp = true }) {
-                    Icon(Icons.Default.Help, "How to record good training data", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Help, com.winlator.star.ui.simple.T("How to record good training data"), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
             if (captureEnabled) {
                 Text(
-                    "Recording is ON — files saved to Download/win-fg.",
+                    com.winlator.star.ui.simple.T("Recording is ON — files saved to Download/win-fg."),
                     color = Color(0xFF4CAF50), fontSize = 12.sp, // intentional: green = active/success status
                     modifier = Modifier.padding(top = 4.dp)
                 )
@@ -1390,8 +1406,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             Text("录制分辨率", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
-                "\"Match game\" records at your actual play resolution (native, no downscale — best data). " +
-                "720p / 1080p force a fixed size. A mix across contributors is ideal.",
+                com.winlator.star.ui.simple.T("720p / 1080p force a fixed size. A mix across contributors is ideal."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 2.dp)
             )
@@ -1421,8 +1436,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             Spacer(Modifier.height(12.dp))
             Text("调试 win-fg 卡死", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             Text(
-                "Debugging a win-fg freeze? Turn on Extra logging + Diagnostic log, reproduce the " +
-                "freeze, then share the saved log file.",
+                com.winlator.star.ui.simple.T("freeze, then share the saved log file."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
             )
@@ -1433,15 +1447,14 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     onCheckedChange = { on ->
                         extraLogging = on
                         WinFgDiag.setExtraLoggingEnabled(context, on)
-                        AppUtils.showToast(context, if (on) "Extra win-fg logging on" else "Extra win-fg logging off")
+                        AppUtils.showToast(context, if (on) com.winlator.star.ui.simple.T("Extra win-fg logging on") else com.winlator.star.ui.simple.T("Extra win-fg logging off"))
                     }
                 )
                 Text("额外 win-fg 详细日志", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp)
             }
             // Diagnostic log: streams this app's logcat (win-fg native + guest + app) to Download/win-fg-logs.
             Text(
-                "Diagnostic log records this app's log to Download/win-fg-logs while you play. Start it, " +
-                "reproduce the freeze, then Stop and share the saved file. No root needed.",
+                com.winlator.star.ui.simple.T("reproduce the freeze, then Stop and share the saved file. No root needed."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                 modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
             )
@@ -1453,35 +1466,35 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         val p = diagLogPath
                         AppUtils.showToast(
                             context,
-                            if (p != null) "Diagnostic log saved: $p — share this file" else "Diagnostic log stopped"
+                            if (p != null) "诊断日志已保存：$p — 请分享此文件" else com.winlator.star.ui.simple.T("Diagnostic log stopped")
                         )
                     } else {
                         val f = WinFgDiag.startDiagLog(context)
                         if (f != null) {
                             diagRecording = true
                             diagLogPath = f.absolutePath
-                            AppUtils.showToast(context, "Recording diagnostic log — reproduce the freeze, then Stop")
+                            AppUtils.showToast(context, com.winlator.star.ui.simple.T("Recording diagnostic log — reproduce the freeze, then Stop"))
                         } else {
-                            AppUtils.showToast(context, "Could not start diagnostic log (storage permission?)")
+                            AppUtils.showToast(context, com.winlator.star.ui.simple.T("Could not start diagnostic log (storage permission?)"))
                         }
                     }
                 },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
             ) {
                 Text(
-                    if (diagRecording) "Stop diagnostic log" else "Start diagnostic log",
+                    if (diagRecording) com.winlator.star.ui.simple.T("Stop diagnostic log") else com.winlator.star.ui.simple.T("Start diagnostic log"),
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             }
             if (diagRecording) {
                 Text(
-                    "Recording… reproduce the freeze, then tap Stop.",
+                    com.winlator.star.ui.simple.T("Recording… reproduce the freeze, then tap Stop."),
                     color = Color(0xFF4CAF50), fontSize = 12.sp, // intentional: green = active/recording status
                     modifier = Modifier.padding(top = 2.dp)
                 )
             } else if (diagLogPath != null) {
                 Text(
-                    "Saved to $diagLogPath — share this file with us.",
+                    com.winlator.star.ui.simple.T("Saved to %1$s — share this file with us.", diagLogPath),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 2.dp)
                 )
@@ -1492,9 +1505,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FieldSetLabel("性能")
         FieldSet {
             Text(
-                "Global performance defaults (Sustained Performance Mode, Thread Priority Boost, " +
-                "Prefer Big Cores, GPU clock lock) plus the opt-in root controls. Per-game overrides live in " +
-                "each game's settings and the in-game menu.",
+                com.winlator.star.ui.simple.T("Global performance defaults (Sustained Performance Mode, Thread Priority Boost, ") +
+                com.winlator.star.ui.simple.T("each game's settings and the in-game menu."),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 6.dp)
             )
@@ -1546,7 +1558,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             WinFgCapture.recordConsentAndEnable(context)
                             captureEnabled = true
                             showCaptureConsent = false
-                            AppUtils.showToast(context, "Frame-gen training capture enabled")
+                            AppUtils.showToast(context, com.winlator.star.ui.simple.T("Frame-gen training capture enabled"))
                         }
                     ) { Text("启用") }
                 }
@@ -1584,21 +1596,13 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                         Text("• $lead $body", color = onSurface, fontSize = 13.sp,
                             modifier = Modifier.padding(bottom = 8.dp))
                     }
-                    Bullet("What this does:", "records raw in-game frames while you play, to help train an " +
-                        "open, clean frame-generation model. Off by default; it lowers FPS while recording. " +
-                        "Files save to Download/win-fg for you to share.")
-                    Bullet("Best games to record:", "ones with smooth, CONTINUOUS motion — 3D games, racing, " +
-                        "action, anything with camera movement. These teach real interpolation.")
-                    Bullet("Games to avoid:", "menu-heavy screens, 2D games where sprites snap/teleport, and " +
-                        "heavy particle-storm / rapid-flashing effects (they're un-interpolatable noise).")
-                    Bullet("Cap your FPS", "to a stable value (e.g. 30 or 60) so frame timing is even — this " +
-                        "makes much cleaner training data.")
-                    Bullet("Resolution:", "\"Match game\" is best (records at your actual play resolution); pick " +
-                        "720p or 1080p to force one. A mix across contributors is ideal.")
-                    Bullet("Variety helps more than length", "— a few minutes each across several different " +
-                        "games beats a long session of one.")
-                    Bullet("Privacy:", "only the game's rendered frames are captured — NO HUD/overlay, NO " +
-                        "personal info, NO account data, NO audio. The record is anonymous.")
+                    Bullet("功能说明：", "在你游玩时录制原始游戏画面，用于训练开源、干净的帧生成模型。默认关闭，录制期间会降低 FPS，文件将保存至 Download/win-fg 供你分享。")
+                    Bullet("最适合录制的游戏：", "具有平滑、连续动态画面的游戏——如 3D 游戏、赛车、动作类或带有镜头移动的场景，这类画面最有助于训练插帧模型。")
+                    Bullet("建议避开的游戏：", "以静态菜单为主的画面、精灵瞬移/跳帧的 2D 游戏，以及大量粒子风暴或高频闪烁特效（难以插帧的噪声画面）。")
+                    Bullet("锁定 FPS：", "将帧率限制在稳定值（如 30 或 60）以保持帧间隔均匀，可生成更干净的训练数据。")
+                    Bullet("分辨率选择：", "“匹配游戏”效果最好（按实际游玩分辨率录制）；也可手动选择 720p 或 1080p。不同贡献者提供多种分辨率最为理想。")
+                    Bullet("多样性比时长更重要：", "多款不同游戏各录制几分钟，远胜于单款游戏录制很长时间。")
+                    Bullet("隐私保护：", "仅捕获游戏本身的渲染帧——不包含 HUD/悬浮层、个人信息、账号数据或音频，所有记录均为匿名。")
                 }
             },
             confirmButton = {
@@ -1627,14 +1631,14 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         FloatingActionButton(
             onClick = {
                 saveSettings()
-                AppUtils.showToast(context, "Settings saved!")
+                AppUtils.showToast(context, com.winlator.star.ui.simple.T("Settings saved!"))
                 onSaved()
             },
             containerColor = MaterialTheme.colorScheme.primary,
             // XMB mode: above the floating Back / Search hints (0 elsewhere).
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).padding(bottom = LocalXmbHintInset.current)
         ) {
-            Icon(Icons.Default.Check, "Save", tint = MaterialTheme.colorScheme.onPrimary)
+            Icon(Icons.Default.Check, com.winlator.star.ui.simple.T("Save"), tint = MaterialTheme.colorScheme.onPrimary)
         }
     }
 

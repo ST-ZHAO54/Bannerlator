@@ -41,7 +41,7 @@ fun showControlsColorPickerDialog(activity: ComponentActivity, initialArgb: Int,
         }
     }
     AlertDialog.Builder(activity)
-        .setTitle("Controls accent color")
+        .setTitle(com.winlator.star.ui.simple.T("Controls accent color"))
         .setView(composeView)
         .setPositiveButton(android.R.string.ok, null)
         .show()

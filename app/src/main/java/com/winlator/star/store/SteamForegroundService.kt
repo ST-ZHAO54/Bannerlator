@@ -155,7 +155,7 @@ class SteamForegroundService : Service() {
 
     /** The live connection state as a notification line; falls back if the repository isn't up. */
     private fun currentStatusText(): String =
-        try { SteamRepository.getInstance().currentFgsText() } catch (t: Throwable) { "Offline" }
+        try { SteamRepository.getInstance().currentFgsText() } catch (t: Throwable) { com.winlator.star.ui.simple.T("Offline") }
 
     private fun hasActiveDownload(): Boolean =
         try { DownloadRegistry.activeCount.value > 0 } catch (t: Throwable) { false }
@@ -170,10 +170,10 @@ class SteamForegroundService : Service() {
 
         val ch = NotificationChannel(
             CHANNEL_ID,
-            "Steam Connection",
+            com.winlator.star.ui.simple.T("Steam Connection"),
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "Keeps Steam connection alive while browsing or downloading games"
+            description = com.winlator.star.ui.simple.T("Keeps Steam connection alive while browsing or downloading games")
             setShowBadge(false)
         }
         nm.createNotificationChannel(ch)

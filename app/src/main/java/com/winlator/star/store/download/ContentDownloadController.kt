@@ -140,7 +140,7 @@ object ContentDownloadRegistry {
      */
     fun requestCancel(key: String) {
         jobs.remove(key)?.cancel()
-        update(key) { it.copy(phase = ContentDownloadPhase.ERROR, error = "Cancelled", cancelled = true) }
+        update(key) { it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Cancelled"), cancelled = true) }
     }
 }
 
@@ -177,7 +177,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
     // Bring up the shared FGS (keeps the process alive past the sheet/Activity) and post the
     // first shade line. start() is idempotent and uses the application context.
     DownloadForegroundService.start(ctx)
-    DownloadForegroundService.setProgress(key, "$title — Downloading 0%")
+    DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Downloading 0%", title))
 
     val job = DownloadScope.io.launch {
         try {
@@ -187,13 +187,13 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
                 ContentDownloadRegistry.update(key) {
                     it.copy(phase = ContentDownloadPhase.DOWNLOADING, fraction = f)
                 }
-                DownloadForegroundService.setProgress(key, "$title — Downloading ${(f * 100).toInt()}%")
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Downloading %2$s%", title, (f * 100).toInt()))
             }
             // A Cancel during the download ends here, before anything is unpacked or installed.
             ensureActive()
             if (uri == null) {
                 ContentDownloadRegistry.update(key) {
-                    it.copy(phase = ContentDownloadPhase.ERROR, error = "Download failed.")
+                    it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Download failed."))
                 }
                 return@launch
             }
@@ -202,7 +202,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
             ContentDownloadRegistry.update(key) {
                 it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = 0f)
             }
-            DownloadForegroundService.setProgress(key, "$title — Installing 0%")
+            DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing 0%", title))
 
             val installed = installContentBlocking(ctx, uri) { frac ->
                 // Monotonic: ignore the brief XZ-probe reset before the ZSTD pass.
@@ -210,7 +210,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
                     val next = maxOf(it.fraction, frac.coerceIn(0f, 1f))
                     it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = next)
                 }
-                DownloadForegroundService.setProgress(key, "$title — Installing ${(frac * 100).toInt()}%")
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing %2$s%", title, (frac * 100).toInt()))
             }
 
             // Tidy the resumable temp file now that install has consumed it.
@@ -218,7 +218,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
 
             ContentDownloadRegistry.update(key) {
                 if (installed) it.copy(phase = ContentDownloadPhase.DONE, fraction = 1f)
-                else it.copy(phase = ContentDownloadPhase.ERROR, error = "Install failed.")
+                else it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Install failed."))
             }
         } catch (c: CancellationException) {
             // A user Cancel: requestCancel already set the cancelled-terminal state — keep it and let
@@ -229,7 +229,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
         } catch (e: Exception) {
             Log.w(TAG, "Component download/install failed for $key", e)
             ContentDownloadRegistry.update(key) {
-                it.copy(phase = ContentDownloadPhase.ERROR, error = "Install failed.")
+                it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Install failed."))
             }
         } finally {
             // Drop the shade line (FGS self-stops when no downloads remain) for success,

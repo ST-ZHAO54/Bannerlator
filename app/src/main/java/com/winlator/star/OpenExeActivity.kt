@@ -193,12 +193,12 @@ private fun OpenExeFlow(uri: Uri?, onDone: () -> Unit) {
             } else null
             when {
                 shortcut != null -> {
-                    Toast.makeText(context, "Added \"${shortcut.name}\" to Shortcuts", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Added \"%1$s\" to Shortcuts", shortcut.name), Toast.LENGTH_SHORT).show()
                     state = OpenExeState.Working   // nothing over the setup question, if there is one
                     launcher.launchWithUbisoftGate(shortcut, onDone = onDone) { launchShortcutNow(context, shortcut) }
                 }
                 finished == false -> {
-                    Toast.makeText(context, "Couldn't add ${exe.name} to Shortcuts", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't add %1$s to Shortcuts", exe.name), Toast.LENGTH_SHORT).show()
                     runOnce(exe, container)
                 }
                 else -> runOnce(exe, container)   // still naming it in the background: play it now regardless
@@ -222,12 +222,12 @@ private fun OpenExeFlow(uri: Uri?, onDone: () -> Unit) {
                             )
                         }
                         onDone()
-                    }) { Text("Allow access") }
+                    }) { Text(com.winlator.star.ui.simple.T("Allow access")) }
                 } else {
-                    TextButton(onClick = onDone) { Text("OK") }
+                    TextButton(onClick = onDone) { Text("确定") }
                 }
             },
-            dismissButton = { if (s.allFilesAccess) TextButton(onClick = onDone) { Text("Cancel") } },
+            dismissButton = { if (s.allFilesAccess) TextButton(onClick = onDone) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         )
         is OpenExeState.Choose -> ChooseDialog(
             choose = s,
@@ -249,11 +249,11 @@ private fun OpenExeFlow(uri: Uri?, onDone: () -> Unit) {
         is OpenExeState.Adding -> OutlinedAlertDialog(
             onDismissRequest = {},
             properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-            title = { Text("Adding to your library") },
+            title = { Text(com.winlator.star.ui.simple.T("Adding to your library")) },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     CircularProgressIndicator(modifier = Modifier.size(28.dp))
-                    Text("Looking up \"${s.name}\" — the game starts in a moment.")
+                    Text(com.winlator.star.ui.simple.T("Looking up \"%1$s\" — the game starts in a moment.", s.name))
                 }
             },
             confirmButton = {},
@@ -290,7 +290,7 @@ private fun ChooseDialog(
                 )
                 if (choose.containers.size > 1) {
                     Spacer(Modifier.height(12.dp))
-                    Text("Container", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("Container"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     choose.containers.forEach { c ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -311,26 +311,26 @@ private fun ChooseDialog(
                             .padding(vertical = 2.dp),
                     ) {
                         Checkbox(checked = rememberChoice, onCheckedChange = null)
-                        Text("Use this container next time", fontSize = 14.sp, modifier = Modifier.padding(start = 8.dp))
+                        Text(com.winlator.star.ui.simple.T("Use this container next time"), fontSize = 14.sp, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
                 if (libraryEntry != null) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Already in your library as \"${libraryEntry.name}\".",
+                        com.winlator.star.ui.simple.T("Already in your library as \"%1$s\".", libraryEntry.name),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         confirmButton = {
-            TextButton(onClick = { onRunOnce(selected, rememberChoice) }) { Text("Run once") }
+            TextButton(onClick = { onRunOnce(selected, rememberChoice) }) { Text(com.winlator.star.ui.simple.T("Run once")) }
             if (libraryEntry != null) {
-                TextButton(onClick = { onPlayFromLibrary(libraryEntry, rememberChoice) }) { Text("Play from library") }
+                TextButton(onClick = { onPlayFromLibrary(libraryEntry, rememberChoice) }) { Text(com.winlator.star.ui.simple.T("Play from library")) }
             } else {
-                TextButton(onClick = { onAddAndRun(selected, rememberChoice) }) { Text("Add to library and run") }
+                TextButton(onClick = { onAddAndRun(selected, rememberChoice) }) { Text(com.winlator.star.ui.simple.T("Add to library and run")) }
             }
         },
     )
@@ -352,19 +352,19 @@ private fun rememberContainer(context: ComponentActivity, container: Container, 
 
 /** Everything between the Uri and the choice dialog. BLOCKING - runs on Dispatchers.IO. */
 private fun prepare(context: ComponentActivity, uri: Uri?): OpenExeState {
-    if (uri == null) return OpenExeState.Failed("Nothing to open", "The other app didn't pass a file along.")
+    if (uri == null) return OpenExeState.Failed(com.winlator.star.ui.simple.T("Nothing to open"), com.winlator.star.ui.simple.T("The other app didn't pass a file along."))
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
         return OpenExeState.Failed(
-            "Bannerlator needs All files access",
-            "A game runs from its own folder, next to its DLLs and data, so Bannerlator has to be able to read that " +
-                "folder. Allow All files access for Bannerlator, then open the .exe again.",
+            com.winlator.star.ui.simple.T("Bannerlator needs All files access"),
+            com.winlator.star.ui.simple.T("A game runs from its own folder, next to its DLLs and data, so Bannerlator has to be able to read that ") +
+                com.winlator.star.ui.simple.T("folder. Allow All files access for Bannerlator, then open the .exe again."),
             allFilesAccess = true,
         )
     }
 
     val info = ExternalExeResolver.uriInfo(context, uri)
-    val shownName = info.displayName ?: uri.lastPathSegment ?: "This file"
+    val shownName = info.displayName ?: uri.lastPathSegment ?: com.winlator.star.ui.simple.T("This file")
     // Read the header through the Uri first: a file that isn't a Windows program gets the right answer even
     // when its real path can't be found. null = the sender wouldn't let us read it (checked again on the path).
     val isPe = runCatching { context.contentResolver.openInputStream(uri)?.use { ExternalExeResolver.looksLikePe(it) } }.getOrNull()
@@ -372,18 +372,17 @@ private fun prepare(context: ComponentActivity, uri: Uri?): OpenExeState {
 
     val exe = ExternalExeResolver.resolve(context, uri)
         ?: return OpenExeState.Failed(
-            "Can't find the game's folder",
-            "A game runs from its own folder, next to its DLLs and data, so Bannerlator needs the real location " +
-                "of \"$shownName\" — and the app that shared it only passed a link that doesn't say where it is. " +
-                "Open the .exe from a file manager that shares real paths (MiXplorer, CX File Explorer, Material Files, " +
-                "Solid Explorer), or from Bannerlator's own File manager.",
+            com.winlator.star.ui.simple.T("Can't find the game's folder"),
+            "游戏需要在自身所在文件夹中运行，以读取同级的 DLL 和数据文件，因此 Bannerlator 需要获取“$shownName”的真实路径——" +
+                "但分享此文件的应用仅提供了不含实际路径的链接。请使用可提供真实路径的文件管理器（如 MiXplorer、CX 文件浏览器、" +
+                com.winlator.star.ui.simple.T("Solid Explorer), or from Bannerlator's own File manager."),
         )
     if (isPe == null && !ExternalExeResolver.looksLikePe(exe)) return notWindowsProgram(exe.name)
 
     if (!ImageFs.find(context).isValid()) {
         return OpenExeState.Failed(
-            "Bannerlator isn't set up yet",
-            "Open Bannerlator once and let it finish setting up, then open the .exe again.",
+            com.winlator.star.ui.simple.T("Bannerlator isn't set up yet"),
+            com.winlator.star.ui.simple.T("Open Bannerlator once and let it finish setting up, then open the .exe again."),
         )
     }
 
@@ -395,8 +394,8 @@ private fun prepare(context: ComponentActivity, uri: Uri?): OpenExeState {
         .filter { !LinuxSettings.isLinuxContainer(it) && !AndroidGames.isHome(it) }
     if (manager == null || containers.isEmpty()) {
         return OpenExeState.Failed(
-            "No container yet",
-            "Create a container in Bannerlator first, then open the .exe again.",
+            com.winlator.star.ui.simple.T("No container yet"),
+            com.winlator.star.ui.simple.T("Create a container in Bannerlator first, then open the .exe again."),
         )
     }
 
@@ -420,6 +419,6 @@ private fun prepare(context: ComponentActivity, uri: Uri?): OpenExeState {
 }
 
 private fun notWindowsProgram(name: String) = OpenExeState.Failed(
-    "Not a Windows program",
-    "\"$name\" isn't a Windows program, so Bannerlator can't run it.",
+    com.winlator.star.ui.simple.T("Not a Windows program"),
+    "“$name”不是 Windows 程序，Bannerlator 无法运行。",
 )

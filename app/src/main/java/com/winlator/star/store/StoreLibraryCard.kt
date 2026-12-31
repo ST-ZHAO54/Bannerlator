@@ -59,7 +59,7 @@ object StoreViewMode {
         LabArt.init(ctx.applicationContext)
     }
 
-    val label: String get() = when (LabArt.cards) { LabArt.WIDE -> "Wide"; LabArt.ICONS -> "Icons"; else -> "Covers" }
+    val label: String get() = when (LabArt.cards) { LabArt.WIDE -> com.winlator.star.ui.simple.T("Wide"); LabArt.ICONS -> com.winlator.star.ui.simple.T("Icons"); else -> com.winlator.star.ui.simple.T("Covers") }
 
     fun next(ctx: Context) {
         load(ctx)
@@ -92,8 +92,8 @@ fun StoreViewButton(modifier: Modifier = Modifier) {
 
 /** "37% · 24.6 MB/s · ~12 min left" for a download in any store, or its queued / paused state. */
 fun storeDownloadLine(e: DownloadEntry): String = when (e.state) {
-    DownloadState.QUEUED -> "Queued"
-    DownloadState.PAUSED -> "Paused · ${e.pct}%"
+    DownloadState.QUEUED -> com.winlator.star.ui.simple.T("Queued")
+    DownloadState.PAUSED -> com.winlator.star.ui.simple.T("Paused · %1$s%", e.pct)
     else -> listOf("${e.pct}%", formatDownloadSpeed(e.speedBps), formatEta(e.etaSeconds)).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 
@@ -115,7 +115,7 @@ fun StoreLibraryCard(
     val all by DownloadRegistry.entries.collectAsState()
     val key = "${item.store}:${item.id}"
     val download = all.firstOrNull { it.key == key && it.isActive }
-    val status = download?.let { storeDownloadLine(it) } ?: listOfNotNull(if (installed) "Installed" else null, badge).joinToString(" · ")
+    val status = download?.let { storeDownloadLine(it) } ?: listOfNotNull(if (installed) com.winlator.star.ui.simple.T("Installed") else null, badge).joinToString(" · ")
     val statusColor = when {
         download != null -> cs.primary
         installed -> INSTALLED_GREEN

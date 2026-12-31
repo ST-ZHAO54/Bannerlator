@@ -416,7 +416,7 @@ fun GamesWallScreen(navController: NavController) {
                 // Games wall.
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     Text(
-                        "LIBRARY · GAMES WALL",
+                        com.winlator.star.ui.simple.T("LIBRARY · GAMES WALL"),
                         color = DIM,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -426,7 +426,7 @@ fun GamesWallScreen(navController: NavController) {
                     if (visible.isEmpty()) {
                         Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                             Text(
-                                if (query.isBlank()) "No games yet" else "No games match \"$query\"",
+                                if (query.isBlank()) com.winlator.star.ui.simple.T("No games yet") else "没有匹配“$query”的游戏",
                                 color = TXT, fontSize = 22.sp, fontWeight = FontWeight.Bold,
                             )
                         }
@@ -526,7 +526,7 @@ fun GamesWallScreen(navController: NavController) {
     applyResult?.let { res ->
         AlertDialog(
             onDismissRequest = { applyResult = null },
-            title = { Text(if (res.ok) "Config applied" else "Couldn't apply") },
+            title = { Text(if (res.ok) com.winlator.star.ui.simple.T("Config applied") else com.winlator.star.ui.simple.T("Couldn't apply")) },
             text = { Text(res.message, color = TXT.copy(alpha = 0.85f)) },
             confirmButton = { DeckDialogBars(); TextButton(onClick = { applyResult = null }) { Text("完成") } },
         )
@@ -608,7 +608,7 @@ private fun WallHeader(
             Icon(Icons.Filled.Search, contentDescription = null, tint = DIM, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Box(modifier = Modifier.weight(1f)) {
-                if (query.isEmpty()) Text("Search…", color = DIM, fontSize = 15.sp)
+                if (query.isEmpty()) Text(com.winlator.star.ui.simple.T("Search…"), color = DIM, fontSize = 15.sp)
                 BasicTextField(
                     value = query,
                     onValueChange = onQuery,
@@ -654,17 +654,17 @@ private fun WallRail(focusedIndex: Int, onClick: (Int) -> Unit) {
         // Thin accent stripe (app theme accent) on the rail's left edge.
         Box(modifier = Modifier.width(4.dp).fillMaxHeight().background(accent.copy(alpha = 0.9f)))
         Column(modifier = Modifier.fillMaxHeight().padding(start = 14.dp, end = 12.dp, top = 22.dp)) {
-            RailItem(Icons.Filled.ChevronLeft, "back", isBack = true, selected = false, focused = focusedIndex == RAIL_BACK) { onClick(RAIL_BACK) }
+            RailItem(Icons.Filled.ChevronLeft, com.winlator.star.ui.simple.T("back"), isBack = true, selected = false, focused = focusedIndex == RAIL_BACK) { onClick(RAIL_BACK) }
             Spacer(Modifier.height(6.dp))
             Box(modifier = Modifier.fillMaxWidth().height(1.dp).padding(horizontal = 8.dp).background(BRD))
             Spacer(Modifier.height(10.dp))
-            RailItem(Icons.Filled.VideoLibrary, "Library", isBack = false, selected = true, focused = focusedIndex == RAIL_LIBRARY) { onClick(RAIL_LIBRARY) }
+            RailItem(Icons.Filled.VideoLibrary, com.winlator.star.ui.simple.T("Library"), isBack = false, selected = true, focused = focusedIndex == RAIL_LIBRARY) { onClick(RAIL_LIBRARY) }
             Spacer(Modifier.height(6.dp))
-            RailItem(Icons.Filled.Public, "Community catalog", isBack = false, selected = false, focused = focusedIndex == RAIL_COMMUNITY) { onClick(RAIL_COMMUNITY) }
+            RailItem(Icons.Filled.Public, com.winlator.star.ui.simple.T("Community catalog"), isBack = false, selected = false, focused = focusedIndex == RAIL_COMMUNITY) { onClick(RAIL_COMMUNITY) }
             Spacer(Modifier.height(6.dp))
-            RailItem(Icons.Filled.Build, "Tools", isBack = false, selected = false, focused = focusedIndex == RAIL_TOOLS) { onClick(RAIL_TOOLS) }
+            RailItem(Icons.Filled.Build, com.winlator.star.ui.simple.T("Tools"), isBack = false, selected = false, focused = focusedIndex == RAIL_TOOLS) { onClick(RAIL_TOOLS) }
             Spacer(Modifier.height(6.dp))
-            RailItem(Icons.Filled.PowerSettingsNew, "Power", isBack = false, selected = false, focused = focusedIndex == RAIL_POWER) { onClick(RAIL_POWER) }
+            RailItem(Icons.Filled.PowerSettingsNew, com.winlator.star.ui.simple.T("Power"), isBack = false, selected = false, focused = focusedIndex == RAIL_POWER) { onClick(RAIL_POWER) }
         }
     }
 }
@@ -776,7 +776,7 @@ private fun ScrollHint() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Filled.ChevronLeft, contentDescription = null, tint = DIM, modifier = Modifier.size(18.dp))
-        Text("scroll", color = DIM, fontSize = 13.sp, letterSpacing = 2.sp, modifier = Modifier.padding(horizontal = 8.dp))
+        Text(com.winlator.star.ui.simple.T("scroll"), color = DIM, fontSize = 13.sp, letterSpacing = 2.sp, modifier = Modifier.padding(horizontal = 8.dp))
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = DIM, modifier = Modifier.size(18.dp))
     }
 }
@@ -825,7 +825,7 @@ private fun WallFooter(
         ) {
             Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("LAUNCH", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+            Text(com.winlator.star.ui.simple.T("LAUNCH"), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
         }
         Spacer(Modifier.width(14.dp))
         OutlinedButton(
@@ -836,13 +836,13 @@ private fun WallFooter(
         ) {
             Icon(Icons.Filled.Settings, contentDescription = null, tint = TXT, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Options", color = TXT, fontWeight = FontWeight.Bold)
+            Text(com.winlator.star.ui.simple.T("Options"), color = TXT, fontWeight = FontWeight.Bold)
         }
         // Controller button hints.
         Spacer(Modifier.width(20.dp))
-        GlyphHint("A", Color(0xFF7AC74F), Color(0xFF111111), "Launch")
+        GlyphHint("A", Color(0xFF7AC74F), Color(0xFF111111), com.winlator.star.ui.simple.T("Launch"))
         Spacer(Modifier.width(14.dp))
-        GlyphHint("B", Color(0xFFE2564D), Color.White, "Back")
+        GlyphHint("B", Color(0xFFE2564D), Color.White, com.winlator.star.ui.simple.T("Back"))
     }
 }
 
@@ -933,16 +933,16 @@ private fun WallSheetScaffold(title: String, rows: List<WallSheetRow>, onDismiss
 @Composable
 private fun WallToolsSheet(onDismiss: () -> Unit, onNavigate: (String) -> Unit, onDownloads: () -> Unit) {
     WallSheetScaffold(
-        title = "Tools",
+        title = com.winlator.star.ui.simple.T("Tools"),
         rows = listOf(
-            WallSheetRow(Icons.Filled.FolderOpen, "File Manager") { onNavigate(Screen.FileManager.route) },
-            WallSheetRow(Icons.Filled.Layers, "Containers") { onNavigate(Screen.Containers.route) },
-            WallSheetRow(Icons.Filled.Inventory2, "Contents") { onNavigate(Screen.Contents.route) },
-            WallSheetRow(Icons.Filled.Save, "Saves") { onNavigate(Screen.Saves.route) },
-            WallSheetRow(Icons.Filled.SportsEsports, "Input Controls") { onNavigate(Screen.InputControls.route) },
-            WallSheetRow(Icons.Filled.Layers, "Manage Wrappers") { onNavigate(Screen.Wrappers.route) },
-            WallSheetRow(Icons.Filled.Download, "Downloads") { onDownloads() },
-            WallSheetRow(Icons.Filled.Settings, "Settings") { onNavigate(Screen.Settings.route) },
+            WallSheetRow(Icons.Filled.FolderOpen, com.winlator.star.ui.simple.T("File Manager")) { onNavigate(Screen.FileManager.route) },
+            WallSheetRow(Icons.Filled.Layers, com.winlator.star.ui.simple.T("Containers")) { onNavigate(Screen.Containers.route) },
+            WallSheetRow(Icons.Filled.Inventory2, com.winlator.star.ui.simple.T("Contents")) { onNavigate(Screen.Contents.route) },
+            WallSheetRow(Icons.Filled.Save, com.winlator.star.ui.simple.T("Saves")) { onNavigate(Screen.Saves.route) },
+            WallSheetRow(Icons.Filled.SportsEsports, com.winlator.star.ui.simple.T("Input Controls")) { onNavigate(Screen.InputControls.route) },
+            WallSheetRow(Icons.Filled.Layers, com.winlator.star.ui.simple.T("Manage Wrappers")) { onNavigate(Screen.Wrappers.route) },
+            WallSheetRow(Icons.Filled.Download, com.winlator.star.ui.simple.T("Downloads")) { onDownloads() },
+            WallSheetRow(Icons.Filled.Settings, com.winlator.star.ui.simple.T("Settings")) { onNavigate(Screen.Settings.route) },
         ),
         onDismiss = onDismiss,
     )
@@ -951,10 +951,10 @@ private fun WallToolsSheet(onDismiss: () -> Unit, onNavigate: (String) -> Unit, 
 @Composable
 private fun WallPowerSheet(onDismiss: () -> Unit, onSettings: () -> Unit, onQuit: () -> Unit) {
     WallSheetScaffold(
-        title = "Power",
+        title = com.winlator.star.ui.simple.T("Power"),
         rows = listOf(
-            WallSheetRow(Icons.Filled.Settings, "App settings", onSettings),
-            WallSheetRow(Icons.Filled.PowerSettingsNew, "Quit", onQuit),
+            WallSheetRow(Icons.Filled.Settings, com.winlator.star.ui.simple.T("App settings"), onSettings),
+            WallSheetRow(Icons.Filled.PowerSettingsNew, com.winlator.star.ui.simple.T("Quit"), onQuit),
         ),
         onDismiss = onDismiss,
     )
@@ -972,15 +972,15 @@ private fun GameOptionsWallSheet(
     val rows = buildList {
         // An Android game has no Wine settings, container or community configs.
         if (!com.winlator.star.androidgames.AndroidGames.isAndroidEntry(shortcut)) {
-            add(WallSheetRow(Icons.Filled.Edit, "Edit shortcut", onEditShortcut))
+            add(WallSheetRow(Icons.Filled.Edit, com.winlator.star.ui.simple.T("Edit shortcut"), onEditShortcut))
             // The Linux Steam entry has no Wine container or community configs: its own editor only.
             if (!com.winlator.star.linux.LinuxShortcuts.isLinuxEntry(shortcut)) {
-                add(WallSheetRow(Icons.Filled.Tune, "Container settings", onContainerSettings))
-                add(WallSheetRow(Icons.Filled.Public, "Community configs", onCommunityConfigs))
+                add(WallSheetRow(Icons.Filled.Tune, com.winlator.star.ui.simple.T("Container settings"), onContainerSettings))
+                add(WallSheetRow(Icons.Filled.Public, com.winlator.star.ui.simple.T("Community configs"), onCommunityConfigs))
             }
         }
         if (!shortcut.customCoverArtPath.isNullOrEmpty()) {
-            add(WallSheetRow(Icons.Filled.Image, "Remove cover art", onRemoveCover))
+            add(WallSheetRow(Icons.Filled.Image, com.winlator.star.ui.simple.T("Remove cover art"), onRemoveCover))
         }
     }
     WallSheetScaffold(title = shortcut.name, rows = rows, onDismiss = onDismiss)
@@ -990,11 +990,11 @@ private fun GameOptionsWallSheet(
 
 // Short "Xh Ym" playtime from the same prefs XServerDisplayActivity writes.
 private fun wallPlaytime(context: Context, name: String?): String {
-    if (name == null) return "0m"
+    if (name == null) return "0 分钟"
     val prefs = context.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE)
     val totalMs = prefs.getLong("${name}_playtime", 0L)
     val totalMin = totalMs / 60000L
     val h = totalMin / 60
     val m = totalMin % 60
-    return if (h > 0) "${h}h ${m}m" else "${m}m"
+    return if (h > 0) "${h} 小时 ${m} 分" else "${m} 分钟"
 }

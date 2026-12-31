@@ -151,11 +151,11 @@ internal fun overrideCount(s: Shortcut): Int = OVERRIDE_KEYS.count { s.getExtra(
  * An Android game has none of that; it gets "Android app" and its package.
  */
 internal fun setupSummary(s: Shortcut): String {
-    AndroidGames.packageOf(s)?.let { return "Android app · $it" }
+    AndroidGames.packageOf(s)?.let { return com.winlator.star.ui.simple.T("Android app · %1$s", it) }
     // The Linux Steam client has no Wine driver, DX wrapper or display backend of its own: gamescope on Wayland.
     if (LinuxShortcuts.isLinuxEntry(s)) {
         return listOfNotNull(
-            "Linux runtime",
+            com.winlator.star.ui.simple.T("Linux runtime"),
             s.getExtra("screenSize", "").takeIf { it.isNotBlank() },
             "gamescope on Wayland",
         ).joinToString(" · ")
@@ -176,10 +176,10 @@ internal fun setupSummary(s: Shortcut): String {
 internal fun rememberedLaunchLabel(s: Shortcut): String? {
     if (s.getExtra("launchModeRemembered", "") != "1") return null
     return when (s.getExtra("launchMode", "")) {
-        "RealSteam" -> "SteamLite (real Steam)"
-        "Goldberg" -> "Goldberg (offline)"
-        "Raw" -> "the game's .exe directly"
-        "Stream" -> "Xbox Cloud Gaming"
+        "RealSteam" -> com.winlator.star.ui.simple.T("SteamLite (real Steam)")
+        "Goldberg" -> com.winlator.star.ui.simple.T("Goldberg (offline)")
+        "Raw" -> com.winlator.star.ui.simple.T("the game's .exe directly")
+        "Stream" -> com.winlator.star.ui.simple.T("Xbox Cloud Gaming")
         else -> null
     }
 }

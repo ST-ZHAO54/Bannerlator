@@ -248,7 +248,7 @@ private fun XmbSearchBar(
         Spacer(Modifier.width(s.dp(8f)))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) {
-                Text("Games, screens and tools", fontSize = s.sp(13f), color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(com.winlator.star.ui.simple.T("Games, screens and tools"), fontSize = s.sp(13f), color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             BasicTextField(
                 value = query,

@@ -501,13 +501,13 @@ private fun SaveManagerScreenBody(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = com.winlator.star.ui.simple.T("Back"),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
             }
             Text(
-                text = "Save Manager",
+                text = com.winlator.star.ui.simple.T("Save Manager"),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
@@ -544,7 +544,7 @@ private fun SaveManagerScreenBody(
         Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (!lab) CollapsibleRail(
                 state = railState,
-                title = "Save Manager",
+                title = com.winlator.star.ui.simple.T("Save Manager"),
                 sections = listOf(
                     RailSection(
                         header = null,
@@ -602,7 +602,7 @@ private fun SaveManagerScreenBody(
                             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                     ) {
                         Text(
-                            text = "⚠️ $needSync game${plural(needSync)} need syncing",
+                            text = com.winlator.star.ui.simple.T("⚠️ %1$s games need syncing", needSync),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             fontWeight = FontWeight.Medium,
@@ -652,7 +652,7 @@ private fun SaveManagerScreenBody(
                         statuses.isEmpty() -> {
                             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                                 Text(
-                                    text = "Nothing to sync yet.\nDownload a game's cloud save from its detail page to start.",
+                                    text = com.winlator.star.ui.simple.T("Nothing to sync yet.\nDownload a game's cloud save from its detail page to start."),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -714,7 +714,7 @@ private fun SaveManagerScreenBody(
         pendingCloudAction?.let { action ->
             OutlinedAlertDialog(
                 onDismissRequest = { pendingCloudAction = null },
-                title = { Text("Third-party cloud sync") },
+                title = { Text(com.winlator.star.ui.simple.T("Third-party cloud sync")) },
                 text = {
                     Text(
                         "Steam Cloud save syncing here is handled by a third-party tool, not " +
@@ -728,10 +728,10 @@ private fun SaveManagerScreenBody(
                         context.getSharedPreferences("steam_prefs", Context.MODE_PRIVATE)
                             .edit().putBoolean("cloud_saves_disclaimer_accepted", true).apply()
                         action()
-                    }) { Text("I understand") }
+                    }) { Text(com.winlator.star.ui.simple.T("I understand")) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingCloudAction = null }) { Text("Cancel") }
+                    TextButton(onClick = { pendingCloudAction = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                 },
             )
         }
@@ -847,30 +847,30 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
     // Scrolls: the eight switches don't fit a landscape screen (the last ones spilled out under the panel).
     Column(modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)) {
         SettingsToggleRow(
-            title = "Steam games: auto-collect on exit",
-            subtitle = "Snapshot Steam-library saves to your local Library when a game exits.",
+            title = com.winlator.star.ui.simple.T("Steam games: auto-collect on exit"),
+            subtitle = com.winlator.star.ui.simple.T("Snapshot Steam-library saves to your local Library when a game exits."),
             checked = steamOn,
             // Don't flip/write here — route through the confirm (OFF) / info (ON) prompt.
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.STEAM, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "Steam games: auto-upload to cloud on exit",
-            subtitle = "Push Steam-library saves to Steam Cloud when a game exits (only after you accept the third-party cloud disclaimer; never deletes anything from the cloud).",
+            title = com.winlator.star.ui.simple.T("Steam games: auto-upload to cloud on exit"),
+            subtitle = com.winlator.star.ui.simple.T("Push Steam-library saves to Steam Cloud when a game exits (only after you accept the third-party cloud disclaimer; never deletes anything from the cloud)."),
             checked = steamUpOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.STEAM_UP, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "Steam games: auto-download from cloud on launch",
-            subtitle = "Pull the latest Steam Cloud saves into the game before it starts (newest-wins — never overwrites a newer local save).",
+            title = com.winlator.star.ui.simple.T("Steam games: auto-download from cloud on launch"),
+            subtitle = com.winlator.star.ui.simple.T("Pull the latest Steam Cloud saves into the game before it starts (newest-wins — never overwrites a newer local save)."),
             checked = steamDlOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.STEAM_DL, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "Steam games: sync with Steam Cloud during Goldberg launches",
-            subtitle = "On by default — games launched with Goldberg pull/push cloud saves and upload achievements like other launches (needs the toggles above and your Steam login). Turn off to keep Goldberg fully offline.",
+            title = com.winlator.star.ui.simple.T("Steam games: sync with Steam Cloud during Goldberg launches"),
+            subtitle = com.winlator.star.ui.simple.T("On by default — games launched with Goldberg pull/push cloud saves and upload achievements like other launches (needs the toggles above and your Steam login). Turn off to keep Goldberg fully offline."),
             checked = goldbergCloudOn,
             onCheckedChange = {
                 goldbergCloudOn = it
@@ -879,29 +879,29 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "GOG games: auto-upload to cloud on exit",
-            subtitle = "Push GOG-library saves to GOG cloud when a game exits (newest-wins — never overwrites a newer cloud save).",
+            title = com.winlator.star.ui.simple.T("GOG games: auto-upload to cloud on exit"),
+            subtitle = com.winlator.star.ui.simple.T("Push GOG-library saves to GOG cloud when a game exits (newest-wins — never overwrites a newer cloud save)."),
             checked = gogOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.GOG, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "GOG games: auto-download from cloud on launch",
-            subtitle = "Pull the latest GOG cloud saves into the game before it starts (newest-wins — never overwrites a newer local save).",
+            title = com.winlator.star.ui.simple.T("GOG games: auto-download from cloud on launch"),
+            subtitle = com.winlator.star.ui.simple.T("Pull the latest GOG cloud saves into the game before it starts (newest-wins — never overwrites a newer local save)."),
             checked = gogDlOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.GOG_DL, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "Custom games: auto-back up on exit",
-            subtitle = "Snapshot custom-import saves to the local vault when a game exits.",
+            title = com.winlator.star.ui.simple.T("Custom games: auto-back up on exit"),
+            subtitle = com.winlator.star.ui.simple.T("Snapshot custom-import saves to the local vault when a game exits."),
             checked = customOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.CUSTOM, it) },
         )
         Spacer(Modifier.height(16.dp))
         SettingsToggleRow(
-            title = "Steam achievements: sync unlocks to your Steam profile",
-            subtitle = "When ON, achievements you unlock in-game are written back to your REAL Steam account. Off by default — unlocks otherwise stay local to this device.",
+            title = com.winlator.star.ui.simple.T("Steam achievements: sync unlocks to your Steam profile"),
+            subtitle = com.winlator.star.ui.simple.T("When ON, achievements you unlock in-game are written back to your REAL Steam account. Off by default — unlocks otherwise stay local to this device."),
             checked = achvSyncOn,
             onCheckedChange = { pendingToggle = TogglePrompt(ToggleKind.ACHV_SYNC, it) },
         )
@@ -916,7 +916,7 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                 if (prompt.newValue) {
                     OutlinedAlertDialog(
                         onDismissRequest = { pendingToggle = null },
-                        title = { Text("Sync achievements to Steam?") },
+                        title = { Text(com.winlator.star.ui.simple.T("Sync achievements to Steam?")) },
                         text = {
                             Text(
                                 "Turning this ON writes achievements you unlock in-game back to your REAL " +
@@ -930,10 +930,10 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                                 SteamPrefs.setAchievementSyncBackEnabled(context, true)
                                 achvSyncOn = true
                                 pendingToggle = null
-                            }) { Text("Turn on") }
+                            }) { Text(com.winlator.star.ui.simple.T("Turn on")) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { pendingToggle = null }) { Text("Cancel") }
+                            TextButton(onClick = { pendingToggle = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                         },
                     )
                 } else {
@@ -943,14 +943,14 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                     }
                     OutlinedAlertDialog(
                         onDismissRequest = { pendingToggle = null },
-                        title = { Text("Achievement sync off") },
+                        title = { Text(com.winlator.star.ui.simple.T("Achievement sync off")) },
                         text = {
                             Text(
                                 "In-game achievement unlocks will stay local to this device and won't be " +
                                     "written to your Steam profile.",
                             )
                         },
-                        confirmButton = { TextButton(onClick = { pendingToggle = null }) { Text("OK") } },
+                        confirmButton = { TextButton(onClick = { pendingToggle = null }) { Text(com.winlator.star.ui.simple.T("OK")) } },
                     )
                 }
                 return@let
@@ -983,7 +983,7 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                 // OFF → warning confirm. Write + flip only on Continue; Cancel leaves the switch ON.
                 OutlinedAlertDialog(
                     onDismissRequest = { pendingToggle = null },
-                    title = { Text("Turn off auto-backup?") },
+                    title = { Text(com.winlator.star.ui.simple.T("Turn off auto-backup?")) },
                     text = {
                         Text(
                             when (prompt.kind) {
@@ -1017,10 +1017,10 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                         )
                     },
                     confirmButton = {
-                        TextButton(onClick = { commit(false); pendingToggle = null }) { Text("Continue") }
+                        TextButton(onClick = { commit(false); pendingToggle = null }) { Text(com.winlator.star.ui.simple.T("Continue")) }
                     },
                     dismissButton = {
-                        TextButton(onClick = { pendingToggle = null }) { Text("Cancel") }
+                        TextButton(onClick = { pendingToggle = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                     },
                 )
             } else {
@@ -1028,7 +1028,7 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                 LaunchedEffect(prompt) { commit(true) }
                 OutlinedAlertDialog(
                     onDismissRequest = { pendingToggle = null },
-                    title = { Text("Auto-backup on") },
+                    title = { Text(com.winlator.star.ui.simple.T("Auto-backup on")) },
                     text = {
                         Text(
                             when (prompt.kind) {
@@ -1049,7 +1049,7 @@ private fun SaveManagerSettingsSection(modifier: Modifier = Modifier) {
                         )
                     },
                     confirmButton = {
-                        TextButton(onClick = { pendingToggle = null }) { Text("OK") }
+                        TextButton(onClick = { pendingToggle = null }) { Text(com.winlator.star.ui.simple.T("OK")) }
                     },
                 )
             }
@@ -1243,7 +1243,7 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
             }
             rows.isEmpty() -> Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "No custom games found.\nImport a game (exe/folder), then back its saves up here.",
+                    text = com.winlator.star.ui.simple.T("No custom games found.\nImport a game (exe/folder), then back its saves up here."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1274,7 +1274,7 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
     backupFor?.let { s ->
         OutlinedAlertDialog(
             onDismissRequest = { backupFor = null },
-            title = { Text("Backup format") },
+            title = { Text(com.winlator.star.ui.simple.T("Backup format")) },
             text = {
                 Column {
                     Text(
@@ -1290,8 +1290,8 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
                             .clickable { backupFor = null; runBackup(s, GameSaveBackup.BackupLayout.WINLATOR) }
                             .padding(vertical = 8.dp),
                     ) {
-                        Text("Winlator-native .zip", color = MaterialTheme.colorScheme.primary)
-                        Text("Sibling Winlator / WinNative builds", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("Winlator-native .zip"), color = MaterialTheme.colorScheme.primary)
+                        Text(com.winlator.star.ui.simple.T("Sibling Winlator / WinNative builds"), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
                     Column(
                         modifier = Modifier
@@ -1300,13 +1300,13 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
                             .clickable { backupFor = null; runBackup(s, GameSaveBackup.BackupLayout.GAMEHUB) }
                             .padding(vertical = 8.dp),
                     ) {
-                        Text("GameHub-compatible .zip", color = MaterialTheme.colorScheme.primary)
-                        Text("GameHub, Proton-based tools (default)", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("GameHub-compatible .zip"), color = MaterialTheme.colorScheme.primary)
+                        Text(com.winlator.star.ui.simple.T("GameHub, Proton-based tools (default)"), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { backupFor = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { backupFor = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         )
     }
 
@@ -1332,7 +1332,7 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
     restoreChooser?.let { s ->
         OutlinedAlertDialog(
             onDismissRequest = { restoreChooser = null },
-            title = { Text("Restore saves") },
+            title = { Text(com.winlator.star.ui.simple.T("Restore saves")) },
             text = {
                 Column {
                     if (s.hasBackup) {
@@ -1343,8 +1343,8 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
                             .clickable { restoreChooser = null; restoreFor = s }
                                 .padding(vertical = 8.dp),
                         ) {
-                            Text("Restore latest backup", color = MaterialTheme.colorScheme.primary)
-                            Text("Backed up ${relTime(s.lastBackupMillis)}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                            Text(com.winlator.star.ui.simple.T("Restore latest backup"), color = MaterialTheme.colorScheme.primary)
+                            Text(com.winlator.star.ui.simple.T("Backed up %1$s", relTime(s.lastBackupMillis)), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                     Column(
@@ -1358,13 +1358,13 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
                             }
                             .padding(vertical = 8.dp),
                     ) {
-                        Text("Restore from a file…", color = MaterialTheme.colorScheme.primary)
-                        Text("Browse for a GameHub or Bannerlator save .zip", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("Restore from a file…"), color = MaterialTheme.colorScheme.primary)
+                        Text(com.winlator.star.ui.simple.T("Browse for a GameHub or Bannerlator save .zip"), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { restoreChooser = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { restoreChooser = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         )
     }
 
@@ -1574,7 +1574,7 @@ private fun SaveStatusRow(
                     // Can't sync without a container — tell the user how to enable it (tap-through opens
                     // the detail page where they can set it up).
                     Text(
-                        text = "Add this game to a container first to sync.",
+                        text = com.winlator.star.ui.simple.T("Add this game to a container first to sync."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,

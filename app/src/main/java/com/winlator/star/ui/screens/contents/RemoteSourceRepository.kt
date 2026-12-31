@@ -1369,10 +1369,10 @@ class RemoteSourceRepository(private val context: Context) {
                         val msg = if (total > 0) {
                             val pct = (downloaded * 100 / total).toInt()
                             val mb = downloaded / 1_048_576f
-                            "Downloading... $pct% (${String.format("%.1f", mb)} MB)"
+                            com.winlator.star.ui.simple.T("Downloading... %1$s%% (%2$s MB)", pct, String.format("%.1f", mb))
                         } else {
                             val mb = downloaded / 1_048_576f
-                            "Downloading... ${String.format("%.1f", mb)} MB"
+                            "正在下载… ${String.format("%.1f", mb)} MB"
                         }
                         onProgress(msg)
                     }

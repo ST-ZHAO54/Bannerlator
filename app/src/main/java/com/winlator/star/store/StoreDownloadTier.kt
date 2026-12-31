@@ -55,12 +55,12 @@ object StoreDownloadTier {
     fun label(tier: Int): String {
         val window = DownloadSpeedConfig(tier).maxNetworkWindow
         val name = when (tier) {
-            DownloadSpeedConfig.TIER_SLOW -> "Slow"
-            DownloadSpeedConfig.TIER_MEDIUM -> "Medium"
-            DownloadSpeedConfig.TIER_FAST -> "Fast"
-            DownloadSpeedConfig.TIER_BLAZING -> "Blazing"
-            else -> "Fast"
+            DownloadSpeedConfig.TIER_SLOW -> com.winlator.star.ui.simple.T("Slow")
+            DownloadSpeedConfig.TIER_MEDIUM -> com.winlator.star.ui.simple.T("Medium")
+            DownloadSpeedConfig.TIER_FAST -> com.winlator.star.ui.simple.T("Fast")
+            DownloadSpeedConfig.TIER_BLAZING -> com.winlator.star.ui.simple.T("Blazing")
+            else -> com.winlator.star.ui.simple.T("Fast")
         }
-        return "$name ($window in flight)"
+        return com.winlator.star.ui.simple.T("%1$s (%2$s in flight)", name, window)
     }
 }

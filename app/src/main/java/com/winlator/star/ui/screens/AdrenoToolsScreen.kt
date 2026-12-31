@@ -112,13 +112,13 @@ fun AdrenoToolsScreen() {
             ) {
                 Icon(Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(8.dp))
-                Text("Install GPU driver")
+                Text(com.winlator.star.ui.simple.T("Install GPU driver"))
             }
             Spacer(modifier = Modifier.width(8.dp))
             IconButton(onClick = { showDownloadSheet = true }, modifier = Modifier.xmbBtn(CircleShape)) {
                 Icon(
                     imageVector = Icons.Filled.CloudDownload,
-                    contentDescription = "Download GPU drivers from online sources",
+                    contentDescription = com.winlator.star.ui.simple.T("Download GPU drivers from online sources"),
                     tint = cs.primary,
                 )
             }
@@ -128,7 +128,7 @@ fun AdrenoToolsScreen() {
 
         if (drivers.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No GPU drivers installed.", color = cs.onSurfaceVariant)
+                Text(com.winlator.star.ui.simple.T("No GPU drivers installed."), color = cs.onSurfaceVariant)
             }
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = xmbListPadding()) {
@@ -153,7 +153,7 @@ fun AdrenoToolsScreen() {
             confirmButton = {
                 TextButton(onClick = {
                     confirmInstallPrompt = false
-                    filePicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DRIVER, "Select GPU driver"))
+                    filePicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.DRIVER, com.winlator.star.ui.simple.T("Select GPU driver")))
                 }) { Text("浏览文件") }
             },
             dismissButton = {
@@ -178,8 +178,8 @@ fun AdrenoToolsScreen() {
     confirmRemoveIndex?.let { idx ->
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveIndex = null },
-            title = { Text("Remove driver?") },
-            text = { Text("Remove \"${manager.getDriverName(drivers[idx])}\"?") },
+            title = { Text(com.winlator.star.ui.simple.T("Remove driver?")) },
+            text = { Text("确定移除“${manager.getDriverName(drivers[idx])}”？") },
             confirmButton = {
                 TextButton(onClick = {
                     val id = drivers[idx]
@@ -242,7 +242,7 @@ private fun DriverItem(
             Text(text = version, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         }
         IconButton(onClick = onRemove, modifier = Modifier.xmbBtn(CircleShape, first = true)) {
-            Icon(Icons.Filled.Delete, contentDescription = "Remove", tint = cs.onSurfaceVariant)
+            Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove"), tint = cs.onSurfaceVariant)
         }
     }
 }

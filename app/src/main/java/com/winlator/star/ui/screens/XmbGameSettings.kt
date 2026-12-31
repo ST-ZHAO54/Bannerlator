@@ -66,7 +66,7 @@ private fun renameAndReturn(xmb: XmbScope, s: Shortcut, newBase: String) {
     val oldBase = s.name
     xmb.scope.launch {
         val ok = withContext(Dispatchers.IO) { runCatching { ExeShortcutImporter.renameShortcutFiles(container, oldBase, newBase) }.getOrDefault(false) }
-        xmb.toast(if (ok) "Renamed to “$newBase”" else "Couldn't rename — a game with that name may already exist")
+        xmb.toast(if (ok) "已重命名为“$newBase”" else com.winlator.star.ui.simple.T("Couldn't rename — a game with that name may already exist"))
         if (ok) { xmb.popToRoot(); xmb.reloadGames() }
     }
 }
@@ -76,9 +76,9 @@ private fun imageBrowserMenu(xmb: XmbScope, title: String, onPick: (File) -> Uni
     val start = File(Environment.getExternalStorageDirectory(), "Pictures").takeIf { it.isDirectory }
         ?: Environment.getExternalStorageDirectory()
     val roots = listOf(
-        "Pictures" to File(Environment.getExternalStorageDirectory(), "Pictures"),
-        "Download" to File(Environment.getExternalStorageDirectory(), "Download"),
-        "Internal storage" to Environment.getExternalStorageDirectory(),
+        com.winlator.star.ui.simple.T("Pictures") to File(Environment.getExternalStorageDirectory(), "Pictures"),
+        com.winlator.star.ui.simple.T("Download") to File(Environment.getExternalStorageDirectory(), "Download"),
+        com.winlator.star.ui.simple.T("Internal storage") to Environment.getExternalStorageDirectory(),
     ).filter { it.second.isDirectory }
     val imageExt = setOf("png", "jpg", "jpeg", "webp", "bmp")
     return xmbFileBrowserMenu(xmb, title, start, roots, { it.extension.lowercase() in imageExt }, onPick)
@@ -134,17 +134,17 @@ private class XmbArtPicker(
 
 /** The wide hero the Home screen draws behind the game, in the slot Lab's Background uses. */
 private fun backgroundArt(context: Context) = XmbArtPicker(
-    slot = "bg", icon = Icons.Filled.Wallpaper, title = "Background",
-    inUse = "Background in use", loading = "Looking for backgrounds…",
-    automatic = "Steam's hero, or the cover blurred",
+    slot = "bg", icon = Icons.Filled.Wallpaper, title = com.winlator.star.ui.simple.T("Background"),
+    inUse = com.winlator.star.ui.simple.T("Background in use"), loading = com.winlator.star.ui.simple.T("Looking for backgrounds…"),
+    automatic = com.winlator.star.ui.simple.T("Steam's hero, or the cover blurred"),
     browserTitle = context.getString(R.string.xmb_backdrop_browser_title),
 )
 
 /** The wide card the Home screen draws for the game, in the slot Lab's Wide cover uses. */
 private fun wideCoverArt(context: Context) = XmbArtPicker(
-    slot = "wide", icon = Icons.Filled.ViewCarousel, title = "Wide cover",
-    inUse = "Wide cover in use", loading = "Looking for wide covers…",
-    automatic = "Steam's header, or the background behind it",
+    slot = "wide", icon = Icons.Filled.ViewCarousel, title = com.winlator.star.ui.simple.T("Wide cover"),
+    inUse = com.winlator.star.ui.simple.T("Wide cover in use"), loading = com.winlator.star.ui.simple.T("Looking for wide covers…"),
+    automatic = com.winlator.star.ui.simple.T("Steam's header, or the background behind it"),
     browserTitle = context.getString(R.string.xmb_wide_browser_title),
 )
 
@@ -223,14 +223,14 @@ private fun artPickerMenu(xmb: XmbScope, s: Shortcut, picker: XmbArtPicker): Xmb
                         XmbRow.Action(
                             key = "c:${c.url}", label = c.label ?: "$group ${i + 1}", icon = picker.icon,
                             value = if (c.url == current) "✓" else null,
-                            disabledReason = if (saving) "Saving…" else null, thumbnail = thumbs[c.url],
+                            disabledReason = if (saving) com.winlator.star.ui.simple.T("Saving…") else null, thumbnail = thumbs[c.url],
                         ) { save(c.url) }
                     )
                 }
             }
-            if (!loading && choices.isEmpty()) add(XmbRow.Info("none", "No Steam or SteamGridDB art found for this game.", Icons.Filled.Info))
-            add(XmbRow.Action("file", "Pick from storage…", Icons.Filled.Folder, subtitle = "An image from your device") { pickFile() })
-            add(XmbRow.Action("auto", "Use automatic art", Icons.Filled.Refresh, subtitle = picker.automatic) { save(null) })
+            if (!loading && choices.isEmpty()) add(XmbRow.Info("none", com.winlator.star.ui.simple.T("No Steam or SteamGridDB art found for this game."), Icons.Filled.Info))
+            add(XmbRow.Action("file", com.winlator.star.ui.simple.T("Pick from storage…"), Icons.Filled.Folder, subtitle = com.winlator.star.ui.simple.T("An image from your device")) { pickFile() })
+            add(XmbRow.Action("auto", com.winlator.star.ui.simple.T("Use automatic art"), Icons.Filled.Refresh, subtitle = picker.automatic) { save(null) })
         }
     }
 }
@@ -243,14 +243,14 @@ internal fun xmbGameDetailsMenu(xmb: XmbScope, s: Shortcut): XmbMenu {
     fun details(): GameDetails = GameDetails.from(s)
     fun write(d: GameDetails) { runCatching { d.writeTo(s) }; xmb.saved(); xmb.refresh() }
     // Opens on the name, not on "Unlink from Steam" (a stray A must not unlink).
-    return XmbMenu("Game Details", Icons.Filled.Edit, initialKey = "name") {
+    return XmbMenu(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, initialKey = "name") {
         val d = details()
         val rows = mutableListOf<XmbRow>()
         d.steamAppId?.takeIf { it > 0 }?.let { id ->
             rows += XmbRow.Info("app", "Steam App ID", Icons.Filled.Star, id.toString())
-            rows += XmbRow.Action("unlink", "Unlink from Steam", Icons.Filled.LinkOff) { write(d.copy(steamAppId = null)) }
+            rows += XmbRow.Action("unlink", com.winlator.star.ui.simple.T("Unlink from Steam"), Icons.Filled.LinkOff) { write(d.copy(steamAppId = null)) }
         }
-        rows += XmbRow.Text("name", "Game name", Icons.Filled.ShortText, s.name) { v ->
+        rows += XmbRow.Text("name", com.winlator.star.ui.simple.T("Game name"), Icons.Filled.ShortText, s.name) { v ->
             val nb = xmbSafeName(v)
             if (nb.isNotEmpty() && nb != s.name) renameAndReturn(xmb, s, nb)
         }
@@ -272,21 +272,21 @@ internal fun xmbGameDetailsMenu(xmb: XmbScope, s: Shortcut): XmbMenu {
             rows += XmbRow.Action("coverRemove", coverCtx.getString(R.string.xmb_cover_remove), Icons.Filled.Delete,
                 subtitle = coverCtx.getString(R.string.xmb_cover_remove_hint)) { removeCustomCover(xmb, s) }
         }
-        rows += XmbRow.Link("search", "Search Steam", Icons.Filled.Search, subtitle = "Pick a result to fill every field") {
+        rows += XmbRow.Link("search", com.winlator.star.ui.simple.T("Search Steam"), Icons.Filled.Search, subtitle = com.winlator.star.ui.simple.T("Pick a result to fill every field")) {
             results = emptyList(); searching = true
             val q = s.name
             xmb.scope.launch {
                 val r = withContext(Dispatchers.IO) { runCatching { SteamStoreSearch.searchByName(q) }.getOrDefault(emptyList()) }
                 results = r; searching = false
             }
-            XmbMenu("Search Steam", Icons.Filled.Search) {
+            XmbMenu(com.winlator.star.ui.simple.T("Search Steam"), Icons.Filled.Search) {
                 when {
-                    searching -> listOf(XmbRow.Info("busy", "Searching Steam…", Icons.Filled.Search))
-                    results.isEmpty() -> listOf(XmbRow.Info("none", "No results found for “$q”", Icons.Filled.Search))
+                    searching -> listOf(XmbRow.Info("busy", com.winlator.star.ui.simple.T("Searching Steam…"), Icons.Filled.Search))
+                    results.isEmpty() -> listOf(XmbRow.Info("none", com.winlator.star.ui.simple.T("No results found for “%1$s”", q), Icons.Filled.Search))
                     else -> results.mapIndexed { i, r ->
                         XmbRow.Action("r$i", r.name, Icons.Filled.Search, subtitle = "App ID: ${r.appId}") {
                             xmb.scope.launch {
-                                xmb.toast("Filling from Steam…")
+                                xmb.toast(com.winlator.star.ui.simple.T("Filling from Steam…"))
                                 val info = withContext(Dispatchers.IO) { runCatching { SteamStoreSearch.fetchDetails(r.appId) }.getOrNull() }
                                 val base = details()
                                 val nd = if (info != null) GameDetails(
@@ -305,16 +305,16 @@ internal fun xmbGameDetailsMenu(xmb: XmbScope, s: Shortcut): XmbMenu {
                 }
             }
         }
-        rows += XmbRow.Text("genres", "Genres", Icons.Filled.Label, d.genres.joinToString(", "), subtitle = "Comma-separated", placeholder = "e.g. Action, RPG, Strategy") { v ->
+        rows += XmbRow.Text("genres", com.winlator.star.ui.simple.T("Genres"), Icons.Filled.Label, d.genres.joinToString(", "), subtitle = com.winlator.star.ui.simple.T("Comma-separated"), placeholder = com.winlator.star.ui.simple.T("e.g. Action, RPG, Strategy")) { v ->
             write(d.copy(genres = v.split(",").map { it.trim() }.filter { it.isNotBlank() }))
         }
-        rows += XmbRow.Text("desc", "Description", Icons.Filled.Description, d.description ?: "", subtitle = "Shown on the launch screen") { v ->
+        rows += XmbRow.Text("desc", "简介", Icons.Filled.Description, d.description ?: "", subtitle = com.winlator.star.ui.simple.T("Shown on the launch screen")) { v ->
             write(d.copy(description = v.trim().takeIf { it.isNotBlank() }))
         }
-        rows += XmbRow.Text("year", "Release year", Icons.Filled.Event, d.releaseYear ?: "", numeric = true, placeholder = "e.g. 2023") { v ->
+        rows += XmbRow.Text("year", com.winlator.star.ui.simple.T("Release year"), Icons.Filled.Event, d.releaseYear ?: "", numeric = true, placeholder = "例如：2023") { v ->
             write(d.copy(releaseYear = v.trim().take(4).takeIf { it.isNotBlank() }))
         }
-        rows += XmbRow.Text("mc", "Metacritic", Icons.Filled.Star, d.metacritic?.toString() ?: "", subtitle = "1–100, leave blank to hide", numeric = true) { v ->
+        rows += XmbRow.Text("mc", "Metacritic", Icons.Filled.Star, d.metacritic?.toString() ?: "", subtitle = com.winlator.star.ui.simple.T("1–100, leave blank to hide"), numeric = true) { v ->
             write(d.copy(metacritic = v.trim().toIntOrNull()?.takeIf { it in 1..100 }))
         }
         rows
@@ -324,7 +324,7 @@ internal fun xmbGameDetailsMenu(xmb: XmbScope, s: Shortcut): XmbMenu {
 // ── Properties ──────────────────────────────────────────────────────────────────────────────────────
 
 // Opens on the play count, not on "Reset properties".
-internal fun xmbPropertiesMenu(xmb: XmbScope, s: Shortcut): XmbMenu = XmbMenu("Properties", Icons.Filled.Info, initialKey = "plays") {
+internal fun xmbPropertiesMenu(xmb: XmbScope, s: Shortcut): XmbMenu = XmbMenu(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info, initialKey = "plays") {
     val prefs = xmb.context.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE)
     val tKey = "${s.name}_playtime"
     val cKey = "${s.name}_play_count"
@@ -334,10 +334,10 @@ internal fun xmbPropertiesMenu(xmb: XmbScope, s: Shortcut): XmbMenu = XmbMenu("P
     val hr = (totalMs / 3600000) % 24
     val days = totalMs / 86400000
     listOf(
-        XmbRow.Info("plays", "Number of times played", Icons.Filled.Star, prefs.getInt(cKey, 0).toString()),
-        XmbRow.Info("time", "Playtime", Icons.Filled.Timer, String.format("%dd %02dh %02dm %02ds", days, hr, min, sec)),
-        XmbRow.Action("reset", "Reset properties", Icons.Filled.Refresh, danger = true) {
-            xmb.confirm(XmbConfirm("Reset properties", "Clear times played and playtime for “${s.name}”?", "Reset", danger = true)) {
+        XmbRow.Info("plays", com.winlator.star.ui.simple.T("Number of times played"), Icons.Filled.Star, prefs.getInt(cKey, 0).toString()),
+        XmbRow.Info("time", com.winlator.star.ui.simple.T("Playtime"), Icons.Filled.Timer, String.format("%d天 %02d时 %02d分 %02d秒", days, hr, min, sec)),
+        XmbRow.Action("reset", com.winlator.star.ui.simple.T("Reset properties"), Icons.Filled.Refresh, danger = true) {
+            xmb.confirm(XmbConfirm(com.winlator.star.ui.simple.T("Reset properties"), "清除“${s.name}”的游玩次数和游玩时长？", com.winlator.star.ui.simple.T("Reset"), danger = true)) {
                 prefs.edit().remove(tKey).remove(cKey).apply()
                 xmb.saved(); xmb.refresh()
             }
@@ -347,7 +347,7 @@ internal fun xmbPropertiesMenu(xmb: XmbScope, s: Shortcut): XmbMenu = XmbMenu("P
 
 // ── Clone / Remove ──────────────────────────────────────────────────────────────────────────────────
 
-internal fun xmbCloneMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMenu = XmbMenu("Select container", Icons.Filled.ContentCopy) {
+internal fun xmbCloneMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMenu = XmbMenu(com.winlator.star.ui.simple.T("Select container"), Icons.Filled.ContentCopy) {
     val others = host.containers().filter { it.id != s.container.id }
     if (others.isEmpty()) XmbTools.para("none", NO_OTHER_CONTAINER_XMB, Icons.Filled.Info, context)
     else others.mapIndexed { i, c ->
@@ -355,10 +355,10 @@ internal fun xmbCloneMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMen
     }
 }
 
-private const val NO_OTHER_CONTAINER_XMB = "There's no other container. Create one in the Containers screen first."
+private const val NO_OTHER_CONTAINER_XMB = "没有其他容器。请先在容器页面创建一个。"
 
 private fun xmbMoveGame(xmb: XmbScope, s: Shortcut, c: Container, keepCopy: Boolean) {
-    xmb.toast(if (keepCopy) "Copying \"${s.name}\"…" else "Moving \"${s.name}\"…")
+    xmb.toast(if (keepCopy) com.winlator.star.ui.simple.T("Copying \"%1$s\"…", s.name) else com.winlator.star.ui.simple.T("Moving \"%1$s\"…", s.name))
     xmb.scope.launch {
         val r = withContext(Dispatchers.IO) { MoveGameToContainer.run(xmb.context, s, c, keepCopy) }
         xmb.toast(MoveGameToContainer.message(r, s.name, c.name, keepCopy))
@@ -371,15 +371,15 @@ private fun xmbMoveGame(xmb: XmbScope, s: Shortcut, c: Container, keepCopy: Bool
 }
 
 internal fun xmbRemoveMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMenu =
-    XmbMenu("Remove shortcut?", Icons.Filled.Delete, initialKey = "cancel") {
+    XmbMenu(com.winlator.star.ui.simple.T("Remove shortcut?"), Icons.Filled.Delete, initialKey = "cancel") {
         listOf(
-            XmbRow.Info("msg", "Remove “${s.name}”?", Icons.Filled.Info),
-            XmbRow.Action("remove", "Remove", Icons.Filled.Delete, danger = true) {
+            XmbRow.Info("msg", com.winlator.star.ui.simple.T("Remove “%1$s”?", s.name), Icons.Filled.Info),
+            XmbRow.Action("remove", com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, danger = true) {
                 val ok = host.remove(s)
-                xmb.toast(if (ok) "Shortcut removed." else "Failed to remove shortcut.")
+                xmb.toast(if (ok) "快捷方式已移除。" else com.winlator.star.ui.simple.T("Failed to remove shortcut."))
                 xmb.popToRoot()
                 xmb.reloadGames()
             },
-            XmbRow.Action("cancel", "Cancel", Icons.Filled.Close) { xmb.pop() },
+            XmbRow.Action("cancel", com.winlator.star.ui.simple.T("Cancel"), Icons.Filled.Close) { xmb.pop() },
         )
     }

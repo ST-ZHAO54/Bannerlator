@@ -288,7 +288,7 @@ fun UnpackArchiveScreen(
             abandoning = false
             android.widget.Toast.makeText(
                 context,
-                if (r.exitCode == 0) "Put back: ${spaceTarget.name} holds the rest again" else SpaceSaver.explain(r.errorCode, r.message),
+                if (r.exitCode == 0) com.winlator.star.ui.simple.T("Put back: %1$s holds the rest again", spaceTarget.name) else SpaceSaver.explain(r.errorCode, r.message),
                 android.widget.Toast.LENGTH_LONG,
             ).show()
             planTick++
@@ -322,10 +322,10 @@ fun UnpackArchiveScreen(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
         ) {
             IconButton(onClick = onClose) {
-                Icon(Icons.Filled.ArrowBack, "Back", tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Filled.ArrowBack, com.winlator.star.ui.simple.T("Back"), tint = MaterialTheme.colorScheme.primary)
             }
             Text(
-                "Unpack Archive",
+                com.winlator.star.ui.simple.T("Unpack Archive"),
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -340,20 +340,20 @@ fun UnpackArchiveScreen(
         ) {
             // ── Source ──
             SectionCard {
-                Text("Source", style = sectionTitle())
+                Text(com.winlator.star.ui.simple.T("Source"), style = sectionTitle())
                 Spacer(Modifier.height(6.dp))
                 Text(selected.name, color = MaterialTheme.colorScheme.onBackground, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.height(2.dp))
                 val typeText = when {
-                    isInno && innoClassifying -> "InnoSetup installer • checking…"
+                    isInno && innoClassifying -> com.winlator.star.ui.simple.T("InnoSetup installer • checking…")
                     isInno -> buildString {
-                        append("InnoSetup installer")
+                        append(com.winlator.star.ui.simple.T("InnoSetup installer"))
                         innoClass?.compression?.let { append(" • ").append(it) }
                         innoClass?.declaredSize?.let { append(", ").append(it) }
                     }
-                    typeLoading -> "reading…"
+                    typeLoading -> com.winlator.star.ui.simple.T("reading…")
                     detectedType != null -> detectedType
-                    else -> "not an archive"
+                    else -> com.winlator.star.ui.simple.T("not an archive")
                 }
                 Text(
                     "${StringUtils.formatBytes(sourceSize)}  •  $typeText",
@@ -363,7 +363,7 @@ fun UnpackArchiveScreen(
                 if (innoExtract) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "innoextract will unpack the game files from ${archive.name}.",
+                        com.winlator.star.ui.simple.T("innoextract will unpack the game files from %1$s.", archive.name),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                     )
@@ -371,8 +371,8 @@ fun UnpackArchiveScreen(
                 if (innoFreeArc) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        if (innoLayers) "unarc will decode the FreeArc data in ${jobArchive.name}, with the bundled decoders for its extra layers."
-                        else "unarc will decode the FreeArc data (${jobArchive.name} + its Setup-*.bin volumes) directly.",
+                        if (innoLayers) com.winlator.star.ui.simple.T("unarc will decode the FreeArc data in %1$s, with the bundled decoders for its extra layers.", jobArchive.name)
+                        else com.winlator.star.ui.simple.T("unarc will decode the FreeArc data (%1$s + its Setup-*.bin volumes) directly.", jobArchive.name),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                     )
@@ -390,7 +390,7 @@ fun UnpackArchiveScreen(
             if (sevenZipAllowed || innoExtract || innoFreeArc || extraAllowed) {
             // ── Destination ──
             SectionCard {
-                Text("Extract to", style = sectionTitle())
+                Text(com.winlator.star.ui.simple.T("Extract to"), style = sectionTitle())
                 Spacer(Modifier.height(6.dp))
                 Text(
                     destPath,
@@ -407,7 +407,7 @@ fun UnpackArchiveScreen(
                         destPicker.launch(
                             com.winlator.star.util.InAppFilePicker.buildDirIntent(
                                 context,
-                                title = "Choose where to extract",
+                                title = com.winlator.star.ui.simple.T("Choose where to extract"),
                                 initialDir = archive.parent,
                             )
                         )
@@ -416,7 +416,7 @@ fun UnpackArchiveScreen(
                 ) {
                     Icon(Icons.Filled.Folder, null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(6.dp))
-                    Text("Change folder", color = MaterialTheme.colorScheme.onBackground)
+                    Text(com.winlator.star.ui.simple.T("Change folder"), color = MaterialTheme.colorScheme.onBackground)
                 }
             }
 
@@ -425,10 +425,10 @@ fun UnpackArchiveScreen(
             // ── Power (7-Zip only; innoextract has no thread/buffer knobs) ──
             if (sevenZipAllowed) {
             SectionCard {
-                Text("Power", style = sectionTitle())
+                Text("性能模式", style = sectionTitle())
                 Spacer(Modifier.height(8.dp))
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    val modes = listOf(PowerMode.AUTO to "Auto", PowerMode.MAX to "Max", PowerMode.MANUAL to "Manual")
+                    val modes = listOf(PowerMode.AUTO to com.winlator.star.ui.simple.T("Auto"), PowerMode.MAX to com.winlator.star.ui.simple.T("Max"), PowerMode.MANUAL to com.winlator.star.ui.simple.T("Manual"))
                     modes.forEachIndexed { index, (mode, label) ->
                         SegmentedButton(
                             selected = powerMode == mode,
@@ -440,7 +440,7 @@ fun UnpackArchiveScreen(
                 if (powerMode == PowerMode.MANUAL) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "$manualCores of $cores cores",
+                        com.winlator.star.ui.simple.T("%1$s of %2$s cores", manualCores, cores),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 12.sp,
                     )
@@ -453,8 +453,7 @@ fun UnpackArchiveScreen(
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Extraction is limited by storage speed; extra cores only help archives with " +
-                        "many files (7z/solid). A single huge file won't parallelize.",
+                    "解压速度主要受限于存储读写；多核仅对包含大量文件的压缩包（如 7z/固实包）有帮助，单个超大文件无法并行加速。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                 )
@@ -463,7 +462,7 @@ fun UnpackArchiveScreen(
 
                 // Read-buffer knob.
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Read buffer", color = MaterialTheme.colorScheme.onBackground, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                    Text(com.winlator.star.ui.simple.T("Read buffer"), color = MaterialTheme.colorScheme.onBackground, fontSize = 13.sp, modifier = Modifier.weight(1f))
                     Box {
                         OutlinedButton(
                             enabled = !running,
@@ -478,7 +477,7 @@ fun UnpackArchiveScreen(
                     }
                 }
                 Text(
-                    "Larger buffers can improve throughput reading from FUSE-backed storage.",
+                    com.winlator.star.ui.simple.T("Larger buffers can improve throughput reading from FUSE-backed storage."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                 )
@@ -491,8 +490,7 @@ fun UnpackArchiveScreen(
             if (gatedByPermission && sevenZipAllowed) {
                 WarnCard {
                     Text(
-                        "All Files Access is off. Extraction writes directly to storage and can't use the " +
-                            "slow SAF fallback for an 80 GB image, so grant access to continue.",
+                        "未授予“所有文件访问权限”。解压需直接写入存储，无法对数十 GB 大镜像使用较慢的 SAF 回退路径，请先授权后再继续。",
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -503,7 +501,7 @@ fun UnpackArchiveScreen(
                                     .setData(Uri.parse("package:${context.packageName}"))
                             )
                         }
-                    }) { Text("Grant access") }
+                    }) { Text(com.winlator.star.ui.simple.T("Grant access")) }
                 }
                 Spacer(Modifier.height(12.dp))
             }
@@ -511,7 +509,7 @@ fun UnpackArchiveScreen(
             if (engineMissing && !isInno) {
                 WarnCard {
                     Text(
-                        "The 7-Zip engine (lib7zz.so) isn't executable on this build. Extraction is unavailable.",
+                        com.winlator.star.ui.simple.T("The 7-Zip engine (lib7zz.so) isn't executable on this build. Extraction is unavailable."),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                 }
@@ -522,8 +520,7 @@ fun UnpackArchiveScreen(
             if (!running && !ignoringBattery) {
                 WarnCard {
                     Text(
-                        "For a job this long, exempt the app from battery optimisation so the system " +
-                            "doesn't pause or kill it in the background. Recommended for 80 GB extracts.",
+                        "大型解压耗时较长，建议将应用加入电池优化白名单，避免后台被系统暂停或查杀（解压大文件时尤为重要）。",
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -534,7 +531,7 @@ fun UnpackArchiveScreen(
                                     .setData(Uri.parse("package:${context.packageName}"))
                             )
                         }
-                    }) { Text("Allow background running") }
+                    }) { Text(com.winlator.star.ui.simple.T("Allow background running")) }
                 }
                 Spacer(Modifier.height(12.dp))
             }
@@ -543,8 +540,7 @@ fun UnpackArchiveScreen(
             if (!oemHintDismissed) {
                 SectionCard {
                     Text(
-                        "On HONOR/Huawei/Xiaomi/OPPO devices, also lock this app in Recents and set its " +
-                            "battery to \"No restrictions\", or the system may still pause background extraction.",
+                        "在荣耀/华为/小米/OPPO 等设备上，建议同时在多任务界面锁定本应用并将电池策略设为“无限制”，否则后台解压仍可能被暂停。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -559,7 +555,7 @@ fun UnpackArchiveScreen(
                                 }
                             },
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        ) { Text("App settings", color = MaterialTheme.colorScheme.onBackground) }
+                        ) { Text(com.winlator.star.ui.simple.T("App settings"), color = MaterialTheme.colorScheme.onBackground) }
                         Spacer(Modifier.width(8.dp))
                         OutlinedButton(
                             onClick = {
@@ -567,7 +563,7 @@ fun UnpackArchiveScreen(
                                 prefs.edit().putBoolean("unpackOemHintDismissed", true).apply()
                             },
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        ) { Text("Got it", color = MaterialTheme.colorScheme.onBackground) }
+                        ) { Text(com.winlator.star.ui.simple.T("Got it"), color = MaterialTheme.colorScheme.onBackground) }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -577,8 +573,7 @@ fun UnpackArchiveScreen(
             if (!running && otherJobRunning) {
                 WarnCard {
                     Text(
-                        "Another unpack is already in progress. Only one runs at a time — wait for it to " +
-                            "finish (tap its progress pill to watch), then start this one.",
+                        "当前已有另一个解压任务正在运行。每次仅支持执行一个任务，请等待其完成（点击进度胶囊可查看进度）后再开始。",
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                 }
@@ -589,7 +584,7 @@ fun UnpackArchiveScreen(
             if (!running && checking) {
                 SectionCard {
                     Text(
-                        if (isInno) "Checking how this repack is compressed…" else "Checking this file…",
+                        if (isInno) com.winlator.star.ui.simple.T("Checking how this repack is compressed…") else com.winlator.star.ui.simple.T("Checking this file…"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -601,7 +596,7 @@ fun UnpackArchiveScreen(
             // ── A format known but not unpackable this time (ACE 2.0, encrypted EGG, incremental OTA…) ──
             if (!running && isExtra && !typeLoading && extraProblem != null) {
                 WarnCard {
-                    Text("Can't extract this file", color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(com.winlator.star.ui.simple.T("Can't extract this file"), color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Text(extraProblem, color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
                 }
@@ -611,13 +606,11 @@ fun UnpackArchiveScreen(
             // ── Not a recognized archive (judged by content, not extension) ──
             if (!running && notAnArchive) {
                 WarnCard {
-                    Text("Nothing to unpack", color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(com.winlator.star.ui.simple.T("Nothing to unpack"), color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        if (isProgram) "This is a program, not an installer or self-extracting archive — " +
-                            "there's no packed content inside it to unpack."
-                        else "This file isn't a recognized archive or disc image — it looks like raw data, " +
-                            "nothing to unpack.",
+                        if (isProgram) "这是可执行程序，而非安装程序或自解压压缩包，内部没有可解压的内容。"
+                        else "此文件不是可识别的压缩包或光盘镜像，看起来像是原始数据，无可解压内容。",
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                 }
@@ -628,14 +621,13 @@ fun UnpackArchiveScreen(
             if (!running && innoFreeArc) {
                 if (layerInfo != null && layerInfo.layers.isNotEmpty()) {
                     SectionCard {
-                        Text("Layers in this archive", style = sectionTitle())
+                        Text(com.winlator.star.ui.simple.T("Layers in this archive"), style = sectionTitle())
                         Spacer(Modifier.height(6.dp))
                         LayerList(layerInfo)
                         if (innoLayers) {
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                "Extra layers are decoded into a temporary folder next to the destination, so " +
-                                    "leave free space of about twice the game's size until it finishes.",
+                                "附加数据层会先解码到目标目录旁的临时文件夹，解压完成前请至少预留约两倍游戏体积的可用空间。",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                             )
                         }
@@ -644,9 +636,7 @@ fun UnpackArchiveScreen(
                 }
                 SectionCard {
                     Text(
-                        "FreeArc decompression is I/O-bound: unarc already auto-parallelizes (4x4), so the " +
-                            "real limit is writing the game to your storage — a faster card / internal " +
-                            "storage helps far more than anything else. There's no thread knob to tune.",
+                        "FreeArc 解压受限于存储 I/O：unarc 已自动并行处理（4x4），主要瓶颈在于写入存储的速度，使用更快的内部存储比调整线程数更有效，因此无需手动调节线程。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                     )
                 }
@@ -661,7 +651,7 @@ fun UnpackArchiveScreen(
                     Icon(Icons.Filled.Unarchive, null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        if (innoLayers) "Unpack game natively (unarc + layers)" else "Unpack game natively (unarc)",
+                        if (innoLayers) com.winlator.star.ui.simple.T("Unpack game natively (unarc + layers)") else com.winlator.star.ui.simple.T("Unpack game natively (unarc)"),
                         fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -676,11 +666,11 @@ fun UnpackArchiveScreen(
                 val comp = innoClass?.compression ?: "FreeArc"
                 val missing = layerInfo?.missing.orEmpty()
                 WarnCard {
-                    Text("Can't unpack this repack in-app", color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(com.winlator.star.ui.simple.T("Can't unpack this repack in-app"), color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        if (missing.isNotEmpty()) "This $comp archive uses a layer that can't be decoded in-app:"
-                        else "This is a $comp repack whose data can't be decoded in-app.",
+                        if (missing.isNotEmpty()) com.winlator.star.ui.simple.T("This %1$s archive uses a layer that can't be decoded in-app:", comp)
+                        else com.winlator.star.ui.simple.T("This is a %1$s repack whose data can't be decoded in-app.", comp),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     if (layerInfo != null && layerInfo.layers.isNotEmpty()) {
@@ -689,7 +679,7 @@ fun UnpackArchiveScreen(
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Install it by running ${archive.name} inside a container, or unpack it on a PC.",
+                        com.winlator.star.ui.simple.T("Install it by running %1$s inside a container, or unpack it on a PC.", archive.name),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(10.dp))
@@ -703,9 +693,7 @@ fun UnpackArchiveScreen(
                 if (engineMissingInno) {
                     WarnCard {
                         Text(
-                            "The innoextract engine isn't available on this build, so this GOG/InnoSetup " +
-                                "installer can't be unpacked in-app. You can still install it by running " +
-                                "${archive.name} in a container.",
+                            "当前版本未包含 innoextract 引擎，无法在应用内解包此 GOG/InnoSetup 安装程序，但仍可在容器中运行 ${archive.name} 进行安装。",
                             color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                         )
                         Spacer(Modifier.height(10.dp))
@@ -724,7 +712,7 @@ fun UnpackArchiveScreen(
                             Checkbox(checked = alsoExtractDlc, onCheckedChange = { alsoExtractDlc = it })
                             Spacer(Modifier.width(4.dp))
                             Text(
-                                "Also extract $dlcCount DLC setup${if (dlcCount == 1) "" else "s"} found in this folder",
+                                "同时解包同目录下找到的 $dlcCount 个 DLC 安装程序",
                                 color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
                             )
                         }
@@ -745,7 +733,7 @@ fun UnpackArchiveScreen(
                         Icon(Icons.Filled.Unarchive, null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            if (batchDlc) "Unpack game + $dlcCount DLC (innoextract)" else "Unpack game files (innoextract)",
+                            if (batchDlc) "解包游戏及 $dlcCount 个 DLC（innoextract）" else com.winlator.star.ui.simple.T("Unpack game files (innoextract)"),
                             fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -761,13 +749,13 @@ fun UnpackArchiveScreen(
                 if (isPayload && probe != null) {
                     SectionCard {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Partitions", style = sectionTitle(), modifier = Modifier.weight(1f))
+                            Text(com.winlator.star.ui.simple.T("Partitions"), style = sectionTitle(), modifier = Modifier.weight(1f))
                             val extractable = probe.partitions.filter { !it.incremental }.map { it.name }.toSet()
                             OutlinedButton(
                                 onClick = { chosenParts = if (chosenParts.size == extractable.size) emptySet() else extractable },
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             ) {
-                                Text(if (chosenParts.size == extractable.size) "None" else "All", color = MaterialTheme.colorScheme.onBackground)
+                                Text(if (chosenParts.size == extractable.size) "全不选" else com.winlator.star.ui.simple.T("All"), color = MaterialTheme.colorScheme.onBackground)
                             }
                         }
                         Spacer(Modifier.height(4.dp))
@@ -784,7 +772,7 @@ fun UnpackArchiveScreen(
                                     modifier = Modifier.weight(1f),
                                 )
                                 Text(
-                                    if (part.incremental) "incremental — needs the phone's image" else StringUtils.formatBytes(part.size),
+                                    if (part.incremental) com.winlator.star.ui.simple.T("incremental — needs the phone's image") else StringUtils.formatBytes(part.size),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                                 )
                             }
@@ -800,7 +788,7 @@ fun UnpackArchiveScreen(
                     Icon(Icons.Filled.Unarchive, null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        if (isPayload) "Extract ${chosenParts.size} partition image${if (chosenParts.size == 1) "" else "s"}" else "Extract",
+                        if (isPayload) "提取 ${chosenParts.size} 个分区镜像" else "开始解压",
                         fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -817,22 +805,21 @@ fun UnpackArchiveScreen(
                 ) {
                     Icon(Icons.Filled.Unarchive, null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(if (spaceMode) "Extract and delete the download" else "Extract", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (spaceMode) com.winlator.star.ui.simple.T("Extract and delete the download") else "开始解压", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             if (confirmSpace) {
                 AlertDialog(
                     onDismissRequest = { confirmSpace = false },
-                    title = { Text("Delete the download while unpacking?") },
+                    title = { Text(com.winlator.star.ui.simple.T("Delete the download while unpacking?")) },
                     text = {
                         Text(
-                            "${spaceTarget.name} will be deleted bit by bit while it unpacks, and is gone at the end. " +
-                                "If it stops (cancel, no space, phone restart), open it here again to continue" +
-                                (if (spacePlan?.stream == true) "." else ", or to put what's left back as a smaller archive."),
+                            com.winlator.star.ui.simple.T("%1$s will be deleted bit by bit while it unpacks, and is gone at the end. ", spaceTarget.name) +
+                                (if (spacePlan?.stream == true) "。" else com.winlator.star.ui.simple.T(", or to put what's left back as a smaller archive.")),
                         )
                     },
-                    confirmButton = { TextButton(onClick = { confirmSpace = false; startSpace() }) { Text("Unpack and delete") } },
-                    dismissButton = { TextButton(onClick = { confirmSpace = false }) { Text("Keep it") } },
+                    confirmButton = { TextButton(onClick = { confirmSpace = false; startSpace() }) { Text(com.winlator.star.ui.simple.T("Unpack and delete")) } },
+                    dismissButton = { TextButton(onClick = { confirmSpace = false }) { Text(com.winlator.star.ui.simple.T("Keep it")) } },
                 )
             }
 
@@ -842,7 +829,7 @@ fun UnpackArchiveScreen(
                 SectionCard {
                     val listing = state.phase == UnpackPhase.LISTING
                     Text(
-                        if (listing) "Reading archive…" else "Extracting — ${state.percent}%",
+                        if (listing) com.winlator.star.ui.simple.T("Reading archive…") else "正在解压 — ${state.percent}%",
                         color = MaterialTheme.colorScheme.onBackground, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -860,11 +847,11 @@ fun UnpackArchiveScreen(
                             if (state.speedBps > 0) append("${StringUtils.formatBytes(state.speedBps)}/s")
                             if (state.etaSeconds >= 0) {
                                 if (isNotEmpty()) append("  •  ")
-                                append("ETA ${humanDuration(state.etaSeconds * 1000)}")
+                                append(com.winlator.star.ui.simple.T("ETA %1$s", humanDuration(state.etaSeconds * 1000)))
                             }
                             if (state.filesExtracted > 0) {
                                 if (isNotEmpty()) append("  •  ")
-                                append("${state.filesExtracted} files")
+                                append(com.winlator.star.ui.simple.T("%1$s files", state.filesExtracted))
                             }
                         },
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
@@ -875,8 +862,7 @@ fun UnpackArchiveScreen(
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Safe to leave — this keeps running in the background. Reopen it from the progress " +
-                            "pill or the notification.",
+                        "可放心离开 — 解压将在后台继续运行，随时可从进度胶囊或通知栏重新打开。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                     )
                     Spacer(Modifier.height(10.dp))
@@ -886,7 +872,7 @@ fun UnpackArchiveScreen(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
                         ) { Text("取消", color = MaterialTheme.colorScheme.error) }
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = onClose) { Text("Minimize") }
+                        Button(onClick = onClose) { Text(com.winlator.star.ui.simple.T("Minimize")) }
                     }
                 }
             }
@@ -900,12 +886,12 @@ fun UnpackArchiveScreen(
                             Text("完成", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                "${state.filesExtracted} files • ${StringUtils.formatBytes(state.archiveSize)} in ${humanDuration(state.elapsedMs)}",
+                                com.winlator.star.ui.simple.T("%1$s files • %2$s in %3$s", state.filesExtracted, StringUtils.formatBytes(state.archiveSize), humanDuration(state.elapsedMs)),
                                 color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
                             )
                             if (state.engine == SpaceSaver.ENGINE) {
                                 Spacer(Modifier.height(2.dp))
-                                Text("The download was deleted as it unpacked.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                Text(com.winlator.star.ui.simple.T("The download was deleted as it unpacked."), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                             }
                             Spacer(Modifier.height(2.dp))
                             Text(state.destPath, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, fontFamily = FontFamily.Monospace, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -919,22 +905,21 @@ fun UnpackArchiveScreen(
                                 // real installer inside a container. FreeArc failures may be SREP.
                                 val freeArc = state.engine == Unarc.ENGINE || state.engine == Unarc.ENGINE_LAYERS
                                 Text(
-                                    if (freeArc) "Couldn't decode this FreeArc repack" else "Couldn't unpack this InnoSetup repack",
+                                    if (freeArc) com.winlator.star.ui.simple.T("Couldn't decode this FreeArc repack") else com.winlator.star.ui.simple.T("Couldn't unpack this InnoSetup repack"),
                                     color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                                 )
                                 Spacer(Modifier.height(6.dp))
                                 Text(
                                     if (freeArc)
-                                        "It may use a layer this build can't decode. Install it by running " +
-                                            "Setup.exe inside a Winlator container, or unpack it on a PC."
+                                        "可能使用了当前版本不支持的数据层。请在容器内运行 Setup.exe 安装，或在 PC 上解压。"
                                     else
-                                        "This InnoSetup repack must be installed by running Setup.exe inside a Winlator container.",
+                                        com.winlator.star.ui.simple.T("This InnoSetup repack must be installed by running Setup.exe inside a Winlator container."),
                                     color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 RunSetupInContainer(exe = archive)
                             } else {
-                                Text("Extraction failed", color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                Text(com.winlator.star.ui.simple.T("Extraction failed"), color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             }
                             state.errorTail?.let {
                                 Spacer(Modifier.height(6.dp))
@@ -945,7 +930,7 @@ fun UnpackArchiveScreen(
                     UnpackPhase.CANCELLED -> {
                         Spacer(Modifier.height(4.dp))
                         SectionCard {
-                            Text("Cancelled", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+                            Text(com.winlator.star.ui.simple.T("Cancelled"), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                         }
                     }
                     else -> Unit
@@ -972,12 +957,12 @@ private fun RunSetupInContainer(exe: File) {
 
     when {
         containers.isEmpty() -> Text(
-            "Create a container first, then run ${exe.name} from the File Manager.",
+            com.winlator.star.ui.simple.T("Create a container first, then run %1$s from the File Manager.", exe.name),
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         )
         else -> Box {
             Button(onClick = { if (containers.size == 1) launch(containers.first()) else menu = true }) {
-                Text("Run ${exe.name} in a container")
+                Text(com.winlator.star.ui.simple.T("Run %1$s in a container", exe.name))
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 containers.forEach { c ->
@@ -1027,12 +1012,11 @@ private fun SpaceSaverCard(
     val small = MaterialTheme.colorScheme.onSurfaceVariant
     if (plan.supported && plan.resume) {
         WarnCard {
-            Text("Space-saving unpack stopped part-way", color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(com.winlator.star.ui.simple.T("Space-saving unpack stopped part-way"), color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(6.dp))
             Text(
-                if (plan.stream) "Part of the download is already freed, so it can only be continued."
-                else "${plan.done} of ${plan.pieces} pieces are unpacked and their part of the download is freed. " +
-                    "Continue, or put what's left back as a smaller archive (the unpacked files stay).",
+                if (plan.stream) com.winlator.star.ui.simple.T("Part of the download is already freed, so it can only be continued.")
+                else "已解压 ${plan.done} / ${plan.pieces} 个分片并释放了对应的原文件空间。可继续解压，或将剩余内容还原为更小的压缩包（已解压文件会保留）。",
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
             )
             Spacer(Modifier.height(10.dp))
@@ -1040,7 +1024,7 @@ private fun SpaceSaverCard(
                 Button(onClick = onContinue, enabled = canContinue && !abandoning) { Text("继续") }
                 if (!plan.stream) {
                     Spacer(Modifier.width(8.dp))
-                    OutlinedButton(onClick = onPutBack, enabled = !abandoning) { Text(if (abandoning) "Putting back…" else "Put back what's left") }
+                    OutlinedButton(onClick = onPutBack, enabled = !abandoning) { Text(if (abandoning) com.winlator.star.ui.simple.T("Putting back…") else com.winlator.star.ui.simple.T("Put back what's left")) }
                 }
             }
         }
@@ -1051,7 +1035,7 @@ private fun SpaceSaverCard(
     SectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Unpack and delete the download as it goes",
+                com.winlator.star.ui.simple.T("Unpack and delete the download as it goes"),
                 color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
@@ -1061,19 +1045,19 @@ private fun SpaceSaverCard(
         val need = if (plan.totalOut >= 0) StringUtils.formatBytes(plan.totalOut + SpaceSaver.KEEP_FREE) else null
         if (!plan.fitsNormal && need != null) {
             Text(
-                "Not enough space to unpack normally: that needs about $need free (with 2 GB spare), ${StringUtils.formatBytes(plan.free)} is free.",
+                com.winlator.star.ui.simple.T("Not enough space to unpack normally: that needs about %1$s free (with 2 GB spare), %2$s is free.", need, StringUtils.formatBytes(plan.free)),
                 color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
             )
             Spacer(Modifier.height(4.dp))
         }
         Text(
             when {
-                !plan.sameStorage -> plan.reason ?: "Only works when the files land on the same storage as the download."
-                plan.stream -> "The download is read from the start and what has been read is freed, so it needs much less free space. The download is gone at the end."
+                !plan.sameStorage -> plan.reason ?: com.winlator.star.ui.simple.T("Only works when the files land on the same storage as the download.")
+                plan.stream -> com.winlator.star.ui.simple.T("The download is read from the start and what has been read is freed, so it needs much less free space. The download is gone at the end.")
                 plan.shrinks && plan.format in setOf("7z", "freearc") ->
-                    "The download is unpacked block by block and each block's space is freed as soon as it's unpacked, so it needs much less free space. The download is gone at the end."
-                plan.shrinks -> "The download is unpacked piece by piece and, once space gets tight, the part already unpacked is freed, so it needs much less free space. The download is gone at the end."
-                else -> "This archive is one solid block: it still needs the full space, and the download is only deleted at the end."
+                    com.winlator.star.ui.simple.T("The download is unpacked block by block and each block's space is freed as soon as it's unpacked, so it needs much less free space. The download is gone at the end.")
+                plan.shrinks -> com.winlator.star.ui.simple.T("The download is unpacked piece by piece and, once space gets tight, the part already unpacked is freed, so it needs much less free space. The download is gone at the end.")
+                else -> com.winlator.star.ui.simple.T("This archive is one solid block: it still needs the full space, and the download is only deleted at the end.")
             },
             color = small, fontSize = 11.sp,
         )
@@ -1082,7 +1066,7 @@ private fun SpaceSaverCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = eager, onCheckedChange = onEager)
                 Text(
-                    "Delete as it goes even while there's room",
+                    com.winlator.star.ui.simple.T("Delete as it goes even while there's room"),
                     color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
                     modifier = Modifier.weight(1f),
                 )
@@ -1090,7 +1074,7 @@ private fun SpaceSaverCard(
         }
         if (plan.sameStorage && !plan.fits) {
             Spacer(Modifier.height(4.dp))
-            Text("Even this way it's ${StringUtils.formatBytes(plan.short)} short. Free some space first.", color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+            Text(com.winlator.star.ui.simple.T("Even this way it's %1$s short. Free some space first.", StringUtils.formatBytes(plan.short)), color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
         }
     }
     Spacer(Modifier.height(12.dp))

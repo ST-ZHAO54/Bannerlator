@@ -84,7 +84,7 @@ public class RestoreActivity extends Activity {
     private void onRestoreSuccess() {
         runOnUiThread(() -> {
             preloaderDialog.closeOnUiThread();
-            AppUtils.showToast(this, "Data restored successfully.");
+            AppUtils.showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Data restored successfully."));
             finish();
             // Restart the main application after restore
             Intent intent = getPackageManager().getLaunchIntentForPackage(getPackageName());
@@ -97,7 +97,7 @@ public class RestoreActivity extends Activity {
     private void onRestoreFailed() {
         runOnUiThread(() -> {
             preloaderDialog.closeOnUiThread();
-            AppUtils.showToast(this, "Data restore failed.");
+            AppUtils.showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Data restore failed."));
             finish();
         });
     }

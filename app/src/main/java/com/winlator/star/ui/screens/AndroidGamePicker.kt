@@ -120,8 +120,8 @@ internal fun AndroidGamePickerDialog(
         val n = shown.size
         com.winlator.star.ui.simple.LabAndroidGamePickerDialog(
             loading = apps == null,
-            countLine = if (gamesOnly) com.winlator.star.ui.simple.labCount(n, "1 game found (apps Android marks as games)", "%1\$s games found (apps Android marks as games)")
-            else com.winlator.star.ui.simple.labCount(n, "1 app installed", "%1\$s apps installed"),
+            countLine = if (gamesOnly) com.winlator.star.ui.simple.labCount(n, com.winlator.star.ui.simple.T("1 game found (apps Android marks as games)"), "找到 %1\$s 个游戏（Android 标记为游戏的应用）")
+            else com.winlator.star.ui.simple.labCount(n, com.winlator.star.ui.simple.T("1 app installed"), "已安装 %1\$s 个应用"),
             shown = shown,
             query = query,
             onQueryChange = { query = it },
@@ -145,14 +145,14 @@ internal fun AndroidGamePickerDialog(
         modifier = Modifier.fillMaxWidth(0.94f),
         properties = DialogProperties(usePlatformDefaultWidth = false),
         onDismissRequest = { if (!adding) onDismiss() },
-        title = { Text("Add Android game") },
+        title = { Text(com.winlator.star.ui.simple.T("Add Android game")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 XmbTapToEdit(Modifier.fillMaxWidth()) { fieldModifier, stopEditing ->
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        label = { Text("Search installed apps") },
+                        label = { Text(com.winlator.star.ui.simple.T("Search installed apps")) },
                         singleLine = true,
                         modifier = fieldModifier,
                         keyboardActions = xmbDoneActions(stopEditing),
@@ -160,13 +160,13 @@ internal fun AndroidGamePickerDialog(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = gamesOnly, onClick = { gamesOnly = true }, label = { Text("游戏") })
-                    FilterChip(selected = !gamesOnly, onClick = { gamesOnly = false }, label = { Text("All apps") })
+                    FilterChip(selected = !gamesOnly, onClick = { gamesOnly = false }, label = { Text(com.winlator.star.ui.simple.T("All apps")) })
                 }
                 if (apps == null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(10.dp))
-                        Text("Reading installed apps…", color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("Reading installed apps…"), color = OnSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
                 } else {
                     val n = shown.size
@@ -296,7 +296,7 @@ private fun AndroidAppRow(
     }
 }
 
-/** Small "GAME" marker on picker rows Android classes as games. */
+/** Small com.winlator.star.ui.simple.T("GAME") marker on picker rows Android classes as games. */
 @Composable
 private fun GameTag() {
     Box(
@@ -306,6 +306,6 @@ private fun GameTag() {
             .border(1.dp, Color(0xFF2C3A31), RoundedCornerShape(4.dp))
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
-        Text("GAME", color = Color(0xFF9ADBB8), style = MaterialTheme.typography.labelSmall)
+        Text(com.winlator.star.ui.simple.T("GAME"), color = Color(0xFF9ADBB8), style = MaterialTheme.typography.labelSmall)
     }
 }

@@ -72,14 +72,14 @@ internal fun DeleteDialog(names: List<String>, onDismiss: () -> Unit, onConfirm:
     val cs = MaterialTheme.colorScheme
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (names.size == 1) "Delete \"${names[0]}\"?" else "Delete ${names.size} items?") },
+        title = { Text(if (names.size == 1) com.winlator.star.ui.simple.T("Delete \"%1$s\"?", names[0]) else com.winlator.star.ui.simple.T("Delete %1$s items?", names.size)) },
         text = {
             Column {
                 Text("此操作无法撤销。", color = cs.onSurfaceVariant, fontSize = 13.sp)
                 if (names.size > 1) {
                     Spacer(Modifier.height(6.dp))
                     names.take(5).forEach { Text("• $it", color = cs.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    if (names.size > 5) Text("…and ${names.size - 5} more", color = cs.onSurfaceVariant, fontSize = 12.sp)
+                    if (names.size > 5) Text(com.winlator.star.ui.simple.T("…and %1$s more", names.size - 5), color = cs.onSurfaceVariant, fontSize = 12.sp)
                 }
             }
         },
@@ -94,7 +94,7 @@ internal fun ConflictDialog(name: String, isDir: Boolean, batch: Boolean, onAnsw
     var all by remember { mutableStateOf(false) }
     OutlinedAlertDialog(
         onDismissRequest = { onAnswer(null, false) },
-        title = { Text("\"$name\" already exists") },
+        title = { Text(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)) },
         text = {
             Column {
                 if (batch) {
@@ -104,9 +104,9 @@ internal fun ConflictDialog(name: String, isDir: Boolean, batch: Boolean, onAnsw
                     }
                 }
                 listOf(
-                    (if (isDir) ConflictChoice.MERGE else ConflictChoice.OVERWRITE) to (if (isDir) "Merge" else "Overwrite"),
-                    ConflictChoice.KEEP_BOTH to "Keep both",
-                    ConflictChoice.SKIP to "Skip",
+                    (if (isDir) ConflictChoice.MERGE else ConflictChoice.OVERWRITE) to (if (isDir) com.winlator.star.ui.simple.T("Merge") else com.winlator.star.ui.simple.T("Overwrite")),
+                    ConflictChoice.KEEP_BOTH to com.winlator.star.ui.simple.T("Keep both"),
+                    ConflictChoice.SKIP to com.winlator.star.ui.simple.T("Skip"),
                 ).forEach { (choice, label) ->
                     TextButton(modifier = Modifier.fillMaxWidth(), onClick = { onAnswer(choice, all) }) {
                         Text(label, modifier = Modifier.fillMaxWidth())
@@ -218,7 +218,7 @@ internal fun ExtractDialog(
     val folderName = archiveName.substringBeforeLast('.').ifBlank { archiveName }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (count == 0) "Extract all" else "Extract $count ${if (count == 1) "item" else "items"}") },
+        title = { Text(if (count == 0) "全部解压" else "解压 $count 个项目") },
         text = {
             Column {
                 @Composable
@@ -232,10 +232,10 @@ internal fun ExtractDialog(
                         modifier = Modifier.fillMaxWidth().clickable { onPick(target) }.padding(vertical = 10.dp),
                     )
                 }
-                option("Here, next to $archiveName", ExtractTarget.NEXT_TO_ARCHIVE)
-                option("Into a new folder \"$folderName\"", ExtractTarget.NEW_FOLDER)
-                if (otherPane != null) option("To the other pane (${otherPane.name.ifBlank { otherPane.absolutePath }})", ExtractTarget.OTHER_PANE)
-                option("Choose a folder…", ExtractTarget.CHOOSE)
+                option(com.winlator.star.ui.simple.T("Here, next to %1$s", archiveName), ExtractTarget.NEXT_TO_ARCHIVE)
+                option(com.winlator.star.ui.simple.T("Into a new folder \"%1$s\"", folderName), ExtractTarget.NEW_FOLDER)
+                if (otherPane != null) option("解压到另一窗格（${otherPane.name.ifBlank { otherPane.absolutePath }}）", ExtractTarget.OTHER_PANE)
+                option(com.winlator.star.ui.simple.T("Choose a folder…"), ExtractTarget.CHOOSE)
             }
         },
         confirmButton = {},
@@ -272,23 +272,23 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
         title = { Text(file.name.ifBlank { file.absolutePath }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                PropLine("Location", file.parent ?: "—")
+                PropLine(com.winlator.star.ui.simple.T("Location"), file.parent ?: "—")
                 if (location != null && location.storage == FavStorage.CONTAINER) {
-                    PropLine("In Windows", (location.containerName?.let { "$it · " } ?: "") + location.displayPath)
+                    PropLine(com.winlator.star.ui.simple.T("In Windows"), (location.containerName?.let { "$it · " } ?: "") + location.displayPath)
                 }
-                PropLine("Type", if (file.isDirectory) "Folder" else file.extension.uppercase().ifBlank { "File" }.let { if (it == "File") it else "$it file" })
+                PropLine(com.winlator.star.ui.simple.T("Type"), if (file.isDirectory) com.winlator.star.ui.simple.T("Folder") else file.extension.uppercase().ifBlank { com.winlator.star.ui.simple.T("File") }.let { if (it == com.winlator.star.ui.simple.T("File")) it else "$it 文件" })
                 if (file.isDirectory) {
                     val t = tree
-                    PropLine("Size", if (t == null) "Counting…" else "${StringUtils.formatBytes(t.first)} · ${t.second} files")
+                    PropLine("大小", if (t == null) com.winlator.star.ui.simple.T("Counting…") else "${StringUtils.formatBytes(t.first)} · ${t.second} 个文件")
                 } else {
-                    PropLine("Size", "${StringUtils.formatBytes(file.length())} (${"%,d".format(file.length())} bytes)")
+                    PropLine("大小", "${StringUtils.formatBytes(file.length())}（${"%,dcom.winlator.star.ui.simple.T(".format(file.length())} bytes)"))
                 }
-                PropLine("Modified", fmDateTime(file.lastModified()))
-                if (created > 0 && created != file.lastModified()) PropLine("Created", fmDateTime(created))
-                PropLine("Access", buildString {
-                    append(if (file.canRead()) "Read" else "No read")
-                    append(", ")
-                    append(if (file.canWrite()) "write" else "no write")
+                PropLine(com.winlator.star.ui.simple.T("Modified"), fmDateTime(file.lastModified()))
+                if (created > 0 && created != file.lastModified()) PropLine(com.winlator.star.ui.simple.T("Created"), fmDateTime(created))
+                PropLine(com.winlator.star.ui.simple.T("Access"), buildString {
+                    append(if (file.canRead()) com.winlator.star.ui.simple.T("Read") else com.winlator.star.ui.simple.T("No read"))
+                    append("，")
+                    append(if (file.canWrite()) com.winlator.star.ui.simple.T("write") else com.winlator.star.ui.simple.T("no write"))
                 })
                 Spacer(Modifier.height(8.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
@@ -305,7 +305,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                                 val ok = withContext(Dispatchers.IO) { setReadOnly(file, want) }
                                 busy = false
                                 if (ok) { attrs = attrs?.copy(readOnly = want); onChanged() }
-                                else Toast.makeText(context, "Couldn't change Read-only", Toast.LENGTH_SHORT).show()
+                                else Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't change Read-only"), Toast.LENGTH_SHORT).show()
                             }
                         },
                     )
@@ -323,7 +323,7 @@ internal fun DiskPropertiesDialog(file: File, location: FavLocation?, onDismiss:
                                 if (ok) { attrs = attrs?.copy(hidden = want); onChanged() }
                                 else {
                                     attrs = attrs?.copy(hiddenSupported = false)
-                                    Toast.makeText(context, "This storage can't keep the Hidden flag", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, com.winlator.star.ui.simple.T("This storage can't keep the Hidden flag"), Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },
@@ -344,15 +344,15 @@ internal fun EntryPropertiesDialog(item: FmItem.Entry, onDismiss: () -> Unit) {
         title = { Text(e.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                PropLine("Archive", item.archive.name)
-                PropLine("Path", e.path)
-                PropLine("Type", if (e.isDir) "Folder" else e.name.substringAfterLast('.', "").uppercase().ifBlank { "File" })
-                PropLine("Size", StringUtils.formatBytes(item.size))
-                if (e.packedSize >= 0 && !e.isDir) PropLine("Packed", StringUtils.formatBytes(e.packedSize))
-                PropLine("Modified", fmDateTime(e.modified))
-                e.method?.let { PropLine("Method", it) }
+                PropLine(com.winlator.star.ui.simple.T("Archive"), item.archive.name)
+                PropLine(com.winlator.star.ui.simple.T("Path"), e.path)
+                PropLine(com.winlator.star.ui.simple.T("Type"), if (e.isDir) com.winlator.star.ui.simple.T("Folder") else e.name.substringAfterLast('.', "").uppercase().ifBlank { com.winlator.star.ui.simple.T("File") })
+                PropLine(com.winlator.star.ui.simple.T("Size"), StringUtils.formatBytes(item.size))
+                if (e.packedSize >= 0 && !e.isDir) PropLine(com.winlator.star.ui.simple.T("Packed"), StringUtils.formatBytes(e.packedSize))
+                PropLine(com.winlator.star.ui.simple.T("Modified"), fmDateTime(e.modified))
+                e.method?.let { PropLine(com.winlator.star.ui.simple.T("Method"), it) }
                 e.crc?.let { PropLine("CRC", it) }
-                if (e.encrypted) PropLine("Encrypted", "Yes")
+                if (e.encrypted) PropLine(com.winlator.star.ui.simple.T("Encrypted"), com.winlator.star.ui.simple.T("Yes"))
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("完成") } },

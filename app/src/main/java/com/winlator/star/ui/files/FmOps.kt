@@ -108,7 +108,7 @@ internal class FmOps(
 
     /** Runs [block] as the visible operation (label + progress + cancel), one at a time. */
     fun runOp(label: String, block: suspend () -> Unit) {
-        if (opJob?.isActive == true) { toast("Another operation is still running"); return }
+        if (opJob?.isActive == true) { toast(com.winlator.star.ui.simple.T("Another operation is still running")); return }
         opLabel = label
         opProgress = null
         opJob = scope.launch {
@@ -139,7 +139,7 @@ internal class FmOps(
 
     fun paste(sources: List<File>, dest: File, cut: Boolean) {
         if (sources.isEmpty()) return
-        runOp(if (cut) "Moving…" else "Copying…") {
+        runOp(if (cut) com.winlator.star.ui.simple.T("Moving…") else com.winlator.star.ui.simple.T("Copying…")) {
             var applyAll: ConflictChoice? = null
             var done = 0
             var failed = 0
@@ -161,7 +161,7 @@ internal class FmOps(
                     }
                 }
                 opLabel = buildString {
-                    append(if (cut) "Moving" else "Copying")
+                    append(if (cut) com.winlator.star.ui.simple.T("Moving") else com.winlator.star.ui.simple.T("Copying"))
                     if (sources.size > 1) append(" ${i + 1}/${sources.size}")
                     append(" — ").append(src.name)
                 }
@@ -175,9 +175,9 @@ internal class FmOps(
             }
             if (cut) clipboard = emptyList()
             val msg = when {
-                failed > 0 -> "$done done, $failed failed"
-                skipped > 0 -> "$done done, $skipped skipped"
-                sources.size > 1 -> "$done items ${if (cut) "moved" else "copied"}"
+                failed > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s failed", done, failed)
+                skipped > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s skipped", done, skipped)
+                sources.size > 1 -> "已${if (cut) "移动" else "复制"} $done 个项目"
                 else -> null
             }
             msg?.let(::toast)
@@ -185,51 +185,51 @@ internal class FmOps(
     }
 
     fun delete(targets: List<File>) {
-        runOp("Deleting…") {
+        runOp(com.winlator.star.ui.simple.T("Deleting…")) {
             var failed = 0
             targets.forEachIndexed { i, f ->
-                opLabel = "Deleting ${i + 1}/${targets.size} — ${f.name}"
+                opLabel = com.winlator.star.ui.simple.T("Deleting %1$s/%2$s — %3$s", i + 1, targets.size, f.name)
                 opProgress = i.toFloat() / targets.size
                 if (!withContext(Dispatchers.IO) { FileUtils.delete(f) }) failed++
             }
-            if (failed > 0) toast("$failed couldn't be deleted")
+            if (failed > 0) toast(com.winlator.star.ui.simple.T("%1$s couldn't be deleted", failed))
         }
     }
 
     fun rename(file: File, newName: String) {
         val target = File(file.parentFile, newName)
-        if (target.exists()) { toast("\"$newName\" already exists"); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", newName)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { file.renameTo(target) }
-            if (!ok) toast("Rename failed")
+            if (!ok) toast(com.winlator.star.ui.simple.T("Rename failed"))
             refreshAll()
         }
     }
 
     fun createFolder(parent: File, name: String) {
         val target = File(parent, name)
-        if (target.exists()) { toast("\"$name\" already exists"); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { target.mkdirs() }
-            if (!ok) toast("Couldn't create the folder")
+            if (!ok) toast(com.winlator.star.ui.simple.T("Couldn't create the folder"))
             refreshAll()
         }
     }
 
     fun createFile(parent: File, name: String) {
         val target = File(parent, name)
-        if (target.exists()) { toast("\"$name\" already exists"); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { target.createNewFile() }.getOrDefault(false) }
             refreshAll()
-            if (!ok) toast("Couldn't create the file")
+            if (!ok) toast(com.winlator.star.ui.simple.T("Couldn't create the file"))
             else context.startActivity(TextEditorActivity.intent(context, target))
         }
     }
 
     fun compress(files: List<File>, dir: File, name: String, format: PackFormat) {
         val out = uniqueDestination(dir, "$name.${format.ext}")
-        runOp("Compressing ${out.name}…") {
+        runOp(com.winlator.star.ui.simple.T("Compressing %1$s…", out.name)) {
             val ok = withContext(Dispatchers.IO) {
                 runCatching {
                     val args = listOf("a", "-t${format.sevenZipType}", "-bsp1", "-bso0", "-y", "--", out.absolutePath) + files.map { it.name }
@@ -254,7 +254,7 @@ internal class FmOps(
                     }
                 }.getOrDefault(false)
             }
-            if (!ok) { out.delete(); toast("Couldn't create ${out.name}") } else toast("Created ${out.name}")
+            if (!ok) { out.delete(); toast(com.winlator.star.ui.simple.T("Couldn't create %1$s", out.name)) } else toast(com.winlator.star.ui.simple.T("Created %1$s", out.name))
         }
     }
 
@@ -262,7 +262,7 @@ internal class FmOps(
         val idx = srcPane.index ?: return
         val archive = idx.source
         val list = if (entries.isEmpty()) idx.tree.children("").map { e -> FmItem.Entry(archive, e, idx.tree.sizeOf(e)) } else entries
-        runOp("Extracting…") {
+        runOp(com.winlator.star.ui.simple.T("Extracting…")) {
             withContext(Dispatchers.IO) { dest.mkdirs() }
             val planned = list.map { it ->
                 val name = if (File(dest, it.entry.name).exists()) uniqueDestination(dest, it.entry.name).name else it.entry.name
@@ -273,40 +273,40 @@ internal class FmOps(
                     opLabel = label
                     opProgress = f
                 }
-            }.getOrElse { t -> toast(t.message ?: "Extraction failed"); -1 }
+            }.getOrElse { t -> toast(t.message ?: com.winlator.star.ui.simple.T("Extraction failed")); -1 }
             when {
-                failed == 0 -> toast("Extracted to ${dest.name}")
-                failed > 0 -> toast("$failed couldn't be extracted")
+                failed == 0 -> toast(com.winlator.star.ui.simple.T("Extracted to %1$s", dest.name))
+                failed > 0 -> toast(com.winlator.star.ui.simple.T("%1$s couldn't be extracted", failed))
             }
         }
     }
 
     fun openWith(file: File) {
         val uri = runCatching { FileProvider.getUriForFile(context, context.packageName + ".tileprovider", file) }.getOrNull()
-        if (uri == null) { toast("Can't hand this file to another app"); return }
+        if (uri == null) { toast(com.winlator.star.ui.simple.T("Can't hand this file to another app")); return }
         val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: "*/*"
         val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         try {
             context.startActivity(Intent.createChooser(view, file.name))
         } catch (_: ActivityNotFoundException) {
-            toast("No app can open this file")
+            toast(com.winlator.star.ui.simple.T("No app can open this file"))
         }
     }
 
     fun share(files: List<File>) {
         val uris = files.mapNotNull { f -> runCatching { FileProvider.getUriForFile(context, context.packageName + ".tileprovider", f) }.getOrNull() }
-        if (uris.isEmpty()) { toast("Can't share these files"); return }
+        if (uris.isEmpty()) { toast(com.winlator.star.ui.simple.T("Can't share these files")); return }
         val send = if (uris.size == 1) Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0])
         else Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList<Uri>(uris))
         send.type = "*/*"
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        try { context.startActivity(Intent.createChooser(send, null)) } catch (_: ActivityNotFoundException) { toast("No app can share these files") }
+        try { context.startActivity(Intent.createChooser(send, null)) } catch (_: ActivityNotFoundException) { toast(com.winlator.star.ui.simple.T("No app can share these files")) }
     }
 
     fun copyPath(file: File) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
         cm.setPrimaryClip(ClipData.newPlainText("path", file.absolutePath))
-        toast("Path copied")
+        toast(com.winlator.star.ui.simple.T("Path copied"))
     }
 
     fun runIn(file: File, container: Container) {
@@ -320,7 +320,7 @@ internal class FmOps(
     fun runFile(file: File) {
         val containers = containers()
         when {
-            containers.isEmpty() -> toast("No container yet: create one first")
+            containers.isEmpty() -> toast(com.winlator.star.ui.simple.T("No container yet: create one first"))
             containers.size == 1 -> runIn(file, containers.first())
             else -> runChoice = file
         }
@@ -335,14 +335,14 @@ internal class FmOps(
                     ExeShortcutImporter.addToShortcuts(context, container, file, display, id?.appId).nameWithoutExtension
                 }.getOrNull()
             }
-            toast(if (name == null) "Couldn't add ${file.name} to Games" else "Added \"$name\" to Games")
+            toast(if (name == null) com.winlator.star.ui.simple.T("Couldn't add %1$s to Games", file.name) else com.winlator.star.ui.simple.T("Added \"%1$s\" to Games", name))
         }
     }
 
     fun addShortcut(file: File) {
         val containers = containers()
         when {
-            containers.isEmpty() -> toast("No container yet: create one first")
+            containers.isEmpty() -> toast(com.winlator.star.ui.simple.T("No container yet: create one first"))
             containers.size == 1 -> addShortcutIn(file, containers.first())
             else -> shortcutChoice = file
         }
@@ -351,9 +351,9 @@ internal class FmOps(
     fun fastExtract(file: File) {
         scope.launch {
             when (val o = FastExtract.start(context, file)) {
-                is FastExtract.Outcome.Started -> toast("Unpacking ${o.name}…")
-                FastExtract.Outcome.Busy -> toast("Another unpack is already running")
-                is FastExtract.Outcome.NotArchive -> toast("Not an archive this can unpack")
+                is FastExtract.Outcome.Started -> toast(com.winlator.star.ui.simple.T("Unpacking %1$s…", o.name))
+                FastExtract.Outcome.Busy -> toast(com.winlator.star.ui.simple.T("Another unpack is already running"))
+                is FastExtract.Outcome.NotArchive -> toast(com.winlator.star.ui.simple.T("Not an archive this can unpack"))
                 is FastExtract.Outcome.OpenScreen -> {
                     o.toast?.let(::toast)
                     context.startActivity(UnpackArchiveActivity.intent(context, o.archivePath))
@@ -365,7 +365,7 @@ internal class FmOps(
     fun toggleFavorite(dir: File) {
         val now = FavoritesStore.toggle(context, dir.absolutePath)
         onFavoritesChanged()
-        toast(if (now) "Added to Favorites" else "Removed from Favorites")
+        toast(if (now) com.winlator.star.ui.simple.T("Added to Favorites") else com.winlator.star.ui.simple.T("Removed from Favorites"))
     }
 
     /** Opens a file taken out of an archive (cached copy): text read-only, nested archives as folders, else another app. */
@@ -403,12 +403,12 @@ internal class FmOps(
             is FmItem.Entry -> {
                 if (item.isDir) { p.open(FmLoc.InArchive(item.archive, item.entry.path)); return }
                 val idx = p.index ?: return
-                runOp("Opening ${item.name}…") {
+                runOp(com.winlator.star.ui.simple.T("Opening %1$s…", item.name)) {
                     val got = runCatching {
                         ArchiveExtract.toViewCache(context, idx, listOf(item.entry), ArchivePasswords.get(item.archive) ?: "") { pct -> opProgress = pct / 100f }
                     }
                     got.onSuccess { files -> files.firstOrNull()?.let { openCached(p, it, item.name) } }
-                        .onFailure { toast(it.message ?: "Couldn't open ${item.name}") }
+                        .onFailure { toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s", item.name)) }
                 }
             }
         }
@@ -423,48 +423,48 @@ internal class FmOps(
         val inno = !dir && runCatching { SevenZip.isInnoSetup(f) }.getOrDefault(false)
         val unpackable = !dir && (inno || runCatching { ArchiveBrowse.canUnpack(f) || SevenZip.looksLikeArchive(f) }.getOrDefault(false))
         return buildList {
-            if (dir) add(FmMenuEntry("Open", Icons.Filled.FolderOpen) { p.openDir(f) })
-            if (isArchive) add(FmMenuEntry("Browse", Icons.Filled.FolderZip) { p.open(FmLoc.InArchive(f, "")) })
-            if (!dir && isRunnable(f.name)) add(FmMenuEntry("Run", Icons.Filled.PlayArrow) { runFile(f) })
-            if (!dir && f.extension.equals("exe", true)) add(FmMenuEntry("Add to Games", Icons.Filled.AddToHomeScreen) { addShortcut(f) })
+            if (dir) add(FmMenuEntry(com.winlator.star.ui.simple.T("Open"), Icons.Filled.FolderOpen) { p.openDir(f) })
+            if (isArchive) add(FmMenuEntry(com.winlator.star.ui.simple.T("Browse"), Icons.Filled.FolderZip) { p.open(FmLoc.InArchive(f, "")) })
+            if (!dir && isRunnable(f.name)) add(FmMenuEntry(com.winlator.star.ui.simple.T("Run"), Icons.Filled.PlayArrow) { runFile(f) })
+            if (!dir && f.extension.equals("exe", true)) add(FmMenuEntry(com.winlator.star.ui.simple.T("Add to Games"), Icons.Filled.AddToHomeScreen) { addShortcut(f) })
             if (unpackable) {
-                add(FmMenuEntry("Fast Extract", Icons.Filled.Bolt) { fastExtract(f) })
-                add(FmMenuEntry(if (inno) "Unpack / Install…" else "Unpack…", Icons.Filled.Unarchive) {
+                add(FmMenuEntry(com.winlator.star.ui.simple.T("Fast Extract"), Icons.Filled.Bolt) { fastExtract(f) })
+                add(FmMenuEntry(if (inno) com.winlator.star.ui.simple.T("Unpack / Install…") else com.winlator.star.ui.simple.T("Unpack…"), Icons.Filled.Unarchive) {
                     context.startActivity(UnpackArchiveActivity.intent(context, f.absolutePath))
                 })
             }
             if (!dir) {
-                add(FmMenuEntry(if (isTextFile(f)) "Edit" else "Open as text", Icons.Filled.TextSnippet) {
+                add(FmMenuEntry(if (isTextFile(f)) com.winlator.star.ui.simple.T("Edit") else com.winlator.star.ui.simple.T("Open as text"), Icons.Filled.TextSnippet) {
                     context.startActivity(TextEditorActivity.intent(context, f))
                 })
-                add(FmMenuEntry("Open with…", Icons.AutoMirrored.Filled.OpenInNew) { openWith(f) })
+                add(FmMenuEntry(com.winlator.star.ui.simple.T("Open with…"), Icons.AutoMirrored.Filled.OpenInNew) { openWith(f) })
             }
-            add(FmMenuEntry("Select", Icons.Filled.CheckBox) { p.startSelect(item) })
-            add(FmMenuEntry("Copy", Icons.Filled.ContentCopy) { clipboard = listOf(f); clipCut = false })
-            add(FmMenuEntry("Cut", Icons.Filled.ContentCut) { clipboard = listOf(f); clipCut = true })
-            add(FmMenuEntry("Rename", Icons.Filled.Edit) { renameTarget = f })
-            add(FmMenuEntry("Compress", Icons.Filled.FolderZip) { compressTargets = listOf(f) })
-            if (!dir) add(FmMenuEntry("Share", Icons.Filled.Share) { share(listOf(f)) })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Select"), Icons.Filled.CheckBox) { p.startSelect(item) })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Copy"), Icons.Filled.ContentCopy) { clipboard = listOf(f); clipCut = false })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Cut"), Icons.Filled.ContentCut) { clipboard = listOf(f); clipCut = true })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Rename"), Icons.Filled.Edit) { renameTarget = f })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Compress"), Icons.Filled.FolderZip) { compressTargets = listOf(f) })
+            if (!dir) add(FmMenuEntry(com.winlator.star.ui.simple.T("Share"), Icons.Filled.Share) { share(listOf(f)) })
             if (dir) {
                 val fav = FavoritesStore.isFavorite(context, f.absolutePath)
-                add(FmMenuEntry(if (fav) "Remove from Favorites" else "Add to Favorites", if (fav) Icons.Filled.Star else Icons.Filled.StarBorder) { toggleFavorite(f) })
+                add(FmMenuEntry(if (fav) com.winlator.star.ui.simple.T("Remove from Favorites") else com.winlator.star.ui.simple.T("Add to Favorites"), if (fav) Icons.Filled.Star else Icons.Filled.StarBorder) { toggleFavorite(f) })
             }
-            add(FmMenuEntry("Copy path", Icons.Filled.Link) { copyPath(f) })
-            add(FmMenuEntry("Properties", Icons.Filled.Info) { propsTarget = item })
-            add(FmMenuEntry("Delete", Icons.Filled.Delete, danger = true) { deleteTargets = listOf(f) })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Copy path"), Icons.Filled.Link) { copyPath(f) })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info) { propsTarget = item })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Delete"), Icons.Filled.Delete, danger = true) { deleteTargets = listOf(f) })
         }
     }
 
     fun entryMenu(p: FmPane, item: FmItem.Entry): List<FmMenuEntry> = buildList {
-        add(FmMenuEntry("Open", if (item.isDir) Icons.Filled.FolderOpen else Icons.AutoMirrored.Filled.OpenInNew) { openItem(p, item, null, null) })
-        add(FmMenuEntry("Extract…", Icons.Filled.Unarchive) { extractReq = p to listOf(item) })
-        add(FmMenuEntry("Select", Icons.Filled.CheckBox) { p.startSelect(item) })
-        add(FmMenuEntry("Properties", Icons.Filled.Info) { propsTarget = item })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Open"), if (item.isDir) Icons.Filled.FolderOpen else Icons.AutoMirrored.Filled.OpenInNew) { openItem(p, item, null, null) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Extract…"), Icons.Filled.Unarchive) { extractReq = p to listOf(item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Select"), Icons.Filled.CheckBox) { p.startSelect(item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info) { propsTarget = item })
     }
 
     fun newMenuEntries(dir: File): List<FmMenuEntry> = listOf(
-        FmMenuEntry("New folder", Icons.Filled.CreateNewFolder) { newFolderIn = dir },
-        FmMenuEntry("New text file", Icons.Filled.NoteAdd) { newFileIn = dir },
+        FmMenuEntry(com.winlator.star.ui.simple.T("New folder"), Icons.Filled.CreateNewFolder) { newFolderIn = dir },
+        FmMenuEntry(com.winlator.star.ui.simple.T("New text file"), Icons.Filled.NoteAdd) { newFileIn = dir },
     )
 
     // ── Home ──
@@ -473,27 +473,27 @@ internal class FmOps(
         val containers = containers()
         val internal = File("/storage/emulated/0")
         val storage = buildList {
-            add(FmHomeTile("Internal", HomeIcons.internal, null, internal, usage = true))
+            add(FmHomeTile(com.winlator.star.ui.simple.T("Internal"), HomeIcons.internal, null, internal, usage = true))
             drives.filter { it.removable && it.readable }.forEach { d -> add(FmHomeTile(d.label, HomeIcons.sd, androidx.compose.ui.graphics.Color(0xFF3DB37A), d.dir, usage = true)) }
-            if (imagefsDir.isDirectory && pick == null) add(FmHomeTile("System", HomeIcons.system, androidx.compose.ui.graphics.Color(0xFF8A7AD8), imagefsDir, subtitle = "Drive Z:"))
+            if (imagefsDir.isDirectory && pick == null) add(FmHomeTile(com.winlator.star.ui.simple.T("System"), HomeIcons.system, androidx.compose.ui.graphics.Color(0xFF8A7AD8), imagefsDir, subtitle = com.winlator.star.ui.simple.T("Drive Z:")))
         }
         val places = buildList {
             listOf(
-                Triple("Downloads", HomeIcons.downloads, File(internal, "Download")),
-                Triple("Pictures", HomeIcons.pictures, File(internal, "Pictures")),
-                Triple("Documents", HomeIcons.documents, File(internal, "Documents")),
-                Triple("Games", HomeIcons.games, File(internal, "Winlator/Games")),
+                Triple(com.winlator.star.ui.simple.T("Downloads"), HomeIcons.downloads, File(internal, "Download")),
+                Triple(com.winlator.star.ui.simple.T("Pictures"), HomeIcons.pictures, File(internal, "Pictures")),
+                Triple(com.winlator.star.ui.simple.T("Documents"), HomeIcons.documents, File(internal, "Documents")),
+                Triple(com.winlator.star.ui.simple.T("Games"), HomeIcons.games, File(internal, "Winlator/Games")),
                 Triple("Bannerlator", HomeIcons.folder, File(internal, "Bannerlator")),
             ).forEach { (t, icon, dir) ->
-                if (dir.isDirectory) add(FmHomeTile(t, icon, androidx.compose.ui.graphics.Color(0xFF2FA7A0), dir, countItems = t == "Downloads", subtitle = if (t == "Downloads") null else ""))
+                if (dir.isDirectory) add(FmHomeTile(t, icon, androidx.compose.ui.graphics.Color(0xFF2FA7A0), dir, countItems = t == com.winlator.star.ui.simple.T("Downloads"), subtitle = if (t == com.winlator.star.ui.simple.T("Downloads")) null else ""))
             }
         }
         val drivesC = buildList {
             val seen = HashSet<String>()
-            driveCPath?.takeIf { it.isDirectory }?.let { add(FmHomeTile("Drive C:", HomeIcons.container, androidx.compose.ui.graphics.Color(0xFFD9A030), it, subtitle = "This container")); seen.add(it.absolutePath) }
+            driveCPath?.takeIf { it.isDirectory }?.let { add(FmHomeTile(com.winlator.star.ui.simple.T("Drive C:"), HomeIcons.container, androidx.compose.ui.graphics.Color(0xFFD9A030), it, subtitle = com.winlator.star.ui.simple.T("This container"))); seen.add(it.absolutePath) }
             containers.forEach { c ->
                 val dc = File(c.rootDir, ".wine/drive_c")
-                if (dc.isDirectory && seen.add(dc.absolutePath)) add(FmHomeTile(c.name, HomeIcons.container, androidx.compose.ui.graphics.Color(0xFFD9A030), dc, subtitle = "Drive C:"))
+                if (dc.isDirectory && seen.add(dc.absolutePath)) add(FmHomeTile(c.name, HomeIcons.container, androidx.compose.ui.graphics.Color(0xFFD9A030), dc, subtitle = com.winlator.star.ui.simple.T("Drive C:")))
             }
         }
         val favorites = FavoritesStore.list(context).map(::File).filter { it.isDirectory }.map { d ->
@@ -501,16 +501,16 @@ internal class FmOps(
             FmHomeTile(
                 d.name.ifBlank { d.absolutePath }, HomeIcons.favorite, badgeColors(loc).first, d,
                 subtitle = loc.containerName?.let { "$it · ${loc.displayPath}" } ?: loc.driveLabel,
-                menu = if (pick == null) { { listOf(FmMenuEntry("Remove from Favorites", Icons.Filled.StarBorder) { toggleFavorite(d) }) } } else null,
+                menu = if (pick == null) { { listOf(FmMenuEntry(com.winlator.star.ui.simple.T("Remove from Favorites"), Icons.Filled.StarBorder) { toggleFavorite(d) }) } } else null,
             )
         }
         return listOfNotNull(
-            FmHomeSection("Storage", storage),
+            FmHomeSection(com.winlator.star.ui.simple.T("Storage"), storage),
             // Network drives aren't real folders, so the pickers (which hand back a path) leave them out.
             if (pick == null) net.homeSection() else null,
-            FmHomeSection("Places", places),
-            FmHomeSection("Containers", drivesC),
-            FmHomeSection("Favorites", favorites),
+            FmHomeSection(com.winlator.star.ui.simple.T("Places"), places),
+            FmHomeSection(com.winlator.star.ui.simple.T("Containers"), drivesC),
+            FmHomeSection(com.winlator.star.ui.simple.T("Favorites"), favorites),
         )
     }
 }

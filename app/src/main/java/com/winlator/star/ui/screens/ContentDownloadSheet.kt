@@ -226,13 +226,13 @@ fun ContentDownloadSheet(
         OutlinedAlertDialog(
             onDismissRequest = { showInfoProfile = null },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Content Info", color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Content Info"), color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 androidx.compose.foundation.rememberScrollState().let { scroll ->
                     Column(Modifier.verticalScroll(scroll)) {
-                        InfoField("Type", profile.type.toString())
-                        InfoField("Version", profile.verName)
-                        InfoField("Code", profile.verCode.toString())
+                        InfoField(com.winlator.star.ui.simple.T("Type"), profile.type.toString())
+                        InfoField(com.winlator.star.ui.simple.T("Version"), profile.verName)
+                        InfoField(com.winlator.star.ui.simple.T("Code"), profile.verCode.toString())
                         if (!profile.desc.isNullOrEmpty()) {
                             Spacer(Modifier.height(8.dp))
                             Text(profile.desc, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodySmall)
@@ -249,8 +249,8 @@ fun ContentDownloadSheet(
         OutlinedAlertDialog(
             onDismissRequest = { confirmRemoveProfile = null },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Remove content?", color = MaterialTheme.colorScheme.onSurface) },
-            text = { Text("Remove \"${profile.verName}\"?", color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Remove content?"), color = MaterialTheme.colorScheme.onSurface) },
+            text = { Text("确定移除 \"${profile.verName}\"？", color = MaterialTheme.colorScheme.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     cm.removeContent(profile)
@@ -361,7 +361,7 @@ fun ContentDownloadSheet(
                             Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("WIN Components", color = cs.onSurface, fontWeight = FontWeight.Bold,
+                            Text(com.winlator.star.ui.simple.T("WIN Components"), color = cs.onSurface, fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.titleSmall)
                             Spacer(Modifier.width(16.dp))
                             // Component-source filter lives in the header (next to the title) in landscape, so the
@@ -415,14 +415,14 @@ fun ContentDownloadSheet(
                                 Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp)) {
                                     // Compact single line: "GPU Drivers   Turnip / adrenotools" + manage button.
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                        Text("GPU Drivers", color = cs.onSurface,
+                                        Text(com.winlator.star.ui.simple.T("GPU Drivers"), color = cs.onSurface,
                                             style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                         Spacer(Modifier.width(8.dp))
                                         Text("Turnip / adrenotools", color = cs.onSurfaceVariant,
                                             style = MaterialTheme.typography.labelSmall,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                                         IconButton(onClick = { showDriverManage = true }, modifier = Modifier.size(36.dp)) {
-                                            Icon(Icons.Filled.Tune, contentDescription = "Manage sources",
+                                            Icon(Icons.Filled.Tune, contentDescription = com.winlator.star.ui.simple.T("Manage sources"),
                                                 tint = cs.onSurfaceVariant)
                                         }
                                     }
@@ -441,7 +441,7 @@ fun ContentDownloadSheet(
                                     // Compact single line: "<type>   active: <ver>  ·  <role>".
                                     val role = roleFor(selectedType)
                                     val sub = buildString {
-                                        if (activeVer != null) append("active: $activeVer")
+                                        if (activeVer != null) append(com.winlator.star.ui.simple.T("active: %1$s", activeVer))
                                         if (role.isNotEmpty()) { if (isNotEmpty()) append("  ·  "); append(role) }
                                     }
                                     Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
@@ -485,7 +485,7 @@ fun ContentDownloadSheet(
                             Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("Tap a version to install",
+                            Text(com.winlator.star.ui.simple.T("Tap a version to install"),
                                 color = cs.onSurfaceVariant, style = MaterialTheme.typography.labelSmall,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                             TextButton(onClick = onDismiss,
@@ -655,18 +655,18 @@ private fun DownloadContentItem(
                 when {
                     busy -> {}
                     isLocal -> {
-                        Icon(Icons.Filled.CheckCircle, contentDescription = "Installed", tint = installedBlue,
+                        Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"), tint = installedBlue,
                             modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(14.dp))
-                        Icon(Icons.Filled.Info, contentDescription = "Info", tint = cs.onSurfaceVariant,
+                        Icon(Icons.Filled.Info, contentDescription = com.winlator.star.ui.simple.T("Info"), tint = cs.onSurfaceVariant,
                             modifier = Modifier.size(20.dp).clickable(onClick = onInfo))
                         Spacer(Modifier.width(14.dp))
-                        Icon(Icons.Filled.Delete, contentDescription = "Remove", tint = Color(0xFFEF5350), // intentional: destructive-action red
+                        Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove"), tint = Color(0xFFEF5350), // intentional: destructive-action red
                             modifier = Modifier.size(20.dp).clickable(onClick = onRemove))
                     }
-                    communityInstalled -> Icon(Icons.Filled.CheckCircle, contentDescription = "Installed",
+                    communityInstalled -> Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"),
                         tint = installedBlue, modifier = Modifier.size(20.dp))
-                    else -> Icon(Icons.Filled.CloudDownload, contentDescription = "Download", tint = cs.primary,
+                    else -> Icon(Icons.Filled.CloudDownload, contentDescription = com.winlator.star.ui.simple.T("Download"), tint = cs.primary,
                         modifier = Modifier.size(22.dp))
                 }
             }
@@ -915,9 +915,9 @@ private fun SourceToggleBox(
                 Icon(Icons.Filled.Hub, contentDescription = null, tint = cs.primary, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Include community repos", style = MaterialTheme.typography.bodyMedium,
+                    Text(com.winlator.star.ui.simple.T("Include community repos"), style = MaterialTheme.typography.bodyMedium,
                         color = cs.onSurface, fontWeight = FontWeight.SemiBold)
-                    Text("Add versions from the Contents screen's sources",
+                    Text(com.winlator.star.ui.simple.T("Add versions from the Contents screen's sources"),
                         style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
                 }
                 Switch(checked = includeCommunity, onCheckedChange = onToggle,
@@ -1008,7 +1008,7 @@ private fun InstallFromFileButton(
     var showPickMenu by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { showPickMenu = true }, modifier = iconButtonModifier) {
-            Icon(Icons.Filled.FolderOpen, contentDescription = "Install from file",
+            Icon(Icons.Filled.FolderOpen, contentDescription = com.winlator.star.ui.simple.T("Install from file"),
                 tint = MaterialTheme.colorScheme.primary)
         }
         // Outlined-card look to match the content rows / FileManager idiom (shared helper — this
@@ -1078,7 +1078,7 @@ private fun ColumnScope.ComponentVersionSections(
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (totalRows == 0 && !communityLoading) {
                 Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                    Text("No content available.", color = MaterialTheme.colorScheme.onSurface)
+                    Text(com.winlator.star.ui.simple.T("No content available."), color = MaterialTheme.colorScheme.onSurface)
                 }
             } else {
                 LazyColumn(
@@ -1241,7 +1241,7 @@ private fun HeaderSourceControl(
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Filled.Hub, contentDescription = null, tint = cs.primary, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text("Community repos", style = MaterialTheme.typography.labelMedium, color = cs.onSurface,
+        Text(com.winlator.star.ui.simple.T("Community repos"), style = MaterialTheme.typography.labelMedium, color = cs.onSurface,
             fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.width(8.dp))
         Switch(checked = includeCommunity, onCheckedChange = onToggle,

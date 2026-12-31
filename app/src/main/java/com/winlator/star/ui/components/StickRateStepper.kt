@@ -30,7 +30,7 @@ fun StickRateStepper(
     val up = pacing.step(1)
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { onChange(down) }, enabled = enabled && down != pacing) {
-            Icon(Icons.Filled.Remove, contentDescription = "Fewer stick updates")
+            Icon(Icons.Filled.Remove, contentDescription = com.winlator.star.ui.simple.T("Fewer stick updates"))
         }
         Text(
             pacing.rateLabel(),
@@ -39,7 +39,7 @@ fun StickRateStepper(
             style = MaterialTheme.typography.bodyMedium,
         )
         IconButton(onClick = { onChange(up) }, enabled = enabled && up != pacing) {
-            Icon(Icons.Filled.Add, contentDescription = "More stick updates")
+            Icon(Icons.Filled.Add, contentDescription = com.winlator.star.ui.simple.T("More stick updates"))
         }
     }
 }

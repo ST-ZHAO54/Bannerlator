@@ -359,7 +359,7 @@ private fun TvCompanionScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                "EXTERNAL DISPLAY CONNECTED",
+                com.winlator.star.ui.simple.T("EXTERNAL DISPLAY CONNECTED"),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 letterSpacing = 2.sp,
@@ -367,14 +367,14 @@ private fun TvCompanionScreen(
             )
             Spacer(Modifier.height(14.dp))
             Text(
-                if (gameName.isNotEmpty()) gameName else "Your game",
+                if (gameName.isNotEmpty()) gameName else com.winlator.star.ui.simple.T("Your game"),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Playing on " + (if (displayName.isNotEmpty()) displayName else "the external display"),
+                "正在 " + (if (displayName.isNotEmpty()) displayName else "外部显示器") + " 上运行",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -389,15 +389,14 @@ private fun TvCompanionScreen(
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Text(
-                        "Please don't touch this screen",
+                        com.winlator.star.ui.simple.T("Please don't touch this screen"),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Android gives the controller to the screen you last touched. A tap here takes it " +
-                            "away from the TV, and the game stops answering the pad. Play with the controller " +
-                            "and leave the handheld alone.",
+                        com.winlator.star.ui.simple.T("Android gives the controller to the screen you last touched. A tap here takes it ") +
+                            com.winlator.star.ui.simple.T("and leave the handheld alone."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -413,12 +412,11 @@ private fun TvCompanionScreen(
                     .height(64.dp),
                 shape = RoundedCornerShape(14.dp),
             ) {
-                Text("Send input back to the TV", style = MaterialTheme.typography.titleMedium)
+                Text(com.winlator.star.ui.simple.T("Send input back to the TV"), style = MaterialTheme.typography.titleMedium)
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                "Already touched it? This puts the game back in front on the TV, and the controller " +
-                    "follows it there.",
+                "不小心点到了？点击此按钮可将游戏重新切回电视前台，手柄控制也会随之恢复。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -428,7 +426,7 @@ private fun TvCompanionScreen(
 
             TextButton(onClick = onEndGame) {
                 Text(
-                    "End the game",
+                    com.winlator.star.ui.simple.T("End the game"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

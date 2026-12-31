@@ -223,7 +223,7 @@ internal fun CatalogItem.xmbRating(): String? =
 fun CatalogPriceRow(item: CatalogItem, modifier: Modifier = Modifier) {
     when {
         item.isFree -> Text(
-            text = "Free",
+            text = com.winlator.star.ui.simple.T("Free"),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
             color = StoreFreeGreen,
@@ -299,7 +299,7 @@ fun CatalogActionButton(
         ) {
             Icon(Icons.Filled.Redeem, contentDescription = null, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Get for free", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("Get for free"), style = style, maxLines = 1)
         }
 
         CatalogAction.Working -> Button(
@@ -315,7 +315,7 @@ fun CatalogActionButton(
                 color = MaterialTheme.colorScheme.onPrimary,
             )
             Spacer(Modifier.width(6.dp))
-            Text("Working…", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("Working…"), style = style, maxLines = 1)
         }
 
         is CatalogAction.Open -> Button(
@@ -334,7 +334,7 @@ fun CatalogActionButton(
                 modifier = Modifier.size(14.dp),
             )
             Spacer(Modifier.width(4.dp))
-            Text(if (action.installed) "Play" else "Download", style = style, maxLines = 1)
+            Text(if (action.installed) com.winlator.star.ui.simple.T("Play") else com.winlator.star.ui.simple.T("Download"), style = style, maxLines = 1)
         }
 
         CatalogAction.ViewOnStore -> OutlinedButton(
@@ -349,7 +349,7 @@ fun CatalogActionButton(
         ) {
             Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(13.dp))
             Spacer(Modifier.width(4.dp))
-            Text("View on $storeLabel", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("View on %1$s", storeLabel), style = style, maxLines = 1)
         }
     }
 }
@@ -421,7 +421,7 @@ fun CatalogHeroCard(
     onOpen: () -> Unit,
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
-    eyebrow: String = "FEATURED & RECOMMENDED",
+    eyebrow: String = com.winlator.star.ui.simple.T("FEATURED & RECOMMENDED"),
 ) {
     Box(
         modifier = modifier
@@ -520,8 +520,8 @@ fun CatalogResults(
     val rows = remember(results) { results.distinctBy { it.id } }
     Column(modifier = modifier.fillMaxSize()) {
         StoreSectionHeader(
-            title = if (searching && rows.isEmpty()) "Searching…"
-            else "${rows.size} result${if (rows.size == 1) "" else "s"}",
+            title = if (searching && rows.isEmpty()) com.winlator.star.ui.simple.T("Searching…")
+            else "${rows.size} 个结果",
             sub = "“$query”",
         )
         when {
@@ -530,7 +530,7 @@ fun CatalogResults(
                 contentAlignment = Alignment.Center,
             ) { CircularProgressIndicator(color = MaterialTheme.colorScheme.primary) }
 
-            rows.isEmpty() -> StoreNotice(title = "No matches", body = emptyBody)
+            rows.isEmpty() -> StoreNotice(title = com.winlator.star.ui.simple.T("No matches"), body = emptyBody)
 
             // XMB home: the results as a grid of portrait covers.
             LocalStoreXmb.current -> LazyVerticalGrid(
@@ -649,7 +649,7 @@ fun CatalogSearchField(
             XmbEditTapCatcher(edit)
         }
         if (query.isNotEmpty()) {
-            Icon(Icons.Filled.Close, contentDescription = "Clear search", tint = cs.onSurfaceVariant,
+            Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear search"), tint = cs.onSurfaceVariant,
                 modifier = Modifier.size(18.dp).focusProperties { canFocus = false }.clickable(onClick = onClear))
         }
     }

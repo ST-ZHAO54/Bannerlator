@@ -91,14 +91,14 @@ fun OpenGLCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 2.dp),
         ) {
-            Text("OpenGL", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
+            Text(com.winlator.star.ui.simple.T("OpenGL"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
             IconButton(
                 onClick = onHelp,
                 modifier = Modifier
                     .size(40.dp)
                     .then(if (helpFocused) Modifier.border(2.dp, cs.primary, CircleShape) else Modifier),
             ) {
-                Icon(Icons.Default.Help, contentDescription = "What are these OpenGL settings?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What are these OpenGL settings?"), modifier = Modifier.size(18.dp))
             }
             if (summary != null) {
                 Text(

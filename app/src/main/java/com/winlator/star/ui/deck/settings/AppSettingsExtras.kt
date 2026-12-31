@@ -742,9 +742,9 @@ internal class AppSettingsExtras(
         if (showBackup) {
             OutlinedAlertDialog(
                 onDismissRequest = { showBackup = false },
-                title = { Text("Backup Data") },
-                text = { Text("Do you want to create a backup of the app's data directory?") },
-                confirmButton = { TextButton(onClick = { runBackup() }) { Text("Yes") } },
+                title = { Text(com.winlator.star.ui.simple.T("Backup Data")) },
+                text = { Text(com.winlator.star.ui.simple.T("Do you want to create a backup of the app's data directory?")) },
+                confirmButton = { TextButton(onClick = { runBackup() }) { Text(com.winlator.star.ui.simple.T("Yes")) } },
                 dismissButton = { TextButton(onClick = { showBackup = false }) { Text("No") } },
             )
         }
@@ -766,7 +766,7 @@ internal class AppSettingsExtras(
             OutlinedAlertDialog(
                 onDismissRequest = { restoreUri = null },
                 title = { Text("Restore Data") },
-                text = { Text("This will restart the app. Continue?") },
+                text = { Text(com.winlator.star.ui.simple.T("This will restart the app. Continue?")) },
                 confirmButton = {
                     TextButton(onClick = {
                         restoreUri = null
@@ -774,9 +774,9 @@ internal class AppSettingsExtras(
                         intent.data = uri
                         context.startActivity(intent)
                         activity?.finish()
-                    }) { Text("Restore") }
+                    }) { Text(com.winlator.star.ui.simple.T("Restore")) }
                 },
-                dismissButton = { TextButton(onClick = { restoreUri = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { restoreUri = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
             )
         }
 

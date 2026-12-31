@@ -257,7 +257,7 @@ internal fun PresetEditDialog(
                         ) {
                             Icon(
                                 Icons.Outlined.HelpOutline,
-                                contentDescription = "About this preset",
+                                contentDescription = com.winlator.star.ui.simple.T("About this preset"),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -298,7 +298,7 @@ internal fun PresetEditDialog(
                     // Built-in names come from string resources, so only custom presets rename.
                     enabled = !isBuiltIn,
                     singleLine = true,
-                    label = { Text("Name") },
+                    label = { Text(com.winlator.star.ui.simple.T("Name")) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(12.dp))
@@ -438,7 +438,7 @@ private fun VarRow(
             IconButton(onClick = onHelp, modifier = Modifier.size(28.dp)) {
                 Icon(
                     Icons.Outlined.HelpOutline,
-                    contentDescription = "About " + spec.name,
+                    contentDescription = com.winlator.star.ui.simple.T("About ") + spec.name,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
                 )

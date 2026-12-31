@@ -262,12 +262,6 @@ public class SettingsFragment extends Fragment {
         final CheckBox cbUseDRI3 = view.findViewById(R.id.CBUseDRI3);
         cbUseDRI3.setChecked(preferences.getBoolean("use_dri3", true));
 
-        final CheckBox cbUseXR = view.findViewById(R.id.CBUseXR);
-        cbUseXR.setChecked(preferences.getBoolean("use_xr", true));
-        if (!XrActivity.isSupported()) {
-            cbUseXR.setVisibility(View.GONE);
-        }
-
         final CheckBox cbEnableWineDebug = view.findViewById(R.id.CBEnableWineDebug);
         cbEnableWineDebug.setChecked(preferences.getBoolean("enable_wine_debug", false));
 
@@ -333,7 +327,6 @@ public class SettingsFragment extends Fragment {
             editor.putString("box64_preset", Box64PresetManager.getSpinnerSelectedId(sBox64Preset));
             editor.putString("fexcore_preset", FEXCorePresetManager.getSpinnerSelectedId(sFEXCorePreset));
             editor.putBoolean("use_dri3", cbUseDRI3.isChecked());
-            editor.putBoolean("use_xr", cbUseXR.isChecked());
             editor.putFloat("cursor_speed", sbCursorSpeed.getProgress() / 100.0f);
             editor.putBoolean("enable_wine_debug", cbEnableWineDebug.isChecked());
             editor.putBoolean("enable_box64_logs", cbEnableBox64Logs.isChecked());
@@ -360,7 +353,7 @@ public class SettingsFragment extends Fragment {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed();
             }
 
-			AppUtils.showToast(context, "Settings saved!");
+			AppUtils.showToast(context, com.winlator.star.ui.simple.LabTextKt.T("Settings saved!"));
         });
 
 
@@ -530,7 +523,7 @@ public class SettingsFragment extends Fragment {
         Callback<String> onExportPreset = (String prefix) -> {
             final String presetId = Box64PresetManager.getSpinnerSelectedId(spinners.get(prefix));
             if (!presetId.startsWith(Box64Preset.CUSTOM)) {
-                AppUtils.showToast(context, "Cannot export this preset");
+                AppUtils.showToast(context, com.winlator.star.ui.simple.LabTextKt.T("Cannot export this preset"));
                 return;
             }
             getActivity().runOnUiThread(() ->  {
@@ -592,7 +585,7 @@ public class SettingsFragment extends Fragment {
         Callback<String> onExportPreset = (String prefix) -> {
             final String presetId = FEXCorePresetManager.getSpinnerSelectedId(sFEXCorePreset);
             if (!presetId.startsWith(FEXCorePreset.CUSTOM)) {
-                AppUtils.showToast(context, "Cannot export this preset");
+                AppUtils.showToast(context, com.winlator.star.ui.simple.LabTextKt.T("Cannot export this preset"));
                 return;
             }
             getActivity().runOnUiThread(() ->  {
@@ -686,10 +679,10 @@ public class SettingsFragment extends Fragment {
 
 	private void showBackupConfirmationDialog() {
         new AlertDialog.Builder(getContext())
-                .setTitle("Backup Data")
-                .setMessage("Do you want to create a backup of the app's data directory?")
-                .setPositiveButton("Yes", (dialog, which) -> backupAppData())
-                .setNegativeButton("No", null)
+                .setTitle(com.winlator.star.ui.simple.LabTextKt.T("Backup Data"))
+                .setMessage(com.winlator.star.ui.simple.LabTextKt.T("Do you want to create a backup of the app's data directory?"))
+                .setPositiveButton(com.winlator.star.ui.simple.LabTextKt.T("Yes"), (dialog, which) -> backupAppData())
+                .setNegativeButton("否", null)
                 .show();
     }
 
@@ -707,12 +700,12 @@ public class SettingsFragment extends Fragment {
                 AppDataBackup.archive(dataDir, backupFile);
                 getActivity().runOnUiThread(() -> {
                     preloaderDialog.closeOnUiThread();
-                    AppUtils.showToast(getContext(), "Backup completed: " + backupFile.getPath());
+                    AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Backup completed: ") + backupFile.getPath());
                 });
             } catch (Exception e) {
                 getActivity().runOnUiThread(() -> {
                     preloaderDialog.closeOnUiThread();
-                    AppUtils.showToast(getContext(), "Backup failed.");
+                    AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Backup failed."));
                 });
             }
         });
@@ -754,7 +747,7 @@ public class SettingsFragment extends Fragment {
                                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                             );
                         } catch (SecurityException e) {
-                            AppUtils.showToast(getContext(), "Unable to take persistable permissions: " + e.getMessage());
+                            AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Unable to take persistable permissions: ") + e.getMessage());
                         }
 
                         // Convert the URI to an absolute path and display it
@@ -777,7 +770,7 @@ public class SettingsFragment extends Fragment {
                                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                             );
                         } catch (SecurityException e) {
-                            AppUtils.showToast(getContext(), "Unable to take persistable permissions: " + e.getMessage());
+                            AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Unable to take persistable permissions: ") + e.getMessage());
                         }
 
                         // Convert the URI to an absolute path and display it
@@ -841,7 +834,7 @@ public class SettingsFragment extends Fragment {
     private void onRestoreSuccess() {
         getActivity().runOnUiThread(() -> {
             preloaderDialog.closeOnUiThread();
-            AppUtils.showToast(getContext(), "Data restored successfully.");
+            AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Data restored successfully."));
             AppUtils.restartApplication(getActivity());  // Restart the app to apply changes
         });
     }
@@ -849,7 +842,7 @@ public class SettingsFragment extends Fragment {
     private void onRestoreFailed() {
         getActivity().runOnUiThread(() -> {
             preloaderDialog.closeOnUiThread();
-            AppUtils.showToast(getContext(), "Data restore failed.");
+            AppUtils.showToast(getContext(), com.winlator.star.ui.simple.LabTextKt.T("Data restore failed."));
         });
 	}
 

@@ -73,7 +73,7 @@ fun ComponentInstallResume(onNavigateToGames: () -> Unit = {}) {
     OutlinedAlertDialog(
         onDismissRequest = { /* keep until the user chooses */ },
         containerColor = cs.surfaceContainerHigh,
-        title = { Text("Finish installing $name", color = cs.onSurface) },
+        title = { Text("完成$name的安装", color = cs.onSurface) },
         text = {
             Column {
                 Text(
@@ -119,7 +119,7 @@ fun ComponentInstallResume(onNavigateToGames: () -> Unit = {}) {
                         null -> {}
                     }
                 }
-            }) { Text("Finish") }
+            }) { Text(com.winlator.star.ui.simple.T("Finish")) }
         },
         dismissButton = {
             TextButton(enabled = !busy, onClick = {
@@ -129,7 +129,7 @@ fun ComponentInstallResume(onNavigateToGames: () -> Unit = {}) {
                 // No success toast (nothing was installed); Tier 2 still re-opens the shortcut so they
                 // can retry from its recommendations.
                 consumeReturn(null)
-            }) { Text("Discard", color = Color(0xFFE57373)) } // intentional: destructive-action red
+            }) { Text(com.winlator.star.ui.simple.T("Discard"), color = Color(0xFFE57373)) } // intentional: destructive-action red
         },
     )
 }

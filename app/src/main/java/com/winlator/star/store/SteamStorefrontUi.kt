@@ -603,7 +603,7 @@ fun StoreActionButton(
                 color = MaterialTheme.colorScheme.onPrimary,
             )
             Spacer(Modifier.width(6.dp))
-            Text("Adding…", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("Adding…"), style = style, maxLines = 1)
         }
 
         StoreAction.Download -> Button(
@@ -618,7 +618,7 @@ fun StoreActionButton(
         ) {
             Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Download", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("Download"), style = style, maxLines = 1)
         }
 
         StoreAction.NotOwned -> OutlinedButton(
@@ -629,7 +629,7 @@ fun StoreActionButton(
             contentPadding = pad,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         ) {
-            Text("Not owned", style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("Not owned"), style = style, maxLines = 1)
         }
     }
 }

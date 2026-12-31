@@ -110,7 +110,7 @@ fun VisualControllerBinder(
     Column(modifier.verticalScroll(rememberScrollState())) {
         // ── Toolbar: profile picker + new/rename + All-bindings ──
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Profile", fontSize = 11.sp, color = cs.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("Profile"), fontSize = 11.sp, color = cs.onSurfaceVariant)
             Spacer(Modifier.width(8.dp))
             Box {
                 OutlinedButton(
@@ -119,7 +119,7 @@ fun VisualControllerBinder(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                     modifier = Modifier.widthIn(max = 180.dp),
                 ) {
-                    Text(profile?.name ?: "— none —", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(profile?.name ?: com.winlator.star.ui.simple.T("— none —"), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 DropdownMenu(
                     expanded = profMenu,
@@ -127,7 +127,7 @@ fun VisualControllerBinder(
                     modifier = Modifier.outlinedMenuCard(),
                 ) {
                     if (onSelectNone != null) {
-                        DropdownMenuItem(text = { Text("— None (native Xbox) —") }, onClick = { profMenu = false; onSelectNone() })
+                        DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("— None (native Xbox) —")) }, onClick = { profMenu = false; onSelectNone() })
                         MenuItemDivider()
                     }
                     allProfiles.forEach { p ->
@@ -135,11 +135,11 @@ fun VisualControllerBinder(
                         MenuItemDivider()
                     }
                     if (profile != null) {
-                        DropdownMenuItem(text = { Text("Rename…") }, onClick = { profMenu = false; onRenameProfile() })
+                        DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("Rename…")) }, onClick = { profMenu = false; onRenameProfile() })
                         if (onDeleteProfile != null) {
                             MenuItemDivider()
                             DropdownMenuItem(
-                                text = { Text("Delete…", color = cs.error) },
+                                text = { Text(com.winlator.star.ui.simple.T("Delete…"), color = cs.error) },
                                 onClick = { profMenu = false; onDeleteProfile() },
                             )
                         }
@@ -147,10 +147,10 @@ fun VisualControllerBinder(
                 }
             }
             Spacer(Modifier.width(8.dp))
-            TextButton(onClick = { showNew = !showNew }) { Text("+ New", fontSize = 12.sp) }
+            TextButton(onClick = { showNew = !showNew }) { Text(com.winlator.star.ui.simple.T("+ New"), fontSize = 12.sp) }
             Spacer(Modifier.weight(1f))
             if (onOpenAllBindings != null) {
-                TextButton(onClick = onOpenAllBindings) { Text("All bindings", fontSize = 12.sp) }
+                TextButton(onClick = onOpenAllBindings) { Text(com.winlator.star.ui.simple.T("All bindings"), fontSize = 12.sp) }
             }
         }
         if (showNew) {
@@ -159,7 +159,7 @@ fun VisualControllerBinder(
                     value = newName,
                     onValueChange = { newName = it },
                     singleLine = true,
-                    placeholder = { Text("New profile name", fontSize = 12.sp) },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("New profile name"), fontSize = 12.sp) },
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(8.dp))
@@ -172,7 +172,7 @@ fun VisualControllerBinder(
 
         if (profile == null || controller == null) {
             Text(
-                "Select or create a profile to bind this controller.",
+                com.winlator.star.ui.simple.T("Select or create a profile to bind this controller."),
                 style = MaterialTheme.typography.bodySmall,
                 color = cs.onSurfaceVariant
             )
@@ -188,15 +188,15 @@ fun VisualControllerBinder(
                     .padding(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Remapping is ON — $boundN of ${BIND_TARGETS.size} mapped", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = WARN)
-                    Text("Unbound buttons go SILENT in-game (they no longer act as native Xbox).", fontSize = 11.sp, color = cs.onSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("Remapping is ON — %1$s of %2$s mapped", boundN, BIND_TARGETS.size), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = WARN)
+                    Text(com.winlator.star.ui.simple.T("Unbound buttons go SILENT in-game (they no longer act as native Xbox)."), fontSize = 11.sp, color = cs.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(8.dp))
                 OutlinedButton(
                     onClick = { fillNative(controller, profile); bumpSaved() },
                     shape = RoundedCornerShape(9.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-                ) { Text("Fill → native", fontSize = 11.sp) }
+                ) { Text(com.winlator.star.ui.simple.T("Fill → native"), fontSize = 11.sp) }
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -256,7 +256,7 @@ fun VisualControllerBinder(
 private fun BindSummary(labels: Map<String, String?>, boundN: Int, onSelect: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
-        Text("Bindings · $boundN of ${BIND_TARGETS.size} mapped", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
+        Text(com.winlator.star.ui.simple.T("Bindings · %1$s of %2$s mapped", boundN, BIND_TARGETS.size), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
         Spacer(Modifier.height(6.dp))
         BIND_TARGETS.forEach { t ->
             val label = labels[t.id]
@@ -272,7 +272,7 @@ private fun BindSummary(labels: Map<String, String?>, boundN: Int, onSelect: (St
                 Text("→", fontSize = 12.sp, color = cs.onSurfaceVariant)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    label ?: "native",
+                    label ?: com.winlator.star.ui.simple.T("native"),
                     fontSize = 11.sp,
                     color = if (label != null) BIND_BLUE else cs.onSurfaceVariant,
                     fontWeight = if (label != null) FontWeight.SemiBold else FontWeight.Normal,
@@ -297,12 +297,12 @@ private fun BindEditor(
     val t = BIND_BY_ID[id]
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Bind: ", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
+            Text(com.winlator.star.ui.simple.T("Bind: "), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
             Text(t?.name ?: id, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = BIND_BLUE, modifier = Modifier.weight(1f))
             TextButton(onClick = onDone) { Text("完成", fontSize = 12.sp) }
         }
         Text(
-            "Currently: " + (currentLabel ?: "native (pass-through)"),
+            com.winlator.star.ui.simple.T("Currently: ") + (currentLabel ?: com.winlator.star.ui.simple.T("native (pass-through)")),
             fontSize = 12.sp,
             color = if (currentLabel != null) BIND_BLUE else cs.onSurfaceVariant
         )
@@ -320,7 +320,7 @@ private fun BindEditor(
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        when (cat) { BindCategory.KEYBOARD -> "Keyboard"; BindCategory.MOUSE -> "Mouse"; BindCategory.XBOX -> "Xbox"; BindCategory.NONE -> "None" },
+                        when (cat) { BindCategory.KEYBOARD -> com.winlator.star.ui.simple.T("Keyboard"); BindCategory.MOUSE -> com.winlator.star.ui.simple.T("Mouse"); BindCategory.XBOX -> "Xbox"; BindCategory.NONE -> com.winlator.star.ui.simple.T("None") },
                         fontSize = 11.sp, color = if (on) cs.onSurface else cs.onSurfaceVariant, fontWeight = FontWeight.Medium
                     )
                 }
@@ -356,7 +356,7 @@ private fun BindEditor(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             if (t?.native != null) {
                 OutlinedButton(onClick = onNative, shape = RoundedCornerShape(9.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
-                    Text("Native (${t.name})", fontSize = 11.sp)
+                    Text(com.winlator.star.ui.simple.T("Native (%1$s)", t.name), fontSize = 11.sp)
                 }
             }
             Button(

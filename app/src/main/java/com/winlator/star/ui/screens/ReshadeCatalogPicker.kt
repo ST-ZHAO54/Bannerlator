@@ -86,22 +86,22 @@ fun ReshadeLoadoutPicker(
 
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.weight(1f)) {
-            Text("ReShade loadout", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("ReShade loadout"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             Text(
-                if (selectedNames.isEmpty()) "None"
-                else "${selectedNames.size} effect${if (selectedNames.size == 1) "" else "s"}: ${selectedNames.joinToString(", ")}",
+                if (selectedNames.isEmpty()) com.winlator.star.ui.simple.T("None")
+                else "${selectedNames.size} 个效果：${selectedNames.joinToString("、")}",
                 style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,
             )
         }
         OutlinedButton(onClick = { showSheet = true }) {
             Icon(Icons.Filled.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Browse")
+            Text(com.winlator.star.ui.simple.T("Browse"))
         }
     }
     if (!supported && selectedNames.isNotEmpty()) {
         Text(
-            "ReShade only applies to DXVK/VKD3D (Vulkan) games; it has no effect with this DX wrapper.",
+            com.winlator.star.ui.simple.T("ReShade only applies to DXVK/VKD3D (Vulkan) games; it has no effect with this DX wrapper."),
             style = MaterialTheme.typography.bodySmall, color = cs.error,
             modifier = Modifier.padding(top = 2.dp),
         )
@@ -166,7 +166,7 @@ private fun ReshadeCatalogSheet(
         val q = query.trim()
         val catIds = catalog.map { it.id }.toSet()
         val extras = installed.filter { it !in catIds }
-            .map { ReshadeCatalogEntry(it, it, "", "Installed", "", "", "", 0L, "", 1) }
+            .map { ReshadeCatalogEntry(it, it, "", com.winlator.star.ui.simple.T("Installed"), "", "", "", 0L, "", 1) }
         val all = (catalog + extras).filter { e ->
             q.isEmpty() || e.name.contains(q, true) || e.author.contains(q, true) || e.category.contains(q, true)
         }
@@ -181,11 +181,11 @@ private fun ReshadeCatalogSheet(
 
     fun startDownload(entry: ReshadeCatalogEntry) {
         downloadingId = entry.id
-        phaseLabel = "Downloading"; progress = 0f; errorMsg = null
+        phaseLabel = com.winlator.star.ui.simple.T("Downloading"); progress = 0f; errorMsg = null
         scope.launch {
             val ok = ReshadeDownloader.install(context, entry) { phase, f ->
                 activity?.runOnUiThread {
-                    phaseLabel = if (phase == ReshadeDownloader.Phase.EXTRACT) "Installing" else "Downloading"
+                    phaseLabel = if (phase == ReshadeDownloader.Phase.EXTRACT) com.winlator.star.ui.simple.T("Installing") else "正在下载"
                     progress = f
                 }
             }
@@ -194,7 +194,7 @@ private fun ReshadeCatalogSheet(
                 installed = installed + entry.id
                 onCatalogChanged()      // parent rescans → params seed
                 onToggle(entry.id, true) // auto-add the freshly installed effect to the loadout
-            } else errorMsg = "Failed to download ${entry.name}."
+            } else errorMsg = com.winlator.star.ui.simple.T("Failed to download %1$s.", entry.name)
         }
     }
 
@@ -210,19 +210,19 @@ private fun ReshadeCatalogSheet(
             Column(Modifier.fillMaxWidth().fillMaxHeight(0.92f).padding(bottom = 12.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "ReShade Effects",
+                        com.winlator.star.ui.simple.T("ReShade Effects"),
                         color = cs.onSurface, style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f),
                     )
                     if (selectedNames.isNotEmpty()) {
-                        TextButton(onClick = onClear) { Text("Clear all", color = cs.primary) }
+                        TextButton(onClick = onClear) { Text(com.winlator.star.ui.simple.T("Clear all"), color = cs.primary) }
                     }
                 }
                 if (offline && !loading) {
                     Text(
                         if (source == ReshadeCatalog.Source.CACHE)
-                            "Offline — showing a cached list. Connect to download new effects."
-                        else "Offline — showing installed effects only. Connect to browse the catalog.",
+                            com.winlator.star.ui.simple.T("Offline — showing a cached list. Connect to download new effects.")
+                        else com.winlator.star.ui.simple.T("Offline — showing installed effects only. Connect to browse the catalog."),
                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp),
                     )
@@ -234,11 +234,11 @@ private fun ReshadeCatalogSheet(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    placeholder = { Text("Search effects…") },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Search effects…")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear",
+                            Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear"),
                                 modifier = Modifier.size(20.dp).clickable { query = "" })
                         }
                     },
@@ -260,7 +260,7 @@ private fun ReshadeCatalogSheet(
                     Box(Modifier.fillMaxWidth().weight(1f)) {
                         LazyColumn(Modifier.fillMaxSize()) {
                             if (installedRows.isNotEmpty()) {
-                                item("__installed_hdr__") { GroupHeader("Installed (${installedRows.size})") }
+                                item("__installed_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Installed (%1$s)", installedRows.size)) }
                                 items(installedRows, key = { "i_${it.id}" }) { entry ->
                                     CatalogRowItem(entry, installed, ::isSelected, downloadingId, phaseLabel, progress, offline, cs,
                                         onToggle, { startDownload(it) }, { pendingDelete = entry }) { errorMsg = it }
@@ -269,7 +269,7 @@ private fun ReshadeCatalogSheet(
                             }
 
                             if (availableRows.isNotEmpty()) {
-                                item("__available_hdr__") { GroupHeader("Available (${availableRows.size})") }
+                                item("__available_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Available (%1$s)", availableRows.size)) }
                                 items(availableRows, key = { "a_${it.id}" }) { entry ->
                                     CatalogRowItem(entry, installed, ::isSelected, downloadingId, phaseLabel, progress, offline, cs,
                                         onToggle, { startDownload(it) }, { pendingDelete = entry }) { errorMsg = it }
@@ -280,8 +280,8 @@ private fun ReshadeCatalogSheet(
                             if (installedRows.isEmpty() && availableRows.isEmpty()) {
                                 item("__empty__") {
                                     Text(
-                                        if (query.isNotBlank()) "No effects match \"$query\"."
-                                        else "No effects available. Connect to the internet to browse the catalog.",
+                                        if (query.isNotBlank()) com.winlator.star.ui.simple.T("No effects match \"%1$s\".", query)
+                                        else com.winlator.star.ui.simple.T("No effects available. Connect to the internet to browse the catalog."),
                                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
                                         modifier = Modifier.padding(24.dp),
                                     )
@@ -302,8 +302,8 @@ private fun ReshadeCatalogSheet(
     pendingDelete?.let { entry ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete ${entry.name}?") },
-            text = { Text("This removes the downloaded effect from storage and takes it out of your loadout. You can re-download it any time.") },
+            title = { Text(com.winlator.star.ui.simple.T("Delete %1$s?", entry.name)) },
+            text = { Text(com.winlator.star.ui.simple.T("This removes the downloaded effect from storage and takes it out of your loadout. You can re-download it any time.")) },
             confirmButton = {
                 DeckDialogBars()
                 DeckDialogScaled {
@@ -316,7 +316,7 @@ private fun ReshadeCatalogSheet(
                                 installed = installed - id      // row drops back to the "Available" group
                                 onToggle(id, false)             // and out of the current loadout
                                 onCatalogChanged()              // parent rescans the drop-in folder
-                            } else errorMsg = "Couldn't delete ${entry.name}."
+                            } else errorMsg = com.winlator.star.ui.simple.T("Couldn't delete %1$s.", entry.name)
                         }
                     }) { Text("删除", color = cs.error) }
                 }
@@ -362,7 +362,7 @@ private fun CatalogRowItem(
             when {
                 isInstalled -> onToggle(entry.id, !selected)             // toggle membership
                 downloadingId != null -> {}                              // one at a time
-                offline -> onHint("Connect to the internet to download effects.")
+                offline -> onHint(com.winlator.star.ui.simple.T("Connect to the internet to download effects."))
                 else -> onDownload(entry)
             }
         },
@@ -420,7 +420,7 @@ private fun ReshadeCatalogRow(
                 }
                 // Offline + not yet downloaded: tell the user a connection is needed.
                 if (!isInstalled && offline && !isBusy) {
-                    Text("Needs connection to download", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant.copy(alpha = contentAlpha))
+                    Text(com.winlator.star.ui.simple.T("Needs connection to download"), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant.copy(alpha = contentAlpha))
                 }
             }
             when {
@@ -429,7 +429,7 @@ private fun ReshadeCatalogRow(
                     // Trash: its own tap target, so it never triggers the row's loadout toggle.
                     onDelete?.let { del ->
                         IconButton(onClick = del, modifier = Modifier.size(34.dp)) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete download",
+                            Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Delete download"),
                                 tint = cs.onSurfaceVariant, modifier = Modifier.size(19.dp))
                         }
                     }
@@ -439,14 +439,14 @@ private fun ReshadeCatalogRow(
                         modifier = Modifier.size(22.dp),
                     )
                 }
-                offline -> Icon(Icons.Filled.CloudOff, contentDescription = "Offline", tint = cs.onSurfaceVariant, modifier = Modifier.size(22.dp))
-                else -> Icon(Icons.Filled.CloudDownload, contentDescription = "Download", tint = cs.primary, modifier = Modifier.size(22.dp))
+                offline -> Icon(Icons.Filled.CloudOff, contentDescription = com.winlator.star.ui.simple.T("Offline"), tint = cs.onSurfaceVariant, modifier = Modifier.size(22.dp))
+                else -> Icon(Icons.Filled.CloudDownload, contentDescription = com.winlator.star.ui.simple.T("Download"), tint = cs.primary, modifier = Modifier.size(22.dp))
             }
         }
         if (isBusy) {
             Spacer(Modifier.height(6.dp))
             val frac = progress?.coerceIn(0f, 1f) ?: 0f
-            val barColor = if (phaseLabel == "Installing") Color(0xFF4CAF50) else cs.primary // intentional: status color (green = installing/extract phase)
+            val barColor = if (phaseLabel == com.winlator.star.ui.simple.T("Installing")) Color(0xFF4CAF50) else cs.primary // intentional: status color (green = installing/extract phase)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(phaseLabel, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 Text("${(frac * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)

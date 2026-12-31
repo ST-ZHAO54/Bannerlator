@@ -1385,7 +1385,7 @@ private fun EditWrapperSettingsDialog(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(8.dp))
-                            Text("Scanning…", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                            Text("正在扫描…", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                         }
                     resolved.isEmpty() ->
                         Text(

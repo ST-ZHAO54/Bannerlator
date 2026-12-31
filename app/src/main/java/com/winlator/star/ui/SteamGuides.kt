@@ -177,13 +177,13 @@ internal fun SteamGuideReader(guide: SteamGuide, onClose: () -> Unit) {
                     guide.title, color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1,
                     overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
-                IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Close", tint = cs.onSurface) }
+                IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = cs.onSurface) }
             }
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 val page = html
                 when {
-                    failed -> Text("Steam could not be reached. Try again later.", color = cs.onSurfaceVariant, fontSize = 14.sp)
-                    page == null -> Text("Loading the guide…", color = cs.onSurfaceVariant, fontSize = 14.sp)
+                    failed -> Text(com.winlator.star.ui.simple.T("Steam could not be reached. Try again later."), color = cs.onSurfaceVariant, fontSize = 14.sp)
+                    page == null -> Text(com.winlator.star.ui.simple.T("Loading the guide…"), color = cs.onSurfaceVariant, fontSize = 14.sp)
                     else -> AndroidView(
                         modifier = Modifier.fillMaxSize(),
                         factory = { ctx ->

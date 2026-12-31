@@ -52,12 +52,12 @@ fun ActiveWindowsDialog(state: XServerDialogState) {
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Active Windows", style = MaterialTheme.typography.titleMedium)
+                Text(com.winlator.star.ui.simple.T("Active Windows"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(12.dp))
 
                 if (windows.isEmpty()) {
                     Text(
-                        text = "No windows open",
+                        text = com.winlator.star.ui.simple.T("No windows open"),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 16.dp)

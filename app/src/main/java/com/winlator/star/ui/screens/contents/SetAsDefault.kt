@@ -41,14 +41,14 @@ object SetAsDefault {
 
     /** What an item sets. [setting] reads in "sets the …" and "containers change their …". */
     enum class Kind(val setting: String) {
-        DRIVER("graphics driver"),
-        DXVK("DX wrapper"),
-        VEGAS("DX wrapper"),
-        VKD3D("VKD3D version"),
-        BOX64("Box64 version"),
-        WOWBOX64("WOWBox64 version"),
-        FEXCORE("FEXCore version"),
-        LAYER("compatibility layer"),
+        DRIVER(com.winlator.star.ui.simple.T("graphics driver")),
+        DXVK("DX 封装"),
+        VEGAS("DX 封装"),
+        VKD3D(com.winlator.star.ui.simple.T("VKD3D version")),
+        BOX64(com.winlator.star.ui.simple.T("Box64 version")),
+        WOWBOX64(com.winlator.star.ui.simple.T("WOWBox64 version")),
+        FEXCORE(com.winlator.star.ui.simple.T("FEXCore version")),
+        LAYER(com.winlator.star.ui.simple.T("compatibility layer")),
     }
 
     /** An installed item that can be made a default. [value] is exactly what gets written. */
@@ -248,10 +248,10 @@ object SetAsDefault {
         }
 
         lastUndo = Undo(item, arch, defaultsSnap, cUndo, sUndo)
-        val parts = mutableListOf("${item.title} set as default (${archLabel(arch)})")
-        if (skipped > 0) parts += "$skipped running skipped"
+        val parts = mutableListOf(com.winlator.star.ui.simple.T("%1$s set as default (%2$s)", item.title, archLabel(arch)))
+        if (skipped > 0) parts += com.winlator.star.ui.simple.T("%1$s running skipped", skipped)
         if (failures.isNotEmpty()) {
-            parts += "${failures.size} failed"
+            parts += "${failures.size} 项失败"
             Log.w(TAG, "failures: $failures")
         }
         return Outcome(parts.joinToString(" · "), true)
@@ -259,7 +259,7 @@ object SetAsDefault {
 
     /** Undo the last [apply]. Returns a one-line result. Blocking: IO only. */
     fun undo(context: Context): String {
-        val u = lastUndo ?: return "Nothing to undo"
+        val u = lastUndo ?: return com.winlator.star.ui.simple.T("Nothing to undo")
         lastUndo = null
         val cm = ContentsManager(context).apply { syncContents() }
         val manager = ContainerManager(context)
@@ -286,8 +286,8 @@ object SetAsDefault {
                 s.saveData()
             }.onFailure { failures += "${su.path}: ${it.message}" }
         }
-        return if (failures.isEmpty()) "Undone: ${u.item.title} (${archLabel(u.arch)})"
-        else "Undone with ${failures.size} problem(s): ${failures.first()}"
+        return if (failures.isEmpty()) com.winlator.star.ui.simple.T("Undone: %1$s (%2$s)", u.item.title, archLabel(u.arch))
+        else com.winlator.star.ui.simple.T("Undone with %1$s problem(s): %2$s", failures.size, failures.first())
     }
 
     private fun writeDefault(context: Context, item: Item, arch: String, dxvk: () -> List<String>) {

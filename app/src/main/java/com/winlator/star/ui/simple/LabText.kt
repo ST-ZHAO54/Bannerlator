@@ -88,6 +88,9 @@ object LabLang {
         val app = context.applicationContext
         pkg = app.packageName
         val t = tag(app)
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+            androidx.core.os.LocaleListCompat.forLanguageTags(t),
+        )
         if (t.isEmpty()) {
             locale = Locale.getDefault()
             res = app.resources
@@ -107,6 +110,11 @@ object LabLang {
      */
     fun set(activity: Activity, tag: String) {
         PreferenceManager.getDefaultSharedPreferences(activity).edit().putString(PREF, tag).commit()
+        // Keep Android resource-backed text (strings.xml, menus and platform dialogs) in sync with
+        // Lab's translated Compose text. AppCompat handles this on pre-Android 13 versions too.
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+            androidx.core.os.LocaleListCompat.forLanguageTags(tag),
+        )
         val start = activity.packageManager.getLaunchIntentForPackage(activity.packageName)
             ?.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
         if (start == null) {
@@ -153,10 +161,10 @@ object LabLang {
 fun L(english: String, vararg args: Any?): String = LabLang.lookup(english, args)
 
 /**
- * Marks English that is kept as English where it is defined (a list built once, a setting's label) and translated
- * where it is drawn, with L(text). tools/i18n/lab_strings.py collects T("...") as well as L("...").
+ * English text for lists and setting definitions. Like [L], this resolves through the selected language at runtime.
+ * tools/i18n/lab_strings.py collects T("...") as well as L("...").
  */
-fun T(english: String): String = english
+fun T(english: String, vararg args: Any?): String = LabLang.lookup(english, args)
 
 /** Lab's screens laid out in the picked language's direction (right to left for Arabic). */
 @Composable

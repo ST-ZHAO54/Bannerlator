@@ -173,7 +173,7 @@ fun SteamFriendsRoot(
             // into the right pane — by leaving the profile route with openChat set.
             onMessage = { openChat = pf; profileFriend = null },
             // Invite is a no-op stub for now (game/lobby invites aren't wired to the CM yet).
-            onInvite = { Toast.makeText(ctx, "Game invites are coming soon", Toast.LENGTH_SHORT).show() },
+            onInvite = { Toast.makeText(ctx, com.winlator.star.ui.simple.T("Game invites are coming soon"), Toast.LENGTH_SHORT).show() },
             onRemove = { SteamFriendsStore.removeFriend(pf.steamId); profileFriend = null },
             onViewOnSteam = { openSteamProfileInBrowser(ctx, pf.steamId) },
         )
@@ -241,7 +241,7 @@ fun SteamFriendsAction(tint: Color = Color.White) {
         }) {
             Icon(
                 imageVector = Icons.Filled.People,
-                contentDescription = "Steam friends",
+                contentDescription = com.winlator.star.ui.simple.T("Steam friends"),
                 tint = tint,
             )
         }
@@ -298,15 +298,14 @@ fun SteamSocialSettingsSheet(onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.People, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(10.dp))
-                Text("Steam friends & chat")
+                Text(com.winlator.star.ui.simple.T("Steam friends & chat"))
             }
         },
         text = {
             Column {
                 SocialSettingRow(
-                    title = "Enable Steam friends & chat",
-                    subtitle = "See your friends list, presence and chat. Off by default — no online status " +
-                        "is shared until you turn this on.",
+                    title = com.winlator.star.ui.simple.T("Enable Steam friends & chat"),
+                    subtitle = "查看好友列表、在线状态并发送聊天消息。默认关闭，开启前不会共享任何在线状态。",
                     checked = socialEnabled,
                     enabled = true,
                     onCheckedChange = { SteamFriendsStore.setSocialEnabled(ctx, it) },
@@ -314,8 +313,8 @@ fun SteamSocialSettingsSheet(onDismiss: () -> Unit) {
                 Spacer(Modifier.height(4.dp))
                 com.winlator.star.ui.simple.SimpleRowDivider()
                 SocialSettingRow(
-                    title = "Chat notifications",
-                    subtitle = "Show a notification when a friend messages you.",
+                    title = com.winlator.star.ui.simple.T("Chat notifications"),
+                    subtitle = com.winlator.star.ui.simple.T("Show a notification when a friend messages you."),
                     checked = chatNotifs,
                     enabled = socialEnabled,
                     onCheckedChange = { chatNotifs = it; SteamPrefs.setChatNotificationsEnabled(ctx, it) },
@@ -323,15 +322,15 @@ fun SteamSocialSettingsSheet(onDismiss: () -> Unit) {
                 Spacer(Modifier.height(4.dp))
                 com.winlator.star.ui.simple.SimpleRowDivider()
                 SocialSettingRow(
-                    title = "Notification sound",
-                    subtitle = "Play a sound and pop a heads-up for new messages.",
+                    title = com.winlator.star.ui.simple.T("Notification sound"),
+                    subtitle = com.winlator.star.ui.simple.T("Play a sound and pop a heads-up for new messages."),
                     checked = chatSound,
                     enabled = socialEnabled && chatNotifs,
                     onCheckedChange = { chatSound = it; SteamPrefs.setChatSoundEnabled(ctx, it) },
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Done")) } },
     )
 }
 

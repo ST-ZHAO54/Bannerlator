@@ -50,47 +50,47 @@ internal fun xmbGameActions(
 ): List<XmbAction> = buildList {
     // An Android game has no Wine side: no settings, saves, configs, logs or container moves.
     if (AndroidGames.isAndroidEntry(shortcut)) {
-        add(XmbAction("Game Details", Icons.Filled.Edit, "Name, genres, year, description", menu = { xmbGameDetailsMenu(it, shortcut) }))
-        add(XmbAction("Scrape cover", Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
-        add(XmbAction("Add to home screen", Icons.Filled.AddToHomeScreen, "Android's pin prompt") { addToHomeScreen(context, shortcut) })
-        add(XmbAction("Remove", Icons.Filled.Delete, "Asks to confirm first", danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, com.winlator.star.ui.simple.T("Name, genres, year, description"), menu = { xmbGameDetailsMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Scrape cover"), Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Add to home screen"), Icons.Filled.AddToHomeScreen, com.winlator.star.ui.simple.T("Android's pin prompt")) { addToHomeScreen(context, shortcut) })
+        add(XmbAction(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, com.winlator.star.ui.simple.T("Asks to confirm first"), danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
         return@buildList
     }
     // The Linux Steam entry: its settings page holds the Linux-side ones only, and none of the Wine actions apply.
     if (LinuxShortcuts.isLinuxEntry(shortcut)) {
-        add(XmbAction("Settings", Icons.Filled.Settings, "Steam (Linux) display, driver, controls…") { openSettings(shortcut) })
-        add(XmbAction("Game Details", Icons.Filled.Edit, "Name, genres, year, description", menu = { xmbGameDetailsMenu(it, shortcut) }))
-        add(XmbAction("Scrape cover", Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
-        add(XmbAction("Add to home screen", Icons.Filled.AddToHomeScreen, "Android's pin prompt") { addToHomeScreen(context, shortcut) })
-        add(XmbAction("Properties", Icons.Filled.Info, "Times played, playtime", menu = { xmbPropertiesMenu(it, shortcut) }))
-        add(XmbAction("Remove", Icons.Filled.Delete, "Asks to confirm first", danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Settings"), Icons.Filled.Settings, com.winlator.star.ui.simple.T("Steam (Linux) display, driver, controls…")) { openSettings(shortcut) })
+        add(XmbAction(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, com.winlator.star.ui.simple.T("Name, genres, year, description"), menu = { xmbGameDetailsMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Scrape cover"), Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Add to home screen"), Icons.Filled.AddToHomeScreen, com.winlator.star.ui.simple.T("Android's pin prompt")) { addToHomeScreen(context, shortcut) })
+        add(XmbAction(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info, com.winlator.star.ui.simple.T("Times played, playtime"), menu = { xmbPropertiesMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, com.winlator.star.ui.simple.T("Asks to confirm first"), danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
         return@buildList
     }
-    add(XmbAction("Settings", Icons.Filled.Settings, "Display, graphics, controller…") { openSettings(shortcut) })
+    add(XmbAction(com.winlator.star.ui.simple.T("Settings"), Icons.Filled.Settings, com.winlator.star.ui.simple.T("Display, graphics, controller…")) { openSettings(shortcut) })
     if (communityThird) {
-        add(XmbAction("Community configs", Icons.Filled.Public, "Shared settings for this game", menu = { xmbCommunityConfigsMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Community configs"), Icons.Filled.Public, com.winlator.star.ui.simple.T("Shared settings for this game"), menu = { xmbCommunityConfigsMenu(it, shortcut) }))
     }
-    add(XmbAction("Game Details", Icons.Filled.Edit, "Name, genres, year, description", menu = { xmbGameDetailsMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, com.winlator.star.ui.simple.T("Name, genres, year, description"), menu = { xmbGameDetailsMenu(it, shortcut) }))
     if (isSteamOriginShortcut(shortcut)) {
-        add(XmbAction("Cloud Saves", Icons.Filled.CloudSync, "Steam Cloud sync — opens its own screen") { launchSaveManager(context, steamAppIdOf(shortcut)) })
+        add(XmbAction(com.winlator.star.ui.simple.T("Cloud Saves"), Icons.Filled.CloudSync, com.winlator.star.ui.simple.T("Steam Cloud sync — opens its own screen")) { launchSaveManager(context, steamAppIdOf(shortcut)) })
     }
     if (isCustomShortcut(shortcut)) {
-        add(XmbAction("Back up saves", Icons.Filled.Archive, menu = { xmbBackupSavesMenu(it, shortcut) }))
-        add(XmbAction("Restore saves", Icons.Filled.Unarchive, menu = { xmbRestoreSavesMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Back up saves"), Icons.Filled.Archive, menu = { xmbBackupSavesMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Restore saves"), Icons.Filled.Unarchive, menu = { xmbRestoreSavesMenu(it, shortcut) }))
     }
     if (!communityThird) {
-        add(XmbAction("Community configs", Icons.Filled.Public, "Shared settings for this game", menu = { xmbCommunityConfigsMenu(it, shortcut) }))
+        add(XmbAction(com.winlator.star.ui.simple.T("Community configs"), Icons.Filled.Public, com.winlator.star.ui.simple.T("Shared settings for this game"), menu = { xmbCommunityConfigsMenu(it, shortcut) }))
     }
-    add(XmbAction("Scrape cover", Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
-    add(XmbAction("View logs", Icons.Filled.Description, menu = { xmbLogsMenu(it, shortcut) }))
-    add(XmbAction("Share logs", Icons.Filled.Share) { shareGameLogs(context, shortcut.name) })
-    add(XmbAction("Clone to container", Icons.Filled.ContentCopy, menu = { xmbCloneMenu(it, shortcut, host) }))
-    add(XmbAction("Copy to Drive C…", Icons.Filled.DriveFileMove, menu = { xmbCopyToDriveCMenu(it, shortcut) }))
-    add(XmbAction("Change executable…", Icons.Filled.SwapHoriz, menu = { xmbChangeExeMenu(it, shortcut) }))
-    add(XmbAction("Add to home screen", Icons.Filled.AddToHomeScreen, "Android's pin prompt") { addToHomeScreen(context, shortcut) })
-    add(XmbAction("Export", Icons.Filled.Upload) { exportShortcut(context, shortcut) })
-    add(XmbAction("Properties", Icons.Filled.Info, "Times played, playtime", menu = { xmbPropertiesMenu(it, shortcut) }))
-    add(XmbAction("Remove", Icons.Filled.Delete, "Asks to confirm first", danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Scrape cover"), Icons.Filled.Search, menu = { xmbScrapeCoverMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("View logs"), Icons.Filled.Description, menu = { xmbLogsMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Share logs"), Icons.Filled.Share) { shareGameLogs(context, shortcut.name) })
+    add(XmbAction(com.winlator.star.ui.simple.T("Clone to container"), Icons.Filled.ContentCopy, menu = { xmbCloneMenu(it, shortcut, host) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Copy to Drive C…"), Icons.Filled.DriveFileMove, menu = { xmbCopyToDriveCMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Change executable…"), Icons.Filled.SwapHoriz, menu = { xmbChangeExeMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Add to home screen"), Icons.Filled.AddToHomeScreen, com.winlator.star.ui.simple.T("Android's pin prompt")) { addToHomeScreen(context, shortcut) })
+    add(XmbAction(com.winlator.star.ui.simple.T("Export"), Icons.Filled.Upload) { exportShortcut(context, shortcut) })
+    add(XmbAction(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info, com.winlator.star.ui.simple.T("Times played, playtime"), menu = { xmbPropertiesMenu(it, shortcut) }))
+    add(XmbAction(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, com.winlator.star.ui.simple.T("Asks to confirm first"), danger = true, menu = { xmbRemoveMenu(it, shortcut, host) }))
 }
 
 /** The store pills over an XMB cover (the same set the Games grid draws). */

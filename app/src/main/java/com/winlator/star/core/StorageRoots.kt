@@ -63,7 +63,7 @@ object StorageRoots {
 
         // Internal storage is never removable and never absent; seed it first so it heads the menu.
         volumeOf(PRIMARY_KEY).apply {
-            label = "Internal"
+            label = com.winlator.star.ui.simple.T("Internal")
             removable = false
             candidates += File(INTERNAL_PATH)
         }

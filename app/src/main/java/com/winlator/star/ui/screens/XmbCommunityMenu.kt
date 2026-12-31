@@ -181,7 +181,7 @@ private object XmbCommunityData {
         val fetched = CommunityConfigFetcher.fetchForFile(ref.workerGame, ref.filename, ref.ns)
             ?: return CommunityConfigApply.ConfigApplyResult(
                 ok = false,
-                message = "Couldn't fetch that config (offline, or it's no longer in the repo).",
+                message = com.winlator.star.ui.simple.T("Couldn't fetch that config (offline, or it's no longer in the repo)."),
             )
         return applyConfig(context, shortcut, fetched.json)
     }
@@ -191,8 +191,7 @@ private object XmbCommunityData {
         val fetched = CommunityConfigFetcher.fetchForDevice(game, device)
             ?: return CommunityConfigApply.ConfigApplyResult(
                 ok = false,
-                message = "Couldn't fetch a config for ${device.model.ifBlank { "that device" }} " +
-                    "(offline, or no matching file in the repo).",
+                message = "无法获取 ${device.model.ifBlank { "该设备" }} 的配置（当前离线，或仓库中无匹配文件）。",
             )
         return applyConfig(context, shortcut, fetched.json)
     }
@@ -201,12 +200,12 @@ private object XmbCommunityData {
     fun importFile(context: Context, file: File, target: Shortcut): CommunityConfigApply.ConfigApplyResult = try {
         val text = runCatching { file.readText() }.getOrNull()
         if (text == null) {
-            CommunityConfigApply.ConfigApplyResult(ok = false, message = "Couldn't read that file.")
+            CommunityConfigApply.ConfigApplyResult(ok = false, message = com.winlator.star.ui.simple.T("Couldn't read that file."))
         } else {
             applyConfig(context, target, JSONObject(text))
         }
     } catch (e: Exception) {
-        CommunityConfigApply.ConfigApplyResult(ok = false, message = "That file isn't a valid config (${e.message ?: "parse error"}).")
+        CommunityConfigApply.ConfigApplyResult(ok = false, message = "该文件不是有效的配置文件（${e.message ?: "解析错误"}）。")
     }
 
     private fun preview(context: Context, target: Shortcut?, json: JSONObject): CommunityConfigApply.ConfigApplyResult? =
@@ -286,7 +285,7 @@ private const val K_CFG_LOADING = "cfgloading"
 /** Where exported configs are saved and where the import browser starts, under Download/. */
 private const val XMB_CONFIGS_DIR = "bannerlator/game-configs"
 
-private fun xmbStoreLabel(isSteam: Boolean) = if (isSteam) "STEAM" else "TITLE"
+private fun xmbStoreLabel(isSteam: Boolean) = if (isSteam) "STEAM" else com.winlator.star.ui.simple.T("TITLE")
 private fun xmbStoreIcon(isSteam: Boolean): ImageVector = if (isSteam) Icons.Filled.SportsEsports else Icons.Filled.Public
 
 private fun xmbConfigKey(folder: String, e: WorkerConfigEntry) = "cfg:" + e.sha.ifBlank { "$folder/${e.filename}" }
@@ -306,21 +305,21 @@ private fun xmbBullets(key: String, items: List<String>, icon: ImageVector, cont
 /** The blocks a pre-apply diff and an apply result share: components to install, GPU drivers to get, heads-ups. */
 private fun MutableList<XmbRow>.addApplyNotes(r: CommunityConfigApply.ConfigApplyResult, context: Context) {
     if (r.missingComponents.isNotEmpty()) {
-        add(XmbRow.Header("needs", "Needs a component"))
+        add(XmbRow.Header("needs", com.winlator.star.ui.simple.T("Needs a component")))
         addAll(xmbBullets("mc", r.missingComponents.map { it.label }, Icons.Filled.Download, context))
     }
     if (r.missingDrivers.isNotEmpty()) {
-        add(XmbRow.Header("drivers", "Needs a GPU driver"))
+        add(XmbRow.Header("drivers", com.winlator.star.ui.simple.T("Needs a GPU driver")))
         addAll(
             xmbBullets(
                 "md",
-                r.missingDrivers.map { md -> "Turnip ${md.wanted}" + (md.current?.let { c -> " (you have $c)" } ?: "") },
+                r.missingDrivers.map { md -> "Turnip ${md.wanted}" + (md.current?.let { c -> com.winlator.star.ui.simple.T(" (you have %1$s)", c) } ?: "") },
                 Icons.Filled.Memory, context,
             )
         )
     }
     if (r.advisories.isNotEmpty()) {
-        add(XmbRow.Header("headsup", "Heads up"))
+        add(XmbRow.Header("headsup", com.winlator.star.ui.simple.T("Heads up")))
         addAll(xmbBullets("adv", r.advisories, Icons.Filled.Warning, context))
     }
 }
@@ -406,7 +405,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
         jobs += xmb.scope.launch {
             val res = withContext(Dispatchers.IO) { runCatching { ShortcutExporter.fromShortcut(s, ctx.applicationContext) }.getOrNull() }
             exporting = false
-            if (res == null) xmb.toast("Couldn't share the config.") else xmb.push(xmbCommunityExportMenu(xmb, res))
+            if (res == null) xmb.toast(com.winlator.star.ui.simple.T("Couldn't share the config.")) else xmb.push(xmbCommunityExportMenu(xmb, res))
         }
     }
 
@@ -417,7 +416,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
         uploading = true
         uploadStarted = false
         val app = ctx.applicationContext
-        val failed = "Upload failed — check your connection and try again."
+        val failed = com.winlator.star.ui.simple.T("Upload failed — check your connection and try again.")
         xmb.scope.launch {
             val res = withContext(Dispatchers.IO) { runCatching { ShortcutExporter.fromShortcut(s, app) }.getOrNull() }
             val meta = res?.let { r -> try { JSONObject(r.json).optJSONObject("meta") } catch (e: Exception) { null } }
@@ -464,7 +463,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
             }
             uploading = false
             uploadStarted = false
-            xmb.toast(if (ok) "Shared \"${res.game}\" with the community." else failed)
+            xmb.toast(if (ok) com.winlator.star.ui.simple.T("Shared \"%1$s\" with the community.", res.game) else failed)
         }
     }
 
@@ -472,7 +471,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
         val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
         val start = File(downloads, XMB_CONFIGS_DIR).takeIf { it.isDirectory } ?: downloads
         return xmbFileBrowserMenu(
-            xmb, "Select a config .json", start, XmbTools.storageRoots(ctx, null),
+            xmb, com.winlator.star.ui.simple.T("Select a config .json"), start, XmbTools.storageRoots(ctx, null),
             accept = { it.isFile && it.name.lowercase().endsWith(".json") },
             onPick = { f ->
                 xmb.pop()   // the browser's one remaining column
@@ -484,24 +483,24 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
     fun rowsNow(): List<XmbRow> {
         val rows = ArrayList<XmbRow>()
         // Local export / import + online sharing for THIS game — the sheet's buttons, same order.
-        rows += XmbRow.Action(key = "share", label = "Share config", icon = Icons.Filled.Share, disabledReason = if (exporting) "Preparing…" else null) { exportConfig() }
-        rows += XmbRow.Link(key = "import", label = "Import", icon = Icons.Filled.FileUpload) { importBrowser() }
+        rows += XmbRow.Action(key = "share", label = com.winlator.star.ui.simple.T("Share config"), icon = Icons.Filled.Share, disabledReason = if (exporting) "正在准备…" else null) { exportConfig() }
+        rows += XmbRow.Link(key = "import", label = com.winlator.star.ui.simple.T("Import"), icon = Icons.Filled.FileUpload) { importBrowser() }
         val upLabel = when {
-            !uploading -> "Upload to community"
-            uploadStarted -> "Uploading…"
-            else -> "Preparing…"
+            !uploading -> com.winlator.star.ui.simple.T("Upload to community")
+            uploadStarted -> com.winlator.star.ui.simple.T("Uploading…")
+            else -> com.winlator.star.ui.simple.T("Preparing…")
         }
         rows += XmbRow.Action(key = "upload", label = upLabel, icon = Icons.Filled.CloudUpload, disabledReason = if (uploading) upLabel else null) { startUpload() }
-        rows += XmbRow.Link(key = "myuploads", label = "My uploads", icon = Icons.Filled.AccountCircle) { xmbMyUploadsMenu(xmb) }
-        rows += XmbRow.Text(key = "search", label = "Search all games", icon = Icons.Filled.Search, value = search, placeholder = "Game name") { runSearch(it) }
+        rows += XmbRow.Link(key = "myuploads", label = com.winlator.star.ui.simple.T("My uploads"), icon = Icons.Filled.AccountCircle) { xmbMyUploadsMenu(xmb) }
+        rows += XmbRow.Text(key = "search", label = com.winlator.star.ui.simple.T("Search all games"), icon = Icons.Filled.Search, value = search, placeholder = com.winlator.star.ui.simple.T("Game name")) { runSearch(it) }
 
         if (search.trim().length >= 2) {
-            rows += XmbRow.Action(key = "clearsearch", label = "Clear search", icon = Icons.Filled.Close) {
+            rows += XmbRow.Action(key = "clearsearch", label = com.winlator.star.ui.simple.T("Clear search"), icon = Icons.Filled.Close) {
                 runSearch("")
                 menu.selKey = "search"
             }
             if (searchResults.isEmpty()) {
-                rows += XmbRow.Info("noresults", "No games match \"$search\".", Icons.Filled.Info)
+                rows += XmbRow.Info("noresults", com.winlator.star.ui.simple.T("No games match \"%1$s\".", search), Icons.Filled.Info)
             } else {
                 searchResults.forEach { cg ->
                     rows += XmbRow.Action(
@@ -515,49 +514,47 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
 
         val r = result
         if (r == null) {
-            rows += XmbRow.Info(K_MATCHING, "Matching \"${s.name}\"…", Icons.Filled.HourglassEmpty)
+            rows += XmbRow.Info(K_MATCHING, com.winlator.star.ui.simple.T("Matching \"%1$s\"…", s.name), Icons.Filled.HourglassEmpty)
             return rows
         }
         val game = r.match
         if (game == null) {
-            rows += XmbTools.para("nomatch", "No auto-match for \"${s.name}\" — search above to pick one.", Icons.Filled.Info, ctx)
+            rows += XmbTools.para("nomatch", com.winlator.star.ui.simple.T("No auto-match for \"%1$s\" — search above to pick one.", s.name), Icons.Filled.Info, ctx)
             return rows
         }
         // A genuine tie: ask which game this is (remembered, so only once).
         val ties = r.alternatives
         if (ties.size > 1) {
-            rows += XmbRow.Header("which", "Which game is this?")
+            rows += XmbRow.Header("which", com.winlator.star.ui.simple.T("Which game is this?"))
             ties.forEachIndexed { i, alt ->
                 rows += XmbRow.Action(key = "alt$i", label = alt.name, icon = xmbStoreIcon(alt.isSteam), value = xmbStoreLabel(alt.isSteam)) { pickGame(alt) }
             }
         }
-        val devWord = if (game.devices.size == 1) "device" else "devices"
-        val cfgWord = if (game.configCount == 1) "config" else "configs"
         rows += XmbRow.Info(
             "game", game.name, xmbStoreIcon(game.isSteam),
-            value = xmbStoreLabel(game.isSteam), subtitle = "${game.configCount} $cfgWord · ${game.devices.size} $devWord",
+            value = xmbStoreLabel(game.isSteam), subtitle = "${game.configCount} 份配置 · ${game.devices.size} 台设备",
         )
-        rows += XmbRow.Info("you", "Your device: ${deviceHeaderLabel(DeviceIdentity.deviceModel(), r.userHardwareLabel)}", Icons.Filled.PhoneAndroid)
+        rows += XmbRow.Info("you", com.winlator.star.ui.simple.T("Your device: %1$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), r.userHardwareLabel)), Icons.Filled.PhoneAndroid)
         // "Matches my device" filters by SoC/GPU; only offered when we detected one to compare against.
         val uSoc = r.userSoc
         val uGpu = r.userGpu
         val hwKnown = uSoc != null || uGpu != null
         rows += XmbRow.Toggle(
-            key = "mine", label = "Matches my device", icon = Icons.Filled.Memory, value = matchesMine,
-            disabledReason = if (hwKnown) null else "Couldn't detect your device's chip",
+            key = "mine", label = com.winlator.star.ui.simple.T("Matches my device"), icon = Icons.Filled.Memory, value = matchesMine,
+            disabledReason = if (hwKnown) null else com.winlator.star.ui.simple.T("Couldn't detect your device's chip"),
         ) { matchesMine = it }
-        rows += XmbRow.Header("configs", "Configs")
+        rows += XmbRow.Header("configs", com.winlator.star.ui.simple.T("Configs"))
 
         val list = configs
         if (list == null) {
-            rows += XmbRow.Info(K_CFG_LOADING, "Loading configs…", Icons.Filled.HourglassEmpty)
+            rows += XmbRow.Info(K_CFG_LOADING, com.winlator.star.ui.simple.T("Loading configs…"), Icons.Filled.HourglassEmpty)
         } else if (list.isNotEmpty()) {
             // One row per uploaded config (votes-desc); opens its details with Apply.
             val shownList = if (!matchesMine) list else list.filter {
                 GameMatcher.hardwareMatchesUser(uSoc, uGpu, listOf(it.second.device, it.second.soc))
             }
             if (shownList.isEmpty()) {
-                rows += XmbRow.Info("nomine", "No uploaded configs match your device.", Icons.Filled.Info)
+                rows += XmbRow.Info("nomine", com.winlator.star.ui.simple.T("No uploaded configs match your device."), Icons.Filled.Info)
             }
             shownList.forEach { (folder, e) ->
                 val isMatch = hwKnown && GameMatcher.hardwareMatchesUser(uSoc, uGpu, listOf(e.device, e.soc))
@@ -566,7 +563,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
                 val sub = listOf(
                     e.soc, e.date,
                     if (e.appSource == "bannerlator") "Bannerlator" else "",
-                    if (isMatch) "your device" else "",
+                    if (isMatch) com.winlator.star.ui.simple.T("your device") else "",
                 ).filter { it.isNotBlank() }.joinToString(" · ")
                 rows += XmbRow.Link(
                     key = xmbConfigKey(folder, e),
@@ -577,16 +574,16 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
                 ) { xmbCommunityDetailMenu(xmb, s, pick) }
             }
         } else if (r.rankedDevices.isEmpty()) {
-            rows += XmbRow.Info("nodevices", "No device configs listed.", Icons.Filled.Info)
+            rows += XmbRow.Info("nodevices", com.winlator.star.ui.simple.T("No device configs listed."), Icons.Filled.Info)
         } else {
             // Offline / bucket miss: per-device rows, the best file for that device resolved at apply time.
-            rows += XmbTools.para("offline", "Showing device configs (vote counts unavailable offline).", Icons.Filled.CloudOff, ctx)
+            rows += XmbTools.para("offline", com.winlator.star.ui.simple.T("Showing device configs (vote counts unavailable offline)."), Icons.Filled.CloudOff, ctx)
             val devs = if (!matchesMine) r.rankedDevices else r.rankedDevices.filter { GameMatcher.deviceMatchesUser(it, uSoc, uGpu) }
             devs.forEachIndexed { i, d ->
                 val isMatch = hwKnown && GameMatcher.deviceMatchesUser(d, uSoc, uGpu)
                 rows += XmbRow.Link(
                     key = "dev$i",
-                    label = d.model.ifBlank { "Unknown device" },
+                    label = d.model.ifBlank { com.winlator.star.ui.simple.T("Unknown device") },
                     icon = if (isMatch) Icons.Filled.CheckCircle else Icons.Filled.PhoneAndroid,
                     subtitle = listOf(d.gpu, d.soc).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { null },
                 ) { xmbCommunityDetailMenu(xmb, s, CommunityPick.Device(game, d)) }
@@ -596,7 +593,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
     }
 
     menu = XmbMenu(
-        title = "Community configs",
+        title = com.winlator.star.ui.simple.T("Community configs"),
         icon = Icons.Filled.Public,
         initialKey = K_MATCHING,
         onClose = { jobs.forEach { it.cancel() } },
@@ -618,8 +615,8 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
         is CommunityPick.Device -> pick.device
     }
     val fromLabel = when (pick) {
-        is CommunityPick.File -> pick.entry.device.ifBlank { pick.entry.soc.ifBlank { "that device" } }
-        is CommunityPick.Device -> pick.device.model.ifBlank { "that device" }
+        is CommunityPick.File -> pick.entry.device.ifBlank { pick.entry.soc.ifBlank { com.winlator.star.ui.simple.T("that device") } }
+        is CommunityPick.Device -> pick.device.model.ifBlank { com.winlator.star.ui.simple.T("that device") }
     }
     var detail by mutableStateOf<CommunityConfigDetail?>(null)
     var loading by mutableStateOf(true)
@@ -673,7 +670,7 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
                 voted = true
                 votePrefs.edit().putBoolean(sha, true).apply()
             } else {
-                xmb.toast("Couldn't record your vote.")
+                xmb.toast(com.winlator.star.ui.simple.T("Couldn't record your vote."))
             }
         }
     }
@@ -689,18 +686,18 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
                 else null
             }
             commenting = false
-            if (refreshed != null) comments = refreshed else xmb.toast("Couldn't post your comment.")
+            if (refreshed != null) comments = refreshed else xmb.toast(com.winlator.star.ui.simple.T("Couldn't post your comment."))
         }
     }
 
     return XmbMenu(
-        title = "Config details",
+        title = com.winlator.star.ui.simple.T("Config details"),
         icon = Icons.Filled.Tune,
         initialKey = "apply",
         onClose = { me.isOpen = false; job.cancel() },
     ) {
         val rows = ArrayList<XmbRow>()
-        rows += XmbRow.Action(key = "apply", label = "Apply", icon = Icons.Filled.Download, subtitle = "Config from $fromLabel.") { applyThis() }
+        rows += XmbRow.Action(key = "apply", label = com.winlator.star.ui.simple.T("Apply"), icon = Icons.Filled.Download, subtitle = "来自 $fromLabel 的配置。") { applyThis() }
 
         // Provenance — prefers the config's own meta, falling back to the device row.
         val d = detail
@@ -710,33 +707,33 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
         val soc = meta?.soc ?: provDevice.soc.ifBlank { null }
         val hw = listOfNotNull(dev, provDevice.gpu.ifBlank { null }, soc).distinct().joinToString(" · ")
         if (hw.isNotEmpty()) rows += XmbRow.Info("hw", hw, Icons.Filled.PhoneAndroid)
-        meta?.uploadedDate?.let { rows += XmbRow.Info("date", "Uploaded $it", Icons.Filled.Schedule) }
+        meta?.uploadedDate?.let { rows += XmbRow.Info("date", com.winlator.star.ui.simple.T("Uploaded %1$s", it), Icons.Filled.Schedule) }
         if (meta != null) {
-            rows += XmbRow.Info("source", "From ${communitySourceLabel(meta.appSource)}" + (meta.bhVersion?.let { " $it" } ?: ""), Icons.Filled.Public)
-            rows += XmbRow.Info("by", meta.uploaderName?.let { "by $it" } ?: "Anonymous user", Icons.Filled.Person)
+            rows += XmbRow.Info("source", "来源：${communitySourceLabel(meta.appSource)}" + (meta.bhVersion?.let { " $it" } ?: ""), Icons.Filled.Public)
+            rows += XmbRow.Info("by", meta.uploaderName?.let { "作者：$it" } ?: com.winlator.star.ui.simple.T("Anonymous user"), Icons.Filled.Person)
         }
 
         when {
-            loading -> rows += XmbRow.Info("loading", "Loading config…", Icons.Filled.HourglassEmpty)
-            d == null -> rows += XmbTools.para("failed", "Couldn't fetch this config (offline, or no matching file in the repo).", Icons.Filled.CloudOff, ctx)
+            loading -> rows += XmbRow.Info("loading", com.winlator.star.ui.simple.T("Loading config…"), Icons.Filled.HourglassEmpty)
+            d == null -> rows += XmbTools.para("failed", com.winlator.star.ui.simple.T("Couldn't fetch this config (offline, or no matching file in the repo)."), Icons.Filled.CloudOff, ctx)
             else -> {
-                rows += XmbRow.Header("sets", "What this config sets")
+                rows += XmbRow.Header("sets", com.winlator.star.ui.simple.T("What this config sets"))
                 val lines = configSummaryLines(d.config)
                 if (lines.isEmpty()) {
-                    rows += XmbRow.Info("nothing", "Nothing this app can set.", Icons.Filled.Info)
+                    rows += XmbRow.Info("nothing", com.winlator.star.ui.simple.T("Nothing this app can set."), Icons.Filled.Info)
                 } else {
                     lines.forEachIndexed { i, (label, value) -> rows += xmbLabelValue("set$i", label, value, Icons.Filled.Tune, ctx) }
                 }
                 d.config.advisories["wineVersion"]?.let { proton ->
-                    rows += xmbLabelValue("proton", "Proton (container-only)", proton, Icons.Filled.Info, ctx)
+                    rows += xmbLabelValue("proton", com.winlator.star.ui.simple.T("Proton (container-only)"), proton, Icons.Filled.Info, ctx)
                 }
 
                 // Pre-apply diff against this game (nothing is written until Apply).
                 d.preview?.let { pre ->
-                    rows += XmbRow.Info("diff", "Changes to \"${game.name}\"", Icons.Filled.SwapHoriz)
+                    rows += XmbRow.Info("diff", "对“${game.name}”的更改", Icons.Filled.SwapHoriz)
                     rows += XmbTools.para("premsg", pre.message, XmbTools.blankIcon, ctx)
                     if (pre.changed.isNotEmpty()) {
-                        rows += XmbRow.Header("would", "Would change")
+                        rows += XmbRow.Header("would", com.winlator.star.ui.simple.T("Would change"))
                         rows += xmbBullets("ch", pre.changed, Icons.Filled.Tune, ctx)
                     }
                     rows.addApplyNotes(pre, ctx)
@@ -745,24 +742,24 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
                 // Live social layer — only when a worker /list entry matched this file.
                 val workerGame = d.workerGame
                 if (workerGame != null) {
-                    rows += XmbRow.Header("social", "Votes & comments")
+                    rows += XmbRow.Header("social", com.winlator.star.ui.simple.T("Votes & comments"))
                     rows += XmbRow.Info("votes", "★ $votes   ↓ ${d.downloads}", Icons.Filled.ThumbUp)
                     if (d.description.isNotBlank()) rows += XmbTools.para("desc", d.description, Icons.Filled.Description, ctx)
                     val sha = d.sha
                     if (sha != null) {
                         val voteLabel = when {
-                            voting -> "Voting…"
-                            voted -> "Voted ✓"
-                            else -> "Upvote"
+                            voting -> com.winlator.star.ui.simple.T("Voting…")
+                            voted -> com.winlator.star.ui.simple.T("Voted ✓")
+                            else -> com.winlator.star.ui.simple.T("Upvote")
                         }
                         rows += XmbRow.Action(
                             key = "upvote", label = voteLabel, icon = Icons.Filled.ThumbUp,
                             disabledReason = if (voted || voting) voteLabel else null,
                         ) { vote(sha, d) }
                     }
-                    rows += XmbRow.Header("comments", "Comments")
+                    rows += XmbRow.Header("comments", com.winlator.star.ui.simple.T("Comments"))
                     if (comments.isEmpty()) {
-                        rows += XmbRow.Info("nocomments", "No comments yet.", Icons.Filled.Comment)
+                        rows += XmbRow.Info("nocomments", com.winlator.star.ui.simple.T("No comments yet."), Icons.Filled.Comment)
                     } else {
                         comments.forEachIndexed { i, c ->
                             val head = listOf(c.device, c.date).filter { it.isNotBlank() }.joinToString(" · ")
@@ -770,9 +767,9 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
                         }
                     }
                     rows += XmbRow.Text(
-                        key = "addcomment", label = if (commenting) "Sending…" else "Add a comment", icon = Icons.Filled.Edit,
-                        value = "", placeholder = "Add a comment",
-                        disabledReason = if (commenting) "Sending…" else null,
+                        key = "addcomment", label = if (commenting) com.winlator.star.ui.simple.T("Sending…") else com.winlator.star.ui.simple.T("Add a comment"), icon = Icons.Filled.Edit,
+                        value = "", placeholder = com.winlator.star.ui.simple.T("Add a comment"),
+                        disabledReason = if (commenting) com.winlator.star.ui.simple.T("Sending…") else null,
                     ) { postComment(workerGame, d, it) }
                 }
             }
@@ -799,7 +796,7 @@ private fun xmbCommunityApplyMenu(
     xmb.scope.launch {
         val r = withContext(Dispatchers.IO) {
             runCatching { work(ctx.applicationContext) }.getOrElse { e ->
-                CommunityConfigApply.ConfigApplyResult(ok = false, message = e.message ?: "Couldn't apply")
+                CommunityConfigApply.ConfigApplyResult(ok = false, message = e.message ?: com.winlator.star.ui.simple.T("Couldn't apply"))
             }
         }
         if (r.ok && r.changed.isNotEmpty()) reloadPending = true
@@ -814,7 +811,7 @@ private fun xmbCommunityApplyMenu(
     }
 
     return XmbMenu(
-        title = "Apply config",
+        title = com.winlator.star.ui.simple.T("Apply config"),
         icon = Icons.Filled.Download,
         initialKey = "busy",
         onClose = { me.isOpen = false; reloadIfNeeded() },
@@ -822,14 +819,14 @@ private fun xmbCommunityApplyMenu(
         val r = res
         if (r == null) {
             listOf<XmbRow>(
-                XmbRow.Header("title", "Applying config"),
-                XmbRow.Info("busy", "Fetching and merging…", Icons.Filled.HourglassEmpty),
+                XmbRow.Header("title", com.winlator.star.ui.simple.T("Applying config")),
+                XmbRow.Info("busy", com.winlator.star.ui.simple.T("Fetching and merging…"), Icons.Filled.HourglassEmpty),
             )
         } else {
             buildList<XmbRow> {
-                add(XmbRow.Header("title", if (r.ok) "Config applied" else "Couldn't apply"))
+                add(XmbRow.Header("title", if (r.ok) com.winlator.star.ui.simple.T("Config applied") else com.winlator.star.ui.simple.T("Couldn't apply")))
                 add(
-                    XmbRow.Action(key = "done", label = "Done", icon = Icons.Filled.Check) {
+                    XmbRow.Action(key = "done", label = com.winlator.star.ui.simple.T("Done"), icon = Icons.Filled.Check) {
                         val reload = reloadPending
                         reloadPending = false
                         me.close(xmb)
@@ -839,7 +836,7 @@ private fun xmbCommunityApplyMenu(
                 )
                 addAll(XmbTools.para("msg", r.message, if (r.ok) Icons.Filled.CheckCircle else Icons.Filled.Warning, ctx))
                 if (r.changed.isNotEmpty()) {
-                    add(XmbRow.Header("changed", "Changed"))
+                    add(XmbRow.Header("changed", com.winlator.star.ui.simple.T("Changed")))
                     addAll(xmbBullets("ch", r.changed, Icons.Filled.Tune, ctx))
                 }
                 addApplyNotes(r, ctx)
@@ -871,7 +868,7 @@ private fun xmbCommunityExportMenu(xmb: XmbScope, res: ShortcutExporter.ExportRe
                     null
                 }
             }
-            xmb.toast(if (path != null) "Saved to $path" else "Couldn't save the config.")
+            xmb.toast(if (path != null) "已保存到 $path" else com.winlator.star.ui.simple.T("Couldn't save the config."))
         }
     }
 
@@ -891,21 +888,21 @@ private fun xmbCommunityExportMenu(xmb: XmbScope, res: ShortcutExporter.ExportRe
                     type = "application/json"
                     putExtra(Intent.EXTRA_STREAM, uri)
                     putExtra(Intent.EXTRA_SUBJECT, res.game)
-                    putExtra(Intent.EXTRA_TEXT, "Bannerlator config for ${res.game}")
+                    putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1$s", res.game))
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-                XmbTools.start(ctx, Intent.createChooser(send, "Share config"))
+                XmbTools.start(ctx, Intent.createChooser(send, com.winlator.star.ui.simple.T("Share config")))
             } catch (e: Exception) {
-                xmb.toast("Couldn't share the config.")
+                xmb.toast(com.winlator.star.ui.simple.T("Couldn't share the config."))
             }
         }
     }
 
-    return XmbMenu(title = "Share config", icon = Icons.Filled.Share, initialKey = "save", onClose = { me.isOpen = false }) {
+    return XmbMenu(title = com.winlator.star.ui.simple.T("Share config"), icon = Icons.Filled.Share, initialKey = "save", onClose = { me.isOpen = false }) {
         listOf<XmbRow>(
-            XmbRow.Action(key = "save", label = "Save to Downloads", icon = Icons.Filled.Download) { saveToDownloads() },
-            XmbRow.External(key = "share", label = "Share", icon = Icons.Filled.Share) { share() },
-            XmbRow.Info("ready", "A config file for \"${res.game}\" is ready.", Icons.Filled.Description),
+            XmbRow.Action(key = "save", label = com.winlator.star.ui.simple.T("Save to Downloads"), icon = Icons.Filled.Download) { saveToDownloads() },
+            XmbRow.External(key = "share", label = com.winlator.star.ui.simple.T("Share"), icon = Icons.Filled.Share) { share() },
+            XmbRow.Info("ready", "“${res.game}”的配置文件已就绪。", Icons.Filled.Description),
             XmbRow.Info("file", res.fileName, Icons.Filled.InsertDriveFile),
         )
     }
@@ -918,19 +915,19 @@ private fun xmbCommunityExportMenu(xmb: XmbScope, res: ShortcutExporter.ExportRe
 private fun xmbReplaceUploadMenu(xmb: XmbScope, gameName: String, gate: CompletableDeferred<Boolean>): XmbMenu {
     val me = XmbOpen()
     return XmbMenu(
-        title = "Upload",
+        title = com.winlator.star.ui.simple.T("Upload"),
         icon = Icons.Filled.CloudUpload,
         initialKey = "cancel",
         onClose = { me.isOpen = false; gate.complete(false) },
     ) {
         listOf<XmbRow>(
-            XmbRow.Header("title", "Replace your shared config?"),
-            XmbRow.Action(key = "cancel", label = "Cancel", icon = Icons.Filled.Close) { me.close(xmb) },
-            XmbRow.Action(key = "replace", label = "Replace", icon = Icons.Filled.CloudUpload) {
+            XmbRow.Header("title", com.winlator.star.ui.simple.T("Replace your shared config?")),
+            XmbRow.Action(key = "cancel", label = com.winlator.star.ui.simple.T("Cancel"), icon = Icons.Filled.Close) { me.close(xmb) },
+            XmbRow.Action(key = "replace", label = com.winlator.star.ui.simple.T("Replace"), icon = Icons.Filled.CloudUpload) {
                 gate.complete(true)
                 me.close(xmb)
             },
-        ) + XmbTools.para("msg", "You already shared a config for \"$gameName\". Replace it?", Icons.Filled.Info, xmb.context)
+        ) + XmbTools.para("msg", "你已为“$gameName”分享过配置，要替换它吗？", Icons.Filled.Info, xmb.context)
     }
 }
 
@@ -941,23 +938,23 @@ private fun xmbMyUploadsMenu(xmb: XmbScope): XmbMenu {
     val job = xmb.scope.launch {
         uploads = withContext(Dispatchers.IO) { runCatching { XmbCommunityData.myUploads(ctx.applicationContext) }.getOrDefault(emptyList()) }
     }
-    return XmbMenu(title = "My uploads", icon = Icons.Filled.AccountCircle, initialKey = "loading", onClose = { job.cancel() }) {
+    return XmbMenu(title = com.winlator.star.ui.simple.T("My uploads"), icon = Icons.Filled.AccountCircle, initialKey = "loading", onClose = { job.cancel() }) {
         val list = uploads
         when {
-            list == null -> listOf(XmbRow.Info("loading", "Loading…", Icons.Filled.HourglassEmpty))
-            list.isEmpty() -> listOf(XmbRow.Info("none", "You haven't shared any configs yet.", Icons.Filled.Info))
+            list == null -> listOf(XmbRow.Info("loading", com.winlator.star.ui.simple.T("Loading…"), Icons.Filled.HourglassEmpty))
+            list.isEmpty() -> listOf(XmbRow.Info("none", com.winlator.star.ui.simple.T("You haven't shared any configs yet."), Icons.Filled.Info))
             else -> buildList<XmbRow> {
                 add(
                     XmbRow.Info(
                         "summary",
-                        "Shared ${list.size} config${if (list.size == 1) "" else "s"} · ↓ ${list.sumOf { it.downloads }} · ★ ${list.sumOf { it.votes }}",
+                        "已分享 ${list.size} 份配置 · ↓ ${list.sumOf { it.downloads }} · ★ ${list.sumOf { it.votes }}",
                         Icons.Filled.CloudUpload,
                     )
                 )
                 list.forEach { row ->
                     val dateStr = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(row.record.date))
                     val sub = listOf(row.record.device, row.record.soc, dateStr).filter { it.isNotBlank() }.joinToString(" · ") +
-                        if (!row.stillOnline) " · offline" else ""
+                        if (!row.stillOnline) com.winlator.star.ui.simple.T(" · offline") else ""
                     add(
                         XmbRow.Link(
                             key = "u:${row.record.sha}", label = row.record.game, icon = Icons.Filled.Tune,
@@ -989,16 +986,16 @@ private fun xmbMyUploadMenu(xmb: XmbScope, row: MyUploadRow, onDeleted: (String)
         desc = clamped
         xmb.scope.launch {
             val ok = withContext(Dispatchers.IO) { CommunityConfigWorker.describe(row.record.sha, row.record.token, clamped) }
-            xmb.toast(if (ok) "Description updated." else "Couldn't reach the server.")
+            xmb.toast(if (ok) com.winlator.star.ui.simple.T("Description updated.") else "无法连接到服务器。")
         }
     }
 
     fun delete() {
         xmb.confirm(
             XmbConfirm(
-                title = "Delete shared config?",
-                message = "Delete your shared config for \"${row.record.game}\"?",
-                okLabel = "Delete",
+                title = com.winlator.star.ui.simple.T("Delete shared config?"),
+                message = "确定删除你为“${row.record.game}”分享的配置吗？",
+                okLabel = com.winlator.star.ui.simple.T("Delete"),
                 danger = true,
             )
         ) {
@@ -1015,26 +1012,26 @@ private fun xmbMyUploadMenu(xmb: XmbScope, row: MyUploadRow, onDeleted: (String)
                 deleting = false
                 if (ok) {
                     onDeleted(row.record.sha)
-                    xmb.toast("Deleted your shared config.")
+                    xmb.toast(com.winlator.star.ui.simple.T("Deleted your shared config."))
                     me.close(xmb)
                 } else {
-                    xmb.toast("Couldn't reach the server.")
+                    xmb.toast(com.winlator.star.ui.simple.T("Couldn't reach the server."))
                 }
             }
         }
     }
 
     return XmbMenu(title = row.record.game, icon = Icons.Filled.Tune, initialKey = "desc", onClose = { me.isOpen = false; job.cancel() }) {
-        val busy = if (deleting) "Deleting…" else null
+        val busy = if (deleting) com.winlator.star.ui.simple.T("Deleting…") else null
         listOf<XmbRow>(
-            XmbRow.Info("status", if (row.stillOnline) "● Online" else "● Removed", if (row.stillOnline) Icons.Filled.CheckCircle else Icons.Filled.CloudOff),
+            XmbRow.Info("status", if (row.stillOnline) com.winlator.star.ui.simple.T("● Online") else com.winlator.star.ui.simple.T("● Removed"), if (row.stillOnline) Icons.Filled.CheckCircle else Icons.Filled.CloudOff),
             XmbRow.Info("stats", "★ ${row.votes}   ↓ ${row.downloads}", Icons.Filled.ThumbUp),
             XmbRow.Text(
-                key = "desc", label = "Description", icon = Icons.Filled.Edit, value = desc,
+                key = "desc", label = com.winlator.star.ui.simple.T("Description"), icon = Icons.Filled.Edit, value = desc,
                 subtitle = "${desc.length}/500",
-                disabledReason = busy ?: if (descLoading) "Loading description…" else null,
+                disabledReason = busy ?: if (descLoading) com.winlator.star.ui.simple.T("Loading description…") else null,
             ) { saveDescription(it) },
-            XmbRow.Action(key = "delete", label = "Delete", icon = Icons.Filled.Delete, danger = true, disabledReason = busy) { delete() },
+            XmbRow.Action(key = "delete", label = com.winlator.star.ui.simple.T("Delete"), icon = Icons.Filled.Delete, danger = true, disabledReason = busy) { delete() },
         )
     }
 }

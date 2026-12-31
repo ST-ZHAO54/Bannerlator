@@ -84,14 +84,12 @@ internal fun xmbLogsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
     if (entry == null) {
         val perGameOff = !LogLocation.isPerGameEnabled(ctx)
         val msg = if (perGameOff) {
-            "Per-game log folders are turned off, so everything is written to one shared folder and logs " +
-                "can't be traced back to a single game. Turn them on in Settings › Logs, then play $name once."
+            "独立游戏日志文件夹已关闭，所有日志均写入同一个共享文件夹，无法追溯到单个游戏。请在 设置 › 日志 中开启，然后运行一次 $name。"
         } else {
-            "Nothing has been captured for $name yet. Logs are written while a game runs — play it once, " +
-                "then check back here."
+            "尚未捕获到 $name 的日志。日志会在游戏运行时写入——先游玩一次，再回来查看。"
         }
-        return XmbMenu(title = "Logs", icon = Icons.Filled.Description) {
-            XmbTools.para("title", "No logs for $name", Icons.Filled.Info, ctx) +
+        return XmbMenu(title = com.winlator.star.ui.simple.T("Logs"), icon = Icons.Filled.Description) {
+            XmbTools.para("title", com.winlator.star.ui.simple.T("No logs for %1$s", name), Icons.Filled.Info, ctx) +
                 XmbTools.para("msg", msg, XmbTools.blankIcon, ctx)
         }
     }
@@ -99,18 +97,18 @@ internal fun xmbLogsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
     // Runs first (current, then archived launches), then the files inside the chosen run.
     val runs = LogInventory.runsIn(entry.dir)
     // Choice options must be distinct; archived runs can share a label ("2 hr ago").
-    val runLabels = uniqueLabels(runs.map { if (it.current) "Current" else if (it.wayland) "Wayland" else runLabel(it.millis) })
+    val runLabels = uniqueLabels(runs.map { if (it.current) com.winlator.star.ui.simple.T("Current") else if (it.wayland) "Wayland" else runLabel(it.millis) })
     // The first run with files: a game played with Wine logging off may only have Wayland logs.
     var runIdx by mutableIntStateOf(runs.indexOfFirst { LogInventory.filesIn(it.dir).isNotEmpty() }.coerceAtLeast(0))
     var files by mutableStateOf<List<File>>(LogInventory.filesIn(runs.getOrNull(runIdx)?.dir ?: entry.dir))
     fun runDir(): File = runs.getOrNull(runIdx)?.dir ?: entry.dir
 
-    return XmbMenu(title = if (entry.isAppBucket) "App & crash logs" else "Logs", icon = Icons.Filled.Description) {
+    return XmbMenu(title = if (entry.isAppBucket) com.winlator.star.ui.simple.T("App & crash logs") else com.winlator.star.ui.simple.T("Logs"), icon = Icons.Filled.Description) {
         buildList<XmbRow> {
             if (runs.size > 1) {
                 add(
                     XmbRow.Choice(
-                        key = "run", label = "Run", icon = Icons.Filled.History,
+                        key = "run", label = "运行记录", icon = Icons.Filled.History,
                         options = runLabels, selected = runLabels.getOrElse(runIdx) { runLabels.first() },
                     ) { picked ->
                         runIdx = runLabels.indexOf(picked).coerceAtLeast(0)
@@ -119,20 +117,20 @@ internal fun xmbLogsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                 )
             }
             if (files.isEmpty()) {
-                add(XmbRow.Info("empty", "This folder has no log files right now.", Icons.Filled.Info))
+                add(XmbRow.Info("empty", com.winlator.star.ui.simple.T("This folder has no log files right now."), Icons.Filled.Info))
             } else {
                 files.forEach { f ->
                     add(
                         XmbRow.Link(
                             key = "f:${f.name}", label = f.name, icon = Icons.Filled.InsertDriveFile,
                             value = LogInventory.humanBytes(f.length()),
-                            subtitle = "Updated ${runLabel(f.lastModified())}",
+                            subtitle = com.winlator.star.ui.simple.T("Updated %1$s", runLabel(f.lastModified())),
                         ) { xmbLogFileMenu(xmb, f) }
                     )
                 }
             }
             val dir = runDir()
-            add(XmbRow.Link(key = "report", label = "Report a problem", icon = Icons.Filled.BugReport) { xmbLogReportMenu(xmb, entry, dir) })
+            add(XmbRow.Link(key = "report", label = com.winlator.star.ui.simple.T("Report a problem"), icon = Icons.Filled.BugReport) { xmbLogReportMenu(xmb, entry, dir) })
         }
     }
 }
@@ -205,23 +203,23 @@ private fun xmbLogFileMenu(xmb: XmbScope, file: File): XmbMenu {
     v.start(xmb)
     return XmbMenu(title = file.name, icon = Icons.Filled.InsertDriveFile, initialKey = "view", onClose = { v.stop() }) {
         val shown = v.shown
-        val count = "${shown.size} line${if (shown.size == 1) "" else "s"}"
+        val count = "${shown.size} 行"
         listOf(
             XmbRow.Link(
-                key = "view", label = "View", icon = Icons.Filled.Description,
+                key = "view", label = com.winlator.star.ui.simple.T("View"), icon = Icons.Filled.Description,
                 value = LogInventory.humanBytes(file.length()),
-                subtitle = if (v.loaded) count else "Loading…",
-            ) { XmbMenu(title = "View", icon = Icons.Filled.Description, panel = XmbLogPanel(v, xmb)) },
-            XmbRow.Toggle(key = "follow", label = "Follow", icon = Icons.Filled.Sync, value = v.following) { v.following = it },
-            XmbRow.Toggle(key = "wrap", label = "Wrap", icon = Icons.Filled.WrapText, value = v.wrap) { v.wrap = it },
+                subtitle = if (v.loaded) count else com.winlator.star.ui.simple.T("Loading…"),
+            ) { XmbMenu(title = com.winlator.star.ui.simple.T("View"), icon = Icons.Filled.Description, panel = XmbLogPanel(v, xmb)) },
+            XmbRow.Toggle(key = "follow", label = com.winlator.star.ui.simple.T("Follow"), icon = Icons.Filled.Sync, value = v.following) { v.following = it },
+            XmbRow.Toggle(key = "wrap", label = com.winlator.star.ui.simple.T("Wrap"), icon = Icons.Filled.WrapText, value = v.wrap) { v.wrap = it },
             XmbRow.Text(
-                key = "find", label = "Find", icon = Icons.Filled.Search, value = v.query,
-                placeholder = "Find in this log…",
+                key = "find", label = com.winlator.star.ui.simple.T("Find"), icon = Icons.Filled.Search, value = v.query,
+                placeholder = com.winlator.star.ui.simple.T("Find in this log…"),
                 subtitle = if (v.query.isBlank()) null else count,
             ) { v.query = it },
             XmbRow.Action(
-                key = "copy", label = "Copy", icon = Icons.Filled.ContentCopy,
-                disabledReason = if (v.loaded) null else "Loading…",
+                key = "copy", label = com.winlator.star.ui.simple.T("Copy"), icon = Icons.Filled.ContentCopy,
+                disabledReason = if (v.loaded) null else com.winlator.star.ui.simple.T("Loading…"),
             ) {
                 val lines = v.shown
                 val copied = runCatching {
@@ -229,9 +227,9 @@ private fun xmbLogFileMenu(xmb: XmbScope, file: File): XmbMenu {
                     cm?.setPrimaryClip(ClipData.newPlainText(file.name, lines.joinToString("\n")))
                     cm != null
                 }.getOrDefault(false)
-                if (copied) xmb.toast("Copied ${lines.size} lines")
+                if (copied) xmb.toast(com.winlator.star.ui.simple.T("Copied %1$s lines", lines.size))
             },
-            XmbRow.External(key = "share", label = "Share", icon = Icons.Filled.Share) { shareLogFile(ctx, file) },
+            XmbRow.External(key = "share", label = com.winlator.star.ui.simple.T("Share"), icon = Icons.Filled.Share) { shareLogFile(ctx, file) },
         )
     }
 }
@@ -262,12 +260,12 @@ private class XmbLogPanel(private val v: XmbLogView, private val xmb: XmbScope) 
                 Box(Modifier.size(7.dp).background(if (v.following) XMB_LOG_FOLLOW else Color(0xFF5A5A5A), RoundedCornerShape(4.dp)))
                 Spacer(Modifier.width(5.dp))
                 Text(
-                    if (v.following) "following" else "follow",
+                    if (v.following) com.winlator.star.ui.simple.T("following") else com.winlator.star.ui.simple.T("follow"),
                     color = if (v.following) XMB_LOG_FOLLOW else Color(0xFF9A9A9A), fontSize = 11.sp,
                 )
                 Spacer(Modifier.width(14.dp))
                 Text(
-                    "▲▼ line · L1 R1 page · ◀▶ scroll · A follow",
+                    com.winlator.star.ui.simple.T("▲▼ line · L1 R1 page · ◀▶ scroll · A follow"),
                     color = Color(0xFF7A7A7A), fontSize = 10.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
@@ -281,15 +279,15 @@ private class XmbLogPanel(private val v: XmbLogView, private val xmb: XmbScope) 
                 when {
                     !v.loaded -> Text("正在加载…", color = XMB_LOG_MUTED, fontSize = 11.sp)
                     shown.isEmpty() -> Text(
-                        if (v.query.isBlank()) "This log is empty." else "No lines match \"${v.query}\".",
+                        if (v.query.isBlank()) com.winlator.star.ui.simple.T("This log is empty.") else "没有匹配“${v.query}”的行。",
                         color = XMB_LOG_MUTED, fontSize = 11.sp,
                     )
                     else -> LazyColumn(state = v.list, modifier = Modifier.fillMaxSize()) {
                         if (v.truncatedFrom > 0) {
                             item(key = "note") {
                                 Text(
-                                    "… showing the last ${LogInventory.humanBytes(TAIL_BYTES)} of " +
-                                        LogInventory.humanBytes(v.truncatedFrom),
+                                    com.winlator.star.ui.simple.T("… showing the last %1$s of ", LogInventory.humanBytes(TAIL_BYTES)) +
+                                        LogInventory.humanBytes(v.truncatedFrom) + "）",
                                     color = XMB_LOG_MUTED, fontSize = 10.5.sp, fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.padding(bottom = 4.dp),
                                 )
@@ -354,45 +352,43 @@ private fun xmbLogReportMenu(xmb: XmbScope, entry: LogInventory.Entry, runDir: F
             }
             busy = false
             if (bundle == null) {
-                xmb.toast("Couldn't build the report.")
+                xmb.toast(com.winlator.star.ui.simple.T("Couldn't build the report."))
                 return@launch
             }
             me.close(xmb)
-            xmb.toast("Saved ${bundle.zip.name} to Downloads")
+            xmb.toast(com.winlator.star.ui.simple.T("Saved %1$s to Downloads", bundle.zip.name))
             try {
                 XmbTools.start(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(LogReport.issueUrl(title, description, bundle.facts))))
             } catch (e: Exception) {
-                xmb.toast("No browser to open GitHub with.")
+                xmb.toast(com.winlator.star.ui.simple.T("No browser to open GitHub with."))
             }
         }
     }
 
-    return XmbMenu(title = "Report a problem", icon = Icons.Filled.BugReport, onClose = { me.isOpen = false }) {
-        val locked = if (busy) "Working…" else null
+    return XmbMenu(title = com.winlator.star.ui.simple.T("Report a problem"), icon = Icons.Filled.BugReport, onClose = { me.isOpen = false }) {
+        val locked = if (busy) com.winlator.star.ui.simple.T("Working…") else null
         buildList<XmbRow> {
-            add(XmbRow.Text(key = "title", label = "What went wrong?", icon = Icons.Filled.Edit, value = title, disabledReason = locked) { title = it })
+            add(XmbRow.Text(key = "title", label = com.winlator.star.ui.simple.T("What went wrong?"), icon = Icons.Filled.Edit, value = title, disabledReason = locked) { title = it })
             add(
                 XmbRow.Text(
-                    key = "desc", label = "Any detail that helps (optional)", icon = Icons.Filled.Description,
+                    key = "desc", label = com.winlator.star.ui.simple.T("Any detail that helps (optional)"), icon = Icons.Filled.Description,
                     value = description, disabledReason = locked,
                 ) { description = it }
             )
             add(
                 XmbRow.Toggle(
-                    key = "app", label = "Also app logcat and crash reports", icon = Icons.Filled.Tune,
+                    key = "app", label = com.winlator.star.ui.simple.T("Also app logcat and crash reports"), icon = Icons.Filled.Tune,
                     value = includeApp, disabledReason = locked,
                 ) { includeApp = it }
             )
-            add(XmbRow.External(key = "go", label = if (busy) "Working…" else "Continue on GitHub", icon = Icons.Filled.OpenInNew) { submit() })
-            add(XmbRow.Header("attach", "Will be attached"))
+            add(XmbRow.External(key = "go", label = if (busy) com.winlator.star.ui.simple.T("Working…") else com.winlator.star.ui.simple.T("Continue on GitHub"), icon = Icons.Filled.OpenInNew) { submit() })
+            add(XmbRow.Header("attach", com.winlator.star.ui.simple.T("Will be attached")))
             willAttach.forEachIndexed { i, f -> add(XmbRow.Info("a$i", "• $f", Icons.Filled.InsertDriveFile)) }
             addAll(
                 XmbTools.para(
                     "note",
-                    "Saved as a zip in Downloads. E-mail addresses, auth tokens and your Steam account name are " +
-                        "stripped; file paths are kept so they stay useful for debugging, so glance over them if a " +
-                        "folder name identifies you. GitHub can't receive a file from a link, so attach the zip " +
-                        "with 📎 once the form opens.",
+                    com.winlator.star.ui.simple.T("Saved as a zip in Downloads. E-mail addresses, auth tokens and your Steam account name are ") +
+                        com.winlator.star.ui.simple.T("with 📎 once the form opens."),
                     Icons.Filled.Info, ctx,
                 )
             )

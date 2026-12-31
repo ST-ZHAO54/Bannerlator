@@ -1236,7 +1236,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                         trailingIcon = {
                             if (confirmNameField.isNotEmpty()) {
                                 IconButton(onClick = { confirmNameField = ""; confirmNameEdited = true }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Clear")
+                                    Icon(Icons.Default.Close, contentDescription = com.winlator.star.ui.simple.T("Clear"))
                                 }
                             }
                         },
@@ -1317,7 +1317,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                                     Text("App ID: ${hit.appId}", fontSize = 11.sp, color = OnSurfaceVariant)
                                 }
                                 if (hit.appId == linkedHit) {
-                                    Text("✓ Linked", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                                    Text(com.winlator.star.ui.simple.T("✓ Linked"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                                 }
                             }
                         }

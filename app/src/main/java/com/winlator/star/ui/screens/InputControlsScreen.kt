@@ -358,7 +358,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                     ImportSourceRow(
                         icon = Icons.Default.FolderOpen,
                         title = stringResource(R.string.open_file),
-                        subtitle = "Browse with the in-app file manager (.icp / .icpx)",
+                        subtitle = com.winlator.star.ui.simple.T("Browse with the in-app file manager (.icp / .icpx)"),
                     ) {
                         showImportChooser = false
                         (context as? Activity)?.let { act ->
@@ -376,7 +376,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                     ImportSourceRow(
                         icon = Icons.Default.PhoneAndroid,
                         title = stringResource(R.string.pick_via_system),
-                        subtitle = "Android document picker",
+                        subtitle = com.winlator.star.ui.simple.T("Android document picker"),
                     ) {
                         showImportChooser = false
                         armImport()
@@ -386,7 +386,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                     ImportSourceRow(
                         icon = Icons.Default.CloudDownload,
                         title = stringResource(R.string.download_file),
-                        subtitle = "Community profiles from the online list",
+                        subtitle = com.winlator.star.ui.simple.T("Community profiles from the online list"),
                     ) {
                         showImportChooser = false
                         showDownloadDialog = true
@@ -475,7 +475,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                 }
                                 // View example: fetch the file and draw its on-screen layout (no import).
                                 IconButton(onClick = { previewItem = item }, modifier = Modifier.size(36.dp).xmbBtn(CircleShape)) {
-                                    Icon(Icons.Default.Visibility, contentDescription = "View example",
+                                    Icon(Icons.Default.Visibility, contentDescription = com.winlator.star.ui.simple.T("View example"),
                                         tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                                 }
                             }
@@ -560,7 +560,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                 text = {
                     // Scrollable + width-driven aspect box → fits portrait and landscape alike.
                     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
-                        item.author?.let { Text("by $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        item.author?.let { Text("作者：$it", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         item.note?.let { Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         Text("预览 — 游戏画面上的布局（尚未导入）",
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
@@ -1094,7 +1094,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                             for (other in controllers) {
                                                 if (other.getId() == controller.getId() || other.getControllerBindingCount() == 0) continue
                                                 MenuItemDivider()
-                                                DropdownMenuItem(text = { Text("From ${other.getName()}") }, onClick = {
+                                                DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("From %1$s", other.getName())) }, onClick = {
                                                     currentProfile?.loadControllers()
                                                     val src = currentProfile?.getController(other.getId())
                                                     if (src != null && src.getControllerBindingCount() > 0) {
@@ -1459,7 +1459,7 @@ internal fun SteamControllerSection() {
         Spacer(Modifier.height(8.dp))
         val onOff = listOf("On", "Off")
         LabeledDropdown(
-            label = "Steam Controller support",
+            label = com.winlator.star.ui.simple.T("Steam Controller support"),
             options = onOff,
             selectedOption = if (enabled) onOff[0] else onOff[1],
             onSelect = {
@@ -1477,7 +1477,7 @@ internal fun SteamControllerSection() {
                 SteamControllerBackend.TRACKPAD_MOUSE_BOTH, SteamControllerBackend.TRACKPAD_MOUSE_OFF,
             )
             LabeledDropdown(
-                label = "Trackpad mouse",
+                label = com.winlator.star.ui.simple.T("Trackpad mouse"),
                 options = trackpadLabels,
                 selectedOption = trackpadLabels[trackpadModes.indexOf(trackpadMode).coerceAtLeast(0)],
                 onSelect = {
@@ -1588,7 +1588,7 @@ internal fun GlobalPlayerSlotsSection() {
         Text("玩家槽位", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         IconButton(onClick = { helpRes = R.string.help_player_slots }, modifier = Modifier.xmbBtn(CircleShape)) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?",
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                 tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(18.dp))
         }
     }
@@ -1601,7 +1601,7 @@ internal fun GlobalPlayerSlotsSection() {
         Spacer(Modifier.height(8.dp))
         val onScreenModeLabels = listOf("Keep on-screen player", "Yield Player 1 to pad", "Share the player")
         LabeledDropdown(
-            label = "On-screen priority",
+            label = com.winlator.star.ui.simple.T("On-screen priority"),
             options = onScreenModeLabels,
             selectedOption = onScreenModeLabels.getOrElse(onScreenMode) { onScreenModeLabels[0] },
             onSelect = {
@@ -1613,7 +1613,7 @@ internal fun GlobalPlayerSlotsSection() {
         // #333 auto-hide default for new containers. On/Off dropdown (no Switch in this screen).
         val autoHideLabels = listOf("On", "Off")
         LabeledDropdown(
-            label = "Hide on-screen controls when a controller connects",
+            label = com.winlator.star.ui.simple.T("Hide on-screen controls when a controller connects"),
             options = autoHideLabels,
             selectedOption = if (autoHideOnPad) autoHideLabels[0] else autoHideLabels[1],
             onSelect = {
@@ -1654,7 +1654,7 @@ internal fun MenuButtonSection() {
         Text("菜单键", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         IconButton(onClick = { helpRes = R.string.help_menu_button }, modifier = Modifier.xmbBtn(CircleShape)) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?",
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                 tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(18.dp))
         }
     }
@@ -1665,7 +1665,7 @@ internal fun MenuButtonSection() {
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
         )
         Spacer(Modifier.height(8.dp))
-        Text("Current: ${prefs.menuButtonName(keyCode)}", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+        Text(com.winlator.star.ui.simple.T("Current: %1$s", prefs.menuButtonName(keyCode)), color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(

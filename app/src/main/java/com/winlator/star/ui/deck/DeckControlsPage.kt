@@ -101,14 +101,14 @@ internal fun DeckControlsPage() {
     // The Controller tab's selected pad, kept here: the tab's own state would reset every time another tab is shown.
     var padId by rememberSaveable { mutableStateOf(ControlsProfile.DEFAULT_CONTROLLER_ID) }
     val tabs = listOf(
-        DeckTabItem("On-screen", Icons.Filled.TouchApp),
-        DeckTabItem("Controller", Icons.Filled.Gamepad),
-        DeckTabItem("Assign", Icons.Filled.People),
-        DeckTabItem("Device", Icons.Filled.PhoneAndroid),
+        DeckTabItem(com.winlator.star.ui.simple.T("On-screen"), Icons.Filled.TouchApp),
+        DeckTabItem(com.winlator.star.ui.simple.T("Controller"), Icons.Filled.Gamepad),
+        DeckTabItem(com.winlator.star.ui.simple.T("Assign"), Icons.Filled.People),
+        DeckTabItem(com.winlator.star.ui.simple.T("Device"), Icons.Filled.PhoneAndroid),
     )
     if (deckRails()) {
         // Landscape: the shell draws the tabs as the rail beside the page and the title line is left out, so the page gets the room.
-        DeckTabStrip(tabs = tabs, selected = tab, onSelect = { tab = it }, label = "Tab")
+        DeckTabStrip(tabs = tabs, selected = tab, onSelect = { tab = it }, label = com.winlator.star.ui.simple.T("Tab"))
         Box(modifier = Modifier.fillMaxSize()) {
             InputControlsScreen(deckHost = { s -> DeckControlsContent(tab, s, padId) { padId = it } })
         }
@@ -121,7 +121,7 @@ internal fun DeckControlsPage() {
             tabs = tabs,
             selected = tab,
             onSelect = { tab = it },
-            label = "Tab",
+            label = com.winlator.star.ui.simple.T("Tab"),
             modifier = Modifier.padding(horizontal = gutter),
         )
         Spacer(Modifier.height(4.dp))
@@ -347,12 +347,12 @@ private fun DeckOnScreenTab(s: InputControlsDeckState) {
     CtlPanes(
         left = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DeckButton("New profile", Icons.Filled.Add, s.newProfile)
-                DeckButton("Import", Icons.Filled.FileDownload, s.importProfile)
+                DeckButton(com.winlator.star.ui.simple.T("New profile"), Icons.Filled.Add, s.newProfile)
+                DeckButton(com.winlator.star.ui.simple.T("Import"), Icons.Filled.FileDownload, s.importProfile)
             }
             DeckCard {
                 if (s.profiles.isEmpty()) {
-                    CtlNote("No profiles yet. Create one with New profile, or import one.")
+                    CtlNote(com.winlator.star.ui.simple.T("No profiles yet. Create one with New profile, or import one."))
                 } else {
                     Spacer(Modifier.height(4.dp))
                     s.profiles.forEachIndexed { i, p ->
@@ -403,8 +403,8 @@ private fun ProfileRow(p: ControlsProfile, s: InputControlsDeckState) {
             val c = counts
             Text(
                 text = if (c == null) " " else listOf(
-                    if (c.first > 0) "${c.first} on-screen controls" else "No on-screen layout",
-                    if (c.second > 0) "${c.second} bindings" else "No bindings",
+                    if (c.first > 0) "${c.first} 个屏幕控件" else com.winlator.star.ui.simple.T("No on-screen layout"),
+                    if (c.second > 0) "${c.second} 项绑定" else com.winlator.star.ui.simple.T("No bindings"),
                 ).joinToString(" · "),
                 color = cs.onSurfaceVariant,
                 fontSize = 12.sp,
@@ -412,7 +412,7 @@ private fun ProfileRow(p: ControlsProfile, s: InputControlsDeckState) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (selected) Icon(Icons.Filled.CheckCircle, contentDescription = "Selected", tint = cs.primary, modifier = Modifier.size(20.dp))
+        if (selected) Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Selected"), tint = cs.primary, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -423,7 +423,7 @@ private fun ProfileDetailCard(s: InputControlsDeckState) {
     val cs = MaterialTheme.colorScheme
     DeckCard {
         if (p == null) {
-            CtlNote("No profile selected. Pick one from the list, or create a new one.")
+            CtlNote(com.winlator.star.ui.simple.T("No profile selected. Pick one from the list, or create a new one."))
         } else {
             var exportOpen by remember { mutableStateOf(false) }
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -438,7 +438,7 @@ private fun ProfileDetailCard(s: InputControlsDeckState) {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    if (s.binds > 0) CtlChip("${s.binds} bindings", CTL_GREEN)
+                    if (s.binds > 0) CtlChip(com.winlator.star.ui.simple.T("%1$s bindings", s.binds), CTL_GREEN)
                 }
                 if (s.hasLayout) {
                     // The preview's tap-catcher opens the editor on a tap; the D-pad uses the Edit layout button instead.
@@ -447,7 +447,7 @@ private fun ProfileDetailCard(s: InputControlsDeckState) {
                     }
                 } else {
                     Text(
-                        "No on-screen layout yet. Edit layout adds one.",
+                        com.winlator.star.ui.simple.T("No on-screen layout yet. Edit layout adds one."),
                         color = cs.onSurfaceVariant,
                         fontSize = 13.sp,
                     )
@@ -457,12 +457,12 @@ private fun ProfileDetailCard(s: InputControlsDeckState) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    DeckButton("Edit layout", Icons.Filled.Edit, { s.editLayout(p) }, primary = true)
-                    DeckButton("Rename", null, { s.rename(p) })
-                    DeckButton("Duplicate", Icons.Filled.ContentCopy, { s.duplicate(p) })
-                    DeckButton("Delete", Icons.Filled.Delete, { s.delete(p) })
+                    DeckButton(com.winlator.star.ui.simple.T("Edit layout"), Icons.Filled.Edit, { s.editLayout(p) }, primary = true)
+                    DeckButton(com.winlator.star.ui.simple.T("Rename"), null, { s.rename(p) })
+                    DeckButton(com.winlator.star.ui.simple.T("Duplicate"), Icons.Filled.ContentCopy, { s.duplicate(p) })
+                    DeckButton(com.winlator.star.ui.simple.T("Delete"), Icons.Filled.Delete, { s.delete(p) })
                     Box {
-                        DeckButton("Export", Icons.Filled.FileUpload, { exportOpen = true })
+                        DeckButton(com.winlator.star.ui.simple.T("Export"), Icons.Filled.FileUpload, { exportOpen = true })
                         DropdownMenu(
                             expanded = exportOpen,
                             onDismissRequest = { exportOpen = false },
@@ -515,9 +515,9 @@ internal fun ctlPadOf(c: ExternalController): CtlPad {
 /** "Not connected · 12 bindings · battery 80%". */
 private fun ctlPadLine(pad: CtlPad, bindings: Int): String {
     val parts = ArrayList<String>()
-    if (!pad.connected) parts.add("Not connected")
-    parts.add(if (bindings > 0) "$bindings bindings" else "No bindings")
-    if (pad.battery >= 0) parts.add("battery ${pad.battery}%")
+    if (!pad.connected) parts.add(com.winlator.star.ui.simple.T("Not connected"))
+    parts.add(if (bindings > 0) "$bindings 项绑定" else com.winlator.star.ui.simple.T("No bindings"))
+    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1$s%", pad.battery))
     return parts.joinToString(" · ")
 }
 
@@ -535,12 +535,12 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
 
     CtlPanes(
         left = {
-            DeckButton("Test and bind", Icons.Filled.Gamepad, s.testAndBind, primary = true)
+            DeckButton(com.winlator.star.ui.simple.T("Test and bind"), Icons.Filled.Gamepad, s.testAndBind, primary = true)
             DeckCard {
                 Spacer(Modifier.height(4.dp))
                 CtlChoiceRow(
-                    label = "Profile",
-                    value = s.current?.getName() ?: "None",
+                    label = com.winlator.star.ui.simple.T("Profile"),
+                    value = s.current?.getName() ?: com.winlator.star.ui.simple.T("None"),
                     options = s.profiles.map { it.getName() },
                     onPick = { i -> s.select(s.profiles.getOrNull(i)) },
                 )
@@ -548,10 +548,10 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
                 CtlRow(onClick = { onSelId(defaultId) }, selected = isDefault) { cs ->
                     Icon(Icons.Filled.Gamepad, contentDescription = null, tint = cs.primary, modifier = Modifier.size(20.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Default / Any controller", color = cs.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(com.winlator.star.ui.simple.T("Default / Any controller"), color = cs.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         val n = s.defaultTemplate?.getControllerBindingCount() ?: 0
                         Text(
-                            if (n > 0) "$n bindings · new pads start from these" else "No bindings · new pads start from these",
+                            if (n > 0) "$n 项绑定 · 新手柄默认使用此配置" else com.winlator.star.ui.simple.T("No bindings · new pads start from these"),
                             color = cs.onSurfaceVariant,
                             fontSize = 12.sp,
                             maxLines = 1,
@@ -561,7 +561,7 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
                 }
                 if (pads.isEmpty()) {
                     DeckRowDivider()
-                    CtlNote("No controller connected. Connect one to see and bind it here.")
+                    CtlNote(com.winlator.star.ui.simple.T("No controller connected. Connect one to see and bind it here."))
                 }
                 for (c in pads) {
                     DeckRowDivider()
@@ -581,14 +581,14 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
             DeckCard {
                 val cs = MaterialTheme.colorScheme
                 if (s.current == null) {
-                    CtlNote("No profile selected. Create one on the On-screen tab to set bindings.")
+                    CtlNote(com.winlator.star.ui.simple.T("No profile selected. Create one on the On-screen tab to set bindings."))
                 } else {
                     val pad = if (target != null && !isDefault) ctlPadOf(target) else null
                     var copyOpen by remember(activeId) { mutableStateOf(false) }
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                if (isDefault) "Default / Any controller" else (target?.getName() ?: "Controller"),
+                                if (isDefault) com.winlator.star.ui.simple.T("Default / Any controller") else (target?.getName() ?: com.winlator.star.ui.simple.T("Controller")),
                                 color = cs.onSurface,
                                 fontFamily = SoraFamily,
                                 fontWeight = FontWeight.Bold,
@@ -598,7 +598,7 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
                                 modifier = Modifier.weight(1f, fill = false),
                             )
                             if (pad != null) {
-                                CtlChip(if (pad.connected) "Connected" else "Not connected", if (pad.connected) CTL_GREEN else CTL_RED)
+                                CtlChip(if (pad.connected) com.winlator.star.ui.simple.T("Connected") else com.winlator.star.ui.simple.T("Not connected"), if (pad.connected) CTL_GREEN else CTL_RED)
                                 if (pad.battery >= 0) CtlChip("${pad.battery}%", cs.primary)
                             }
                         }
@@ -607,40 +607,40 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            DeckButton("Edit bindings", Icons.Filled.Edit, { s.openBindings(activeId) }, primary = true)
+                            DeckButton(com.winlator.star.ui.simple.T("Edit bindings"), Icons.Filled.Edit, { s.openBindings(activeId) }, primary = true)
                             val dev = pad?.device
                             if (pad != null && dev != null && pad.vibrator) {
-                                DeckButton("Rumble", Icons.Filled.Vibration, { pulsePad(dev) })
+                                DeckButton(com.winlator.star.ui.simple.T("Rumble"), Icons.Filled.Vibration, { pulsePad(dev) })
                             }
                             if (target != null && !isDefault) {
                                 Box {
-                                    DeckButton("Copy from", Icons.Filled.ContentCopy, { copyOpen = true })
+                                    DeckButton(com.winlator.star.ui.simple.T("Copy from"), Icons.Filled.ContentCopy, { copyOpen = true })
                                     DropdownMenu(
                                         expanded = copyOpen,
                                         onDismissRequest = { copyOpen = false },
                                         modifier = Modifier.outlinedMenuCard().xmbMenuBack { copyOpen = false },
                                     ) {
                                         DropdownMenuItem(
-                                            text = { Text("From Default / Any Controller") },
+                                            text = { Text(com.winlator.star.ui.simple.T("From Default / Any Controller")) },
                                             onClick = { copyOpen = false; s.copyBindings(target, defaultId) },
                                         )
                                         for (other in pads) {
                                             if (other.getId() == target.getId() || other.getControllerBindingCount() == 0) continue
                                             MenuItemDivider()
                                             DropdownMenuItem(
-                                                text = { Text("From ${other.getName()}") },
+                                                text = { Text(com.winlator.star.ui.simple.T("From %1$s", other.getName())) },
                                                 onClick = { copyOpen = false; s.copyBindings(target, other.getId()) },
                                             )
                                         }
                                     }
                                 }
-                                if (count > 0) DeckButton("Remove", Icons.Filled.Delete, { s.removeController(target) })
+                                if (count > 0) DeckButton(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, { s.removeController(target) })
                             }
                         }
                         if (target == null || count == 0) {
                             Text(
-                                if (isDefault) "No default bindings yet. Edit bindings sets what new controllers start from."
-                                else "No bindings saved for this controller. Edit bindings maps its buttons, or copy them from another controller.",
+                                if (isDefault) com.winlator.star.ui.simple.T("No default bindings yet. Edit bindings sets what new controllers start from.")
+                                else com.winlator.star.ui.simple.T("No bindings saved for this controller. Edit bindings maps its buttons, or copy them from another controller."),
                                 color = cs.onSurfaceVariant,
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
@@ -676,9 +676,9 @@ private fun MappingTable(pad: ExternalController) {
     }
     val columns = if (deckCompact()) 1 else 2
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (buttons.isNotEmpty()) MappingGroup("Buttons", buttons, columns)
-        if (sticks.isNotEmpty()) MappingGroup("Sticks and D-pad", sticks, columns)
-        if (triggers.isNotEmpty()) MappingGroup("Triggers", triggers, columns)
+        if (buttons.isNotEmpty()) MappingGroup(com.winlator.star.ui.simple.T("Buttons"), buttons, columns)
+        if (sticks.isNotEmpty()) MappingGroup(com.winlator.star.ui.simple.T("Sticks and D-pad"), sticks, columns)
+        if (triggers.isNotEmpty()) MappingGroup(com.winlator.star.ui.simple.T("Triggers"), triggers, columns)
     }
 }
 

@@ -58,7 +58,7 @@ fun SteamImportGamesFlow(onClose: () -> Unit) {
     LaunchedEffect(Unit) {
         if (!asked) {
             asked = true
-            pick.launch(InAppFilePicker.buildDirIntent(ctx, "Choose your games folder"))
+            pick.launch(InAppFilePicker.buildDirIntent(ctx, com.winlator.star.ui.simple.T("Choose your games folder")))
         }
     }
     val dir = picked ?: return
@@ -70,12 +70,12 @@ fun SteamImportGamesFlow(onClose: () -> Unit) {
     if (r == null) {
         OutlinedAlertDialog(
             onDismissRequest = onClose,
-            confirmButton = { TextButton(onClick = onClose) { Text("Cancel") } },
-            title = { Text("Import game library") },
+            confirmButton = { TextButton(onClick = onClose) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
+            title = { Text(com.winlator.star.ui.simple.T("Import game library")) },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.padding(end = 12.dp))
-                    Text("Looking for your games in ${dir.name}…")
+                    Text(com.winlator.star.ui.simple.T("Looking for your games in %1$s…", dir.name))
                 }
             },
         )
@@ -122,7 +122,7 @@ private fun ImportList(dir: File, r: SteamFolderAdopt.Result, onClose: () -> Uni
                         val ok = jobs.size - errors.size
                         (ctx as? Activity)?.runOnUiThread {
                             val msg = buildString {
-                                if (ok > 0) append("Adding $ok game${if (ok == 1) "" else "s"} — see Downloads.")
+                                if (ok > 0) append("正在添加 $ok 款游戏，请查看下载页面。")
                                 if (errors.isNotEmpty()) append((if (ok > 0) "\n" else "") + errors.joinToString("\n"))
                             }
                             Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()
@@ -130,18 +130,18 @@ private fun ImportList(dir: File, r: SteamFolderAdopt.Result, onClose: () -> Uni
                         }
                     }.start()
                 },
-            ) { Text(if (adding) "Adding…" else "Add ${toAdd.size}") }
+            ) { Text(if (adding) com.winlator.star.ui.simple.T("Adding…") else "添加 (${toAdd.size})") }
         },
-        dismissButton = { TextButton(enabled = !adding, onClick = onClose) { Text("Cancel") } },
-        title = { Text("Import game library") },
+        dismissButton = { TextButton(enabled = !adding, onClick = onClose) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
+        title = { Text(com.winlator.star.ui.simple.T("Import game library")) },
         text = {
             if (r.found.isEmpty()) {
-                Text("No game folders found in ${dir.name}.")
+                Text(com.winlator.star.ui.simple.T("No game folders found in %1$s.", dir.name))
             } else {
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
-                    if (matched.isNotEmpty()) item { Heading("Found · ${matched.size}") }
+                    if (matched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Found · %1$s", matched.size)) }
                     items(matched, key = { "m" + it.folder.path }) { f -> FolderRow(f.folder, chosen[f.folder.path], ticked[f.folder.path] == true, { ticked[f.folder.path] = it }, null) }
-                    if (unmatched.isNotEmpty()) item { Heading("Not matched · ${unmatched.size}") }
+                    if (unmatched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Not matched · %1$s", unmatched.size)) }
                     items(unmatched, key = { "u" + it.folder.path }) { f ->
                         FolderRow(f.folder, chosen[f.folder.path], ticked[f.folder.path] == true, { ticked[f.folder.path] = it }) { choosingFor = f.folder }
                     }
@@ -151,7 +151,7 @@ private fun ImportList(dir: File, r: SteamFolderAdopt.Result, onClose: () -> Uni
                             modifier = Modifier.fillMaxWidth().clickable { useAsDefault = !useAsDefault }.padding(top = 8.dp),
                         ) {
                             Checkbox(checked = useAsDefault, onCheckedChange = { useAsDefault = it })
-                            Text("Use this folder for new Steam downloads", fontSize = 14.sp)
+                            Text(com.winlator.star.ui.simple.T("Use this folder for new Steam downloads"), fontSize = 14.sp)
                         }
                     }
                 }
@@ -186,11 +186,11 @@ private fun FolderRow(folder: File, game: SteamFolderAdopt.Game?, on: Boolean, o
         Checkbox(checked = on && game != null, enabled = game != null, onCheckedChange = { onTick(it) })
         Column(Modifier.weight(1f)) {
             Text(game?.name ?: folder.name, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(if (game != null) folder.name else "Choose the game", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(if (game != null) folder.name else com.winlator.star.ui.simple.T("Choose the game"), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (onChoose != null && game != null) {
             Spacer(Modifier.width(6.dp))
-            TextButton(onClick = onChoose) { Text("Change") }
+            TextButton(onClick = onChoose) { Text(com.winlator.star.ui.simple.T("Change")) }
         }
     }
 }
@@ -204,11 +204,11 @@ private fun GameChooser(games: List<SteamFolderAdopt.Game>, folderName: String, 
     }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         title = { Text(folderName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         text = {
             Column {
-                OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true, label = { Text("Search your games") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true, label = { Text(com.winlator.star.ui.simple.T("Search your games")) }, modifier = Modifier.fillMaxWidth())
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp).padding(top = 6.dp)) {
                     items(shown, key = { it.appId }) { g ->
                         Text(

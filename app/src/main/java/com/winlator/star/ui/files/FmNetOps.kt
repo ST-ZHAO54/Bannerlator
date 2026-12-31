@@ -82,8 +82,8 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                         add(FmHomeTile(
                             d.name, HomeIcons.network, tint, File("/"),
                             subtitle = when (r) {
-                                null -> "Checking…"
-                                false -> "Can't reach"
+                                null -> com.winlator.star.ui.simple.T("Checking…")
+                                false -> com.winlator.star.ui.simple.T("Can't reach")
                                 true -> "${d.kind.short} · ${d.host}" + (d.folder.trim('/').takeIf { it.isNotEmpty() }?.let { " · $it" } ?: "")
                             },
                             target = FmLoc.Net(d, ""),
@@ -97,15 +97,15 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                         add(FmHomeTile(
                             f.name, HomeIcons.network, tint, File("/"),
                             subtitle = when (f.open) {
-                                true -> "Open · " + f.shares.joinToString(", ").ifEmpty { "SMB" }
-                                false -> "Needs login"
-                                null -> "Checking…"
+                                true -> com.winlator.star.ui.simple.T("Open · ") + f.shares.joinToString(", ").ifEmpty { "SMB" }
+                                false -> com.winlator.star.ui.simple.T("Needs login")
+                                null -> com.winlator.star.ui.simple.T("Checking…")
                             },
                             target = if (f.open == true) FmLoc.Net(guest, "") else null,
                             action = when (f.open) {
                                 true -> null
                                 false -> ({ login(f) })
-                                null -> ({ ops.toast("Still checking ${f.name}…") })
+                                null -> ({ ops.toast(com.winlator.star.ui.simple.T("Still checking %1$s…", f.name)) })
                             },
                             id = "found:" + f.host,
                             menu = { foundMenu(f) },
@@ -114,62 +114,62 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                     NetHub.copying?.let { c ->
                         add(FmHomeTile(
                             c.name, HomeIcons.networkSetup, tint, File("/"),
-                            subtitle = "Adding to Games" + (c.progress?.let { " · ${(it * 100).toInt()} %" } ?: "…"),
+                            subtitle = com.winlator.star.ui.simple.T("Adding to Games") + (c.progress?.let { " · ${(it * 100).toInt()} %" } ?: "…"),
                             action = { }, id = "net:copying",
                         ))
                     }
                     if (NetHub.streams.isNotEmpty()) add(FmHomeTile(
-                        "Streamed games", HomeIcons.networkSetup, tint, File("/"),
-                        subtitle = StringUtils.formatBytes(NetHub.streamsTotal) + " of " + limitLabel(NetStream.limit(context)),
+                        com.winlator.star.ui.simple.T("Streamed games"), HomeIcons.networkSetup, tint, File("/"),
+                        subtitle = StringUtils.formatBytes(NetHub.streamsTotal) + " / " + limitLabel(NetStream.limit(context)),
                         action = { streamsOpen = true; NetHub.refreshStreams() },
                         id = "net:streams",
                     ))
                     add(FmHomeTile(
-                        "Search again", HomeIcons.networkSearch, tint, File("/"),
+                        com.winlator.star.ui.simple.T("Search again"), HomeIcons.networkSearch, tint, File("/"),
                         subtitle = when {
-                            NetHub.scanning -> "Searching…"
-                            !NetHub.onLan -> "No Wi-Fi"
-                            else -> NetHub.found.size.let { if (it == 1) "1 found" else "$it found" }
+                            NetHub.scanning -> com.winlator.star.ui.simple.T("Searching…")
+                            !NetHub.onLan -> "未连接 Wi-Fi"
+                            else -> "已发现 ${NetHub.found.size} 个"
                         },
                         action = { NetHub.scan() },
                         id = "net:search",
                     ))
-                    add(FmHomeTile("Add drive", HomeIcons.networkAdd, tint, File("/"), subtitle = "SMB · SFTP · WebDAV · FTP", action = { addDrive() }, id = "net:add"))
+                    add(FmHomeTile(com.winlator.star.ui.simple.T("Add drive"), HomeIcons.networkAdd, tint, File("/"), subtitle = "SMB · SFTP · WebDAV · FTP", action = { addDrive() }, id = "net:add"))
                 }
                 is NetEngine.State.Downloading -> add(FmHomeTile(
-                    "Network drives", HomeIcons.networkSetup, tint, File("/"),
-                    subtitle = "Downloading " + (if (st.total > 0) "${(st.bytes * 100 / st.total).toInt()} %" else StringUtils.formatBytes(st.bytes)),
+                    com.winlator.star.ui.simple.T("Network drives"), HomeIcons.networkSetup, tint, File("/"),
+                    subtitle = com.winlator.star.ui.simple.T("Downloading ") + (if (st.total > 0) "${(st.bytes * 100 / st.total).toInt()} %" else StringUtils.formatBytes(st.bytes)),
                     action = { }, id = "net:setup",
                 ))
-                NetEngine.State.Verifying -> add(FmHomeTile("Network drives", HomeIcons.networkSetup, tint, File("/"), subtitle = "Checking the download…", action = { }, id = "net:setup"))
+                NetEngine.State.Verifying -> add(FmHomeTile(com.winlator.star.ui.simple.T("Network drives"), HomeIcons.networkSetup, tint, File("/"), subtitle = com.winlator.star.ui.simple.T("Checking the download…"), action = { }, id = "net:setup"))
                 is NetEngine.State.Failed -> add(FmHomeTile(
-                    "Network drives", HomeIcons.networkSetup, tint, File("/"),
-                    subtitle = st.reason + " · tap to try again", action = { NetEngine.install(context) }, id = "net:setup",
+                    com.winlator.star.ui.simple.T("Network drives"), HomeIcons.networkSetup, tint, File("/"),
+                    subtitle = st.reason + com.winlator.star.ui.simple.T(" · tap to try again"), action = { NetEngine.install(context) }, id = "net:setup",
                 ))
                 else -> add(FmHomeTile(
-                    "Network drives", HomeIcons.networkSetup, tint, File("/"),
-                    subtitle = "Set up · ${StringUtils.formatBytes(NetEngine.GZ_SIZE)} download", action = { NetEngine.install(context) }, id = "net:setup",
+                    com.winlator.star.ui.simple.T("Network drives"), HomeIcons.networkSetup, tint, File("/"),
+                    subtitle = com.winlator.star.ui.simple.T("Set up · %1$s download", StringUtils.formatBytes(NetEngine.GZ_SIZE)), action = { NetEngine.install(context) }, id = "net:setup",
                 ))
             }
         }
-        return FmHomeSection("Network", tiles)
+        return FmHomeSection(com.winlator.star.ui.simple.T("Network"), tiles)
     }
 
     private fun guestDrive(f: NetScan.Found) = NetDrive(id = "found:" + f.host, kind = NetKind.SMB, name = f.name, host = f.host)
 
     private fun driveMenu(d: NetDrive): List<FmMenuEntry> = listOf(
-        FmMenuEntry("Edit…", Icons.Filled.Edit) { editReq = d; editIsNew = false; testError = null },
-        FmMenuEntry("Check again", Icons.Filled.Refresh) { NetHub.refresh() },
-        FmMenuEntry("Remove", Icons.Filled.Delete, danger = true) { removeReq = d },
+        FmMenuEntry(com.winlator.star.ui.simple.T("Edit…"), Icons.Filled.Edit) { editReq = d; editIsNew = false; testError = null },
+        FmMenuEntry(com.winlator.star.ui.simple.T("Check again"), Icons.Filled.Refresh) { NetHub.refresh() },
+        FmMenuEntry(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, danger = true) { removeReq = d },
     )
 
     private fun foundMenu(f: NetScan.Found): List<FmMenuEntry> = buildList {
-        if (f.open == true) add(FmMenuEntry("Save to my drives", Icons.Filled.Save) {
+        if (f.open == true) add(FmMenuEntry(com.winlator.star.ui.simple.T("Save to my drives"), Icons.Filled.Save) {
             runCatching { NetHub.save(context, guestDrive(f).copy(id = NetDrive.newId())) }
-                .onSuccess { ops.toast("Saved ${f.name}") }
-                .onFailure { ops.toast(it.message ?: "Couldn't save the drive") }
+                .onSuccess { ops.toast(com.winlator.star.ui.simple.T("Saved %1$s", f.name)) }
+                .onFailure { ops.toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't save the drive")) }
         })
-        add(FmMenuEntry("Log in…", Icons.AutoMirrored.Filled.Login) { login(f) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Log in…"), Icons.AutoMirrored.Filled.Login) { login(f) })
     }
 
     fun addDrive() {
@@ -194,23 +194,23 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
             testing = false
             if (err != null) { testError = err; return@launch }
             withContext(Dispatchers.IO) { runCatching { NetHub.save(context, drive) } }
-                .onSuccess { editReq = null; ops.toast("Saved ${drive.name}") }
-                .onFailure { testError = it.message ?: "Couldn't save the drive" }
+                .onSuccess { editReq = null; ops.toast(com.winlator.star.ui.simple.T("Saved %1$s", drive.name)) }
+                .onFailure { testError = it.message ?: com.winlator.star.ui.simple.T("Couldn't save the drive") }
         }
     }
 
     fun remove(d: NetDrive) {
         removeReq = null
-        runCatching { NetHub.remove(context, d.id) }.onSuccess { ops.toast("Removed ${d.name}") }
+        runCatching { NetHub.remove(context, d.id) }.onSuccess { ops.toast(com.winlator.star.ui.simple.T("Removed %1$s", d.name)) }
     }
 
     // ── Items on a drive ──
 
     fun openItem(p: FmPane, item: FmItem.Net) {
         if (item.isDir) { p.open(FmLoc.Net(item.drive, item.path)); return }
-        if (isRunnable(item.name)) { ops.toast("Copy it to this device to run it"); return }
+        if (isRunnable(item.name)) { ops.toast(com.winlator.star.ui.simple.T("Copy it to this device to run it")); return }
         val cached = File(context.cacheDir, "netview/" + item.drive.id.replace(Regex("[^A-Za-z0-9._-]"), "_") + "/" + item.path)
-        ops.runOp("Opening ${item.name}…") {
+        ops.runOp(com.winlator.star.ui.simple.T("Opening %1$s…", item.name)) {
             try {
                 withContext(Dispatchers.IO) { cached.parentFile?.mkdirs() }
                 NetFs.transfer(context, NetFs.Side.Remote(item.drive, item.path), NetFs.Side.Local(cached), isDir = false, move = false) { b, t ->
@@ -220,40 +220,40 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                ops.toast(e.message ?: "Couldn't open ${item.name}")
+                ops.toast(e.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s", item.name))
             }
         }
     }
 
     fun itemMenu(p: FmPane, item: FmItem.Net): List<FmMenuEntry> = buildList {
-        add(FmMenuEntry("Open", if (item.isDir) Icons.Filled.FolderOpen else Icons.AutoMirrored.Filled.OpenInNew) { openItem(p, item) })
-        add(FmMenuEntry("Select", Icons.Filled.CheckBox) { p.startSelect(item) })
-        add(FmMenuEntry("Copy", Icons.Filled.ContentCopy) { copy(listOf(item)) })
-        if (item.isDir || item.extension == "exe") add(FmMenuEntry("Add to Games…", Icons.Filled.AddToHomeScreen) { startAdd(item) })
-        add(FmMenuEntry("Rename", Icons.Filled.Edit) { renameTarget = item })
-        add(FmMenuEntry("Properties", Icons.Filled.Info) { ops.propsTarget = item })
-        add(FmMenuEntry("Delete", Icons.Filled.Delete, danger = true) { deleteTargets = listOf(item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Open"), if (item.isDir) Icons.Filled.FolderOpen else Icons.AutoMirrored.Filled.OpenInNew) { openItem(p, item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Select"), Icons.Filled.CheckBox) { p.startSelect(item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Copy"), Icons.Filled.ContentCopy) { copy(listOf(item)) })
+        if (item.isDir || item.extension == "exe") add(FmMenuEntry(com.winlator.star.ui.simple.T("Add to Games…"), Icons.Filled.AddToHomeScreen) { startAdd(item) })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Rename"), Icons.Filled.Edit) { renameTarget = item })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info) { ops.propsTarget = item })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Delete"), Icons.Filled.Delete, danger = true) { deleteTargets = listOf(item) })
     }
 
     fun newMenuEntries(loc: FmLoc.Net): List<FmMenuEntry> = listOf(
-        FmMenuEntry("New folder", Icons.Filled.FolderOpen) { newFolderIn = loc },
+        FmMenuEntry(com.winlator.star.ui.simple.T("New folder"), Icons.Filled.FolderOpen) { newFolderIn = loc },
     )
 
-    fun createFolder(loc: FmLoc.Net, name: String) = ops.runOp("Creating folder…") {
+    fun createFolder(loc: FmLoc.Net, name: String) = ops.runOp(com.winlator.star.ui.simple.T("Creating folder…")) {
         runCatching { NetFs.mkdir(context, loc.drive, NetFs.join(loc.path, name.trim())) }
-            .onFailure { if (it is CancellationException) throw it; ops.toast(it.message ?: "Couldn't create the folder") }
+            .onFailure { if (it is CancellationException) throw it; ops.toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't create the folder")) }
     }
 
-    fun rename(item: FmItem.Net, newName: String) = ops.runOp("Renaming…") {
+    fun rename(item: FmItem.Net, newName: String) = ops.runOp(com.winlator.star.ui.simple.T("Renaming…")) {
         runCatching { NetFs.rename(context, item.drive, item.path, item.isDir, newName.trim()) }
-            .onFailure { if (it is CancellationException) throw it; ops.toast(it.message ?: "Couldn't rename ${item.name}") }
+            .onFailure { if (it is CancellationException) throw it; ops.toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't rename %1$s", item.name)) }
     }
 
-    fun delete(items: List<FmItem.Net>) = ops.runOp("Deleting…") {
+    fun delete(items: List<FmItem.Net>) = ops.runOp(com.winlator.star.ui.simple.T("Deleting…")) {
         var failed = 0
         var last: String? = null
         for ((i, x) in items.withIndex()) {
-            ops.opLabel = "Deleting" + (if (items.size > 1) " ${i + 1}/${items.size}" else "") + " — " + x.name
+            ops.opLabel = com.winlator.star.ui.simple.T("Deleting") + (if (items.size > 1) " ${i + 1}/${items.size}" else "") + " — " + x.name
             try {
                 NetFs.delete(context, x.drive, x.path, x.isDir)
             } catch (e: CancellationException) {
@@ -263,7 +263,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                 last = e.message
             }
         }
-        if (failed > 0) ops.toast(if (items.size == 1) (last ?: "Couldn't delete") else "$failed couldn't be deleted")
+        if (failed > 0) ops.toast(if (items.size == 1) (last ?: com.winlator.star.ui.simple.T("Couldn't delete")) else "$failed 个项目无法删除")
     }
 
     // ── Add to Games: copy a game folder from a drive to this device, then add its exe to Games ──
@@ -330,7 +330,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
 
     /** Where a game folder can go: each volume's Winlator/Games (Internal first), with its free space. */
     fun addTargets(): List<Pair<String, File>> = buildList {
-        add("Internal storage" to File("/storage/emulated/0/Winlator/Games"))
+        add(com.winlator.star.ui.simple.T("Internal storage") to File("/storage/emulated/0/Winlator/Games"))
         runCatching { com.winlator.star.core.StorageRoots.list(context) }.getOrDefault(emptyList())
             .filter { it.removable && it.readable }
             .forEach { add(it.label.ifBlank { it.dir.name } to File(it.dir, "Winlator/Games")) }
@@ -360,7 +360,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
     }
 
     fun startAdd(item: FmItem.Net) {
-        if (NetHub.copying != null) { ops.toast("A game is already being copied"); return }
+        if (NetHub.copying != null) { ops.toast(com.winlator.star.ui.simple.T("A game is already being copied")); return }
         scope.launch {
             val req = if (item.isDir) {
                 AddReq(item.drive, null, listOf(item.path), item.path)
@@ -388,7 +388,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
 
     /** The dialog's Copy: copies the game folder into [AddReq.target], then adds its exe to Games in the chosen container. */
     fun confirmAdd(req: AddReq) {
-        val container = req.container ?: run { ops.toast("No container yet: create one first"); return }
+        val container = req.container ?: run { ops.toast(com.winlator.star.ui.simple.T("No container yet: create one first")); return }
         if (req.stream) { confirmStream(req, container); return }
         val base = req.target ?: return
         addReq = null
@@ -399,12 +399,12 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
         val started = NetHub.startGameCopy(req.name) { c ->
             fun say(msg: String) = android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(app, msg, android.widget.Toast.LENGTH_LONG).show() }
             try {
-                c.label = "Copying ${req.name} to Games"
+                c.label = com.winlator.star.ui.simple.T("Copying %1$s to Games", req.name)
                 withContext(Dispatchers.IO) { gameDir.mkdirs() }
                 NetFs.transfer(app, NetFs.Side.Remote(req.drive, req.level), NetFs.Side.Local(gameDir), isDir = true, move = false) { b, t ->
                     c.progress = if (t > 0) (b.toFloat() / t).coerceIn(0f, 1f) else null
                 }
-                c.label = "Adding ${req.name} to Games"
+                c.label = com.winlator.star.ui.simple.T("Adding %1$s to Games", req.name)
                 c.progress = null
                 val added = withContext(Dispatchers.IO) {
                     val exe = exeRel?.let { File(gameDir, it) }?.takeIf { it.isFile }
@@ -414,15 +414,15 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                     val display = id?.let { com.winlator.star.core.GameIdentifier.displayName(it, exe, gameDir) } ?: req.name
                     runCatching { com.winlator.star.ui.screens.ExeShortcutImporter.addToShortcuts(app, container, exe, display, id?.appId).nameWithoutExtension }.getOrNull()
                 }
-                say(if (added != null) "Added \"$added\" to Games" else "Copied ${req.name}, but no game .exe was found in it")
+                say(if (added != null) com.winlator.star.ui.simple.T("Added \"%1$s\" to Games", added) else com.winlator.star.ui.simple.T("Copied %1$s, but no game .exe was found in it", req.name))
             } catch (e: CancellationException) {
-                say("Stopped copying ${req.name} (copy again to finish it)")
+                say(com.winlator.star.ui.simple.T("Stopped copying %1$s (copy again to finish it)", req.name))
                 throw e
             } catch (e: Exception) {
-                say("Couldn't copy ${req.name}: ${e.message ?: "error"}")
+                say("无法复制 ${req.name}：${e.message ?: "未知错误"}")
             }
         }
-        if (!started) ops.toast("A game is already being copied")
+        if (!started) ops.toast(com.winlator.star.ui.simple.T("A game is already being copied"))
     }
 
     /**
@@ -453,12 +453,12 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                 if (mode == NetStream.Mode.FULL) {
                     NetStream.games(app).firstOrNull { it.dir == dir.canonicalFile }?.let { g ->
                         NetStream.fetchAll(app, g) { done, total ->
-                            c.label = "${req.name}: fetching all of it"
+                            c.label = com.winlator.star.ui.simple.T("%1$s: fetching all of it", req.name)
                             c.progress = (done.toFloat() / total).coerceIn(0f, 1f)
                         }
                     }
                 }
-                c.label = "Adding ${req.name} to Games"
+                c.label = com.winlator.star.ui.simple.T("Adding %1$s to Games", req.name)
                 c.progress = null
                 val added = withContext(Dispatchers.IO) {
                     if (!com.winlator.star.netdrive.NetStream.ensureDrive(app, container)) return@withContext null
@@ -469,31 +469,31 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                     val display = id?.let { com.winlator.star.core.GameIdentifier.displayName(it, exe, dir) } ?: req.name
                     runCatching { com.winlator.star.ui.screens.ExeShortcutImporter.addToShortcuts(app, container, exe, display, id?.appId).nameWithoutExtension }.getOrNull()
                 }
-                say(if (added != null) "Added \"$added\" to Games (streams from ${d.name})" else "Made ${req.name}'s stand-in, but no game .exe was found in it")
+                say(if (added != null) com.winlator.star.ui.simple.T("Added \"%1$s\" to Games (streams from %2$s)", added, d.name) else com.winlator.star.ui.simple.T("Made %1$s's stand-in, but no game .exe was found in it", req.name))
             } catch (e: CancellationException) {
-                say("Stopped setting up ${req.name}")
+                say(com.winlator.star.ui.simple.T("Stopped setting up %1$s", req.name))
                 throw e
             } catch (e: Exception) {
-                say("Couldn't set up ${req.name}: ${e.message ?: "error"}")
+                say("无法配置 ${req.name}：${e.message ?: "未知错误"}")
             }
         }
-        if (!started) ops.toast("A game is already being copied")
+        if (!started) ops.toast(com.winlator.star.ui.simple.T("A game is already being copied"))
     }
 
     // ── Streamed games: what they keep on the device ──
 
     val limitChoices: List<Long> = listOf(5L shl 30, 10L shl 30, 20L shl 30, 50L shl 30, 0L)
-    fun limitLabel(bytes: Long): String = if (bytes <= 0) "no limit" else "${bytes shr 30} GB"
+    fun limitLabel(bytes: Long): String = if (bytes <= 0) com.winlator.star.ui.simple.T("no limit") else "${bytes shr 30} GB"
 
     private fun streamsJob(label: String, block: suspend () -> String?) {
         scope.launch {
-            val msg = withContext(Dispatchers.IO) { runCatching { block() }.getOrElse { it.message ?: "$label failed" } }
+            val msg = withContext(Dispatchers.IO) { runCatching { block() }.getOrElse { it.message ?: com.winlator.star.ui.simple.T("%1$s failed", label) } }
             NetHub.refreshStreams()
             msg?.let(ops::toast)
         }
     }
 
-    fun setLimit(bytes: Long) = streamsJob("Limit") {
+    fun setLimit(bytes: Long) = streamsJob(com.winlator.star.ui.simple.T("Limit")) {
         NetStream.setLimit(context, bytes)
         NetStream.enforceLimit(context)
         null
@@ -504,34 +504,34 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
         NetStream.setMode(context, game, mode)
         when (mode) {
             // Nothing stays between sessions: empty it now (it isn't running while this page is open).
-            NetStream.Mode.STREAM -> streamsJob("Emptying") { "${game.name}: ${StringUtils.formatBytes(NetStream.clear(context, game))} freed" }
+            NetStream.Mode.STREAM -> streamsJob(com.winlator.star.ui.simple.T("Emptying")) { "${game.name}：已释放 ${StringUtils.formatBytes(NetStream.clear(context, game))}" }
             NetStream.Mode.FULL -> {
                 val app = context.applicationContext
                 val started = NetHub.startGameCopy(game.name) { c ->
                     try {
-                        c.label = "${game.name}: fetching all of it"
+                        c.label = com.winlator.star.ui.simple.T("%1$s: fetching all of it", game.name)
                         NetStream.fetchAll(app, game) { done, total -> c.progress = (done.toFloat() / total).coerceIn(0f, 1f) }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(app, "Couldn't fetch all of ${game.name}: ${e.message}", android.widget.Toast.LENGTH_LONG).show() }
+                        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(app, com.winlator.star.ui.simple.T("Couldn't fetch all of %1$s: %2$s", game.name, e.message), android.widget.Toast.LENGTH_LONG).show() }
                     } finally {
                         NetHub.refreshStreams()
                     }
                 }
-                if (!started) ops.toast("A game is already being copied")
+                if (!started) ops.toast(com.winlator.star.ui.simple.T("A game is already being copied"))
             }
             NetStream.Mode.KEEP -> NetHub.refreshStreams()
         }
     }
 
-    fun emptyStream(game: NetStream.Game) = streamsJob("Emptying") { "${game.name}: ${StringUtils.formatBytes(NetStream.clear(context, game))} freed" }
+    fun emptyStream(game: NetStream.Game) = streamsJob(com.winlator.star.ui.simple.T("Emptying")) { "${game.name}：已释放 ${StringUtils.formatBytes(NetStream.clear(context, game))}" }
 
-    fun freeUpStreams() = streamsJob("Free up space") { "${StringUtils.formatBytes(NetStream.freeUp(context))} freed" }
+    fun freeUpStreams() = streamsJob(com.winlator.star.ui.simple.T("Free up space")) { "已释放 ${StringUtils.formatBytes(NetStream.freeUp(context))}" }
 
     fun removeStream(game: NetStream.Game) {
         removeStreamReq = null
-        streamsJob("Remove") { NetStream.remove(context, game); "Removed ${game.name}" }
+        streamsJob(com.winlator.star.ui.simple.T("Remove")) { NetStream.remove(context, game); "已移除 ${game.name}" }
     }
 
     // ── Copying between drives and this device ──
@@ -542,8 +542,8 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
 
     /** What is on either clipboard, for the paste capsule ("Copy 3 items"), or null when both are empty. */
     fun clipSummary(): String? = when {
-        ops.clipboard.isNotEmpty() -> (if (ops.clipCut) "Move " else "Copy ") + (if (ops.clipboard.size == 1) ops.clipboard[0].name else "${ops.clipboard.size} items")
-        clip.isNotEmpty() -> "Copy " + (if (clip.size == 1) clip[0].name else "${clip.size} items")
+        ops.clipboard.isNotEmpty() -> (if (ops.clipCut) com.winlator.star.ui.simple.T("Move ") else com.winlator.star.ui.simple.T("Copy ")) + (if (ops.clipboard.size == 1) ops.clipboard[0].name else "${ops.clipboard.size} 个项目")
+        clip.isNotEmpty() -> com.winlator.star.ui.simple.T("Copy ") + (if (clip.size == 1) clip[0].name else "${clip.size} 个项目")
         else -> null
     }
 
@@ -577,7 +577,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
 
     private fun transfer(srcs: List<Src>, dest: FmLoc, move: Boolean) {
         if (srcs.isEmpty()) return
-        val verb = if (move) "Moving" else "Copying"
+        val verb = if (move) com.winlator.star.ui.simple.T("Moving") else com.winlator.star.ui.simple.T("Copying")
         ops.runOp("$verb…") {
             val existing: Set<String> = try {
                 when (dest) {
@@ -588,7 +588,7 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                ops.toast(e.message ?: "Couldn't open the folder")
+                ops.toast(e.message ?: com.winlator.star.ui.simple.T("Couldn't open the folder"))
                 return@runOp
             }
             val taken = existing.toMutableSet()
@@ -638,10 +638,10 @@ internal class FmNetOps(private val context: Context, private val scope: Corouti
                 }
             }
             val msg = when {
-                failed > 0 && srcs.size == 1 -> last ?: "Couldn't copy ${srcs[0].name}"
-                failed > 0 -> "$done done, $failed failed" + (last?.let { ": $it" } ?: "")
-                skipped > 0 -> "$done done, $skipped skipped"
-                srcs.size > 1 -> "$done items ${if (move) "moved" else "copied"}"
+                failed > 0 && srcs.size == 1 -> last ?: com.winlator.star.ui.simple.T("Couldn't copy %1$s", srcs[0].name)
+                failed > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s failed", done, failed) + (last?.let { "：$it" } ?: "")
+                skipped > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s skipped", done, skipped)
+                srcs.size > 1 -> "已${if (move) "移动" else "复制"} $done 个项目"
                 else -> null
             }
             msg?.let(ops::toast)

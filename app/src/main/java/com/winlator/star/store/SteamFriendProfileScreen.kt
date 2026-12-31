@@ -217,12 +217,12 @@ private fun ProfileTopBar(onBack: () -> Unit, onViewOnSteam: () -> Unit, onRemov
         IconButton(onClick = onBack) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = com.winlator.star.ui.simple.T("Back"),
                 tint = MaterialTheme.colorScheme.onBackground,
             )
         }
         Text(
-            text = "Profile",
+            text = com.winlator.star.ui.simple.T("Profile"),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 4.dp),
@@ -239,18 +239,18 @@ private fun ProfileMoreButton(onViewOnSteam: () -> Unit, onRemove: () -> Unit, t
     var confirmRemove by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true; confirmRemove = false }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = "More", tint = tint)
+            Icon(Icons.Filled.MoreVert, contentDescription = com.winlator.star.ui.simple.T("More"), tint = tint)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.outlinedMenuCard()) {
             DropdownMenuItem(
-                text = { Text("View full profile on Steam") },
+                text = { Text(com.winlator.star.ui.simple.T("View full profile on Steam")) },
                 onClick = { expanded = false; onViewOnSteam() },
             )
             HorizontalDivider(thickness = 1.dp, color = ProfileRowLine)
             DropdownMenuItem(
                 text = {
                     Text(
-                        text = if (confirmRemove) "Tap again to confirm removal" else "Remove friend",
+                        text = if (confirmRemove) com.winlator.star.ui.simple.T("Tap again to confirm removal") else com.winlator.star.ui.simple.T("Remove friend"),
                         color = MaterialTheme.colorScheme.error,
                     )
                 },
@@ -323,7 +323,7 @@ private fun ProfileHero(
                     modifier = Modifier.padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    profile?.level?.let { Chip("★ Level $it") }
+                    profile?.level?.let { Chip(com.winlator.star.ui.simple.T("★ Level %1$s", it)) }
                     profile?.memberSince?.let { Chip(it) }
                 }
             }
@@ -380,7 +380,7 @@ private fun StatusCard(friend: SteamFriendsStore.SteamFriend, modifier: Modifier
         Spacer(Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "In game · ${friend.gameName ?: "Playing"}",
+                text = "游戏中 · ${friend.gameName ?: "正在游玩"}",
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = DotInGame,
@@ -406,7 +406,7 @@ private fun StatusCard(friend: SteamFriendsStore.SteamFriend, modifier: Modifier
                 }
             },
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-        ) { Text("Join") }
+        ) { Text(com.winlator.star.ui.simple.T("Join")) }
     }
 }
 
@@ -432,7 +432,7 @@ private fun ActionsRow(
             onClick = onMessage,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-        ) { ActionLabel("Message") }
+        ) { ActionLabel(com.winlator.star.ui.simple.T("Message")) }
         Button(
             onClick = onInvite,
             modifier = Modifier.weight(1f),
@@ -441,7 +441,7 @@ private fun ActionsRow(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ),
-        ) { ActionLabel("Invite") }
+        ) { ActionLabel(com.winlator.star.ui.simple.T("Invite")) }
         ProfileMoreButton(onViewOnSteam, onRemove, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -463,7 +463,7 @@ private fun ActionLabel(text: String) {
 @Composable
 private fun AboutSection(summary: String?) {
     if (summary.isNullOrBlank()) return
-    Section("About") {
+    Section(com.winlator.star.ui.simple.T("About")) {
         Text(
             text = summary,
             style = MaterialTheme.typography.bodyMedium,
@@ -494,13 +494,13 @@ private fun OverviewGrid(profile: SteamFriendsStore.FriendProfile?) {
     // games + hours: per-account facts that are genuinely absent on a private profile, and it then
     // hides entirely rather than rendering a sparse row.
     val stats = buildList {
-        profile.gamesCount?.let { add("Games" to fmtInt(it)) }
-        profile.hoursTotal?.let { add("Hours" to fmtInt(it.roundToInt())) }
-        profile.badges?.let { add("Badges" to fmtInt(it)) }
-        profile.mutualFriends?.let { add("Mutual" to fmtInt(it)) }
+        profile.gamesCount?.let { add(com.winlator.star.ui.simple.T("Games") to fmtInt(it)) }
+        profile.hoursTotal?.let { add(com.winlator.star.ui.simple.T("Hours") to fmtInt(it.roundToInt())) }
+        profile.badges?.let { add(com.winlator.star.ui.simple.T("Badges") to fmtInt(it)) }
+        profile.mutualFriends?.let { add(com.winlator.star.ui.simple.T("Mutual") to fmtInt(it)) }
     }
     if (stats.isEmpty()) return
-    Section("Overview") {
+    Section(com.winlator.star.ui.simple.T("Overview")) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             stats.chunked(3).forEach { rowStats ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -544,7 +544,7 @@ private fun StatCell(label: String, value: String, modifier: Modifier = Modifier
 @Composable
 private fun RecentlyPlayed(games: List<SteamFriendsStore.RecentGame>) {
     if (games.isEmpty()) return
-    Section("Recently played") {
+    Section(com.winlator.star.ui.simple.T("Recently played")) {
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -590,7 +590,7 @@ private fun RecentGameCard(game: SteamFriendsStore.RecentGame) {
             modifier = Modifier.padding(top = 5.dp),
         )
         Text(
-            text = "${game.hours.roundToInt()} hrs",
+            text = com.winlator.star.ui.simple.T("%1$s hrs", game.hours.roundToInt()),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -602,7 +602,7 @@ private fun RecentGameCard(game: SteamFriendsStore.RecentGame) {
 @Composable
 private fun ViewOnSteamRow(onViewOnSteam: () -> Unit) {
     Text(
-        text = "View full profile on Steam  ↗",
+        text = com.winlator.star.ui.simple.T("View full profile on Steam  ↗"),
         style = MaterialTheme.typography.bodyMedium,
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.primary,
@@ -620,7 +620,7 @@ private fun ViewOnSteamRow(onViewOnSteam: () -> Unit) {
 @Composable
 private fun PrivacyNote() {
     Text(
-        text = "This profile is private — only what the friend chooses to share is shown here.",
+        text = com.winlator.star.ui.simple.T("This profile is private — only what the friend chooses to share is shown here."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -643,7 +643,7 @@ private fun LoadingBlock() {
         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(14.dp))
         Text(
-            text = "Loading profile…",
+            text = com.winlator.star.ui.simple.T("Loading profile…"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

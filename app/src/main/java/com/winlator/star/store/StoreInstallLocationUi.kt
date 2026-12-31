@@ -80,10 +80,10 @@ fun StoreInstallLocationDialog(
                     if (makeDefault || c.id == defaultId) StoreInstallLocations.setDefault(ctx, store, c.id)
                     onPick(c)
                 },
-            ) { Text("Download") }
+            ) { Text(com.winlator.star.ui.simple.T("Download")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
-        title = { Text("Download to") },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
+        title = { Text(com.winlator.star.ui.simple.T("Download to")) },
         text = {
             if (list == null) {
                 CircularProgressIndicator()
@@ -97,25 +97,25 @@ fun StoreInstallLocationDialog(
                             RadioButton(selected = l.id == selected, enabled = l.available, onClick = { selected = l.id })
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    l.label + if (l.id == defaultId) "  · Default" else "",
+                                    l.label + if (l.id == defaultId) com.winlator.star.ui.simple.T("  · Default") else "",
                                     fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    if (l.available) "${SteamSdInstall.fmtBytes(l.freeBytes)} free · ${l.base.path}" else "Not available",
+                                    if (l.available) "可用 ${SteamSdInstall.fmtBytes(l.freeBytes)} · ${l.base.path}" else com.winlator.star.ui.simple.T("Not available"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }
                     }
-                    TextButton(onClick = { pick.launch(InAppFilePicker.buildDirIntent(ctx, "Choose a download folder")) }) {
-                        Text("+ Custom folder…")
+                    TextButton(onClick = { pick.launch(InAppFilePicker.buildDirIntent(ctx, com.winlator.star.ui.simple.T("Choose a download folder"))) }) {
+                        Text(com.winlator.star.ui.simple.T("+ Custom folder…"))
                     }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.fillMaxWidth().clickable(enabled = selected != defaultId) { makeDefault = !makeDefault }.padding(top = 4.dp),
                     ) {
                         Checkbox(checked = makeDefault || selected == defaultId, enabled = selected != defaultId, onCheckedChange = { makeDefault = it })
-                        Text("Use as default", fontSize = 14.sp)
+                        Text(com.winlator.star.ui.simple.T("Use as default"), fontSize = 14.sp)
                     }
                 }
             }

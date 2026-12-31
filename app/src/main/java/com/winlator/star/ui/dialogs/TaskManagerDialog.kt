@@ -86,10 +86,10 @@ fun TaskManagerDialog(state: XServerDialogState) {
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
-                Text("Task Manager", style = MaterialTheme.typography.titleMedium)
+                Text(com.winlator.star.ui.simple.T("Task Manager"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "Processes: $count",
+                    text = com.winlator.star.ui.simple.T("Processes: %1$s", count),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -99,7 +99,7 @@ fun TaskManagerDialog(state: XServerDialogState) {
                 // Process list
                 if (processes.isEmpty()) {
                     Text(
-                        text = "No processes",
+                        text = com.winlator.star.ui.simple.T("No processes"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 8.dp)
@@ -134,7 +134,7 @@ fun TaskManagerDialog(state: XServerDialogState) {
                         state.onTmDismissed?.run()
                         state.dismiss()
                         state.onTmNewTask?.run()
-                    }) { Text("New Task…") }
+                    }) { Text(com.winlator.star.ui.simple.T("New Task…")) }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = {
                         state.onTmDismissed?.run()
@@ -189,7 +189,7 @@ private fun ProcessRow(proc: XServerDialogState.TmProcess, state: XServerDialogS
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(Icons.Default.MoreVert, contentDescription = "Options")
+                Icon(Icons.Default.MoreVert, contentDescription = com.winlator.star.ui.simple.T("Options"))
             }
             DropdownMenu(
                 expanded = menuExpanded,
@@ -197,7 +197,7 @@ private fun ProcessRow(proc: XServerDialogState.TmProcess, state: XServerDialogS
                 modifier = Modifier.outlinedMenuCard()
             ) {
                 DropdownMenuItem(
-                    text = { Text("Bring to Front") },
+                    text = { Text(com.winlator.star.ui.simple.T("Bring to Front")) },
                     onClick = {
                         menuExpanded = false
                         state.onTmBringToFront?.invoke(proc.name, proc.pid)
@@ -206,7 +206,7 @@ private fun ProcessRow(proc: XServerDialogState.TmProcess, state: XServerDialogS
                 )
                 MenuItemDivider()
                 DropdownMenuItem(
-                    text = { Text("End Process") },
+                    text = { Text(com.winlator.star.ui.simple.T("End Process")) },
                     onClick = {
                         menuExpanded = false
                         state.onTmKillProcess?.invoke(proc.name)

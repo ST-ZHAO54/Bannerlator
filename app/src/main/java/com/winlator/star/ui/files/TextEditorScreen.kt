@@ -163,7 +163,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
         loaded = Loaded.Loading
         loaded = withContext(Dispatchers.IO) {
             runCatching { Loaded.Ready(TextDoc.open(file)) as Loaded }
-                .getOrElse { Loaded.Failed(it.message ?: "Couldn't read ${file.name}") }
+                .getOrElse { Loaded.Failed(it.message ?: com.winlator.star.ui.simple.T("Couldn't read %1$s", file.name)) }
         }
     }
 
@@ -181,9 +181,9 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
             }
             saving = false
             if (error != null) {
-                Toast.makeText(context, error.message ?: "Couldn't save ${file.name}", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, error.message ?: com.winlator.star.ui.simple.T("Couldn't save %1$s", file.name), Toast.LENGTH_LONG).show()
             } else {
-                Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.winlator.star.ui.simple.T("Saved"), Toast.LENGTH_SHORT).show()
                 then?.invoke()
             }
         }
@@ -199,7 +199,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
         scope.launch {
             val st = withContext(Dispatchers.IO) { runCatching { EditorState.open(file, d.encoding) } }
             st.onSuccess { editor = it; findOpen = false }
-                .onFailure { Toast.makeText(context, it.message ?: "Couldn't open ${file.name} for editing", Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(context, it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s for editing", file.name), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -215,14 +215,14 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
     if (askLeave) {
         OutlinedAlertDialog(
             onDismissRequest = { askLeave = false },
-            title = { Text("Save changes?") },
+            title = { Text(com.winlator.star.ui.simple.T("Save changes?")) },
             text = { Text(file.name) },
             confirmButton = {
                 TextButton(onClick = { askLeave = false; save { leaveEditor() } }) { Text("保存") }
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = { askLeave = false; leaveEditor() }) { Text("Discard") }
+                    TextButton(onClick = { askLeave = false; leaveEditor() }) { Text(com.winlator.star.ui.simple.T("Discard")) }
                     TextButton(onClick = { askLeave = false }) { Text("取消") }
                 }
             },
@@ -241,7 +241,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
                     editor != null -> leaveEditor()
                     else -> onClose()
                 }
-            }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = cs.primary) }
+            }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, com.winlator.star.ui.simple.T("Back"), tint = cs.primary) }
             Column(Modifier.weight(1f)) {
                 Text(
                     (if (dirty) "• " else "") + (title ?: file.name),
@@ -251,12 +251,12 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
                 val info = buildString {
                     if (doc != null) {
                         append(doc.encoding.label)
-                        append(" · ").append(doc.lineCount).append(if (doc.lineCount == 1) " line" else " lines")
+                        append(" · ").append(doc.lineCount).append(" 行")
                         append(" · ").append(StringUtils.formatBytes(file.length()))
-                        if (readOnly) append(" · read-only")
-                        else if (doc.truncated || file.length() > EditorState.MAX_BYTES) append(" · view only")
+                        if (readOnly) append(com.winlator.star.ui.simple.T(" · read-only"))
+                        else if (doc.truncated || file.length() > EditorState.MAX_BYTES) append(com.winlator.star.ui.simple.T(" · view only"))
                     }
-                    editor?.let { st -> val (l, c) = st.cursor(); append(" · Ln $l, Col $c") }
+                    editor?.let { st -> val (l, c) = st.cursor(); append(com.winlator.star.ui.simple.T(" · Ln %1$s, Col %2$s", l, c)) }
                 }
                 if (info.isNotEmpty()) {
                     Text(info, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -264,51 +264,51 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
             }
             val st = editor
             if (st != null) {
-                IconButton(onClick = { st.undo() }, enabled = st.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, "Undo") }
-                IconButton(onClick = { st.redo() }, enabled = st.canRedo) { Icon(Icons.Filled.Redo, "Redo") }
+                IconButton(onClick = { st.undo() }, enabled = st.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, com.winlator.star.ui.simple.T("Undo")) }
+                IconButton(onClick = { st.redo() }, enabled = st.canRedo) { Icon(Icons.Filled.Redo, com.winlator.star.ui.simple.T("Redo")) }
                 if (saving) {
                     CircularProgressIndicator(Modifier.size(24.dp).padding(2.dp), strokeWidth = 2.dp)
                 } else {
                     IconButton(onClick = { save() }, enabled = st.dirty) {
-                        Icon(Icons.Filled.Save, "Save", tint = if (st.dirty) cs.primary else cs.onSurfaceVariant)
+                        Icon(Icons.Filled.Save, com.winlator.star.ui.simple.T("Save"), tint = if (st.dirty) cs.primary else cs.onSurfaceVariant)
                     }
                 }
             } else {
                 IconButton(onClick = { findOpen = !findOpen; if (!findOpen) find.query = "" }, enabled = doc != null) {
-                    Icon(Icons.Filled.Search, "Find")
+                    Icon(Icons.Filled.Search, com.winlator.star.ui.simple.T("Find"))
                 }
                 if (canEdit) {
-                    IconButton(onClick = { startEditing() }) { Icon(Icons.Filled.Edit, "Edit", tint = cs.primary) }
+                    IconButton(onClick = { startEditing() }) { Icon(Icons.Filled.Edit, com.winlator.star.ui.simple.T("Edit"), tint = cs.primary) }
                 }
             }
             Box {
-                IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, "More") }
+                IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More")) }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, modifier = Modifier.outlinedMenuCard()) {
                     DropdownMenuItem(
-                        text = { Text(if (wrap) "Don't wrap lines" else "Wrap lines") },
+                        text = { Text(if (wrap) com.winlator.star.ui.simple.T("Don't wrap lines") else com.winlator.star.ui.simple.T("Wrap lines")) },
                         leadingIcon = { Icon(Icons.Filled.WrapText, null) },
                         onClick = { wrap = !wrap; TextPrefs.setWrap(context, wrap); menuOpen = false },
                     )
                     DropdownMenuItem(
-                        text = { Text(if (lineNumbers) "Hide line numbers" else "Show line numbers") },
+                        text = { Text(if (lineNumbers) com.winlator.star.ui.simple.T("Hide line numbers") else com.winlator.star.ui.simple.T("Show line numbers")) },
                         leadingIcon = { Icon(Icons.Filled.FormatListNumbered, null) },
                         onClick = { lineNumbers = !lineNumbers; TextPrefs.setLineNumbers(context, lineNumbers); menuOpen = false },
                     )
                     DropdownMenuItem(
-                        text = { Text("Larger text") },
+                        text = { Text(com.winlator.star.ui.simple.T("Larger text")) },
                         leadingIcon = { Icon(Icons.Filled.TextIncrease, null) },
                         enabled = zoom < TextPrefs.MAX_ZOOM,
                         onClick = { zoom = (zoom + 10).coerceAtMost(TextPrefs.MAX_ZOOM); TextPrefs.setZoom(context, zoom) },
                     )
                     DropdownMenuItem(
-                        text = { Text("Smaller text") },
+                        text = { Text(com.winlator.star.ui.simple.T("Smaller text")) },
                         leadingIcon = { Icon(Icons.Filled.TextDecrease, null) },
                         enabled = zoom > TextPrefs.MIN_ZOOM,
                         onClick = { zoom = (zoom - 10).coerceAtLeast(TextPrefs.MIN_ZOOM); TextPrefs.setZoom(context, zoom) },
                     )
                     if (editor != null) {
                         DropdownMenuItem(
-                            text = { Text("View") },
+                            text = { Text(com.winlator.star.ui.simple.T("View")) },
                             leadingIcon = { Icon(Icons.Filled.Visibility, null) },
                             onClick = { menuOpen = false; if (dirty) askLeave = true else leaveEditor() },
                         )
@@ -327,16 +327,16 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
                     value = find.query,
                     onValueChange = { find.query = it },
                     singleLine = true,
-                    placeholder = { Text("Find", fontSize = 13.sp) },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Find"), fontSize = 13.sp) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { find.step(1) }),
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(find.status, color = cs.onSurfaceVariant, fontSize = 12.sp)
-                IconButton(onClick = { find.step(-1) }) { Icon(Icons.Filled.KeyboardArrowUp, "Previous") }
-                IconButton(onClick = { find.step(1) }) { Icon(Icons.Filled.KeyboardArrowDown, "Next") }
-                IconButton(onClick = { findOpen = false; find.query = "" }) { Icon(Icons.Filled.Close, "Close find") }
+                IconButton(onClick = { find.step(-1) }) { Icon(Icons.Filled.KeyboardArrowUp, com.winlator.star.ui.simple.T("Previous")) }
+                IconButton(onClick = { find.step(1) }) { Icon(Icons.Filled.KeyboardArrowDown, com.winlator.star.ui.simple.T("Next")) }
+                IconButton(onClick = { findOpen = false; find.query = "" }) { Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Close find")) }
             }
         }
         HorizontalDivider(color = cs.outlineVariant)
@@ -362,9 +362,9 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
                             verticalArrangement = Arrangement.Center,
                             modifier = Modifier.fillMaxSize().padding(24.dp),
                         ) {
-                            Text("This doesn't look like a text file.", color = cs.onSurface)
+                            Text(com.winlator.star.ui.simple.T("This doesn't look like a text file."), color = cs.onSurface)
                             Spacer(Modifier.height(12.dp))
-                            Button(onClick = { showBinary = true }) { Text("Show it anyway") }
+                            Button(onClick = { showBinary = true }) { Text(com.winlator.star.ui.simple.T("Show it anyway")) }
                         }
                         else -> TextPane(
                             doc = l.doc,

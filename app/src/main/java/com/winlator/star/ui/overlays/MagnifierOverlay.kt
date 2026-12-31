@@ -85,7 +85,7 @@ fun MagnifierOverlay(state: XServerDialogState) {
                 }
         ) {
             Text(
-                text = "Magnifier",
+                text = com.winlator.star.ui.simple.T("Magnifier"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

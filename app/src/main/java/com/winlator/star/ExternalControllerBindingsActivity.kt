@@ -355,7 +355,7 @@ class ExternalControllerBindingsActivity : ComponentActivity() {
                     ) {
                         // Binding TYPE dropdown.
                         LabeledDropdown(
-                            label = "Type",
+                            label = com.winlator.star.ui.simple.T("Type"),
                             options = typeEntries,
                             selectedOption = typeEntries.getOrElse(typeIndex) { typeEntries.first() },
                             onSelect = { label ->
@@ -376,7 +376,7 @@ class ExternalControllerBindingsActivity : ComponentActivity() {
                         )
                         // Binding VALUE dropdown (entries depend on the selected type).
                         LabeledDropdown(
-                            label = "Binding",
+                            label = com.winlator.star.ui.simple.T("Binding"),
                             options = valueLabels,
                             selectedOption = if (valueLabel in valueLabels) valueLabel
                                              else valueLabels.firstOrNull() ?: "",
@@ -403,7 +403,7 @@ class ExternalControllerBindingsActivity : ComponentActivity() {
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
-                        contentDescription = "Remove binding",
+                        contentDescription = com.winlator.star.ui.simple.T("Remove binding"),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }

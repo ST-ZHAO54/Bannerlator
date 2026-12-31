@@ -618,7 +618,7 @@ private fun LabLaunchCard(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(38.dp).background(com.winlator.star.ui.simple.SimpleCard, com.winlator.star.ui.simple.SimpleShape).labTile(onClick = onDismiss),
-                ) { Icon(Icons.Filled.Close, contentDescription = "Close", tint = cs.onSurface, modifier = Modifier.size(18.dp)) }
+                ) { Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = cs.onSurface, modifier = Modifier.size(18.dp)) }
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(com.winlator.star.ui.simple.SimpleLine))
             if (landscape) {
@@ -1056,19 +1056,19 @@ private fun DeckLandscapeCard(
                                 if (method == LaunchMethod.STEAMLITE && isSteam) {
                                     Spacer(Modifier.height(10.dp))
                                     DeckOptionRow(
-                                        title = "Controller passthrough", badge = "NEW",
+                                        title = com.winlator.star.ui.simple.T("Controller passthrough"), badge = com.winlator.star.ui.simple.T("NEW"),
                                         subtitle = SUB_PASSTHROUGH,
                                         accent = accent, onHelp = { toggleHelp(HELP_PASS) }, onClick = { onPassthrough(!passthrough) },
                                     ) { DeckPill(passthrough, accent) }
                                     if (raised) Spacer(Modifier.height(8.dp))
                                     DeckOptionRow(
-                                        title = "Steam Input", badge = "NEW",
+                                        title = com.winlator.star.ui.simple.T("Steam Input"), badge = com.winlator.star.ui.simple.T("NEW"),
                                         subtitle = SUB_STEAM_INPUT,
                                         accent = accent, onHelp = { toggleHelp(HELP_STEAMINPUT) }, onClick = { onSteamInput(!steamInput) },
                                     ) { DeckPill(steamInput, accent) }
                                     if (raised) Spacer(Modifier.height(8.dp))
                                     DeckOptionRow(
-                                        title = "Requires secure (VAC) launch", badge = "NEW",
+                                        title = com.winlator.star.ui.simple.T("Requires secure (VAC) launch"), badge = com.winlator.star.ui.simple.T("NEW"),
                                         subtitle = vacSubtitle(detectedVac),
                                         accent = accent, onHelp = { toggleHelp(HELP_VAC) }, onClick = { onSecureLaunch(!secureLaunch) },
                                     ) { DeckPill(secureLaunch, accent) }
@@ -1091,15 +1091,15 @@ private fun DeckLandscapeCard(
                                 MicroLabel("Options")
                                 if (hasDetails) {
                                     DeckOptionRow(
-                                        title = "Full details & achievements", badge = null,
+                                        title = com.winlator.star.ui.simple.T("Full details & achievements"), badge = null,
                                         subtitle = if (roomy) SUB_DETAILS else null,
                                         accent = accent, onHelp = { toggleHelp(HELP_DETAILS) }, onClick = openDetails,
                                     ) {
-                                        Icon(Icons.Filled.ChevronRight, contentDescription = "Open details", tint = accent, modifier = Modifier.size(20.dp))
+                                        Icon(Icons.Filled.ChevronRight, contentDescription = com.winlator.star.ui.simple.T("Open details"), tint = accent, modifier = Modifier.size(20.dp))
                                     }
                                 }
                                 DeckOptionRow(
-                                    title = "Remember my choice", badge = null,
+                                    title = com.winlator.star.ui.simple.T("Remember my choice"), badge = null,
                                     subtitle = if (roomy) rememberSubtitle(shortcut.name) else null,
                                     accent = accent, onHelp = { toggleHelp(HELP_REMEMBER) }, onClick = { onRemember(!rememberChoice) },
                                 ) { DeckPill(rememberChoice, accent) }
@@ -1506,7 +1506,7 @@ private fun ColumnScope.OptionsBlock(
 ) {
     if (hasDetails) {
         OptionRow(
-            title = "Full details & achievements",
+            title = com.winlator.star.ui.simple.T("Full details & achievements"),
             badge = null,
             subtitle = if (compact) null else SUB_DETAILS,
             accent = accent,
@@ -1514,14 +1514,14 @@ private fun ColumnScope.OptionsBlock(
             onHelp = { toggleHelp(HELP_DETAILS) },
             onRowClick = openDetails,
             trailing = {
-                Icon(Icons.Filled.ChevronRight, contentDescription = "Open details", tint = accent, modifier = Modifier.size(20.dp))
+                Icon(Icons.Filled.ChevronRight, contentDescription = com.winlator.star.ui.simple.T("Open details"), tint = accent, modifier = Modifier.size(20.dp))
             },
         )
     }
     if (isSteam) {
         OptionRow(
-            title = "Controller passthrough",
-            badge = "NEW",
+            title = com.winlator.star.ui.simple.T("Controller passthrough"),
+            badge = com.winlator.star.ui.simple.T("NEW"),
             subtitle = if (compact) null else SUB_PASSTHROUGH,
             accent = accent,
             compact = compact,
@@ -1529,8 +1529,8 @@ private fun ColumnScope.OptionsBlock(
             trailing = { PillSwitch(passthrough, accent, onPassthrough) },
         )
         OptionRow(
-            title = "Steam Input",
-            badge = "NEW",
+            title = com.winlator.star.ui.simple.T("Steam Input"),
+            badge = com.winlator.star.ui.simple.T("NEW"),
             subtitle = if (compact) null else SUB_STEAM_INPUT,
             accent = accent,
             compact = compact,
@@ -1538,8 +1538,8 @@ private fun ColumnScope.OptionsBlock(
             trailing = { PillSwitch(steamInput, accent, onSteamInput) },
         )
         OptionRow(
-            title = "Requires secure (VAC) launch",
-            badge = "NEW",
+            title = com.winlator.star.ui.simple.T("Requires secure (VAC) launch"),
+            badge = com.winlator.star.ui.simple.T("NEW"),
             subtitle = if (compact) null else vacSubtitle(detectedVac),
             accent = accent,
             compact = compact,
@@ -1548,7 +1548,7 @@ private fun ColumnScope.OptionsBlock(
         )
     }
     OptionRow(
-        title = "Remember my choice",
+        title = com.winlator.star.ui.simple.T("Remember my choice"),
         badge = null,
         subtitle = if (compact) null else rememberSubtitle(shortcut.name),
         accent = accent,
@@ -1673,7 +1673,7 @@ private fun AppSteamClientBlock(
                 style = lineStyle, color = cs.onSurface, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
             )
             ui.note != null -> Text(ui.note, style = lineStyle, color = cs.error, modifier = Modifier.weight(1f))
-            check == null -> Text("Checking Valve's Steam client…", style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            check == null -> Text(com.winlator.star.ui.simple.T("Checking Valve's Steam client…"), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
             !check.installedVerified -> Text(
                 "Installed Valve client ($installed) isn't verified for this app",
                 style = lineStyle, color = cs.error, modifier = Modifier.weight(1f),
@@ -1699,7 +1699,7 @@ private fun AppSteamClientBlock(
                 "Valve moved to build ${check.manifest?.version}; this app stays on $installed",
                 style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f),
             )
-            else -> Text("Valve Steam client installed ($installed)", style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            else -> Text(com.winlator.star.ui.simple.T("Valve Steam client installed (%1$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.width(6.dp))
         HelpDot(accent, highlighted = false, onClick = { toggleHelp(HELP_APPSTEAM_CLIENT) })
@@ -1778,7 +1778,7 @@ private fun SteamLiteClientBlock(
                 modifier = Modifier.weight(1f),
             )
             ui.note != null -> Text(ui.note, style = lineStyle, color = cs.error, modifier = Modifier.weight(1f))
-            check == null -> Text("Checking for SteamLite updates…", style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            check == null -> Text(com.winlator.star.ui.simple.T("Checking for SteamLite updates…"), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
             !check.checked -> Text(
                 "Couldn't check for SteamLite updates — using installed $installed",
                 style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f),
@@ -1799,7 +1799,7 @@ private fun SteamLiteClientBlock(
                 )
                 Spacer(Modifier.weight(1f))
             }
-            else -> Text("SteamLite client up to date ($installed)", style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            else -> Text(com.winlator.star.ui.simple.T("SteamLite client up to date (%1$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.width(6.dp))
         HelpDot(accent, highlighted = false, onClick = { toggleHelp(HELP_STEAMLITE_CLIENT) })
@@ -2006,7 +2006,7 @@ private fun CloseButton(onDismiss: () -> Unit, size: androidx.compose.ui.unit.Dp
         Modifier.size(size).popCard(shape, fill).then(if (raised) Modifier else Modifier.border(1.dp, cs.outline, shape)).touchOnlyChrome().clickable(onClick = onDismiss),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Filled.Close, contentDescription = "Close", tint = cs.onSurfaceVariant, modifier = Modifier.size(size * 0.55f))
+        Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = cs.onSurfaceVariant, modifier = Modifier.size(size * 0.55f))
     }
 }
 

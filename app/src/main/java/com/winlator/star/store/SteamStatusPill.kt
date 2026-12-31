@@ -43,19 +43,19 @@ fun SteamStatusPill(
 ) {
     val (dot, label, tappable) = when (status) {
         SteamRepository.SteamStatus.ONLINE ->
-            Triple(Color(0xFF3BA55D), "Online", false)
+            Triple(Color(0xFF3BA55D), com.winlator.star.ui.simple.T("Online"), false)
         SteamRepository.SteamStatus.CONNECTING ->
-            Triple(Color(0xFFE0A82E), "Connecting…", false)
+            Triple(Color(0xFFE0A82E), com.winlator.star.ui.simple.T("Connecting…"), false)
         SteamRepository.SteamStatus.SIGNED_IN_ELSEWHERE ->
-            Triple(Color(0xFFE07B2E), "Signed in elsewhere", true)
+            Triple(Color(0xFFE07B2E), com.winlator.star.ui.simple.T("Signed in elsewhere"), true)
         SteamRepository.SteamStatus.OFFLINE ->
-            Triple(Color(0xFFCB4B4B), "Offline", true)
+            Triple(Color(0xFFCB4B4B), com.winlator.star.ui.simple.T("Offline"), true)
         SteamRepository.SteamStatus.SIGNED_OUT ->
-            Triple(Color(0xFF9AA0A6), "Signed out", true)
+            Triple(Color(0xFF9AA0A6), com.winlator.star.ui.simple.T("Signed out"), true)
         // A real-Steam (SteamLite) game holds the account in-container; the app's own session is
         // deliberately down and comes back on game exit. Not an error, not tappable (a tap would tug).
         SteamRepository.SteamStatus.PAUSED_FOR_GAME ->
-            Triple(Color(0xFF5B8DEF), "Paused — game session active", false)
+            Triple(Color(0xFF5B8DEF), com.winlator.star.ui.simple.T("Paused — game session active"), false)
     }
 
     val base = Modifier
@@ -64,9 +64,9 @@ fun SteamStatusPill(
         .border(1.dp, dot.copy(alpha = 0.5f), RoundedCornerShape(50))
     val mod = if (tappable) base.clickable { onReconnect() } else base
     val shown = if (!compact) label else when (status) {
-        SteamRepository.SteamStatus.CONNECTING -> "Connecting"
-        SteamRepository.SteamStatus.SIGNED_IN_ELSEWHERE -> "Elsewhere"
-        SteamRepository.SteamStatus.PAUSED_FOR_GAME -> "Paused"
+        SteamRepository.SteamStatus.CONNECTING -> com.winlator.star.ui.simple.T("Connecting")
+        SteamRepository.SteamStatus.SIGNED_IN_ELSEWHERE -> com.winlator.star.ui.simple.T("Elsewhere")
+        SteamRepository.SteamStatus.PAUSED_FOR_GAME -> com.winlator.star.ui.simple.T("Paused")
         else -> label
     }
 

@@ -124,11 +124,11 @@ internal class FirstContainerSetup(private val app: Application) {
     val fex = FcPick("FEXCore")
     val box64 = FcPick("Box64")
     val wowbox64 = FcPick("WOWBox64")
-    val driver = FcPick("Graphics driver")
-    val backend = FcPick("Display backend")
-    val fexPreset = FcPick("FEXCore preset")
-    val box64Preset = FcPick("Box64 preset")
-    val audio = FcPick("Audio driver")
+    val driver = FcPick(com.winlator.star.ui.simple.T("Graphics driver"))
+    val backend = FcPick(com.winlator.star.ui.simple.T("Display backend"))
+    val fexPreset = FcPick(com.winlator.star.ui.simple.T("FEXCore preset"))
+    val box64Preset = FcPick(com.winlator.star.ui.simple.T("Box64 preset"))
+    val audio = FcPick(com.winlator.star.ui.simple.T("Audio driver"))
     var name by mutableStateOf("")
     var fpsLimiter by mutableStateOf(true)
     var showFps by mutableStateOf(true)
@@ -157,7 +157,7 @@ internal class FirstContainerSetup(private val app: Application) {
         scope.launch {
             try {
                 val json = withContext(Dispatchers.IO) { Downloader.downloadString(ContentsManager.REMOTE_PROFILES) }
-                    ?: throw IllegalStateException("No connection")
+                    ?: throw IllegalStateException(com.winlator.star.ui.simple.T("No connection"))
                 val rows = withContext(Dispatchers.Default) { parseCatalog(json) }
                 fun of(t: ContentProfile.ContentType) = rows.filter { it.type == t }
                 fun choices(list: List<ContentProfile>) = list.map { FcChoice(it.verName, profile = it) }
@@ -191,11 +191,11 @@ internal class FirstContainerSetup(private val app: Application) {
                         (!bionic || it.label.endsWith("Bionic", true))
                 }
 
-                val bundled = app.resources.getStringArray(R.array.box64_version_entries).map { FcChoice("$it (built in)", builtIn = it) }
+                val bundled = app.resources.getStringArray(R.array.box64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1$s (built in)", it), builtIn = it) }
                 val box64s = bundled + choices(merged(ContentProfile.ContentType.CONTENT_TYPE_BOX64))
                 box64.fill(box64s, latestHybrid(box64s, bionic = true) ?: bundled.firstOrNull())
 
-                val bundledWow = app.resources.getStringArray(R.array.wowbox64_version_entries).map { FcChoice("$it (built in)", builtIn = it) }
+                val bundledWow = app.resources.getStringArray(R.array.wowbox64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1$s (built in)", it), builtIn = it) }
                 val wows = bundledWow + choices(merged(ContentProfile.ContentType.CONTENT_TYPE_WOWBOX64))
                 wowbox64.fill(wows, latestHybrid(wows, bionic = false) ?: bundledWow.firstOrNull())
 
@@ -216,7 +216,7 @@ internal class FirstContainerSetup(private val app: Application) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                loadError = e.message ?: "Couldn't load the lists"
+                loadError = e.message ?: com.winlator.star.ui.simple.T("Couldn't load the lists")
             } finally {
                 loading = false
             }
@@ -251,7 +251,7 @@ internal class FirstContainerSetup(private val app: Application) {
         scope.launch {
             try {
                 val fs = ImageFs.find(app)
-                if (!(fs.isValid && fs.version >= ImageFsInstaller.LATEST_VERSION)) throw IllegalStateException("The base system isn't installed yet")
+                if (!(fs.isValid && fs.version >= ImageFsInstaller.LATEST_VERSION)) throw IllegalStateException(com.winlator.star.ui.simple.T("The base system isn't installed yet"))
                 val arm = isArm64ec
                 val wine = ContentsManager.getEntryName(install(protonRow, "Proton"))
                 val dxvkValue = dxvk.chosen?.profile?.let { ContentsManager.getEntryName(install(it, "DXVK")).substringAfter('-') }
@@ -264,14 +264,14 @@ internal class FirstContainerSetup(private val app: Application) {
                     c.builtIn ?: c.profile?.let { ContentsManager.getEntryName(install(it, "Box64")).substringAfter('-') }
                 }
                 val driverId = driver.chosen?.driver?.let { installDriver(it) }
-                status = "Creating the container…"
+                status = com.winlator.star.ui.simple.T("Creating the container…")
                 fraction = 0f
-                if (!createContainer(wine, dxvkValue, vkd3dValue, fexValue, box64Value, driverId)) throw IllegalStateException("The container couldn't be created")
+                if (!createContainer(wine, dxvkValue, vkd3dValue, fexValue, box64Value, driverId)) throw IllegalStateException(com.winlator.star.ui.simple.T("The container couldn't be created"))
                 done = true
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                error = e.message ?: "Failed"
+                error = e.message ?: com.winlator.star.ui.simple.T("Failed")
             } finally {
                 busy = false
             }
@@ -285,32 +285,32 @@ internal class FirstContainerSetup(private val app: Application) {
     private suspend fun install(row: ContentProfile, label: String): ContentProfile {
         val type = row.type
         val before = withContext(Dispatchers.IO) { installed(type).map { ContentsManager.getEntryName(it) }.toSet() }
-        status = "Downloading $label…"
+        status = com.winlator.star.ui.simple.T("Downloading %1$s…", label)
         fraction = 0f
         val key = ContentsManager.getEntryName(row)
         startContentDownload(app, row)
         val last = ContentDownloadRegistry.states.map { it[key] }
             .onEach { s ->
                 if (s != null) {
-                    status = (if (s.phase == ContentDownloadPhase.INSTALLING) "Installing" else "Downloading") + " $label…"
+                    status = (if (s.phase == ContentDownloadPhase.INSTALLING) com.winlator.star.ui.simple.T("Installing") else "正在下载") + " $label…"
                     fraction = s.fraction
                 }
             }
             .first { it == null || it.terminal }
-        if (last != null && last.phase == ContentDownloadPhase.ERROR) throw IllegalStateException(if (last.cancelled) "$label cancelled" else "$label: ${last.error ?: "failed"}")
+        if (last != null && last.phase == ContentDownloadPhase.ERROR) throw IllegalStateException(if (last.cancelled) "$label 已取消" else "$label：${last.error ?: "失败"}")
         val after = withContext(Dispatchers.IO) { installed(type) }
         return after.firstOrNull { ContentsManager.getEntryName(it) !in before }
             ?: after.firstOrNull { it.verName.equals(row.versionName ?: row.verName, true) && it.verCode == row.verCode }
             ?: after.firstOrNull { row.verName.contains(it.verName, true) && it.verCode == row.verCode }
-            ?: throw IllegalStateException("$label wasn't found after installing")
+            ?: throw IllegalStateException(com.winlator.star.ui.simple.T("%1$s wasn't found after installing", label))
     }
 
     /** Downloads one driver zip and installs it (or finds it installed); returns its adrenotools id. */
     private suspend fun installDriver(entry: RemoteDriverEntry): String {
-        status = "Downloading the graphics driver…"
+        status = com.winlator.star.ui.simple.T("Downloading the graphics driver…")
         fraction = 0f
         val file = RemoteDriverRepository(app).downloadEntry(entry) { p -> fraction = p / 100f }.getOrThrow()
-        status = "Installing the graphics driver…"
+        status = com.winlator.star.ui.simple.T("Installing the graphics driver…")
         return withContext(Dispatchers.IO) {
             try {
                 val name = runCatching {
@@ -318,7 +318,7 @@ internal class FirstContainerSetup(private val app: Application) {
                 }.getOrNull()?.let { runCatching { JSONObject(it).optString("name") }.getOrNull() }.orEmpty()
                 val manager = AdrenotoolsManager(app)
                 if (name.isNotEmpty() && manager.enumarateInstalledDrivers().contains(name)) return@withContext name
-                manager.installDriver(Uri.fromFile(file)).orEmpty().ifEmpty { throw IllegalStateException("The graphics driver couldn't be installed") }
+                manager.installDriver(Uri.fromFile(file)).orEmpty().ifEmpty { throw IllegalStateException(com.winlator.star.ui.simple.T("The graphics driver couldn't be installed")) }
             } finally {
                 file.delete()
             }
@@ -439,19 +439,19 @@ internal fun FirstContainerStep(fc: FirstContainerSetup, scope: CoroutineScope) 
         DeckCard {
             if (fc.loadError != null) {
                 DeckRow(
-                    title = "Couldn't load the lists",
+                    title = com.winlator.star.ui.simple.T("Couldn't load the lists"),
                     subtitle = fc.loadError,
-                    trailing = { DeckButton("Retry", null, { fc.load(scope) }) },
+                    trailing = { DeckButton(com.winlator.star.ui.simple.T("Retry"), null, { fc.load(scope) }) },
                 )
             } else {
-                DeckRow(title = "Loading…")
+                DeckRow(title = com.winlator.star.ui.simple.T("Loading…"))
             }
         }
         return
     }
     DeckCard {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text("Container name", color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
+            Text(com.winlator.star.ui.simple.T("Container name"), color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
             Spacer(Modifier.height(6.dp))
             OutlinedTextField(
                 value = fc.name,
@@ -481,7 +481,7 @@ internal fun FirstContainerStep(fc: FirstContainerSetup, scope: CoroutineScope) 
         }
         if (fc.driver.options.isNotEmpty()) {
             DeckRowDivider()
-            PickField(fc.driver, !locked, title = fc.gpuLabel?.let { "Graphics driver ($it)" })
+            PickField(fc.driver, !locked, title = fc.gpuLabel?.let { com.winlator.star.ui.simple.T("Graphics driver (%1$s)", it) })
         }
     }
     Spacer(Modifier.height(18.dp))
@@ -490,35 +490,35 @@ internal fun FirstContainerStep(fc: FirstContainerSetup, scope: CoroutineScope) 
             PickField(fc.fexPreset, !locked)
             DeckRowDivider()
         }
-        PickField(fc.box64Preset, !locked, title = if (fc.isArm64ec) "WOWBox64 preset" else null)
+        PickField(fc.box64Preset, !locked, title = if (fc.isArm64ec) com.winlator.star.ui.simple.T("WOWBox64 preset") else null)
         DeckRowDivider()
         PickField(fc.audio, !locked)
         DeckRowDivider()
-        DeckRow(title = "Frame rate limit (60)", trailing = { Switch(checked = fc.fpsLimiter, onCheckedChange = { fc.fpsLimiter = it }, enabled = !locked) })
+        DeckRow(title = com.winlator.star.ui.simple.T("Frame rate limit (60)"), trailing = { Switch(checked = fc.fpsLimiter, onCheckedChange = { fc.fpsLimiter = it }, enabled = !locked) })
         DeckRowDivider()
-        DeckRow(title = "Show FPS", trailing = { Switch(checked = fc.showFps, onCheckedChange = { fc.showFps = it }, enabled = !locked) })
+        DeckRow(title = com.winlator.star.ui.simple.T("Show FPS"), trailing = { Switch(checked = fc.showFps, onCheckedChange = { fc.showFps = it }, enabled = !locked) })
         DeckRowDivider()
-        DeckRow(title = "Microphone", trailing = {
+        DeckRow(title = com.winlator.star.ui.simple.T("Microphone"), trailing = {
             Switch(checked = fc.microphone && fc.micPossible, onCheckedChange = { fc.microphone = it }, enabled = !locked && fc.micPossible)
         })
         DeckRowDivider()
-        DeckRow(title = "CPU cores", trailing = { Text("All ${fc.cores}", color = cs.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) })
+        DeckRow(title = com.winlator.star.ui.simple.T("CPU cores"), trailing = { Text("全部 ${fc.cores} 核", color = cs.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) })
     }
     if (fc.loaded) {
         Spacer(Modifier.height(18.dp))
         DeckCard {
             DeckRow(
                 title = when {
-                    fc.done -> "Container created"
+                    fc.done -> com.winlator.star.ui.simple.T("Container created")
                     fc.busy -> fc.status
-                    else -> "Create container"
+                    else -> com.winlator.star.ui.simple.T("Create container")
                 },
                 subtitle = fc.error,
                 trailing = {
                     when {
-                        fc.done -> Icon(Icons.Filled.CheckCircle, contentDescription = "Done", tint = cs.primary, modifier = Modifier.size(28.dp))
+                        fc.done -> Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Done"), tint = cs.primary, modifier = Modifier.size(28.dp))
                         fc.busy -> Unit
-                        else -> DeckButton(if (fc.error != null) "Retry" else "Create", null, startCreate)
+                        else -> DeckButton(if (fc.error != null) com.winlator.star.ui.simple.T("Retry") else com.winlator.star.ui.simple.T("Create"), null, startCreate)
                     }
                 },
             )
@@ -576,7 +576,7 @@ private fun PickField(pick: FcPick, enabled: Boolean, title: String? = null) {
                                 Text(o.label, modifier = Modifier.weight(1f, fill = false))
                                 if (o === pick.recommended) {
                                     Spacer(Modifier.width(10.dp))
-                                    Text("Recommended", color = cs.primary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                    Text(com.winlator.star.ui.simple.T("Recommended"), color = cs.primary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                 }
                             }
                         },

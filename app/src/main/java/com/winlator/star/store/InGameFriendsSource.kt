@@ -55,7 +55,7 @@ object InGameFriendsSource {
     }
 
     /** One-line note shown in place of the list once the relay has gone away. */
-    const val RELAY_STOPPED_TEXT = "Friends unavailable — Steam relay stopped"
+    const val RELAY_STOPPED_TEXT = "好友不可用 — Steam 中继已停止"
 
     private val _state = MutableStateFlow(State(Kind.NONE))
     val state: StateFlow<State> = _state.asStateFlow()

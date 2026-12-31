@@ -63,7 +63,7 @@ fun CastDialog(state: XServerDialogState) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // Title row: name + "?" help toggle + Refresh (Refresh hidden on the help screen).
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (showHelp) "Casting — options & tips" else "Cast to a TV (wireless)",
+                    Text(if (showHelp) com.winlator.star.ui.simple.T("Casting — options & tips") else com.winlator.star.ui.simple.T("Cast to a TV (wireless)"),
                         style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     if (!showHelp) {
                         if (scanning) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
@@ -88,16 +88,14 @@ fun CastDialog(state: XServerDialogState) {
                 }
 
                 Text(
-                    text = "Google TV / Chromecast devices on your Wi-Fi. Nothing to install on the TV. " +
-                        "Tap the “?” for how casting works and the trade-offs.",
+                    text = "局域网 Wi-Fi 内的 Google TV / Chromecast 设备，电视端无需安装应用。点按「?」查看投屏原理与优缺点。",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                     modifier = Modifier.padding(bottom = 10.dp)
                 )
 
                 if (devices.isEmpty()) {
                     Text(
-                        text = if (scanning) "Searching…" else "No devices found. Make sure your TV is on the " +
-                            "same Wi-Fi, then tap Refresh.",
+                        text = if (scanning) "正在搜索…" else "未找到设备。请确认电视与手机连接同一 Wi-Fi 后点击刷新。",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(vertical = 16.dp)
@@ -132,9 +130,9 @@ fun CastDialog(state: XServerDialogState) {
                                         if (isActive) {
                                             // Connected / connecting: show live status + Disconnect.
                                             val label = when (status) {
-                                                XServerDialogState.CastStatus.CONNECTING -> "Connecting…"
-                                                XServerDialogState.CastStatus.CONNECTED  -> "Connected"
-                                                XServerDialogState.CastStatus.FAILED     -> "Failed to connect"
+                                                XServerDialogState.CastStatus.CONNECTING -> com.winlator.star.ui.simple.T("Connecting…")
+                                                XServerDialogState.CastStatus.CONNECTED  -> com.winlator.star.ui.simple.T("Connected")
+                                                XServerDialogState.CastStatus.FAILED     -> com.winlator.star.ui.simple.T("Failed to connect")
                                                 else -> ""
                                             }
                                             val color = when (status) {
@@ -151,13 +149,13 @@ fun CastDialog(state: XServerDialogState) {
                                                 Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                                             TextButton(onClick = { state.onCastDisconnect?.run() },
                                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                                                Text("Disconnect")
+                                                Text(com.winlator.star.ui.simple.T("Disconnect"))
                                             }
                                         } else {
                                             // Selected but not connected: explicit Connect button.
                                             TextButton(onClick = { state.onCastConnect?.accept(d) },
                                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                                                Text("Connect")
+                                                Text(com.winlator.star.ui.simple.T("Connect"))
                                             }
                                         }
                                     }
@@ -181,33 +179,32 @@ fun CastDialog(state: XServerDialogState) {
 private fun CastHelp() {
     Column(modifier = Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState())) {
         HelpBlock(
-            title = "Cast — no app on the TV (this screen) · EXPERIMENTAL",
-            body = "Pick a Google TV or Chromecast from the list — nothing to install on the TV.",
-            pros = listOf("Nothing to set up on the TV", "Uses devices you already have"),
+            title = com.winlator.star.ui.simple.T("Cast — no app on the TV (this screen) · EXPERIMENTAL"),
+            body = com.winlator.star.ui.simple.T("Pick a Google TV or Chromecast from the list — nothing to install on the TV."),
+            pros = listOf(com.winlator.star.ui.simple.T("Nothing to set up on the TV"), com.winlator.star.ui.simple.T("Uses devices you already have")),
             cons = listOf(
-                "A few seconds of lag (video is buffered) — good for slower games, not fast ones",
-                "Video only for now — the game's sound stays on this device",
-                "Google TV / Chromecast only — Roku isn't listed here"
+                com.winlator.star.ui.simple.T("A few seconds of lag (video is buffered) — good for slower games, not fast ones"),
+                com.winlator.star.ui.simple.T("Video only for now — the game's sound stays on this device"),
+                com.winlator.star.ui.simple.T("Google TV / Chromecast only — Roku isn't listed here")
             )
         )
         HelpBlock(
-            title = "Cast — with a receiver app (coming later)",
-            body = "Install our small app on the Google TV once, then cast from this same list.",
-            pros = listOf("Crisp, low-lag — good for any game", "Phone stays free (blank phone, game on TV)"),
-            cons = listOf("Needs a one-time install on the Google TV", "Won't work on Roku (closed device)")
+            title = com.winlator.star.ui.simple.T("Cast — with a receiver app (coming later)"),
+            body = com.winlator.star.ui.simple.T("Install our small app on the Google TV once, then cast from this same list."),
+            pros = listOf(com.winlator.star.ui.simple.T("Crisp, low-lag — good for any game"), com.winlator.star.ui.simple.T("Phone stays free (blank phone, game on TV)")),
+            cons = listOf(com.winlator.star.ui.simple.T("Needs a one-time install on the Google TV"), com.winlator.star.ui.simple.T("Won't work on Roku (closed device)"))
         )
         HelpBlock(
-            title = "Wired cable — lowest lag today",
-            body = "A USB-C→HDMI cable moves the game to the TV with almost no lag.",
-            pros = listOf("Best quality and responsiveness", "No Wi-Fi needed"),
-            cons = listOf("Needs a cable and an HDMI port")
+            title = com.winlator.star.ui.simple.T("Wired cable — lowest lag today"),
+            body = com.winlator.star.ui.simple.T("A USB-C→HDMI cable moves the game to the TV with almost no lag."),
+            pros = listOf(com.winlator.star.ui.simple.T("Best quality and responsiveness"), com.winlator.star.ui.simple.T("No Wi-Fi needed")),
+            cons = listOf(com.winlator.star.ui.simple.T("Needs a cable and an HDMI port"))
         )
         HelpBlock(
-            title = "Roku TVs",
-            body = "Roku can't run our app and can't take our stream. Use Android's built-in Screen " +
-                "Mirroring (in Settings) with the Roku's Screen-mirroring turned on.",
-            pros = listOf("No app needed"),
-            cons = listOf("Uses Android's system screen, not this in-app list", "Depends on your phone's Miracast")
+            title = com.winlator.star.ui.simple.T("Roku TVs"),
+            body = "Roku 无法运行本应用也无法接收直连流。请在 Roku 开启屏幕镜像后，使用 Android 系统设置中的无线投屏/屏幕镜像。",
+            pros = listOf(com.winlator.star.ui.simple.T("No app needed")),
+            cons = listOf(com.winlator.star.ui.simple.T("Uses Android's system screen, not this in-app list"), com.winlator.star.ui.simple.T("Depends on your phone's Miracast"))
         )
     }
 }

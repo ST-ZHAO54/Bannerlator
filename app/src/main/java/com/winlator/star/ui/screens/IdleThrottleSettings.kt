@@ -76,7 +76,7 @@ internal fun IdleThrottleRow(
             Box(Modifier.matchParentSize().clickable { open = true })
         }
         IconButton(onClick = onHelp) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
         }
     }
     if (open) {
@@ -109,7 +109,7 @@ internal fun IdleThrottleDialog(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.idle_throttle), modifier = Modifier.weight(1f))
                 IconButton(onClick = { help = true }) {
-                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(20.dp))
                 }
             }
         },

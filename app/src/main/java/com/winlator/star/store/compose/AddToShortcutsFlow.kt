@@ -83,17 +83,17 @@ fun ContainerPickerDialog(
     if (rememberXmbHome()) {
         val choices = containers.map { container ->
             XmbChoice(
-                title = container.name?.takeIf { it.isNotEmpty() } ?: "Container ${container.id}",
+                title = container.name?.takeIf { it.isNotEmpty() } ?: com.winlator.star.ui.simple.T("Container %1$s", container.id),
                 subtitle = listOf(container.wineVersion.orEmpty(), container.screenSize.orEmpty())
                     .filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null },
                 note = note(container),
             )
         }
         XmbContainerPickerDialog(
-            title = title ?: "Select container",
-            subtitle = if (title == null) "Adding \"$gameName\"" else null,
+            title = title ?: com.winlator.star.ui.simple.T("Select container"),
+            subtitle = if (title == null) com.winlator.star.ui.simple.T("Adding \"%1$s\"", gameName) else null,
             choices = choices,
-            emptyText = "No containers yet — create one in the Containers screen first.",
+            emptyText = com.winlator.star.ui.simple.T("No containers yet — create one in the Containers screen first."),
             onPick = { index -> containers.getOrNull(index)?.let(onSelected) },
             onDismiss = onDismiss,
         )
@@ -101,11 +101,11 @@ fun ContainerPickerDialog(
     }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title ?: "Add \"$gameName\" to container") },
+        title = { Text(title ?: com.winlator.star.ui.simple.T("Add \"%1$s\" to container", gameName)) },
         text = {
             if (containers.isEmpty()) {
                 Text(
-                    text = "No containers yet — create one in the Containers screen first.",
+                    text = com.winlator.star.ui.simple.T("No containers yet — create one in the Containers screen first."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -117,7 +117,7 @@ fun ContainerPickerDialog(
                         )
                         // Same name + wineVersion · resolution subtitle as ContainerItem.
                         val name = container.name?.takeIf { it.isNotEmpty() }
-                            ?: "Container ${container.id}"
+                            ?: com.winlator.star.ui.simple.T("Container %1$s", container.id)
                         val subtitle = listOf(container.wineVersion.orEmpty(), container.screenSize.orEmpty())
                             .filter { it.isNotEmpty() }.joinToString(" · ")
                         Row(
@@ -159,7 +159,7 @@ fun ContainerPickerDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) }
         },
     )
 }
@@ -174,18 +174,18 @@ fun AddResultDialog(
     if (rememberXmbHome()) {
         if (result.success) {
             XmbMessageDialog(
-                title = "Added to Shortcuts",
-                message = "\"${result.gameName}\" is ready in Shortcuts." + (result.note?.let { "\n\n$it" } ?: ""),
-                confirmText = "Open Shortcuts",
+                title = com.winlator.star.ui.simple.T("Added to Shortcuts"),
+                message = com.winlator.star.ui.simple.T("\"%1$s\" is ready in Shortcuts.", result.gameName) + (result.note?.let { "\n\n$it" } ?: ""),
+                confirmText = com.winlator.star.ui.simple.T("Open Shortcuts"),
                 onConfirm = onOpenShortcuts,
                 onDismiss = onDismiss,
-                dismissText = "Close",
+                dismissText = com.winlator.star.ui.simple.T("Close"),
             )
         } else {
             XmbMessageDialog(
-                title = "Couldn't add shortcut",
+                title = com.winlator.star.ui.simple.T("Couldn't add shortcut"),
                 message = result.message,
-                confirmText = "OK",
+                confirmText = "确定",
                 onConfirm = onDismiss,
                 onDismiss = onDismiss,
             )
@@ -195,22 +195,22 @@ fun AddResultDialog(
     if (result.success) {
         OutlinedAlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Added to Shortcuts") },
-            text = { Text("\"${result.gameName}\" is ready in Shortcuts." + (result.note?.let { "\n\n$it" } ?: "")) },
+            title = { Text(com.winlator.star.ui.simple.T("Added to Shortcuts")) },
+            text = { Text(com.winlator.star.ui.simple.T("\"%1$s\" is ready in Shortcuts.", result.gameName) + (result.note?.let { "\n\n$it" } ?: "")) },
             confirmButton = {
-                TextButton(onClick = onOpenShortcuts) { Text("Open Shortcuts") }
+                TextButton(onClick = onOpenShortcuts) { Text(com.winlator.star.ui.simple.T("Open Shortcuts")) }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text("Close") }
+                TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Close")) }
             },
         )
     } else {
         OutlinedAlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Couldn't add shortcut") },
+            title = { Text(com.winlator.star.ui.simple.T("Couldn't add shortcut")) },
             text = { Text(result.message) },
             confirmButton = {
-                TextButton(onClick = onDismiss) { Text("OK") }
+                TextButton(onClick = onDismiss) { Text("确定") }
             },
         )
     }

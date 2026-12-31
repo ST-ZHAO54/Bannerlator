@@ -171,7 +171,7 @@ fun GameArtPickerSheet(
                                     .clickable { onPickFile() },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text("Choose\nimage…", fontSize = 12.sp, color = cs.primary, textAlign = TextAlign.Center)
+                                Text(com.winlator.star.ui.simple.T("Choose\nimage…"), fontSize = 12.sp, color = cs.primary, textAlign = TextAlign.Center)
                             }
                         }
                     }

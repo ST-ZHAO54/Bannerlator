@@ -194,7 +194,7 @@ class MediaVideoActivity : ComponentActivity() {
                         onClick = { finish() },
                         modifier = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)),
                     ) {
-                        Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                        Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = Color.White)
                     }
                     Text(
                         text = title,
@@ -209,7 +209,7 @@ class MediaVideoActivity : ComponentActivity() {
                         onClick = { MediaPlayback.openExternal(this@MediaVideoActivity, MediaVideo.Direct(url, null, title)) },
                         modifier = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)),
                     ) {
-                        Icon(Icons.Filled.OpenInNew, contentDescription = "Open in another app", tint = Color.White)
+                        Icon(Icons.Filled.OpenInNew, contentDescription = com.winlator.star.ui.simple.T("Open in another app"), tint = Color.White)
                     }
                 }
             }

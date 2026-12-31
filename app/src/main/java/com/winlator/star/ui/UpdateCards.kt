@@ -87,7 +87,7 @@ private fun fmtSize(bytes: Long): String = when {
 private fun sizeLine(info: UpdateInfo): String {
     val patch = info.patch ?: return fmtSize(info.apkSize)
     val full = fmtSize(info.apkSize)
-    return fmtSize(patch.size) + if (full.isNotEmpty()) " (small update, full app $full)" else " (small update)"
+    return fmtSize(patch.size) + if (full.isNotEmpty()) "（增量更新，完整包 $full）" else com.winlator.star.ui.simple.T(" (small update)")
 }
 
 @Composable
@@ -132,15 +132,15 @@ fun UpdatePill(
                     Icon(Icons.Filled.SystemUpdate, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                 }
                 Column {
-                    Text("Update available", color = MaterialTheme.colorScheme.onSurface, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(com.winlator.star.ui.simple.T("Update available"), color = MaterialTheme.colorScheme.onSurface, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     val size = fmtSize(info.downloadSize)
                     Text(
                         "V ${info.versionName}" + (if (size.isNotEmpty()) " · $size" else ""),
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.5.sp, maxLines = 1,
                     )
                 }
-                PillButton("Dismiss", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onDismiss)
-                PillButton("View", UpdateGreen, Color.White, onView)
+                PillButton(com.winlator.star.ui.simple.T("Dismiss"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onDismiss)
+                PillButton(com.winlator.star.ui.simple.T("View"), UpdateGreen, Color.White, onView)
             }
         }
     }
@@ -170,7 +170,7 @@ fun UpdateHighlightsDialog(info: UpdateInfo, onLater: () -> Unit, onUpdate: () -
         UpdateCardSurface {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 CardHeader(
-                    title = "What's new in ${info.versionName}",
+                    title = com.winlator.star.ui.simple.T("What's new in %1$s", info.versionName),
                     subtitle = listOf(
                         "V ${BuildConfig.VERSION_NAME} → V ${info.versionName}",
                         sizeLine(info),
@@ -179,7 +179,7 @@ fun UpdateHighlightsDialog(info: UpdateInfo, onLater: () -> Unit, onUpdate: () -
                 )
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    "HIGHLIGHTS", color = MaterialTheme.colorScheme.primary, fontSize = 11.sp,
+                    com.winlator.star.ui.simple.T("HIGHLIGHTS"), color = MaterialTheme.colorScheme.primary, fontSize = 11.sp,
                     fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp,
                 )
                 Spacer(Modifier.height(8.dp))
@@ -204,14 +204,14 @@ fun UpdateHighlightsDialog(info: UpdateInfo, onLater: () -> Unit, onUpdate: () -
                     }
                 } else {
                     Text(
-                        info.notes.ifBlank { "Bug fixes and improvements." },
+                        info.notes.ifBlank { com.winlator.star.ui.simple.T("Bug fixes and improvements.") },
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.5.sp, lineHeight = 17.sp,
                     )
                 }
                 Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Your games, containers and settings are kept.",
+                        com.winlator.star.ui.simple.T("Your games, containers and settings are kept."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
                         modifier = Modifier.weight(1f),
                     )
@@ -219,12 +219,12 @@ fun UpdateHighlightsDialog(info: UpdateInfo, onLater: () -> Unit, onUpdate: () -
                         onClick = { (context as? Activity)?.let { UpdateManager.openReleasesPage(it) } },
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                         modifier = Modifier.height(28.dp),
-                    ) { Text("Full notes ↗", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.primary) }
+                    ) { Text(com.winlator.star.ui.simple.T("Full notes ↗"), fontSize = 11.5.sp, color = MaterialTheme.colorScheme.primary) }
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    CardButton("Later", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onLater, Modifier.weight(1f))
-                    CardButton("Update now", UpdateGreen, Color.White, onUpdate, Modifier.weight(1f))
+                    CardButton(com.winlator.star.ui.simple.T("Later"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onLater, Modifier.weight(1f))
+                    CardButton(com.winlator.star.ui.simple.T("Update now"), UpdateGreen, Color.White, onUpdate, Modifier.weight(1f))
                 }
             }
         }
@@ -269,8 +269,8 @@ private fun UpdateDownloadCard(s: DownloadState.Downloading) {
         UpdateCardSurface {
             Column {
                 CardHeader(
-                    title = "Updating to V ${s.info.versionName}",
-                    subtitle = if (s.small) "Downloading a small update…" else "Downloading the update…",
+                    title = com.winlator.star.ui.simple.T("Updating to V %1$s", s.info.versionName),
+                    subtitle = if (s.small) com.winlator.star.ui.simple.T("Downloading a small update…") else com.winlator.star.ui.simple.T("Downloading the update…"),
                 )
                 Spacer(Modifier.height(14.dp))
                 val known = s.total > 0
@@ -291,17 +291,17 @@ private fun UpdateDownloadCard(s: DownloadState.Downloading) {
                 Spacer(Modifier.height(6.dp))
                 Row {
                     val done = fmtSize(s.bytes).ifEmpty { "0 MB" }
-                    val left = if (known) " of ${fmtSize(s.total)}" else ""
+                    val left = if (known) " / ${fmtSize(s.total)}" else ""
                     val speed = if (s.bytesPerSec > 0) " · ${fmtSize(s.bytesPerSec)}/s" else ""
                     Text(done + left + speed, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.weight(1f))
                     if (known && s.bytesPerSec > 0) {
                         val remainMs = (s.total - s.bytes) * 1000 / s.bytesPerSec
-                        Text("about ${StringUtils.humanDuration(remainMs)} left", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                        Text(com.winlator.star.ui.simple.T("about %1$s left", StringUtils.humanDuration(remainMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                    CardButton("Cancel", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, { UpdateManager.cancelDownload() })
+                    CardButton(com.winlator.star.ui.simple.T("Cancel"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, { UpdateManager.cancelDownload() })
                 }
             }
         }
@@ -317,7 +317,7 @@ private fun UpdateRebuildCard(s: DownloadState.Rebuilding) {
     ) {
         UpdateCardSurface {
             Column {
-                CardHeader(title = "Updating to V ${s.info.versionName}", subtitle = "Building the update from the installed app…")
+                CardHeader(title = "正在更新至 V ${s.info.versionName}", subtitle = com.winlator.star.ui.simple.T("Building the update from the installed app…"))
                 Spacer(Modifier.height(14.dp))
                 if (s.total > 0 && s.bytes > 0) {
                     LinearProgressIndicator(
@@ -335,7 +335,7 @@ private fun UpdateRebuildCard(s: DownloadState.Rebuilding) {
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                    CardButton("Cancel", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, { UpdateManager.cancelDownload() })
+                    CardButton(com.winlator.star.ui.simple.T("Cancel"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, { UpdateManager.cancelDownload() })
                 }
             }
         }
@@ -347,11 +347,11 @@ private fun UpdateFailedCard(s: DownloadState.Failed, onRetry: () -> Unit, onRel
     Dialog(onDismissRequest = onClose) {
         UpdateCardSurface {
             Column {
-                CardHeader(title = "Update to V ${s.info.versionName} failed", subtitle = s.reason, tint = MaterialTheme.colorScheme.error)
+                CardHeader(title = com.winlator.star.ui.simple.T("Update to V %1$s failed", s.info.versionName), subtitle = s.reason, tint = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    CardButton("Release page", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onReleasePage, Modifier.weight(1f))
-                    CardButton("Retry", UpdateGreen, Color.White, onRetry, Modifier.weight(1f))
+                    CardButton(com.winlator.star.ui.simple.T("Release page"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onReleasePage, Modifier.weight(1f))
+                    CardButton(com.winlator.star.ui.simple.T("Retry"), UpdateGreen, Color.White, onRetry, Modifier.weight(1f))
                 }
             }
         }

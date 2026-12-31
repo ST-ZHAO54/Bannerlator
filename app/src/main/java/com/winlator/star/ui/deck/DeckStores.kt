@@ -93,11 +93,11 @@ internal enum class DeckStore(val label: String, val screen: Screen, val owns: (
 
 /** A store's second-level tabs. Friends is Steam-only. */
 private enum class StoreTab(val label: String, val icon: ImageVector) {
-    LIBRARY("Library", Icons.Filled.VideoLibrary),
-    STORE("Store", Icons.Filled.ShoppingBag),
-    FRIENDS("Friends", Icons.Filled.People),
-    PROFILE("Profile", Icons.Filled.AccountCircle),
-    DOWNLOADS("Downloads", Icons.Filled.Download),
+    LIBRARY(com.winlator.star.ui.simple.T("Library"), Icons.Filled.VideoLibrary),
+    STORE(com.winlator.star.ui.simple.T("Store"), Icons.Filled.ShoppingBag),
+    FRIENDS(com.winlator.star.ui.simple.T("Friends"), Icons.Filled.People),
+    PROFILE(com.winlator.star.ui.simple.T("Profile"), Icons.Filled.AccountCircle),
+    DOWNLOADS(com.winlator.star.ui.simple.T("Downloads"), Icons.Filled.Download),
 }
 
 private fun tabsOf(store: DeckStore): List<StoreTab> =
@@ -134,9 +134,9 @@ private fun playtimeText(context: Context, s: Shortcut): String {
     val ms = context.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE).getLong("${s.name}_playtime", 0L)
     val minutes = ms / 60_000L
     return when {
-        ms <= 0L -> "Not played yet"
-        minutes < 60L -> "${minutes.coerceAtLeast(1L)} min played"
-        else -> "%.1f h played".format(ms / 3_600_000.0)
+        ms <= 0L -> com.winlator.star.ui.simple.T("Not played yet")
+        minutes < 60L -> com.winlator.star.ui.simple.T("%1$s min played", minutes.coerceAtLeast(1L))
+        else -> com.winlator.star.ui.simple.T("%.1f h played").format(ms / 3_600_000.0)
     }
 }
 
@@ -185,7 +185,7 @@ internal fun DeckStoresPage(
         val open: () -> Unit = { optionsOpen = true }
         if (showStores) {
             deckActions.options.value = open
-            deckActions.optionsLabel.value = "Store options"
+            deckActions.optionsLabel.value = com.winlator.star.ui.simple.T("Store options")
         }
         onDispose { if (deckActions.options.value === open) deckActions.options.value = null }
     }
@@ -195,12 +195,12 @@ internal fun DeckStoresPage(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = gutter, vertical = 16.dp),
         ) {
-            DeckPageHeader(Icons.Filled.Storefront, "Stores", "Game stores are hidden. Turn on \"Show game stores\" in Settings > Appearance to list them here.")
+            DeckPageHeader(Icons.Filled.Storefront, com.winlator.star.ui.simple.T("Stores"), com.winlator.star.ui.simple.T("Game stores are hidden. Turn on \"Show game stores\" in Settings > Appearance to list them here."))
         }
         return
     }
 
-    DeckPageTitle("Stores", "Your storefronts: sign in, see what each one has installed here, and open its store, friends and downloads.")
+    DeckPageTitle(com.winlator.star.ui.simple.T("Stores"), com.winlator.star.ui.simple.T("Your storefronts: sign in, see what each one has installed here, and open its store, friends and downloads."))
     Column(modifier = Modifier.fillMaxSize().padding(top = 14.dp)) {
         // Store switcher, with the open / more buttons on the right (under it on a phone).
         val switcher: @Composable () -> Unit = {
@@ -213,15 +213,15 @@ internal fun DeckStoresPage(
                         label = st.label,
                         selected = i == storeIndex,
                         dot = if (signedIn[st] == true) cs.primary else cs.outline,
-                        trailing = if (signedIn[st] == true) null else "Sign in",
+                        trailing = if (signedIn[st] == true) null else com.winlator.star.ui.simple.T("Sign in"),
                     ) { if (i != storeIndex) { storeIndex = i; tabIndex = 0 } }
                 }
             }
         }
         val storeButtons: @Composable () -> Unit = {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(4.dp)) {
-                DeckButton("Open ${store.label}", Icons.AutoMirrored.Filled.OpenInNew, { context.startActivity(storeIntent(context, store, tab)) })
-                DeckButton("More", Icons.Filled.MoreHoriz, { optionsOpen = true }, glyph = "X")
+                DeckButton(com.winlator.star.ui.simple.T("Open %1$s", store.label), Icons.AutoMirrored.Filled.OpenInNew, { context.startActivity(storeIntent(context, store, tab)) })
+                DeckButton(com.winlator.star.ui.simple.T("More"), Icons.Filled.MoreHoriz, { optionsOpen = true }, glyph = "X")
             }
         }
         if (compact) {
@@ -240,7 +240,7 @@ internal fun DeckStoresPage(
             tabs = tabs.map { DeckTabItem(it.label, it.icon) },
             selected = tabs.indexOf(tab),
             onSelect = { tabIndex = it },
-            label = "Store tab",
+            label = com.winlator.star.ui.simple.T("Store tab"),
             modifier = Modifier.padding(horizontal = gutter),
         )
         Spacer(Modifier.height(10.dp))
@@ -301,17 +301,17 @@ private fun StoreLibrary(
             DeckCard {
                 if (!signedIn) {
                     DeckRow(
-                        title = "Sign in to ${store.label}",
-                        subtitle = "Your library, downloads and cloud saves need a signed-in account.",
+                        title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label),
+                        subtitle = com.winlator.star.ui.simple.T("Your library, downloads and cloud saves need a signed-in account."),
                         icon = Icons.AutoMirrored.Filled.Login,
                         onClick = onSignIn,
                     )
                     DeckRowDivider()
                 }
                 DeckRow(
-                    title = "Browse your full ${store.label} library",
-                    subtitle = if (games.isEmpty()) "Nothing from ${store.label} is installed yet. Install a game there and it shows up here and on Home."
-                               else "${games.size} installed here. Install more from the store's own library.",
+                    title = com.winlator.star.ui.simple.T("Browse your full %1$s library", store.label),
+                    subtitle = if (games.isEmpty()) com.winlator.star.ui.simple.T("Nothing from %1$s is installed yet. Install a game there and it shows up here and on Home.", store.label)
+                               else com.winlator.star.ui.simple.T("%1$s installed here. Install more from the store's own library.", games.size),
                     icon = Icons.Filled.VideoLibrary,
                     onClick = onBrowseAll,
                 )
@@ -373,22 +373,22 @@ private fun StoreGameCard(shortcut: Shortcut, subtitle: String, onClick: () -> U
 
 /** What each hand-off tab holds, in the words the store screens use. */
 private fun handOffText(store: DeckStore, tab: StoreTab): Pair<String, List<String>> = when (tab) {
-    StoreTab.STORE -> "Browse the ${store.label} store" to listOf(
-        "Featured games, deals and search",
-        "Game pages with media, requirements and price",
-        "Buy or claim, then install straight into a container",
+    StoreTab.STORE -> com.winlator.star.ui.simple.T("Browse the %1$s store", store.label) to listOf(
+        com.winlator.star.ui.simple.T("Featured games, deals and search"),
+        com.winlator.star.ui.simple.T("Game pages with media, requirements and price"),
+        com.winlator.star.ui.simple.T("Buy or claim, then install straight into a container"),
     )
-    StoreTab.FRIENDS -> "Steam friends and chat" to listOf(
-        "Who is online and what they are playing",
-        "Chat, invites and joining a friend's game",
+    StoreTab.FRIENDS -> com.winlator.star.ui.simple.T("Steam friends and chat") to listOf(
+        com.winlator.star.ui.simple.T("Who is online and what they are playing"),
+        com.winlator.star.ui.simple.T("Chat, invites and joining a friend's game"),
     )
-    StoreTab.PROFILE -> "Your ${store.label} account" to listOf(
-        "Avatar, name and account details",
-        "Store settings, cloud saves and sign-out",
+    StoreTab.PROFILE -> com.winlator.star.ui.simple.T("Your %1$s account", store.label) to listOf(
+        com.winlator.star.ui.simple.T("Avatar, name and account details"),
+        com.winlator.star.ui.simple.T("Store settings, cloud saves and sign-out"),
     )
-    else -> "Downloads" to listOf(
-        "Every store download and component download in one queue",
-        "Pause, resume, cancel and re-order",
+    else -> com.winlator.star.ui.simple.T("Downloads") to listOf(
+        com.winlator.star.ui.simple.T("Every store download and component download in one queue"),
+        com.winlator.star.ui.simple.T("Pause, resume, cancel and re-order"),
     )
 }
 
@@ -419,16 +419,16 @@ private fun StoreHandOff(
             DeckRowDivider()
             if (signedIn) {
                 DeckRow(
-                    title = if (tab == StoreTab.DOWNLOADS) "Open downloads" else "Open ${store.label} ${tab.label}",
-                    subtitle = "Opens the ${store.label} screen on this tab. Back returns here.",
-                    trailing = { DeckButton("Open", Icons.AutoMirrored.Filled.OpenInNew, onOpen, primary = true) },
+                    title = if (tab == StoreTab.DOWNLOADS) com.winlator.star.ui.simple.T("Open downloads") else "打开 ${store.label} ${tab.label}",
+                    subtitle = com.winlator.star.ui.simple.T("Opens the %1$s screen on this tab. Back returns here.", store.label),
+                    trailing = { DeckButton(com.winlator.star.ui.simple.T("Open"), Icons.AutoMirrored.Filled.OpenInNew, onOpen, primary = true) },
                     onClick = onOpen,
                 )
             } else {
                 DeckRow(
-                    title = "Sign in to ${store.label}",
-                    subtitle = "You'll come back here once you're signed in.",
-                    trailing = { DeckButton("Sign in", Icons.AutoMirrored.Filled.Login, onSignIn, primary = true) },
+                    title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label),
+                    subtitle = com.winlator.star.ui.simple.T("You'll come back here once you're signed in."),
+                    trailing = { DeckButton(com.winlator.star.ui.simple.T("Sign in"), Icons.AutoMirrored.Filled.Login, onSignIn, primary = true) },
                     onClick = onSignIn,
                 )
             }
@@ -459,7 +459,7 @@ private fun StoreOptionsDialog(
                     .padding(vertical = 14.dp),
             ) {
                 Text(
-                    text = "${store.label} options",
+                    text = com.winlator.star.ui.simple.T("%1$s options", store.label),
                     color = cs.onSurface,
                     fontFamily = SoraFamily,
                     fontWeight = FontWeight.Bold,
@@ -467,11 +467,11 @@ private fun StoreOptionsDialog(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                 )
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    if (!signedIn) DeckRow(title = "Sign in to ${store.label}", icon = Icons.AutoMirrored.Filled.Login, onClick = onSignIn)
+                    if (!signedIn) DeckRow(title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label), icon = Icons.AutoMirrored.Filled.Login, onClick = onSignIn)
                     tabsOf(store).filter { it != StoreTab.LIBRARY }.forEach { t ->
-                        DeckRow(title = "Open ${t.label}", icon = t.icon, onClick = { onOpenTab(t) })
+                        DeckRow(title = "打开${t.label}", icon = t.icon, onClick = { onOpenTab(t) })
                     }
-                    DeckRow(title = "Open full library", icon = Icons.Filled.VideoLibrary, onClick = { onOpenTab(StoreTab.LIBRARY) })
+                    DeckRow(title = com.winlator.star.ui.simple.T("Open full library"), icon = Icons.Filled.VideoLibrary, onClick = { onOpenTab(StoreTab.LIBRARY) })
                 }
             }
         }

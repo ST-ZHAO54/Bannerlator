@@ -107,12 +107,12 @@ private fun SteamLibraryScreen(onBack: () -> Unit) {
                 IconButton(onClick = onBack, modifier = Modifier.steamFocusRing()) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = com.winlator.star.ui.simple.T("Back"),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
                 Text(
-                    text = "Steam Library",
+                    text = com.winlator.star.ui.simple.T("Steam Library"),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(start = 4.dp),
@@ -133,14 +133,14 @@ private fun SteamLibraryScreen(onBack: () -> Unit) {
                 ) {
                     Icon(
                         imageVector = if (viewMode == "grid") Icons.Filled.ViewList else Icons.Filled.GridView,
-                        contentDescription = if (viewMode == "grid") "List view" else "Grid view",
+                        contentDescription = if (viewMode == "grid") com.winlator.star.ui.simple.T("List view") else com.winlator.star.ui.simple.T("Grid view"),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
                 IconButton(onClick = library.refresh, modifier = Modifier.steamFocusRing()) {
                     Icon(
                         imageVector = Icons.Filled.Refresh,
-                        contentDescription = "Refresh",
+                        contentDescription = com.winlator.star.ui.simple.T("Refresh"),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }

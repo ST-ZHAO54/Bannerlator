@@ -173,17 +173,17 @@ fun SteamProfileTab(
     // Cached profile is a first-class source here too, so the name doesn't pop in late either.
     val displayName = self?.displayName ?: profile?.personaName
         ?: runCatching { SteamRepository.getInstance().displayName }.getOrNull()?.takeIf { it.isNotBlank() }
-        ?: "Steam user"
+        ?: com.winlator.star.ui.simple.T("Steam user")
 
     val onRename: (String) -> Unit = { newName ->
         val trimmed = newName.trim().take(32)
         if (trimmed.isNotBlank() && trimmed != displayName) {
             if (setPersonaName(trimmed, personaState)) {
                 StorefrontLog.i(StorefrontLog.PROFILE, "persona name changed (${trimmed.length} chars)")
-                onMessage("Persona name changed to $trimmed")
+                onMessage(com.winlator.star.ui.simple.T("Persona name changed to %1$s", trimmed))
             } else {
                 StorefrontLog.w(StorefrontLog.PROFILE, "setPersonaName FAILED — neither engine nor JavaSteam handler is live")
-                onMessage("Couldn't change your persona name — not connected to Steam.")
+                onMessage(com.winlator.star.ui.simple.T("Couldn't change your persona name — not connected to Steam."))
             }
         }
     }
@@ -192,10 +192,10 @@ fun SteamProfileTab(
         personaState = state
         if (setPersonaState(state)) {
             StorefrontLog.i(StorefrontLog.PROFILE, "persona state -> ${state.name} (code ${state.code()})")
-            onMessage("Status set to ${state.name}")
+            onMessage("状态已设为${personaLabel(state)}")
         } else {
             StorefrontLog.w(StorefrontLog.PROFILE, "setPersonaState(${state.name}) FAILED — no live session")
-            onMessage("Couldn't change your status — not connected to Steam.")
+            onMessage(com.winlator.star.ui.simple.T("Couldn't change your status — not connected to Steam."))
         }
     }
 
@@ -205,8 +205,8 @@ fun SteamProfileTab(
             contentAlignment = Alignment.Center,
         ) {
             StoreNotice(
-                title = "Not signed in",
-                body = "Sign in to Steam to see your profile, level and playtime.",
+                title = com.winlator.star.ui.simple.T("Not signed in"),
+                body = com.winlator.star.ui.simple.T("Sign in to Steam to see your profile, level and playtime."),
             )
         }
         return
@@ -431,7 +431,7 @@ private fun IdentityCard(c: ProfileTabContent) {
                                 LevelChip(lvl)
                             }
                             Spacer(Modifier.width(8.dp))
-                            MiniButton("Edit", first = true) { editing = true }
+                            MiniButton(com.winlator.star.ui.simple.T("Edit"), first = true) { editing = true }
                         }
                     }
                     Text(
@@ -453,7 +453,7 @@ private fun IdentityCard(c: ProfileTabContent) {
                     Spacer(Modifier.height(7.dp))
                     SteamIdRow(c.steamId) {
                         copyToClipboard(ctx, "Steam ID", c.steamId.toString())
-                        c.onMessage("Steam ID copied")
+                        c.onMessage(com.winlator.star.ui.simple.T("Steam ID copied"))
                     }
                 }
             }
@@ -547,7 +547,7 @@ private fun LevelChip(level: Int) {
             .background(LocalAccentDim.current)
             .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
             .padding(horizontal = 7.dp, vertical = 2.dp)
-            .semantics { contentDescription = "Steam account level $level" },
+            .semantics { contentDescription = com.winlator.star.ui.simple.T("Steam account level %1$s", level) },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -601,7 +601,7 @@ private fun SteamIdRow(steamId: Long, onCopy: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = "Copy",
+            text = com.winlator.star.ui.simple.T("Copy"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -612,10 +612,10 @@ private fun SteamIdRow(steamId: Long, onCopy: () -> Unit) {
 // ── Status chips ──────────────────────────────────────────────────────────────────────────────
 
 private val PERSONA_CHOICES = listOf(
-    EPersonaState.Online to "Online",
-    EPersonaState.Away to "Away",
-    EPersonaState.Invisible to "Invisible",
-    EPersonaState.Offline to "Offline",
+    EPersonaState.Online to com.winlator.star.ui.simple.T("Online"),
+    EPersonaState.Away to com.winlator.star.ui.simple.T("Away"),
+    EPersonaState.Invisible to com.winlator.star.ui.simple.T("Invisible"),
+    EPersonaState.Offline to com.winlator.star.ui.simple.T("Offline"),
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -686,21 +686,21 @@ private fun StatTiles(c: ProfileTabContent, columns: Int = 4) {
     val stats = listOf(
         ProfileStat(
             value = (c.profile?.gamesCount ?: c.libraryCount.takeIf { it > 0 })?.let { fmtCount(it) } ?: "—",
-            label = "Games",
+            label = com.winlator.star.ui.simple.T("Games"),
         ),
         ProfileStat(
-            value = c.profile?.hoursTotal?.let { "${fmtCount(it.roundToInt())}h" } ?: "—",
-            label = "Played",
+            value = c.profile?.hoursTotal?.let { com.winlator.star.ui.simple.T("%1$sh", fmtCount(it.roundToInt())) } ?: "—",
+            label = com.winlator.star.ui.simple.T("Played"),
         ),
         ProfileStat(
             // No global achievement total is exposed anywhere in this build — SteamAchievementStore
             // is per-app. An honest dash beats an invented number.
             value = "—",
-            label = "Achiev.",
+            label = com.winlator.star.ui.simple.T("Achiev."),
         ),
         ProfileStat(
             value = if (c.friendsCount > 0) fmtCount(c.friendsCount) else "—",
-            label = "Friends",
+            label = com.winlator.star.ui.simple.T("Friends"),
             onClick = c.onOpenFriends,
         ),
     )
@@ -791,12 +791,12 @@ private fun BadgesRail(c: ProfileTabContent) {
     val badge = c.profile?.favoriteBadge
     val equipped = c.profile?.equipped ?: BlPlayerProfile.EquippedItems.NONE
     val equippedTiles = listOfNotNull(
-        equipped.avatarFrame?.let { it to "Avatar frame" },
-        equipped.animatedAvatar?.let { it to "Animated avatar" },
-        equipped.profileBackground?.let { it to "Profile background" },
-        equipped.miniProfileBackground?.let { it to "Mini background" },
-        equipped.profileModifier?.let { it to "Profile modifier" },
-        equipped.steamDeckKeyboardSkin?.let { it to "Keyboard skin" },
+        equipped.avatarFrame?.let { it to com.winlator.star.ui.simple.T("Avatar frame") },
+        equipped.animatedAvatar?.let { it to com.winlator.star.ui.simple.T("Animated avatar") },
+        equipped.profileBackground?.let { it to com.winlator.star.ui.simple.T("Profile background") },
+        equipped.miniProfileBackground?.let { it to com.winlator.star.ui.simple.T("Mini background") },
+        equipped.profileModifier?.let { it to com.winlator.star.ui.simple.T("Profile modifier") },
+        equipped.steamDeckKeyboardSkin?.let { it to com.winlator.star.ui.simple.T("Keyboard skin") },
     )
 
     // A showcased badge only earns a tile when we can actually draw something.
@@ -816,7 +816,7 @@ private fun BadgesRail(c: ProfileTabContent) {
     }
     if (badgeArt.isEmpty() && equippedTiles.isEmpty()) return
 
-    StoreSectionHeader("Badges & Showcase", "Showcased on your profile")
+    StoreSectionHeader(com.winlator.star.ui.simple.T("Badges & Showcase"), com.winlator.star.ui.simple.T("Showcased on your profile"))
     LazyRow(
         modifier = Modifier.fillMaxWidth().focusGroup(),
         contentPadding = PaddingValues(horizontal = 14.dp),
@@ -826,12 +826,12 @@ private fun BadgesRail(c: ProfileTabContent) {
             item(key = "favorite_badge") {
                 BadgeTile(
                     candidates = badgeArt,
-                    caption = "Game badge",
+                    caption = com.winlator.star.ui.simple.T("Game badge"),
                     // Explicitly "Badge level": this is the level of THIS badge, which is a
                     // different number from the account level in the chip beside the persona name.
                     // The device build showed "Level 22" here next to an account level of 12 and
                     // read as a contradiction.
-                    sub = if (badge.level > 0) "Badge level ${badge.level}" else null,
+                    sub = if (badge.level > 0) com.winlator.star.ui.simple.T("Badge level %1$s", badge.level) else null,
                     onClick = { c.onOpenApp(badge.appId) },
                 )
             }
@@ -934,15 +934,14 @@ private fun RecentlyPlayedList(c: ProfileTabContent, fillsPane: Boolean = false)
         // copy commits to neither.
         Box(modifier = paneBox, contentAlignment = Alignment.Center) {
             StoreNotice(
-                title = "No recent play data",
-                body = "Steam only shares playtime when your game details are public. " +
-                    "Anything you've played recently will show up here once it does.",
+                title = com.winlator.star.ui.simple.T("No recent play data"),
+                body = "仅当你的 Steam 游戏详情设为公开时才会共享游玩时长。公开后，近期游玩的游戏将显示在此处。",
             )
         }
         return
     }
 
-    StoreSectionHeader("Recently Played", "By playtime")
+    StoreSectionHeader(com.winlator.star.ui.simple.T("Recently Played"), com.winlator.star.ui.simple.T("By playtime"))
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -986,7 +985,7 @@ private fun RecentRow(game: SteamFriendsStore.RecentGame, onClick: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = "${fmtCount(game.hours.roundToInt())}h",
+                text = "${fmtCount(game.hours.roundToInt())} 小时",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -1032,12 +1031,12 @@ private fun presenceOf(state: EPersonaState): SteamFriendsStore.Presence = when 
 }
 
 private fun personaLabel(state: EPersonaState): String = when (state) {
-    EPersonaState.Online -> "Online"
-    EPersonaState.Away -> "Away"
-    EPersonaState.Snooze -> "Snooze"
-    EPersonaState.Busy -> "Busy"
-    EPersonaState.Invisible -> "Invisible"
-    EPersonaState.Offline -> "Offline"
+    EPersonaState.Online -> com.winlator.star.ui.simple.T("Online")
+    EPersonaState.Away -> com.winlator.star.ui.simple.T("Away")
+    EPersonaState.Snooze -> com.winlator.star.ui.simple.T("Snooze")
+    EPersonaState.Busy -> com.winlator.star.ui.simple.T("Busy")
+    EPersonaState.Invisible -> com.winlator.star.ui.simple.T("Invisible")
+    EPersonaState.Offline -> com.winlator.star.ui.simple.T("Offline")
     else -> state.name
 }
 

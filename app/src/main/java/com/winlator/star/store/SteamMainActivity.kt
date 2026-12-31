@@ -755,7 +755,7 @@ private fun RailOverflow(
                 onClick = { expanded = false; showLibraryLocations = true },
             )
             DropdownMenuItem(
-                text = { Text("Save Manager") },
+                text = { Text(com.winlator.star.ui.simple.T("Save Manager")) },
                 leadingIcon = {
                     Icon(Icons.Filled.CloudSync, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 },
@@ -765,7 +765,7 @@ private fun RailOverflow(
                 },
             )
             DropdownMenuItem(
-                text = { Text("Friends & chat settings") },
+                text = { Text(com.winlator.star.ui.simple.T("Friends & chat settings")) },
                 leadingIcon = {
                     Icon(Icons.Filled.Settings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 },
@@ -849,11 +849,11 @@ private fun StorefrontActions(
             onClick = { runCatching { ctx.startActivity(Intent(ctx, SteamSaveManagerActivity::class.java)) } },
             modifier = Modifier.steamFocusRing(),
         ) {
-            Icon(Icons.Filled.CloudSync, contentDescription = "Save Manager", tint = accent)
+            Icon(Icons.Filled.CloudSync, contentDescription = com.winlator.star.ui.simple.T("Save Manager"), tint = accent)
         }
         DownloadsButton()
         IconButton(onClick = { showSocialSettings = true }, modifier = Modifier.steamFocusRing()) {
-            Icon(Icons.Filled.Settings, contentDescription = "Friends & chat settings", tint = accent)
+            Icon(Icons.Filled.Settings, contentDescription = com.winlator.star.ui.simple.T("Friends & chat settings"), tint = accent)
         }
         IconButton(onClick = onSignOut, modifier = Modifier.steamFocusRing()) {
             Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Sign out", tint = accent)

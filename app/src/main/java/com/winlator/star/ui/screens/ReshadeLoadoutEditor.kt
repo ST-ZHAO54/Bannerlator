@@ -260,7 +260,7 @@ private fun ReshadeEffectEditorRow(
             modifier = Modifier.weight(1f).clickable { expanded = !expanded },
         )
         if (mode == ReshadeLoadout.MODE_SOLO && enabled) {
-            Text("active", style = MaterialTheme.typography.labelSmall, color = cs.primary,
+            Text(com.winlator.star.ui.simple.T("active"), style = MaterialTheme.typography.labelSmall, color = cs.primary,
                 modifier = Modifier.padding(end = 6.dp))
         }
         Icon(
@@ -271,7 +271,7 @@ private fun ReshadeEffectEditorRow(
     }
     if (expanded) {
         if (params.isEmpty()) {
-            Text("No tunable parameters.", style = MaterialTheme.typography.bodySmall,
+            Text(com.winlator.star.ui.simple.T("No tunable parameters."), style = MaterialTheme.typography.bodySmall,
                 color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp))
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

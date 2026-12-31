@@ -209,7 +209,7 @@ private fun FriendDetail(
         forceSingleColumn = true,
         // Game/lobby invites still aren't wired to the CM — same honest stub the standalone
         // screen shows, routed through the storefront's message bar instead of a Toast.
-        onInvite = { onMessage("Game invites are coming soon") },
+        onInvite = { onMessage(com.winlator.star.ui.simple.T("Game invites are coming soon")) },
         onRemove = { SteamFriendsStore.removeFriend(friend.steamId); onBack() },
         onViewOnSteam = {
             runCatching {
@@ -236,14 +236,14 @@ private fun FriendsTabHeader(
             verticalAlignment = Alignment.Bottom,
         ) {
             Text(
-                text = "Friends",
+                text = com.winlator.star.ui.simple.T("Friends"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.weight(1f))
             Text(
-                text = "$total total · $online online",
+                text = com.winlator.star.ui.simple.T("%1$s total · %2$s online", total, online),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -278,14 +278,14 @@ private fun EmptyDetailPane() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Pick a friend to start chatting",
+                text = com.winlator.star.ui.simple.T("Pick a friend to start chatting"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Long-press a friend for their profile, invites and more.",
+                text = com.winlator.star.ui.simple.T("Long-press a friend for their profile, invites and more."),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

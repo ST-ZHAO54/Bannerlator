@@ -198,7 +198,7 @@ private fun HomeTile(tile: FmHomeTile, refreshTick: Int, onOpen: (FmHomeTile) ->
         if (menu != null) {
             Row(Modifier.align(Alignment.TopEnd)) {
                 androidx.compose.material3.IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Filled.MoreVert, "More", tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More"), tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
                 if (menuOpen) FmMenu(expanded = true, onDismiss = { menuOpen = false }, entries = menu())
             }

@@ -80,16 +80,16 @@ internal fun XmbImportMethodDialog(
     onWindowsSteam: () -> Unit,
 ) {
     val options = listOf(
-        XmbMethod("Add game EXE", "Pick one game's .exe file", Icons.Filled.InsertDriveFile, onExe),
-        XmbMethod("Add games folder", "Scan a folder that holds all your games for their .exe files", Icons.Filled.Folder, onFolder),
-        XmbMethod("Add Android game", "Games installed on this phone, opened as normal Android apps", Icons.Filled.Android, onAndroid),
-        XmbMethod("Add Windows Steam client x64", "Valve's 64-bit Steam for Windows, downloaded from Steam", Icons.Filled.DesktopWindows, onWindowsSteam),
+        XmbMethod(com.winlator.star.ui.simple.T("Add game EXE"), com.winlator.star.ui.simple.T("Pick one game's .exe file"), Icons.Filled.InsertDriveFile, onExe),
+        XmbMethod(com.winlator.star.ui.simple.T("Add games folder"), com.winlator.star.ui.simple.T("Scan a folder that holds all your games for their .exe files"), Icons.Filled.Folder, onFolder),
+        XmbMethod(com.winlator.star.ui.simple.T("Add Android game"), com.winlator.star.ui.simple.T("Games installed on this phone, opened as normal Android apps"), Icons.Filled.Android, onAndroid),
+        XmbMethod(com.winlator.star.ui.simple.T("Add Windows Steam client x64"), com.winlator.star.ui.simple.T("Valve's 64-bit Steam for Windows, downloaded from Steam"), Icons.Filled.DesktopWindows, onWindowsSteam),
     )
     XmbDialogFrame(
-        title = "Add games",
-        subtitle = "Choose what to add to your library",
+        title = com.winlator.star.ui.simple.T("Add games"),
+        subtitle = com.winlator.star.ui.simple.T("Choose what to add to your library"),
         onDismiss = onDismiss,
-        footer = { XmbDialogButton("Cancel", onDismiss) },
+        footer = { XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onDismiss) },
     ) {
         val columns = xmbOptionColumns(LocalXmbDialogSize.current.width, options.size)
         XmbOptionGrid(columns = columns, count = options.size) { i, cellModifier ->
@@ -125,7 +125,7 @@ internal fun XmbContainerPickerDialog(
         subtitle = subtitle,
         onDismiss = onDismiss,
         scrollBody = false,
-        footer = { XmbDialogButton("Cancel", onDismiss) },
+        footer = { XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onDismiss) },
     ) {
         if (choices.isEmpty()) {
             XmbDialogText(emptyText, muted = true)
@@ -149,7 +149,7 @@ internal fun XmbContainerPickerDialog(
             if (systemPickerChecked != null) {
                 Box(Modifier.padding(top = 6.dp)) {
                     XmbCheckRow(
-                        title = "Use the system file picker",
+                        title = com.winlator.star.ui.simple.T("Use the system file picker"),
                         checked = systemPickerChecked,
                         onToggle = { onSystemPickerChange(!systemPickerChecked) },
                     )
@@ -180,13 +180,13 @@ internal fun XmbConfirmGameDialog(
     components: @Composable () -> Unit = {},
 ) {
     XmbDialogFrame(
-        title = "Confirm game",
-        subtitle = "Check the name and link it to its Steam page for the cover art",
+        title = com.winlator.star.ui.simple.T("Confirm game"),
+        subtitle = com.winlator.star.ui.simple.T("Check the name and link it to its Steam page for the cover art"),
         onDismiss = onDismiss,
         wide = true,
         footer = {
-            XmbDialogButton("Skip", onSkip)
-            XmbDialogButton("Save", onSave, primary = true, modifier = Modifier.xmbInitialFocus())
+            XmbDialogButton(com.winlator.star.ui.simple.T("Skip"), onSkip)
+            XmbDialogButton(com.winlator.star.ui.simple.T("Save"), onSave, primary = true, modifier = Modifier.xmbInitialFocus())
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -199,12 +199,12 @@ internal fun XmbConfirmGameDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = onNameChange,
-                        label = { Text("Game name") },
+                        label = { Text(com.winlator.star.ui.simple.T("Game name")) },
                         singleLine = true,
                         trailingIcon = {
                             if (name.isNotEmpty()) {
                                 IconButton(onClick = onNameClear) {
-                                    Icon(Icons.Filled.Close, contentDescription = "Clear")
+                                    Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear"))
                                 }
                             }
                         },
@@ -213,14 +213,14 @@ internal fun XmbConfirmGameDialog(
                     )
                 }
                 XmbDialogButton(
-                    text = if (searching) "Searching…" else "Search",
+                    text = if (searching) com.winlator.star.ui.simple.T("Searching…") else com.winlator.star.ui.simple.T("Search"),
                     onClick = onSearch,
                     enabled = !searching && name.isNotBlank(),
                     icon = Icons.Filled.Search,
                 )
             }
             if (results.isNotEmpty()) {
-                XmbDialogText("Tap a result to set the name and cover art", muted = true, small = true)
+                XmbDialogText(com.winlator.star.ui.simple.T("Tap a result to set the name and cover art"), muted = true, small = true)
                 // The linked result first, so the match is the first thing seen.
                 results.sortedByDescending { it.appId == linkedAppId }.forEach { hit ->
                     val linked = hit.appId == linkedAppId
@@ -229,16 +229,16 @@ internal fun XmbConfirmGameDialog(
                         selected = linked,
                         onSelect = { onPickResult(hit) },
                         subtitle = "App ID: ${hit.appId}",
-                        note = if (linked) "Linked" else null,
+                        note = if (linked) com.winlator.star.ui.simple.T("Linked") else null,
                         noteColor = MaterialTheme.colorScheme.primary,
                         leading = { SteamResultThumbnail(hit.appId) },
                     )
                 }
             } else if (searching) {
-                XmbProgressCard("Searching Steam…")
+                XmbProgressCard(com.winlator.star.ui.simple.T("Searching Steam…"))
             } else {
                 XmbDialogText(
-                    "Not the right game? Edit the name and search Steam to pick the correct one.",
+                    com.winlator.star.ui.simple.T("Not the right game? Edit the name and search Steam to pick the correct one."),
                     muted = true,
                     small = true,
                 )
@@ -255,12 +255,12 @@ internal fun XmbConfirmGameDialog(
 @Composable
 internal fun XmbScanProgressDialog(root: String, onCancel: () -> Unit) {
     XmbDialogFrame(
-        title = "Scanning for games",
-        subtitle = "Looking for each game's .exe",
+        title = com.winlator.star.ui.simple.T("Scanning for games"),
+        subtitle = com.winlator.star.ui.simple.T("Looking for each game's .exe"),
         onDismiss = onCancel,
-        footer = { XmbDialogButton("Cancel", onCancel, modifier = Modifier.xmbInitialFocus()) },
+        footer = { XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onCancel, modifier = Modifier.xmbInitialFocus()) },
     ) {
-        XmbProgressCard(title = "Scanning…", detail = root)
+        XmbProgressCard(title = com.winlator.star.ui.simple.T("Scanning…"), detail = root)
     }
 }
 
@@ -307,16 +307,20 @@ internal fun XmbFolderReviewDialog(
     val importable = candidates.count { !it.alreadyAdded }
     val skipped = candidates.size - importable
     XmbDialogFrame(
-        title = "Found ${xmbCountLabel(importable, "game")}",
-        subtitle = if (skipped > 0) "$skipped already added" else "Untick the games you do not want",
+        title = "找到 $importable 款游戏",
+        subtitle = if (skipped > 0) "已添加 $skipped 款" else com.winlator.star.ui.simple.T("Untick the games you do not want"),
         onDismiss = onCancel,
         wide = true,
         dismissible = !importing,
         scrollBody = false,
         footer = {
-            XmbDialogButton("Cancel", onCancel, enabled = !importing)
+            XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onCancel, enabled = !importing)
             XmbDialogButton(
-                text = xmbAddLabel(selected.size, importing),
+                text = when {
+                    importing -> "正在添加…"
+                    selected.isEmpty() -> "添加"
+                    else -> "添加 ${selected.size}"
+                },
                 onClick = onAdd,
                 primary = true,
                 enabled = selected.isNotEmpty() && !importing,
@@ -327,10 +331,10 @@ internal fun XmbFolderReviewDialog(
             val done = importProgress?.first ?: 0
             val total = importProgress?.second ?: selected.size
             XmbProgressCard(
-                title = "Adding ${xmbCountLabel(total, "game")}…",
+                title = "正在添加 $total 款游戏…",
                 progress = xmbProgressFraction(done, total),
                 trailing = if (total > 0) "$done / $total" else null,
-                detail = "Writing the shortcuts and fetching the cover art",
+                detail = com.winlator.star.ui.simple.T("Writing the shortcuts and fetching the cover art"),
             )
         } else {
             val warn = MaterialTheme.colorScheme.tertiary
@@ -349,15 +353,15 @@ internal fun XmbFolderReviewDialog(
                         subtitle = c.folder.name,
                         // Flagged rows name the exe, because that is what the user is asked to judge.
                         note = when {
-                            c.alreadyAdded -> "Already added"
-                            flagged -> "Check this one: ${c.exe.name}"
+                            c.alreadyAdded -> com.winlator.star.ui.simple.T("Already added")
+                            flagged -> com.winlator.star.ui.simple.T("Check this one: %1$s", c.exe.name)
                             else -> c.exe.name
                         },
                         noteColor = if (flagged) warn else Color.Unspecified,
                         leading = { XmbGameCover(c.coverUrl, c.name) },
                         trailing = {
                             // Every row, flagged or not: a confident pick can still be the wrong one.
-                            if (!c.alreadyAdded) XmbDialogButton("Change", { onChangeExe(c) })
+                            if (!c.alreadyAdded) XmbDialogButton(com.winlator.star.ui.simple.T("Change"), { onChangeExe(c) })
                         },
                         below = { componentsFor(c) },
                     )
@@ -371,7 +375,7 @@ internal fun XmbFolderReviewDialog(
 @Composable
 internal fun XmbScanComponents(count: Int, open: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(start = 12.dp, top = 4.dp)) {
-        XmbChoiceChip(text = (if (open) "▾ " else "▸ ") + "Components ($count)", selected = open, onClick = onToggle)
+        XmbChoiceChip(text = (if (open) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Components (%1$s)", count), selected = open, onClick = onToggle)
         if (open) Box(Modifier.padding(top = 6.dp)) { content() }
     }
 }
@@ -386,16 +390,16 @@ internal fun XmbExePickerDialog(
     onDismiss: () -> Unit,
 ) {
     XmbDialogFrame(
-        title = "Choose the game's .exe",
+        title = com.winlator.star.ui.simple.T("Choose the game's .exe"),
         subtitle = target.name,
         onDismiss = onDismiss,
         wide = true,
         scrollBody = false,
         footer = {
-            XmbDialogButton("Cancel", onDismiss)
+            XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onDismiss)
             // Escape hatch: the real exe can be missing from the list if it was filtered as an installer / helper or sits deeper
             // than the scan goes.
-            XmbDialogButton("Browse…", onBrowse, icon = Icons.Filled.Folder)
+            XmbDialogButton(com.winlator.star.ui.simple.T("Browse…"), onBrowse, icon = Icons.Filled.Folder)
         },
     ) {
         LazyColumn(
@@ -411,7 +415,7 @@ internal fun XmbExePickerDialog(
                     title = exe.name,
                     selected = current,
                     onSelect = { onPick(exe) },
-                    subtitle = if (rel.contains('/')) rel.substringBeforeLast('/') else "(folder root)",
+                    subtitle = if (rel.contains('/')) rel.substringBeforeLast('/') else com.winlator.star.ui.simple.T("(folder root)"),
                     modifier = if (current) Modifier.xmbInitialFocus() else Modifier,
                 )
             }
@@ -441,16 +445,20 @@ internal fun XmbAndroidGamePickerDialog(
     onDismiss: () -> Unit,
 ) {
     XmbDialogFrame(
-        title = "Add Android game",
-        subtitle = if (loading) "Reading installed apps…" else subtitle,
+        title = com.winlator.star.ui.simple.T("Add Android game"),
+        subtitle = if (loading) com.winlator.star.ui.simple.T("Reading installed apps…") else subtitle,
         onDismiss = onDismiss,
         wide = true,
         dismissible = !adding,
         scrollBody = false,
         footer = {
-            XmbDialogButton("Cancel", onDismiss, enabled = !adding)
+            XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onDismiss, enabled = !adding)
             XmbDialogButton(
-                text = xmbAddLabel(chosenCount, adding),
+                text = when {
+                    adding -> "正在添加…"
+                    chosenCount <= 0 -> "添加"
+                    else -> "添加 $chosenCount"
+                },
                 onClick = onAdd,
                 primary = true,
                 enabled = chosenCount > 0 && !adding,
@@ -466,22 +474,22 @@ internal fun XmbAndroidGamePickerDialog(
                 OutlinedTextField(
                     value = query,
                     onValueChange = onQueryChange,
-                    label = { Text("Search apps") },
+                    label = { Text(com.winlator.star.ui.simple.T("Search apps")) },
                     singleLine = true,
                     modifier = fieldModifier,
                     keyboardActions = xmbDoneActions(stopEditing),
                 )
             }
-            XmbChoiceChip("Games", selected = gamesOnly, onClick = { onGamesOnlyChange(true) }, enabled = !adding)
-            XmbChoiceChip("All apps", selected = !gamesOnly, onClick = { onGamesOnlyChange(false) }, enabled = !adding)
+            XmbChoiceChip(com.winlator.star.ui.simple.T("Games"), selected = gamesOnly, onClick = { onGamesOnlyChange(true) }, enabled = !adding)
+            XmbChoiceChip(com.winlator.star.ui.simple.T("All apps"), selected = !gamesOnly, onClick = { onGamesOnlyChange(false) }, enabled = !adding)
         }
         when {
-            loading -> XmbProgressCard("Reading installed apps…")
-            adding -> XmbProgressCard(title = "Adding ${xmbCountLabel(chosenCount, "game")}…", detail = "Writing the shortcuts")
+            loading -> XmbProgressCard(com.winlator.star.ui.simple.T("Reading installed apps…"))
+            adding -> XmbProgressCard(title = "正在添加 $chosenCount 款游戏…", detail = "正在创建快捷方式")
             else -> {
                 if (shown.isEmpty() && gamesOnly && query.isBlank()) {
                     XmbDialogText(
-                        "Some games don't tell Android they are games: try All apps.",
+                        com.winlator.star.ui.simple.T("Some games don't tell Android they are games: try All apps."),
                         muted = true,
                         small = true,
                     )
@@ -498,7 +506,7 @@ internal fun XmbAndroidGamePickerDialog(
                             checked = added || app.packageName in selected,
                             onToggle = { onToggle(app) },
                             enabled = !added,
-                            subtitle = if (added) "Already added" else app.packageName,
+                            subtitle = if (added) com.winlator.star.ui.simple.T("Already added") else app.packageName,
                             leading = { XmbAppIcon(app) },
                         )
                     }
@@ -551,24 +559,24 @@ internal fun XmbWindowsSteamDialog(
 ) {
     val running = progress != null
     val buttons: @Composable RowScope.() -> Unit = {
-        XmbDialogButton("Cancel", onCancel)
+        XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onCancel)
         XmbDialogButton(confirmText, onConfirm, primary = true, enabled = confirmEnabled)
     }
     XmbDialogFrame(
         title = title,
-        subtitle = if (running) "This can take a minute" else "Where should Steam go?",
+        subtitle = if (running) com.winlator.star.ui.simple.T("This can take a minute") else com.winlator.star.ui.simple.T("Where should Steam go?"),
         onDismiss = onCancel,
         dismissible = !running,
         footer = if (running) null else buttons,
     ) {
         if (progress != null) {
             XmbProgressCard(
-                title = "Downloading Steam…",
+                title = com.winlator.star.ui.simple.T("Downloading Steam…"),
                 progress = progress / 100f,
-                detail = places.getOrNull(pick)?.let { "Saving to ${it.label}" },
+                detail = places.getOrNull(pick)?.let { com.winlator.star.ui.simple.T("Saving to %1$s", it.label) },
             )
         } else if (places.isEmpty()) {
-            XmbProgressCard("Checking the storage…")
+            XmbProgressCard(com.winlator.star.ui.simple.T("Checking the storage…"))
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 places.forEachIndexed { i, place ->
@@ -578,9 +586,9 @@ internal fun XmbWindowsSteamDialog(
                         onSelect = { onPick(i) },
                         enabled = place.fits,
                         subtitle = when {
-                            place.hasClient -> "Steam is already here"
-                            place.fits -> "${SteamSdInstall.fmtBytes(place.freeBytes)} free"
-                            else -> "Not enough space (${SteamSdInstall.fmtBytes(place.freeBytes)} free)"
+                            place.hasClient -> com.winlator.star.ui.simple.T("Steam is already here")
+                            place.fits -> "可用 ${SteamSdInstall.fmtBytes(place.freeBytes)}"
+                            else -> com.winlator.star.ui.simple.T("Not enough space (%1$s free)", SteamSdInstall.fmtBytes(place.freeBytes))
                         },
                         modifier = if (i == pick) Modifier.xmbInitialFocus() else Modifier,
                     )
@@ -599,35 +607,35 @@ internal fun XmbSteamUninstallDialog(
     onKeep: () -> Unit,
 ) {
     val buttons: @Composable RowScope.() -> Unit = {
-        XmbDialogButton("Keep Steam", onKeep, primary = true, modifier = Modifier.xmbInitialFocus())
-        XmbDialogButton("Uninstall", { plan?.let(onUninstall) }, enabled = plan != null, danger = true)
+        XmbDialogButton(com.winlator.star.ui.simple.T("Keep Steam"), onKeep, primary = true, modifier = Modifier.xmbInitialFocus())
+        XmbDialogButton(com.winlator.star.ui.simple.T("Uninstall"), { plan?.let(onUninstall) }, enabled = plan != null, danger = true)
     }
     XmbDialogFrame(
-        title = "Also uninstall Steam?",
+        title = com.winlator.star.ui.simple.T("Also uninstall Steam?"),
         onDismiss = onKeep,
         dismissible = !running,
         footer = if (running) null else buttons,
     ) {
         if (running || plan == null) {
-            XmbProgressCard(if (running) "Uninstalling Steam…" else "Checking Steam's folder…")
+            XmbProgressCard(if (running) com.winlator.star.ui.simple.T("Uninstalling Steam…") else com.winlator.star.ui.simple.T("Checking Steam's folder…"))
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                XmbDialogText("Deletes Steam from ${plan.where} (${SteamSdInstall.fmtBytes(plan.bytes)}).")
+                XmbDialogText(com.winlator.star.ui.simple.T("Deletes Steam from %1$s (%2$s).", plan.where, SteamSdInstall.fmtBytes(plan.bytes)))
                 if (plan.games > 0) {
                     XmbDialogText(
-                        if (plan.games == 1) "Includes 1 game installed in Steam's folder." else "Includes ${plan.games} games installed in Steam's folder.",
+                        "包含安装于 Steam 文件夹内的 ${plan.games} 款游戏。",
                         muted = true,
                     )
                 }
                 if (plan.keptGames > 0) {
                     XmbDialogText(
-                        if (plan.keptGames == 1) "Keeps 1 game from Bannerlator's Steam store." else "Keeps ${plan.keptGames} games from Bannerlator's Steam store.",
+                        "保留通过 Bannerlator Steam 商店安装的 ${plan.keptGames} 款游戏。",
                         muted = true,
                     )
                 }
                 if (plan.keptLibraries > 0) {
                     XmbDialogText(
-                        if (plan.keptLibraries == 1) "1 library folder with games is kept." else "${plan.keptLibraries} library folders with games are kept.",
+                        "保留 ${plan.keptLibraries} 个包含游戏的库文件夹。",
                         muted = true,
                     )
                 }

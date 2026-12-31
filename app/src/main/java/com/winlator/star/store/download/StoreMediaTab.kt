@@ -319,7 +319,7 @@ fun ScreenshotViewer(
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.45f)),
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                    Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = Color.White)
                 }
                 if (images.size > 1) {
                     Box(

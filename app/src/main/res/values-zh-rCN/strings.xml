@@ -208,4 +208,2231 @@
     <string name="help_download_speed_medium">速度和稳定性比较均衡。</string>
     <string name="help_download_speed_fast">并发更高，适合稳定的宽带。</string>
     <string name="help_download_speed_blazing">并发最高，网好时最快，但对服务器和本地存储压力也最大。</string>
+
+    <!-- Full Simplified Chinese localization -->
+    <string name="neuralscale_npu_label">Hexagon HTP %1$s</string>
+    <string name="neuralscale_npu_unsupported">此芯片不支持</string>
+    <string name="neuralscale_pack_busy">正在下载中</string>
+    <string name="neuralscale_pack_offline">无法连接下载服务器，请检查网络连接。</string>
+    <string name="neuralscale_pack_failed">下载失败，请重试。</string>
+    <string name="neuralscale_pack_corrupt">下载的文件已损坏，请重试。</string>
+    <string name="neuralscale_pack_unpack_failed">无法解压 NPU 运行包。</string>
+    <string name="neuralscale_pack_no_space">存储空间不足</string>
+    <string name="neuralscale_device_section">NPU</string>
+    <string name="neuralscale_device_npu">NPU</string>
+    <string name="neuralscale_device_npu_value">Qualcomm Hexagon HTP %1$s</string>
+    <string name="neuralscale_device_npu_none">不可用</string>
+    <string name="neuralscale_device_runtime">超分运行时</string>
+    <string name="neuralscale_runtime_system">设备内置</string>
+    <string name="neuralscale_runtime_pack">Bannerlator NPU 运行包</string>
+    <string name="neuralscale_runtime_not_installed">未安装</string>
+    <string name="neuralscale_runtime_not_supported">不支持</string>
+    <string name="app_name">Bannerlator Bionic</string>
+    <string name="fill_qwerty">填充：QWERTY 键盘</string>
+    <string name="fill_function_keys">填充：F1–F12</string>
+    <string name="fill_numpad">填充：小键盘</string>
+    <string name="hold_key">按住按键（激活期间保持按下）</string>
+    <string name="button_grid">按键网格</string>
+    <string name="cell_shape">单元格形状</string>
+    <string name="grid_spacing">按键间距</string>
+    <string name="grid_multitouch">多点触控</string>
+    <string name="custom_icons">自定义图标</string>
+    <string name="tint_custom_icon">使用强调色为自定义图标着色</string>
+    <string name="use_custom_icon_as_button">将自定义图标用作按键</string>
+    <string name="icon_content_description">图标 %1$d</string>
+    <string name="custom_icon_not_deleted">自定义图标未删除</string>
+    <string name="clear">清除</string>
+    <string name="do_you_want_to_remove_this_profile">确定要删除此配置文件吗？</string>
+    <string name="do_you_want_to_duplicate_this_profile">确定要复制此配置文件吗？</string>
+    <string name="do_you_want_to_duplicate_this_preset">确定要复制此预设吗？</string>
+    <string name="do_you_want_to_remove_this_container">确定要删除此容器吗？</string>
+    <string name="do_you_want_to_duplicate_this_container">确定要复制此容器吗？</string>
+    <string name="do_you_want_to_remove_this_shortcut">确定要删除此快捷方式吗？</string>
+    <string name="do_you_want_to_remove_this_controller">确定要删除此手柄配置吗？</string>
+    <string name="do_you_want_to_remove_this_wine_version">确定要删除此 Wine 版本吗？</string>
+    <string name="do_you_want_to_remove_this_preset">确定要删除此预设吗？</string>
+    <string name="do_you_want_to_end_this_process">确定要结束此进程吗？</string>
+    <string name="enabled">已启用</string>
+    <string name="disabled">已禁用</string>
+    <string name="container">容器</string>
+    <string name="new_environment_variable">新建环境变量</string>
+    <string name="environment_variables">环境变量</string>
+    <string name="value">值</string>
+    <string name="processor_affinity">处理器亲和性</string>
+    <string name="processor_affinity_32_bit_apps">处理器亲和性（32 位应用）</string>
+    <string name="cursor_speed">光标速度</string>
+    <string name="relative_mouse_movement">相对鼠标移动</string>
+    <string name="toggle_switch">切换开关</string>
+    <string name="swipe_tab">滑动</string>
+    <string name="swipe_buttons">按键</string>
+    <string name="swipe_dpad">十字键</string>
+    <string name="swipe_sticks">摇杆</string>
+    <string name="profile_exported_to">配置文件已导出至</string>
+    <string name="unable_to_import_profile">无法导入配置文件</string>
+    <string name="import_control_profile">导入 ICP / ICpx</string>
+    <string name="export_control_profile_icpx">导出 ICpx</string>
+    <string name="export_control_profile_icp_legacy">导出旧版 ICP</string>
+    <string name="select_control_profile">选择 ICP 或 ICpx 配置文件</string>
+    <string name="wine_configuration">Wine 配置</string>
+    <string name="registry_keys">注册表项</string>
+    <string name="csmt">CSMT（多线程命令流）</string>
+    <string name="gpu_name">GPU 名称</string>
+    <string name="offscreen_rendering_mode">离屏渲染模式</string>
+    <string name="strict_shader_math">严格着色器运算</string>
+    <string name="video_memory_size">显存大小</string>
+    <string name="show_fps">显示 FPS 计数器</string>
+    <string name="none">无</string>
+    <string name="custom_text">自定义文本</string>
+    <string name="icon">图标</string>
+    <string name="touchpad_help">触控板帮助</string>
+    <string name="touchpad_help_mouse_left_click_title">鼠标左键</string>
+    <string name="touchpad_help_mouse_left_click_description">单指轻点</string>
+    <string name="touchpad_help_mouse_right_click_title">鼠标右键</string>
+    <string name="touchpad_help_mouse_scroll_wheel_title">鼠标滚轮</string>
+    <string name="touchpad_help_mouse_scroll_wheel_description">双指轻点并滑动</string>
+    <string name="touchpad_help_main_menu_title">主菜单</string>
+    <string name="touchpad_help_main_menu_description">四指轻点</string>
+    <string name="duplicate">复制</string>
+    <string name="about">关于</string>
+    <string name="credits_and_third_party_apps">致谢与第三方应用</string>
+    <string name="loading">加载中…</string>
+    <string name="press_any_button_on_your_controller">请按手柄上的任意按键</string>
+    <string name="bindings">绑定</string>
+    <string name="dxwrapper">DX 包装器</string>
+    <string name="mouse_warp_override">鼠标重定向覆盖</string>
+    <string name="direct3d">Direct3D</string>
+    <string name="directsound">DirectSound</string>
+    <string name="directmusic">DirectMusic</string>
+    <string name="directplay">DirectPlay</string>
+    <string name="directshow">DirectShow</string>
+    <string name="directx">DirectX</string>
+    <string name="xaudio">XAudio</string>
+    <string name="vcrun2010">Visual C++ 2010</string>
+    <string name="builtinDecoder">内置解码器</string>
+    <string name="softwareDecoding">软件解码</string>
+    <string name="opengl">OpenGL</string>
+    <string name="renderer">渲染器</string>
+    <string name="exec_arguments">启动参数</string>
+    <string name="win_components">Windows 组件</string>
+    <string name="drives">磁盘驱动器</string>
+    <string name="range">范围</string>
+    <string name="enable">启用</string>
+    <string name="disable">禁用</string>
+    <string name="force">强制</string>
+    <string name="installed_wine">已安装的 Wine</string>
+    <string name="install_wine">安装 Wine</string>
+    <string name="arch">架构</string>
+    <string name="version">版本</string>
+    <string name="unable_to_install_wine">无法安装 Wine</string>
+    <string name="unable_to_remove_this_wine_version">无法删除此 Wine 版本</string>
+    <string name="wine_version">Wine 版本</string>
+    <string name="removing_wine">正在删除 Wine…</string>
+    <string name="preparing_installation">正在准备安装…</string>
+    <string name="finishing_installation">正在完成安装…</string>
+    <string name="storage_info">存储信息</string>
+    <string name="drive_c">C 盘：</string>
+    <string name="cache">缓存</string>
+    <string name="total">总计</string>
+    <string name="clear_cache">清除缓存</string>
+    <string name="estimated_used_space">预计已用空间</string>
+    <string name="advanced">高级</string>
+    <string name="system">系统</string>
+    <string name="letter">盘符</string>
+    <string name="target_path">目标路径</string>
+    <string name="xserver">XServer</string>
+    <string name="use_dri3_extension">使用 DRI3 扩展</string>
+    <string name="width">宽度</string>
+    <string name="height">高度</string>
+    <string name="old">旧</string>
+    <string name="_new">新</string>
+    <string name="task_manager">任务管理器</string>
+    <string name="process_name">进程名称</string>
+    <string name="pid">PID</string>
+    <string name="memory">内存</string>
+    <string name="end_process">结束进程</string>
+    <string name="new_task">新建任务</string>
+    <string name="processes">进程</string>
+    <string name="orientation">方向</string>
+    <string name="horizontal">水平</string>
+    <string name="vertical">垂直</string>
+    <string name="open_file">打开文件</string>
+    <string name="download_file">下载文件</string>
+    <string name="downloading_file">正在下载文件...</string>
+    <string name="unable_to_load_profile_list">无法加载配置文件列表</string>
+    <string name="copy">复制</string>
+    <string name="installed_version">已安装版本</string>
+    <string name="unable_to_download_file">无法下载文件</string>
+    <string name="stability">稳定</string>
+    <string name="compatibility">兼容</string>
+    <string name="intermediate">均衡</string>
+    <string name="extreme">极限</string>
+    <string name="extreme_2">极限-2</string>
+    <string name="fex_extreme_wn">极限-wn</string>
+    <string name="fex_extreme_tso_wn">极限 (TSO)-wn</string>
+    <string name="fex_extreme_gn">极限-gn</string>
+    <string name="fex_performance_x87_full">性能（完整 x87）</string>
+    <string name="fex_unreal_engine_3">虚幻引擎 3</string>
+    <string name="box64_env_var_help__dynarec"><![CDATA[
+        动态重编译器（Dynarec）——Box64 的核心组件。它将游戏的 x86 代码一次性转译为 ARM 代码，随后重复使用转译结果。<br /><br />
+        <b>0</b>：逐条解释执行每条指令。结果准确，但速度慢数倍，实际无法游玩，仅用于调试。<br />
+        <b>1</b>：转译并缓存代码，使游戏能够以可用速度运行。（默认）
+        <br /><br /><b>何时修改：</b>日常游玩切勿关闭此项。它仅用于排查疑似转译缺陷：如果游戏在 1 下表现异常，而在 0 下正常，说明问题出在重编译器而非游戏本身。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_sep"><![CDATA[
+        CALL/RET 的次级入口点。允许 Box64 直接跳转到已转译代码块的中间位置，而不必重新构建几乎相同的副本。<br /><br />
+        <b>0</b>：每个代码块仅保留一个入口点。重复块更多，内存占用更高。<br />
+        <b>1</b>：添加次级入口点。重复更少，速度略快。（默认）<br />
+        <b>2</b>：采用更激进的策略。<br /><br />
+        仅在启用 DYNAREC_CALLRET 时生效。
+        <br /><br /><b>何时修改：</b>保持默认即可。仅当你已经为加壳或带 DRM 保护的可执行文件关闭了 CALLRET 时，才值得调低此项，因为两者协同工作。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_noarch"><![CDATA[
+        控制 Box64 为每个已转译代码块保留的元数据量。这些记录用于在代码或内存发生变化时及时察觉并正确重新转译。<br /><br />
+        <b>0</b>：保留全部记录。最安全。（默认）<br />
+        <b>1</b>：精简部分记录，减少内存占用。<br />
+        <b>2</b>：激进精简。内存占用最低，但最容易出现异常行为。<br /><br />
+        <b>何时修改：</b>仅在 RAM 吃紧时调高——它以正确性换取内存。如果某款游戏在相同预设下原本正常、之后开始崩溃，请先将此项改回 0。]]></string>
+    <string name="box64_env_var_help__dynarec_volatile_metadata"><![CDATA[
+        64 位 Windows 程序可以携带 volatile 元数据，由编译器精确标注哪些内存访问不可重排。Box64 可以读取这些信息，只在游戏真正需要的地方强制执行严格内存顺序，而不必全局生效。<br /><br />
+        <b>0</b>：忽略该元数据。<br />
+        <b>1</b>：使用该元数据。通常比全局 STRONGMEM 更快且保持正确性。（默认）<br /><br />
+        仅对包含此元数据的 64 位 Windows 游戏生效。
+        <br /><br /><b>何时修改：</b>保持开启——它几乎没有额外开销，且对不含元数据的游戏自动无效。仅在排查它是否掩盖了其他内存序问题时才需要关闭。
+        ]]></string>
+    <string name="box64_env_var_help__dynacache"><![CDATA[
+        是否在运行间隙将已转译的代码块保留在磁盘上，以便下次启动时直接热启动。<br /><br />
+        <b>0</b>：关闭。每次启动重新转译。（默认）<br />
+        <b>1</b> / <b>2</b>：逐级增强缓存力度。启动更快、首次运行卡顿更少，但会占用更多磁盘空间。<br /><br />
+        游戏更新后如果出现异常行为，请清除容器缓存。
+        <br /><br /><b>何时修改：</b>如果游戏每次启动都需要很长时间预热，或每次运行都在相同位置卡顿，可以开启此项。游戏更新后请记得清理容器缓存，因为过期缓存可能导致奇怪的异常。
+        ]]></string>
+    <string name="box64_env_var_help__aes"><![CDATA[
+        AES-NI 硬件加密指令。游戏、DRM 和反作弊程序会大量使用这些指令。<br /><br />
+        <b>0</b>：向游戏报告 CPU 不支持 AES。调用它的程序会回退到较慢的软件加密，或改走其他代码路径。<br />
+        <b>1</b>：声明支持 AES 并映射到 ARM 等效指令，以接近原生的速度运行。（默认）<br /><br />
+        仅在游戏误检 CPU 而拒绝启动时关闭。
+        <br /><br /><b>何时修改：</b>保持开启——它直接映射到真实的 ARM 硬件指令，几乎零开销。仅在游戏误判 CPU 导致无法启动时关闭。
+        ]]></string>
+    <string name="box64_env_var_help__pclmulqdq"><![CDATA[
+        无进位乘法指令（PCLMULQDQ）——常与 AES 配合用于加密和校验和计算的专用指令。<br /><br />
+        <b>0</b>：隐藏该指令。调用方会回退到较慢的软件实现。<br />
+        <b>1</b>：声明支持并映射到 ARM 等效指令。（默认）
+        <br /><br /><b>何时修改：</b>保持开启。仅对执行大量加密或校验和计算的游戏有明显影响，隐藏后会导致加载和校验显著变慢。
+        ]]></string>
+    <string name="box64_env_var_help__shaext"><![CDATA[
+        SHA 扩展指令——硬件加速的 SHA-1 与 SHA-256 哈希计算，用于文件校验、存档完整性检查和 DRM。<br /><br />
+        <b>0</b>：隐藏该扩展。哈希计算回退到软件实现，速度变慢。<br />
+        <b>1</b>：声明支持并映射到 ARM 等效指令。（默认）
+        <br /><br /><b>何时修改：</b>保持开启。隐藏此项会拖慢所有在启动时校验自身文件的游戏，因为每次哈希都要走软件计算。
+        ]]></string>
+    <string name="box64_env_var_help__sse42"><![CDATA[
+        SSE4.2——字符串和文本处理指令以及硬件 CRC32。<br /><br />
+        <b>0</b>：隐藏该指令集。部分现代游戏在启动时会检测 SSE4.2，缺失则拒绝运行。<br />
+        <b>1</b>：声明支持。（默认）<br /><br />
+        除非某款游戏在其下明确出现异常，否则请保持开启。
+        <br /><br /><b>何时修改：</b>保持开启。不少现代游戏在启动时会检测 SSE4.2，若不存在则直接退出，通常没有任何提示或只有含糊的报错。
+        ]]></string>
+    <string name="box64_env_var_help__sse_flushto0"><![CDATA[
+        控制 SSE 数学运算中非规格化数（极小浮点数）的处理方式。<br /><br />
+        <b>0</b>：完整遵循 IEEE 规范并跟踪异常标志。结果准确，但只要游戏产生非规格化数就会变慢。（默认）<br />
+        <b>1</b>：直接将非规格化数归零（这也是大多数游戏引擎本身的做法）。速度更快，但可能对物理或音频结果产生极细微的差异。
+        <br /><br /><b>何时修改：</b>对于物理或音频运算繁重（频繁产生非规格化数）的游戏，设为 1 可获得性能提升。若发现物理或声音表现有细微异常，请改回 0。
+        ]]></string>
+    <string name="box64_env_var_help__x87_no80bits"><![CDATA[
+        x87 是早期的浮点运算单元，采用 ARM 没有对应实现的 80 位扩展精度，因此 Box64 必须通过软件模拟。<br /><br />
+        <b>0</b>：完整模拟 80 位精度。准确但较慢。<br />
+        <b>1</b>：改用常规 64 位双精度浮点数。速度快得多，也是高速预设的默认选择。<br /><br />
+        对精度要求较高的老游戏（如物理、模拟、飞行模型等）在设为 1 时可能出现数值漂移或异常行为。
+        <br /><br /><b>何时修改：</b>现代游戏几乎不触碰 x87，保持 1 即可。对于老式模拟类游戏（飞行模拟、赛车物理、涉及大数值的策略游戏等），如果长时间游玩后因精度累积损失出现漂移，请改为 0。
+        ]]></string>
+    <string name="box64_env_var_help__cputype"><![CDATA[
+        控制 Box64 向游戏报告的 CPU 厂商。<br /><br />
+        <b>0</b>：Intel（默认）<br />
+        <b>1</b>：AMD<br /><br />
+        部分游戏、DRM 和反作弊会根据 CPU 厂商选择不同的代码路径，少数甚至会拒绝在某一方的处理器上运行。仅在特定游戏需要时修改。
+        <br /><br /><b>何时修改：</b>仅针对有明确需求的特定游戏进行修改。某些游戏和反作弊会按厂商切换代码分支，少数会直接拒绝在其中一种厂商上运行。
+        ]]></string>
+    <string name="box64_env_var_help__unity"><![CDATA[
+        将进程标记为 Unity 游戏，使 Box64 启用针对 Unity 的专用兼容修复，主要涉及 Mono 与 IL2CPP 运行时及其线程处理方式。<br /><br />
+        <b>0</b>：关闭（默认）<br />
+        <b>1</b>：开启<br /><br />
+        如果 Unity 游戏在启动时崩溃或卡在加载界面，值得尝试开启。
+        <br /><br /><b>何时修改：</b>当 Unity 游戏启动崩溃或加载卡死时开启此项。它对非 Unity 程序无任何作用，因此专用于 Unity 游戏的容器可以放心常开。
+        ]]></string>
+    <string name="fexcore_env_var_help__maxinst"><![CDATA[
+        FEX 打包进单个转译代码块的最大客机指令数。<br /><br />
+        更大的代码块运行更快，因为 FEX 可以在更大范围内协同优化游戏代码，同时减少块间跳转开销。但大块编译耗时更长、内存占用更高，设置过大可能在首次运行新代码时引发卡顿。<br /><br />
+        默认值为 <b>5000</b>，适合绝大多数游戏。仅在优化内存占用或排查启动卡顿时调低。
+        <br /><br /><b>何时修改：</b>保持 5000 即可。如果内存紧张，或游戏每次进入新代码区域时卡顿严重、你更希望块更小且编译更快，可适当调低。
+        ]]></string>
+    <string name="fexcore_env_var_help__smcchecks"><![CDATA[
+        控制 FEX 监测自修改代码（程序在运行时写入或改写自身指令）的严格程度。FEX 必须察觉这类变化，否则会继续执行过时的转译代码。<br /><br />
+        <b>none</b>：不检测。速度最快，极限系列预设采用此项。但会破坏运行时动态生成代码的程序，如 Java、.NET 运行时、部分启动器及大多数 DRM。<br />
+        <b>mtrack</b>：追踪存放已转译代码的内存页写入。兼顾速度与安全的默认项。<br />
+        <b>full</b>：全面检测。最慢也最安全——Denuvo 预设采用此项。<br /><br />
+        如果游戏在「性能」预设下能运行，但在「极限」预设下失败，请首先调回此项。
+        <br /><br /><b>何时修改：</b>若游戏在性能预设正常而极限预设失败，优先改回此项。受 Denuvo 保护的游戏必须设为 full，否则无法启动。
+        ]]></string>
+    <string name="fexcore_env_var_help__dynamicl1cacheincreasecountheuristic"><![CDATA[
+        控制动态 L1 代码块缓存的扩容积极程度。<br /><br />
+        L1 缓存用于存放最近使用的已转译代码块。当缓存写满时，FEX 会选择扩容，或丢弃之后可能再次用到的旧块。该数值决定了触发扩容前的压力阈值：<b>数值越低越早扩容</b>，通过多用内存来避免重复转译。<br /><br />
+        默认值为 <b>250</b>。仅在启用 DYNAMICL1CACHE 时生效。
+        <br /><br /><b>何时修改：</b>如果在复杂场景中出现卡顿且内存充裕，可调低此值；在内存紧张的设备上则可调高。未开启 DYNAMICL1CACHE 时此项完全无效。
+        ]]></string>
+    <string name="fexcore_env_var_help__dynamicl1cachedecreasecountheuristic"><![CDATA[
+        控制动态 L1 代码块缓存收缩释放内存的积极程度。<br /><br />
+        经过一段高负载过程（如关卡加载、大地图切换）后，缓存规模可能远超当前游戏所需。该数值决定了归还内存前的等待时长：<b>数值越高保留内存越久</b>，可避免缓存反复收缩又重新扩容。<br /><br />
+        默认值为 <b>50</b>。仅在启用 DYNAMICL1CACHE 时生效。
+        <br /><br /><b>何时修改：</b>如果在关卡加载后不久出现顿卡（通常意味着缓存刚缩容又被迫立刻扩容），请调高此值；若希望尽快归还内存，则调低此值。未开启 DYNAMICL1CACHE 时此项完全无效。
+        ]]></string>
+    <string name="unity">Unity</string>
+    <string name="unity_mono_bleeding_edge">Unity Mono Bleeding Edge</string>
+    <string name="denuvo">Denuvo</string>
+    <string name="preset">预设</string>
+    <string name="you_cannot_remove_this_preset">无法删除此预设</string>
+    <string name="help_opengl_settings"><![CDATA[
+        <b>OpenGL 设置</b><br /><br />
+        <b>快速模式</b>——通过 Vulkan 将 OpenGL 游戏画面直接送往屏幕（与 DXVK 游戏相同的路径），而不是每帧先回拷一次。在 X11 上速度可提升数倍，同时也能加速通过 WineD3D 运行的 DirectDraw 与早期 Direct3D 游戏。在 Wayland 下始终开启。在 X11 下适用于任意 Wine 层：Wine 11 arm64ec 走 EGL 路径，其余版本（旧版 Wine 及所有 x86-64 层）走 GLX 路径。此项需要 Turnip 显卡驱动，未安装时会置灰并回退至旧路径。默认开启；若游戏黑屏、崩溃或画面错乱，请关闭。<br /><br />
+        <b>显示 FPS</b>——在 OpenGL 游戏左上角显示 Mesa 的帧率计数器。DXVK 游戏不显示此项。默认关闭。<br /><br />
+        <b>关闭垂直同步</b>——允许 OpenGL 游戏突破屏幕刷新率上限，无需等待每次屏幕刷新。可能会出现画面撕裂。默认关闭。<br /><br />
+        以上选项均不会加快游戏内时间流速，但极少数将游戏速度与帧率绑定的老游戏可能会跑得过快，可用 FPS 限制器锁定帧率。<br /><br />
+        <b>自动</b>（游戏设置）——跟随容器设置；设为「开」或「关」仅对当前游戏生效。修改后于下次启动游戏时生效。<br /><br />
+        <i>启动时生效参数：快速模式 → 使用内置 X11 OpenGL 库搭配 Zink，EGL 路径附加 WINE_USE_EGL=1，GLX 路径使用 X 服务器的 GLX（BANNER_X11_EGL=0 关闭，BANNER_X11_EGL=1 强制 EGL，BANNER_X11_GLX=1 强制 GLX）· 显示 FPS → GALLIUM_HUD=fps · 关闭垂直同步 → vblank_mode=0。你在「环境变量」中手动填写的 GALLIUM_HUD 或 vblank_mode 会被保留。</i>
+    ]]></string>
+    <string name="help_mali_panvk"><![CDATA[
+        <b>Mali (PanVK)</b><br /><br />
+        适用于 Arm Mali GPU 上 FristOneRR 制作的 PanVK 驱动（github.com/FristOneRR/FristOneRR-Panvk-Driver，MIT 协议）。Mali 模式会在 Wayland 适配层中应用 FristOneRR 的优化：对游戏隐藏 VK_KHR_present_id、VK_KHR_present_wait 和 VK_KHR_dynamic_rendering，并开启针对该驱动的两项同步规避（跳过 GPU 提交等待、跳过帧获取信号）。这三项在「高级」中均有独立开关；两项同步规避面向 DXVK 游戏，若 D3D12 游戏出现异常或画面撕裂请将其关闭。当驱动名称包含 panvk 时该模式会自动启用，你也可以手动切换。<br /><br />
+        <b>BCn 纹理</b><br />
+        开启 Mali 模式会将 BCn 纹理模拟设为 <b>none</b>。在此驱动下将 BCn 纹理转为 ASTC 可能导致手机卡死或重启；仅当游戏出现纹理破损或缺失时再尝试其他选项。<br /><br />
+        <b>高级</b><br />
+        此处列出 FristOneRR 标明安全的驱动变量。保持「自动 / 默认」时完全不会设置。PANVK_ATOM_STRIDE 仅用于自动检测失败时（日志出现 [KFAULT]）；PANVK_TRACE 会在日志中添加驱动追踪信息。<br /><br />
+        致谢：感谢 FristOneRR 提供 PanVK 驱动及这些优化方案。
+    ]]></string>
+    <string name="bcn_layer_fast">高速 BCn 纹理层（Fcharan 构建）</string>
+    <string name="help_bcn_layer_fast"><![CDATA[
+        <b>高速 BCn 纹理层</b><br /><br />
+        使用 Fcharan 编译的 leegao BCn 纹理层（来自 WinlatorMali 1.2，2026-10-22）替代内置版本。据作者说明，它可在内存占用不变的情况下加快纹理加载速度。<br /><br />
+        在 Mali GPU 上若纹理加载缓慢或加载时卡顿，可以尝试开启。若出现纹理错乱或游戏崩溃，请重新关闭。此构建不使用 ETC2 / ASTC 转码选项。仅对 Mali GPU 生效，在其他 GPU 上无任何变化。<br /><br />
+        致谢：Fcharan（GunaCharanTeja，WinlatorMali）与 leegao（bcn_layer，MIT）。
+    ]]></string>
+    <string name="mali_panvk_heap">PANVK_HEAP_MB (256–16384)</string>
+    <string name="mali_panvk_heap_hint">默认：总内存的四分之一，范围 1024–3072 MB。</string>
+    <string name="mali_panvk_tiler_heap">PANVK_TILER_HEAP_MB (16–2048)</string>
+    <string name="mali_panvk_tiler_heap_hint">默认：512 MB。</string>
+    <string name="mali_panvk_poly_heap">PANVK_POLY_HEAP_MB (4–512)</string>
+    <string name="mali_panvk_poly_heap_hint">默认：16 MB。</string>
+    <string name="mali_panvk_atom_stride">PANVK_ATOM_STRIDE</string>
+    <string name="mali_panvk_trace">PANVK_TRACE（驱动追踪）</string>
+    <string name="help_graphics_driver_version"><![CDATA[
+        <b>显卡驱动版本</b><br /><br />
+        选择该游戏要使用的 GPU 驱动（Turnip / Vulkan 包装器）构建版本。新版本通常会修复问题或提升性能，但个别游戏可能在旧版本上表现更好。若游戏画面异常或无法启动，可在此尝试更换版本。点击云端按钮可管理并导入更多驱动。
+    ]]></string>
+    <string name="help_show_incompatible_drivers"><![CDATA[
+        <b>显示不兼容驱动</b><br /><br />
+        同时列出 Bannerlator 认为与当前手机 GPU 不兼容的驱动版本。默认隐藏以避免误选导致失败。仅在测试排错时开启——不兼容的驱动可能会引起崩溃或黑屏。
+    ]]></string>
+    <string name="help_gpu_name"><![CDATA[
+        <b>GPU 名称（伪装）</b><br /><br />
+        让游戏识别到与实际硬件不同的显卡型号。某些游戏只有在检测到特定显卡时才会解锁更高画质选项，甚至才能正常启动。保持「设备」则报告真实 GPU；选择其他名称即可伪装。当 DX 包装器设为 WineD3D 时此项将被忽略。
+    ]]></string>
+    <string name="help_max_device_memory"><![CDATA[
+        <b>最大设备显存</b><br /><br />
+        限制驱动向游戏报告的显存（VRAM）容量。「默认」由驱动自行上报。设定具体上限可防止游戏试图申请超出手机实际可用范围的内存，从而缓解少数游戏的显存溢出崩溃或卡顿。除非游戏出现异常，否则保持默认即可。
+    ]]></string>
+    <string name="help_wrapper_present_modes"><![CDATA[
+        <b>呈现模式</b><br /><br />
+        控制渲染完成的画面帧如何提交到屏幕。<br /><br />
+        <b>mailbox</b>——低延迟且始终显示最新帧（三重缓冲），流畅的默认选项。<br />
+        <b>fifo</b>——经典垂直同步：帧等待屏幕刷新，无撕裂但操作响应可能略滞后。<br />
+        <b>immediate</b>——帧就绪后立即输出：延迟最低，但可能产生画面撕裂。<br /><br />
+        除非你在压低延迟或排查撕裂，否则保持 mailbox 即可。
+    ]]></string>
+    <string name="help_resource_type"><![CDATA[
+        <b>内存资源类型</b><br /><br />
+        控制驱动在游戏与显示系统之间共享图像内存的方式。<b>auto</b> 会为设备自动选择最佳方案，适合绝大多数用户。其余选项（dmabuf / AHB / opaque）为回退模式——仅当游戏在你的特定机型上出现花屏或无法显示画面时再切换。
+    ]]></string>
+    <string name="help_bcn_emulation"><![CDATA[
+        <b>BCn 纹理模拟</b><br /><br />
+        为无法原生读取 PC 游戏常用压缩纹理（BCn / DXT）的 GPU（如 Mali 及其他非 Adreno 芯片）提供模拟支持。<b>auto</b> 仅在需要时启用；<b>full</b> 强制全面模拟；<b>partial</b> 仅模拟部分格式；<b>none</b> 禁用。对硬件原生支持 BCn 的 Adreno 芯片无效。除非纹理显示异常，否则保持 auto 即可。
+    ]]></string>
+    <string name="help_available_extensions"><![CDATA[
+        <b>可用扩展</b><br /><br />
+        打开驱动提供的可选 Vulkan 特性（扩展）列表，并允许将单个扩展加入黑名单。此为高级选项——禁用某个扩展有时可绕过导致特定游戏崩溃或渲染错误的驱动缺陷。除非你正按已知修复方案操作，否则请保持全部启用。
+    ]]></string>
+    <string name="help_renderer_colors"><![CDATA[
+        <b>色彩格式（BGRA / RGBA）</b><br /><br />
+        控制游戏画面中红色与蓝色通道的排列顺序。<b>BGRA</b>（默认）适用于绝大多数游戏。仅当游戏画面红蓝互换（本该是红色的地方显示为蓝色）时才切换到 <b>RGBA</b>。RGBA 需经过合成器处理，因此无法与原生渲染器同时启用。
+    ]]></string>
+    <string name="help_renderer_native"><![CDATA[
+        <b>原生渲染器</b><br /><br />
+        将游戏画面直接送往屏幕，绕过 Bannerlator 的合成器。这样可降低延迟并可能提升性能，但会禁用依赖合成器的功能——例如色彩通道互换（RGBA）和呈现模式控制。如果游戏色彩异常或无法正常显示，请关闭此项。
+    ]]></string>
+    <string name="help_renderer_native_backend"><![CDATA[
+        <b>原生后端</b><br /><br />
+        <b>自动</b>与 <b>SurfaceFlinger</b> 使用加固后的 SurfaceFlinger 渲染器（含获取栅栏等待、色彩校正与更安全的销毁流程）。<b>Vulkan 直接扫描输出</b>是更精简的传统路径（开销更低，支持按 FPS 上限投票调整刷新率），适合在该路径表现更佳的设备。Android 10 以下系统会自动回退。
+    ]]></string>
+    <string name="help_renderer_sf_compat"><![CDATA[
+        <b>校正 SurfaceFlinger 色彩</b><br /><br />
+        在 SurfaceFlinger 渲染器上，游戏画面的红蓝通道可能会颠倒。此选项用于校正（BGRA→RGBA）。请保持<b>开启</b>——仅当关闭后色彩已正常，或开启后反而不正常时才将其关闭。
+    ]]></string>
+    <string name="help_renderer_driver"><![CDATA[
+        <b>渲染器驱动</b><br /><br />
+        指定屏幕<b>合成器</b>使用的 Vulkan 驱动——即负责把游戏已完成的帧呈现在屏幕上的那一层。它<b>并非</b>游戏实际渲染所用的驱动（那是上层的<b>显卡驱动</b>）。<br /><br />
+        <b>系统</b>（默认）使用 Android 自带的 Vulkan 驱动，是最稳妥、始终兼容的选择。选择已安装的 <b>Turnip</b> 会让合成器改用该版本。它主要影响画面呈现与兼容性，而非游戏 FPS（渲染并不在合成器内进行）。<br /><br />
+        除非明确需要，否则请保持<b>系统</b>：部分窗口系统支持与设备不匹配的 Turnip 合成器可能导致黑屏。仅对 Vulkan 渲染器生效，对 SurfaceFlinger 或 OpenGL 无效。
+    ]]></string>
+    <string name="help_scaling_mode"><![CDATA[
+        <b>缩放模式</b><br /><br />
+        控制游戏画面如何拉伸以填满屏幕。当游戏运行分辨率低于屏幕原生分辨率时（例如在 1080p 屏幕上以 1280x720 运行以换取更高 FPS），超分算法的作用最为明显。<br /><br />
+        <b>无 / 线性 / 邻近</b>——普通拉伸。线性更平滑；邻近保留锐利的像素边缘。<br />
+        <b>SGSR</b>——骁龙超分算法，重建边缘使低分辨率画面更清晰，开销极低。<br />
+        <b>SGSR HQ</b>——在相近开销下提供更干净的斜线与曲线边缘。<br />
+        <b>FSR / FSR（适应）</b>——AMD 超分算法，开销略高。FSR 铺满全屏（可能拉伸）；FSR（适应）保持原始比例并添加黑边。<br />
+        <b>NIS</b>——NVIDIA 超分算法，效果类似 FSR。<br />
+        <b>锐化</b>——不做缩放，仅进行锐化，适用于任意分辨率。<br /><br />
+        <b>推荐示例：</b>1080p 屏幕上运行 720p 大型游戏 → SGSR HQ；像素或复古游戏 → 邻近；已按屏幕原生分辨率运行的游戏 → 无，或用锐化增强清晰度。<br /><br />
+        <b>锐度</b>用于调节锐化强度，系统会为当前游戏记住你的选择。
+    ]]></string>
+    <string name="help_fps_limiter"><![CDATA[
+        <b>FPS 限制器</b><br /><br />
+        为该游戏加载帧率限制器。打开此开关仅启用该功能——实际帧率上限（10–200 FPS）可在游戏内 FPS 菜单中实时调节。限制帧率可降低发热与耗电，并让波动剧烈的帧率更平稳。（运行 LSFG Native 或 Win-FG Native 时，由于帧生成需要稳定锁帧，限制器会自动开启；因此仅在不使用帧生成但想单独限帧时才需手动开启此项。）
+    ]]></string>
+    <string name="help_frame_generation"><![CDATA[
+        <b>帧生成</b><br /><br />
+        在游戏实际渲染的帧之间插入补帧，使动态画面看起来更流畅。它无法提升游戏本身的操作响应速度，还会略微增加输入延迟。支持两种引擎：<br /><br />
+        <b>Win-FG Native</b>——内置引擎，无需购买或导入，固定 2×。<br />
+        <b>LSFG Native</b>——Lossless Scaling 帧生成，需在设置底部导入你自己的 Lossless.dll，支持 2×、3× 或 4×。<br /><br />
+        两者均需要 Vulkan 渲染器。LSFG Native 还需要支持 Vulkan 1.3 的<b>渲染器驱动</b>——较旧的 Adreno GPU 请在那里选择 Turnip 驱动。若缺少必要条件，游戏侧边菜单会提示缺失项及修复方式。<br /><br />
+        <b>正确用法：</b>在游戏侧边菜单中，将<b>最大 FPS</b> 设为游戏始终能稳住的帧数，再选择合适倍率，使「最大 FPS × 倍率」不超过屏幕刷新率（例如 48 × 3 = 144 Hz）。超出刷新率会导致卡顿与延迟，侧边菜单会发出警告并提供修正方案。帧生成运行时会自动开启<b>自动（匹配 FPS）</b>以适配屏幕刷新率，如需调整可在菜单中关闭。<br /><br />
+        每次启动游戏时帧生成默认关闭，请在侧边菜单中手动开启。该功能仍在完善中，若某款游戏开启后效果变差，直接关闭即可。
+    ]]></string>
+    <string name="help_audio_driver"><![CDATA[
+        <b>音频驱动</b><br /><br />
+        控制游戏声音如何传递到 Android。<b>PulseAudio</b> 为默认选项，功能完善，兼容大多数游戏及语音特性。<b>ALSA</b> 是更轻量、低开销的替代方案。<b>DirectAudio（实验性）</b>绕过中间音频服务器直接将声音送入 Android（延迟最低），但属于新功能——请先阅读其提示说明。如果游戏无声或出现爆音，可尝试切换驱动。
+    ]]></string>
+    <string name="directaudio_experimental_warning"><![CDATA[
+        <b>DirectAudio 为实验性功能</b><br /><br />
+        它直接将游戏音频发送到 Android 音频系统，中间<b>不经过 PulseAudio 或 ALSA 服务器</b>——这是延迟最低的路径，并由其自行完成所有游戏声音的混音。<br /><br />
+        由于是新功能，部分游戏可能出现音频小问题——例如偶发跳音，或某些预设无法保存。<b>自动</b>预设表现最为平顺。<br /><br />
+        如遇音频问题，请切回 <b>PulseAudio</b> 或 <b>ALSA</b>。
+    ]]></string>
+    <string name="help_fexcore_preset"><![CDATA[
+        <b>FEXCore 预设</b><br /><br />
+        FEXCore 负责在 ARM 手机上运行 x86 游戏。该预设通过调节对 PC 内存顺序（TSO）的模拟严格程度，在准确性与速度之间做出权衡。<b>稳定 / 兼容</b>保持完整准确度（最安全，稍慢）；<b>性能</b>放宽约束以换取更高 FPS（可能导致部分游戏异常）；中间档与 <b>Denuvo</b> 预设则是面向特定游戏的折中方案。建议从默认预设开始，仅在游戏能运行但帧率偏低时再逐步调向性能档。
+    ]]></string>
+    <string name="help_fexcore_version"><![CDATA[
+        <b>FEXCore 版本</b><br /><br />
+        选择该游戏使用的 FEXCore x86-to-ARM 转译器构建版本。新版本通常兼容性更广、速度更快，但个别游戏可能更适合旧版本。如果游戏在 FEXCore 下崩溃或无法启动，请尝试切换版本。可通过下载按钮导入更多版本。
+    ]]></string>
+    <string name="help_startup_selection"><![CDATA[
+        <b>启动项选择</b><br /><br />
+        控制 Wine 在启动游戏前预先加载多少 Windows 后台服务。<b>常规</b>会全部加载（兼容性最佳）；<b>基础</b>仅加载核心服务；<b>激进</b>会停用额外服务以节省内存并加快启动；<b>自定义</b>允许逐项勾选服务。若游戏无法启动，请调回更接近「常规」的选项。
+    ]]></string>
+    <string name="help_gyro_mode"><![CDATA[
+        <b>陀螺仪模式</b><br /><br />
+        控制倾斜手机如何移动准星。<b>角速度</b>——根据倾斜速度瞄准，手稳住时停止移动（类似鼠标）。<b>倾斜瞄准</b>——根据保持的倾斜角度瞄准，持续倾斜即持续偏移。角速度适合大多数射击游戏；倾斜瞄准适合稳住角度微调。（倾斜瞄准无法驱动鼠标目标。）
+    ]]></string>
+    <string name="help_gyro_activator"><![CDATA[
+        <b>陀螺仪激活键</b><br /><br />
+        选择用于开启陀螺仪瞄准的手柄按键，避免手机时刻干扰视角。可选一个瞄准时方便按住的按键（如 L2），或选择<b>始终开启</b>让陀螺仪全程生效。
+    ]]></string>
+    <string name="help_gyro_activation_mode"><![CDATA[
+        <b>陀螺仪激活方式</b><br /><br />
+        控制激活键的触发行为。<b>按住</b>——仅在按住按键时启用陀螺仪瞄准。<b>切换</b>——按一次开启，再按一次关闭。按住适合开镜瞬间快速瞄准；切换适合长时间解放手指。
+    ]]></string>
+    <string name="help_gyro_sensitivity"><![CDATA[
+        <b>陀螺仪灵敏度</b><br /><br />
+        控制一定幅度倾斜对应的准星移动距离。数值越高，小幅转动即可快速转向；数值越低，瞄准越稳、越细腻。建议从中间值开始，按个人手感微调至自然顺手。
+    ]]></string>
+    <string name="help_gyro_target"><![CDATA[
+        <b>陀螺仪目标</b><br /><br />
+        控制手机倾斜实际映射的输入设备。<b>右摇杆</b>（最常用）模拟右模拟摇杆瞄准；<b>左摇杆</b>模拟左摇杆移动；<b>鼠标</b>直接驱动鼠标指针，适用于鼠标瞄准游戏。鼠标目标始终使用角速度模式。
+    ]]></string>
+    <string name="box64_env_var_help__dynarec_safeflags"><![CDATA[
+        CALL/RET 指令对标志位的处理方式<br /><br />
+        <b>0</b>：假定 CALL/RET 从不需要标志位（更快，不稳定）<br />
+        <b>1</b>：大多数 RET 需要标志位，大多数 CALL 不需要<br />
+        <b>2</b>：所有 CALL/RET 均保留标志位（较慢）
+        <br /><br /><b>何时修改：</b>在函数调用密集的游戏中调低可提速。如果游戏启动后不久崩溃或行为错乱，请调高至 2——函数调用前后缺失标志位会导致返回后的条件判断出错。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_fastnan"><![CDATA[
+        NaN 处理。某些浮点场景下 x86 会产生负 NaN 而 ARM 会产生正 NaN，完全对齐 x86 符号需要在每次相关运算上增加额外指令。<br /><br />
+        <b>0</b>：精确复现 x86 的 NaN 符号。较慢，按位准确。<br />
+        <b>1</b>：直接使用 ARM 芯片原生生成的 NaN。更快。（默认）<br /><br />
+        <b>何时修改：</b>保持 1 即可。如果游戏出现模型拉丝或隐形、几何体飞向无限远或物理系统炸裂，请降至 0——这些都是 NaN 符号差异在数学运算中传播的典型症状。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_fastround"><![CDATA[
+        舍入模式。x86 允许程序指定舍入模式并要求每次浮点运算严格遵循，在 ARM 上逐次复现开销较大。<br /><br />
+        <b>0</b>：精确模拟全部 x86 舍入模式。最慢但最准确。<br />
+        <b>1</b>：快速舍入，覆盖常见情况。（默认）<br />
+        <b>2</b>：最快，还原度最低。极限-2 预设采用此项。<br /><br />
+        <b>何时修改：</b>追求速度可调高。如果出现模型抖动、物理漂移或音频爆音等小误差累积引起的问题，请降至 0。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_x87double"><![CDATA[
+        指定 Box64 用于替代 x87 浮点的原生数据类型。x87 使用 ARM 无对应实现的 80 位扩展精度，因此必须改用更窄的类型替代。<br /><br />
+        <b>0</b>：使用能容纳的最窄类型。最快，精度最低。<br />
+        <b>1</b>：全程使用双精度浮点。较慢，更接近原始精度。（安全类预设默认值）<br />
+        <b>2</b>：使用最高可用精度。最慢。<br /><br />
+        <b>何时修改：</b>进行严谨数学运算的老游戏（飞行模拟、赛车物理、大数值策略游戏）在设为 0 时可能漂移或不同步。若游戏虽未崩溃但表现出现细微偏差，可调高此项。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_bigblock"><![CDATA[
+        动态重编译器构建大代码块（BigBlock）的策略<br /><br />
+        <b>0</b>：不尝试尽量扩大代码块<br />
+        <b>1</b>：尽可能构建更大的动态重编译代码块<br />
+        <b>2</b>：构建更大的代码块（遇重叠时继续延伸，仅限 ELF 内存中的块）<br />
+        <b>3</b>：构建更大的代码块（遇重叠时继续延伸，适用于所有类型内存）
+        <br /><br /><b>何时修改：</b>数值越高，持续帧率通常越高，因为更多游戏循环代码能合并优化。如果首次进入新场景时明显顿卡，或游戏在运行时动态生成代码并因块跨度过大而出错，请调低此值。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_strongmem"><![CDATA[
+        强内存模型模拟<br /><br />
+        <b>0</b>：不做额外处理<br />
+        <b>1</b>：在部分内存写入（特定 MOV 指令）时插入内存屏障<br />
+        <b>2</b>：包含 1 的全部，且对每条使用 MOV 的内存写入插入内存屏障<br />
+        <b>3</b>：包含 2 的全部，且在读取内存及部分 SSE/SSE2 指令上也插入内存屏障
+        <br /><br /><b>何时修改：</b>当多线程游戏随机崩溃、存档损坏或联机不同步（写操作乱序生效的典型表现）时请调高。确认游戏无需此保护后再调低以提速。Unity 游戏通常至少需要设为 1。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_forward"><![CDATA[
+        决定 Box64 在确定单个转译块范围时，最多向前追踪多远的前向跳转。<br /><br />
+        <b>0</b>：遇到第一个前向跳转即停止。代码块最小。<br />
+        <b>128</b> / <b>256</b>：适度前瞻。<br />
+        <b>512</b>：均衡。（默认）<br />
+        <b>1024</b>：最大前瞻。代码块最大、运行最快。极限-2 预设采用此项。<br /><br />
+        <b>何时修改：</b>在紧凑的游戏主循环中调高可提升速度。如果首次进入新区域时顿卡明显，请调低——代码块越大，首次触发编译的耗时也越长。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_callret"><![CDATA[
+        CALL 与 RET 指令优化。默认情况下每次函数返回都需要 Box64 查表执行间接跳转；开启此项会维护专门的返回地址栈。<br /><br />
+        <b>0</b>：通用处理。较慢，但兼容会篡改返回地址的程序。<br />
+        <b>1</b>：启用优化。在函数调用密集的代码中提速明显。（多数预设默认开启）<br /><br />
+        <b>何时修改：</b>对于加壳、混淆或带有 DRM 保护、会刻意操作调用栈的可执行文件，请关闭此项。典型症状是启动后不久在陌生代码深处崩溃。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_wait"><![CDATA[
+        当某线程所需的代码块正由另一线程编译时，决定该线程的行为。<br /><br />
+        <b>0</b>：不等待——先解释执行这段代码。不会停顿，但该段执行较慢。<br />
+        <b>1</b>：等待编译完成。持续性能更好，但可能出现短暂停顿。（默认）<br /><br />
+        <b>何时修改：</b>如果在加载界面或首次进入新区域时出现短暂卡死（尤其是核心数较少的设备），可设为 0。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_weakbarrier"><![CDATA[
+        微调内存屏障策略，以降低强内存模型模拟带来的性能损耗<br /><br />
+        <b>0</b>：使用常规安全屏障<br />
+        <b>1</b>：使用弱屏障以获得轻度性能提升<br />
+        <b>2</b>：使用弱屏障，并额外禁用末尾写入屏障
+        <br /><br /><b>何时修改：</b>在保留强内存模拟的同时尽量兼顾速度。若游戏需要 STRONGMEM 但掉帧过多，可先尝试设为 1。一旦再次出现不稳定，请退回 0——弱屏障失效往往表现为随机数据损坏，而非干脆的崩溃。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_aligned_atomics"><![CDATA[
+        仅生成对齐的原子操作代码（目前仅支持 Arm64）。<br /><br />
+        <b>0</b>：生成包含非对齐情况的原子操作处理代码。<br />
+        <b>1</b>：仅生成对齐原子操作，速度更快、代码体积更小，但遇到带 LOCK 前缀且操作未对齐地址的指令时会触发 SIGBUS 崩溃。
+        <br /><br /><b>何时修改：</b>保持 0。仅当你确认某游戏的所有原子数据都保持内存对齐时才尝试设为 1，并随时准备改回：一旦执行未对齐的加锁操作，程序会直接以 SIGBUS 硬崩溃。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_df"><![CDATA[
+        延迟标志位（Deferred Flags）。x86 几乎每条算术指令都会更新条件标志位，但绝大多数从未被读取。延迟计算意味着只在真正需要读取时才算出结果。<br /><br />
+        <b>0</b>：每次立即计算标志位。较慢，还原度最高。<br />
+        <b>1</b>：推迟到被读取时再计算。速度大幅提升。（默认）<br /><br />
+        <b>何时修改：</b>几乎无需改动，保持开启即可。仅在排查游戏逻辑明显出错的缺陷时关闭——例如敌人毫无反应、门打不开，或本应通过的判定失败。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_dirty"><![CDATA[
+        允许继续运行未受写保护且可能已被修改（dirty）的代码块。<br /><br />
+        <b>0</b>：不允许继续运行未受保护且可能变脏的代码块。<br />
+        <b>1</b>：允许继续运行在同一内存页内既含代码又写数据的动态块。可加快部分游戏的加载速度，但也可能引发意外崩溃。<br />
+        <b>2</b>：检测到热点页（HotPage）时还会将其标记为 NEVERCLEAN，不再施加写保护，但从该页构建的代码块每次都会接受校验。这种方式可能更快（但部分 SMC 情况可能无法捕获）。
+        <br /><br /><b>何时修改：</b>对于会在自身代码附近写入数据的游戏，调高此项可加快加载。如果加载界面或进入关卡后不久出现不明原因的崩溃，请改回 0。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_nativeflags"><![CDATA[
+        控制 Box64 是否直接使用 ARM 芯片自身的条件标志位，而不是在内存中维护模拟的 x86 标志位。<br /><br />
+        <b>0</b>：单独模拟 x86 标志位。安全，较慢。<br />
+        <b>1</b>：在语义完全对应处直接使用原生 ARM 标志位。更快。（极限-2 预设采用此项）<br /><br />
+        <b>何时修改：</b>这是提升速度幅度较大的开关之一，值得尝试开启。如果游戏未崩溃但逻辑开始反常（如比较结果反转、AI 举止怪异），请改回 0。
+        ]]></string>
+    <string name="box64_env_var_help__dynarec_pause"><![CDATA[
+        启用 x86 PAUSE 指令模拟，有助于改善自旋锁性能。<br /><br />
+        <b>0</b>：忽略 x86 PAUSE 指令。<br />
+        <b>1</b>：使用 YIELD 模拟 x86 PAUSE 指令。<br />
+        <b>2</b>：使用 WFI 模拟 x86 PAUSE 指令。<br />
+        <b>3</b>：使用 SEVL+WFE 模拟 x86 PAUSE 指令。
+        <br /><br /><b>何时修改：</b>适用于线程间存在自旋等待的游戏。若游戏没干什么活却把 CPU 跑满并发热严重，可尝试 1 或 3——让出执行权能让另一线程真正推进，而不是双双争抢核心。
+        ]]></string>
+    <string name="box64_env_var_help__avx"><![CDATA[
+        启用 AVX 与 AVX2 指令集模拟，同时涵盖 BMI1、BMI2、ADX、FMA、F16C 和 RDRAND 扩展。<br /><br />
+        <b>0</b>：禁用 AVX 扩展。<br />
+        <b>1</b>：启用 AVX、BMI1、F16C 和 VAES 扩展。<br />
+        <b>2</b>：包含 1 的全部，并额外启用 AVX2、BMI2、FMA、ADX、VPCLMULQDQ 和 RDRAND。<br />
+        <br /><br /><b>何时修改：</b>对于会检测 AVX 或 AVX2、不支持便拒绝启动的现代游戏，请调高此项。如果游戏检测到 AVX 并走该分支后反而渲染异常或崩溃，请降回 0——模拟的 AVX 并非始终完美一致。
+        ]]></string>
+    <string name="box64_env_var_help__maxcpu"><![CDATA[
+        控制 Box64 向游戏报告的 CPU 核心数量。<br /><br />
+        <b>0</b>：报告真实核心数。（默认）<br />
+        <b>4</b> / <b>8</b> / <b>16</b> / <b>32</b> / <b>64</b>：限制上报的核心数量。<br /><br />
+        <b>何时修改：</b>部分游戏会按核心数创建工作线程，在多核手机上反而崩溃、卡顿或线程饥饿；限制为 4 或 8 通常即可解决。少数老游戏在核心数超过 32 时也会直接出错。
+        ]]></string>
+    <string name="box64_env_var_help__unityplayer"><![CDATA[
+        自动检测 UnityPlayer.dll，仅为 Unity 游戏启用所需的强内存顺序保护，避免拖慢其他游戏。<br /><br />
+        <b>0</b>：关闭。Unity 游戏需手动配置 STRONGMEM。<br />
+        <b>1</b>：开启。检测到 Unity 游戏时自动生效。（默认）<br /><br />
+        <b>何时修改：</b>保持开启——对非 Unity 游戏没有任何开销。仅在你要手动精细调节内存序且不希望被自动接管时关闭。
+        ]]></string>
+    <string name="box64_env_var_help__mmap32"><![CDATA[
+        强制将内存分配限制在低 32 位地址空间内，确保所有指针都能装进 32 位。<br /><br />
+        <b>0</b>：允许在 64 位地址空间任意分配。<br />
+        <b>1</b>：强制使用低 32 位地址空间。（默认）<br /><br />
+        <b>何时修改：</b>32 位游戏以及粗心把指针存进 32 位字段的 64 位游戏都需要开启。对于会报内存不足的大型 64 位游戏请关闭，因为无论设备 RAM 有多大，低 32 位空间最多只有 4 GB。
+        ]]></string>
+    <string name="fexcore_env_var_help__tsoenabled"><![CDATA[
+        全存储定序（TSO）。x86 保证内存写入按发起顺序对其他线程可见，而 ARM 不做此保证。FEX 可以强制模拟该行为，但有一定性能开销。<br /><br />
+        <b>0</b>：关闭。速度明显更快。<br />
+        <b>1</b>：开启。确保多线程游戏运行正确。（默认）<br /><br />
+        <b>何时修改：</b>这是最核心的正确性开关。需要 TSO 却关闭的游戏会出现随机崩溃、卡死、存档损坏或联机不同步，且很少在同一个地方复现。仅在简单或单线程游戏中尝试关闭。
+        ]]></string>
+    <string name="fexcore_env_var_help__vectortsoenabled"><![CDATA[
+        将存储定序扩展到向量（SIMD）读写指令，使其同样具备原子性。<br /><br />
+        <b>0</b>：关闭。（性能与极限预设默认关闭）<br />
+        <b>1</b>：开启。速度较慢——大多数游戏的向量内存读写非常密集。<br /><br />
+        <b>何时修改：</b>极少需要。只有多线程对共享缓冲区执行 SIMD 运算的游戏才需要它。如果切换到「稳定」预设修复了崩溃，且你正在排查具体是哪个选项起效，可以尝试此项。
+        ]]></string>
+    <string name="fexcore_env_var_help__halfbarriertsoenabled"><![CDATA[
+        开启存储定序时，对非对齐内存读写改用开销更低的半屏障，而非完整内存屏障。<br /><br />
+        <b>0</b>：完整屏障。保障最强，速度最慢。<br />
+        <b>1</b>：半屏障。速度更快，约束略弱。<br /><br />
+        <b>何时修改：</b>介于「性能」与「稳定」之间的实用折中项。若游戏需要内存定序但完整屏障掉帧太严重，可在彻底放弃速度前先尝试开启此项。
+        ]]></string>
+    <string name="fexcore_env_var_help__memcpysettsoenabled"><![CDATA[
+        在存储定序下，使批量内存指令 REP MOVS 与 REP STOS（块复制与块填充）具备原子性。<br /><br />
+        <b>0</b>：关闭。速度更快，批量拷贝是游戏引擎中最频繁的热点操作之一。（高速预设默认关闭）<br />
+        <b>1</b>：开启。速度较慢，但在多线程共享正在复制的缓冲区时能保证正确。<br /><br />
+        <b>何时修改：</b>如果游戏总体运行稳定，但在高负载下出现纹理、音频或存档数据损坏（往往是一个线程读取了另一线程尚未复制完的缓冲区），请开启此项。
+        ]]></string>
+    <string name="fexcore_env_var_help__multiblock"><![CDATA[
+        控制 FEX 是否将多个相连的代码块合并编译，而非逐块单独编译。<br /><br />
+        <b>0</b>：逐块编译。编译快，但生成代码运行较慢。<br />
+        <b>1</b>：跨块联合编译，让 FEX 对整条路径做全局优化。运行更快，但单次编译耗时更长。（默认）<br /><br />
+        <b>何时修改：</b>追求持续帧率请保持开启。如果首次进入新区域时的顿卡（第一次卡一下、之后丝滑）比平均帧率更影响体验，可尝试关闭。
+        ]]></string>
+    <string name="fexcore_env_var_help__hostfeatures"><![CDATA[
+        强制开启或关闭特定 CPU 特性，而非交由 FEX 自动检测。<br /><br />
+        <b>off</b>：自动检测。（默认）<br />
+        <b>enableavx</b> / <b>disableavx</b>：强制向游戏声明支持或不支持 AVX。<br />
+        <b>enablesve</b> / <b>disablesve</b>：强制 FEX 内部启用或禁用 ARM 可伸缩向量扩展（SVE）。<br /><br />
+        <b>何时修改：</b>游戏提示缺少 AVX 而无法启动时用 enableavx；游戏检测到 AVX 走对应路径反而异常时用 disableavx。SVE 选项仅用于确实支持该特性的芯片测试。
+        ]]></string>
+    <string name="fexcore_env_var_help__smalltscscale"><![CDATA[
+        缩放 CPU 时间戳计数器（TSC），游戏用它来计量流逝时间。手机计数器的滴答频率往往与游戏预期的桌面 CPU 相差甚远。<br /><br />
+        <b>0</b>：原样透传计数器。<br />
+        <b>1</b>：将其缩放至游戏能够合理识别的频率。（默认）<br /><br />
+        <b>何时修改：</b>如果游戏帧率正常，但整体像慢动作或快进、动画倍速错乱或计时器走时不准，请调整此项。
+        ]]></string>
+    <string name="fexcore_env_var_help__smc_checks">自修改代码检查。</string>
+    <string name="steam_change_account">切换账号</string>
+    <string name="steam_accounts_title">Steam 账号</string>
+    <string name="steam_accounts_use_saved">使用已保存的账号</string>
+    <string name="steam_account_active">当前使用</string>
+    <string name="steam_account_expired">登录已过期——点击重新登录</string>
+    <string name="steam_account_add">添加账号</string>
+    <string name="steam_account_remove_cd">移除 %1$s</string>
+    <string name="steam_account_remove_title">移除账号？</string>
+    <string name="steam_account_remove_body">将从此设备移除 %1$s 并删除其已保存的登录凭证。已安装的游戏和文件不受影响，你随时可以重新添加该账号。</string>
+    <string name="steam_account_remove_active_body">%1$s 是你当前登录的账号。移除它将退出登录并删除已保存的登录凭证。已安装的游戏和文件不受影响。</string>
+    <string name="steam_account_remove_confirm">移除</string>
+    <string name="steam_account_cancel">取消</string>
+    <string name="steam_account_close">关闭</string>
+    <string name="steam_account_removed">已移除 %1$s</string>
+    <string name="steam_account_switched">已切换至 %1$s</string>
+    <string name="steam_account_switched_connecting">已切换至 %1$s——正在连接 Steam…</string>
+    <string name="steam_account_signed_in_elsewhere">已切换至 %1$s，但该账号正在其他设备上登录。空闲后请点击状态胶囊重新连接。</string>
+    <string name="steam_account_needs_login">%1$s 已保存的登录已过期，请重新登录。</string>
+    <string name="steam_account_already_active">%1$s 已是当前活动账号。</string>
+    <string name="steam_account_blocked_download">切换账号前请先暂停或取消下载——下载任务归属于拥有该游戏的账号。</string>
+    <string name="steam_account_blocked_game">有游戏正在使用你的 Steam 会话，请先关闭游戏再切换账号。</string>
+    <string name="steam_account_no_network">无网络连接。请先联网再切换账号。</string>
+    <string name="steam_account_busy">正在切换账号…</string>
+    <string name="steam_account_failed">切换账号失败，请重试。</string>
+    <string name="steam_launch_mismatch_title">Steam 账号不匹配</string>
+    <string name="steam_launch_mismatch_body">此游戏归属于 %1$s，但你当前登录的是 %2$s。</string>
+    <string name="steam_launch_mismatch_switch_launch">切换账号并启动</string>
+    <string name="steam_launch_mismatch_switching">正在切换…</string>
+    <string name="steam_launch_mismatch_launch_anyway">仍然启动</string>
+    <string name="steam_launch_no_owner_title">没有账号拥有此游戏</string>
+    <string name="steam_launch_no_owner_body">你已保存的 Steam 账号均未列出拥有此游戏。如果它属于你（此前已安装、家庭共享或免费游戏），可选择仍然启动；否则请添加拥有该游戏的账号。系统会为此游戏记住你的选择。</string>
+    <string name="fexcore_env_var_help__volatilemetadata"><![CDATA[
+        64 位 Windows 程序可携带 volatile 元数据，由编译器精确标注哪些内存访问不可重排。FEX 可读取它并仅在游戏真正需要的地方应用存储定序，而不必全局生效。<br /><br />
+        <b>0</b>：忽略该元数据。<br />
+        <b>1</b>：存在时启用。（默认）<br /><br />
+        <b>何时修改：</b>保持开启——几乎零成本换取准确度。对不含此元数据的游戏自动无影响。
+        ]]></string>
+    <string name="fexcore_env_var_help__monohacks"><![CDATA[
+        针对 Mono（Unity 游戏所基于的 .NET 运行时）的兼容修复。Mono 在运行时动态生成代码，需要在自修改代码检测和 JIT 代码块上做特殊处理。<br /><br />
+        <b>0</b>：关闭。<br />
+        <b>1</b>：开启。自动检测 Mono 并应用兼容修复。（默认）<br /><br />
+        <b>何时修改：</b>保持开启，它只会在需要它的游戏中介入。仅在测试某款 Unity 游戏异常是否由它引起时才需关闭。
+        ]]></string>
+    <string name="fexcore_env_var_help__hidehypervisorbit"><![CDATA[
+        CPUID 中包含一个标志位，用于表明代码是否运行在虚拟机管理程序（Hypervisor）之下。模拟环境表现得类似虚拟机，因此该位通常为置位状态。<br /><br />
+        <b>0</b>：如实报告。<br />
+        <b>1</b>：隐藏该标志位，让游戏以为运行在物理机上。（Denuvo 预设默认开启）<br /><br />
+        <b>何时修改：</b>当游戏或反作弊因怀疑运行在虚拟机中而拒绝启动或秒退时，请开启此项。
+        ]]></string>
+    <string name="fexcore_env_var_help__disablel2cache"><![CDATA[
+        FEX 使用两级缓存存放已转译的代码。此选项会禁用容量更大的二级缓存。<br /><br />
+        <b>0</b>：保留 L2 缓存。运行更流畅，内存占用更高。（默认）<br />
+        <b>1</b>：禁用 L2 缓存。减少内存占用，但代码需要更频繁地重新转译，表现为卡顿。（极限-wn 预设采用此项）<br /><br />
+        <b>何时修改：</b>运行大型游戏且内存紧张时开启；如果在已探索过的区域反复出现顿卡，请改回关闭。
+        ]]></string>
+    <string name="fexcore_env_var_help__dynamicl1cache"><![CDATA[
+        让一级转译代码缓存随负载动态扩容与缩容，而不是保持固定大小。<br /><br />
+        <b>0</b>：固定大小。表现稳定可预测，无论是否需要都会占用固定内存。（默认）<br />
+        <b>1</b>：动态调整。空闲时占用内存更少，但调整容量时可能偶发卡顿。（极限-wn 预设启用此项，并配合下方两个启发式计数参数）<br /><br />
+        <b>何时修改：</b>内存吃紧的设备或超大型游戏可开启；若你更看重稳定的帧时间而非空余内存，则保持关闭。
+        ]]></string>
+    <string name="fexcore_env_var_help__x87reducedprecision"><![CDATA[
+        x87 是早期的浮点运算单元，采用 ARM 没有对应实现的 80 位扩展精度。<br /><br />
+        <b>0</b>：完整模拟 80 位精度。准确但较慢。<br />
+        <b>1</b>：改用常规 64 位双精度浮点。速度快得多。（所有高于「兼容」的预设默认开启）<br /><br />
+        <b>何时修改：</b>如果老游戏出现渲染错误、模型裂纹，或长时间游玩后物理逐渐漂移失真，请改回 0。现代游戏几乎不使用 x87，开或关对它们都无开销影响。
+        ]]></string>
+    <string name="columns">列数</string>
+    <string name="directinput_mapper_type">DirectInput 映射类型</string>
+    <string name="desktop">桌面</string>
+    <string name="theme">主题</string>
+    <string name="background">背景</string>
+    <string name="max_device_memory">最大设备显存</string>
+    <string name="frame_rate">帧率</string>
+    <string name="configuration">配置</string>
+    <string name="browse">浏览</string>
+    <string name="magnifier">放大镜</string>
+    <string name="bring_to_front">置于顶层</string>
+    <string name="options">选项</string>
+    <string name="enable_experimental_wow64_mode">启用实验性 WoW64 模式</string>
+    <string name="logs">日志</string>
+    <string name="enable_wine_debug">启用 Wine 调试</string>
+    <string name="enable_box64_logs">启用 Box64 日志</string>
+    <string name="export">导出</string>
+    <string name="logs_exported_to">日志已导出至</string>
+    <string name="general">常规</string>
+    <string name="msg_warning_install_wine">警告：仅建议在测试用途下安装新版 Wine。</string>
+    <string name="startup_selection">启动项选择</string>
+    <string name="wine_debug_channel">Wine 调试通道</string>
+    <string name="game_controller">游戏手柄</string>
+    <string name="vibration">震动</string>
+    <string name="vibration_slot">槽位 %1$d</string>
+    <string name="vibration_mode_label">震动目标</string>
+    <string name="vibration_mode_off">关闭</string>
+    <string name="vibration_mode_controller">手柄</string>
+    <string name="vibration_mode_device">设备</string>
+    <string name="vibration_mode_both">两者</string>
+    <string name="vibration_intensity_label">震动强度</string>
+    <string name="rumble_motors_label">震动马达</string>
+    <string name="rumble_motors_both">双马达（还原 PC）</string>
+    <string name="rumble_motors_single">单马达（摇杆更顺滑）</string>
+    <string name="rumble_motors_both_short">双马达</string>
+    <string name="rumble_motors_single_short">单马达</string>
+    <string name="help_rumble_motors"><![CDATA[<b>双马达（还原 PC）</b>：像 PC 手柄一样独立驱动大小两个马达。<br /><b>单马达（摇杆更顺滑）</b>：仅使用单个马达。<br /><br />部分掌机手柄（如 AYANEO Pocket FIT）在双马达同时震动时会拖慢摇杆回报率；选择「单马达」可将延迟减半，让瞄准保持顺滑。<br /><br />默认：Pocket FIT 上为单马达，其他设备为双马达。]]></string>
+    <string name="help_rumble_motors_game"><![CDATA[<b>双马达（还原 PC）</b>：像 PC 手柄一样独立驱动大小两个马达。<br /><b>单马达（摇杆更顺滑）</b>：仅使用单个马达。<br /><br />部分掌机手柄（如 AYANEO Pocket FIT）在双马达同时震动时会拖慢摇杆回报率；选择「单马达」可将延迟减半，让瞄准保持顺滑。<br /><br />默认：Pocket FIT 上为单马达，其他设备为双马达。<br /><br /><i>仅覆盖此游戏的容器设置。</i>]]></string>
+    <string name="help_vibration_mode"><![CDATA[<b>手柄</b>：仅手柄震动。<br /><b>设备</b>：仅掌机/手机机身震动（在 AYANEO 等部分设备上，系统仍会将其路由至手柄）。<br /><b>两者</b> / <b>关闭</b>：如字面所示。]]></string>
+    <string name="help_vibration_mode_game"><![CDATA[<b>手柄</b>：仅手柄震动。<br /><b>设备</b>：仅掌机/手机机身震动（在 AYANEO 等部分设备上，系统仍会将其路由至手柄）。<br /><b>两者</b> / <b>关闭</b>：如字面所示。<br /><br /><i>仅覆盖此游戏的容器设置。</i>]]></string>
+    <string name="help_vibration_intensity"><![CDATA[按比例调节震动强度。<br /><br />注意：在部分掌机上，调低强度并不能缓解摇杆回报变慢的问题，请改用<b>震动马达：单马达</b>。]]></string>
+    <string name="help_vibration_intensity_game"><![CDATA[按比例调节震动强度。<br /><br />注意：在部分掌机上，调低强度并不能缓解摇杆回报变慢的问题，请改用<b>震动马达：单马达</b>。<br /><br /><i>仅覆盖此游戏的容器设置。</i>]]></string>
+    <string name="controller_identity_label">手柄类型标识</string>
+    <string name="help_controller_identity"><![CDATA[控制游戏识别到的手柄类型。<br /><br /><b>通用</b>（默认）：兼容所有游戏，与此前一致。<br /><b>Xbox 360 / One / Series</b>：游戏将手柄识别为 Xbox 手柄；推荐搭配 <b>Direct XInput</b> 以获得实时输入与震动。<br /><b>经典 DirectInput 手柄</b>：面向不识别 Xbox 手柄的老游戏，始终允许 DirectInput 游戏检测到手柄。<br /><b>PlayStation / Nintendo / Joy-Con / Steam Deck</b>（实验性）：游戏可能会显示对应平台的按键图标；不支持陀螺仪、触控板、灯条或触摸板，且少数游戏可能无法识别。若遇此情况请切回通用或 Xbox。<br /><br />如果游戏内手柄失效，请切回「通用」。<br /><br />在游戏内（控制 › 手柄）修改时，手柄会以新类型重新连接；切换至或切出「经典 DirectInput 手柄」将于下次启动时生效。]]></string>
+    <string name="help_controller_identity_game"><![CDATA[控制游戏识别到的手柄类型。<br /><br /><b>通用</b>（默认）：兼容所有游戏，与此前一致。<br /><b>Xbox 360 / One / Series</b>：游戏将手柄识别为 Xbox 手柄；推荐搭配 <b>Direct XInput</b> 以获得实时输入与震动。<br /><b>经典 DirectInput 手柄</b>：面向不识别 Xbox 手柄的老游戏，始终允许 DirectInput 游戏检测到手柄。<br /><b>PlayStation / Nintendo / Joy-Con / Steam Deck</b>（实验性）：游戏可能会显示对应平台的按键图标；不支持陀螺仪、触控板、灯条或触摸板，且少数游戏可能无法识别。若遇此情况请切回通用或 Xbox。<br /><br />如果游戏内手柄失效，请切回「通用」。<br /><br />在游戏内（控制 › 手柄）修改时，手柄会以新类型重新连接；切换至或切出「经典 DirectInput 手柄」将于下次启动时生效。<br /><br /><i>仅覆盖此游戏的容器设置。</i>]]></string>
+    <string name="gyro">陀螺仪（体感瞄准）</string>
+    <string name="gyro_enabled">启用体感瞄准</string>
+    <string name="gyro_mode_label">体感模式</string>
+    <string name="gyro_mode_rate">角速度</string>
+    <string name="gyro_mode_orientation">倾斜瞄准</string>
+    <string name="gyro_target_label">体感目标</string>
+    <string name="gyro_target_right_stick">右摇杆</string>
+    <string name="gyro_target_left_stick">左摇杆</string>
+    <string name="gyro_target_mouse">鼠标</string>
+    <string name="gyro_activator_label">激活按键</string>
+    <string name="gyro_activator_l1">L1</string>
+    <string name="gyro_activator_l2">L2</string>
+    <string name="gyro_activator_r1">R1</string>
+    <string name="gyro_activator_r3">R3</string>
+    <string name="gyro_activator_always">始终开启</string>
+    <string name="gyro_activation_mode_label">激活方式</string>
+    <string name="gyro_activation_hold">按住</string>
+    <string name="gyro_activation_toggle">切换</string>
+    <string name="gyro_sensitivity_label">灵敏度</string>
+    <string name="gyro_deadzone_label">死区</string>
+    <string name="gyro_smoothing_label">平滑度</string>
+    <string name="gyro_invert_x">反转 X 轴</string>
+    <string name="gyro_invert_y">反转 Y 轴</string>
+    <string name="gyro_drawer_title">陀螺仪</string>
+    <string name="gyro_drawer_enabled">已启用</string>
+    <string name="gyro_drawer_mode">体感模式</string>
+    <string name="gyro_drawer_mode_rate">角速度</string>
+    <string name="gyro_drawer_mode_orientation">倾斜瞄准</string>
+    <string name="gyro_drawer_orientation_hint">摇杆跟随当前握持设备的倾斜角度，保持倾斜即持续瞄准。</string>
+    <string name="gyro_drawer_orientation_unsupported">不可用——此设备没有旋转矢量传感器。</string>
+    <string name="gyro_drawer_orientation_mouse_hint">鼠标目标不可用——请先选择一个摇杆。</string>
+    <string name="gyro_drawer_recenter">归中</string>
+    <string name="gyro_drawer_recenter_hint">将当前握持姿态设为中心位置。</string>
+    <string name="gyro_drawer_mouse_unavailable_hint">倾斜瞄准模式下不支持鼠标——持续倾斜会导致指针滑出屏幕。</string>
+    <string name="gyro_drawer_apply_to">陀螺仪作用于</string>
+    <string name="gyro_drawer_target_right_stick">右摇杆</string>
+    <string name="gyro_drawer_target_left_stick">左摇杆</string>
+    <string name="gyro_drawer_target_mouse">鼠标</string>
+    <string name="gyro_drawer_mouse_hint">移动鼠标指针而非摇杆——适用于桌面与鼠标视角游戏。</string>
+    <string name="gyro_drawer_activation">激活方式</string>
+    <string name="gyro_drawer_activator_always">始终</string>
+    <string name="gyro_drawer_toggle_hint">轻按按键开启陀螺仪，再次按下关闭。</string>
+    <string name="experimental">实验性</string>
+    <string name="glibc_exp_edition">基于</string>
+    <string name="enabled_async">启用异步</string>
+    <string name="enabled_async_cache">启用异步缓存</string>
+    <string name="vkd3d_feature_level">VKD3D 功能级别</string>
+    <string name="filter">筛选</string>
+    <string name="all">全部</string>
+    <string name="group">分组</string>
+    <string name="groups">分组</string>
+    <string name="group_label">分组</string>
+    <string name="create_new_group">创建新分组</string>
+    <string name="create">创建</string>
+    <string name="group_visibility">分组可见性</string>
+    <string name="group_element_count">%1$d 个元素</string>
+    <string name="no_groups">暂无分组</string>
+    <string name="new_group">新建分组</string>
+    <string name="import_group">导入分组</string>
+    <string name="new_file">新建文件</string>
+    <string name="new_item">新建项目</string>
+    <string name="group_edit">编辑分组</string>
+    <string name="group_name">分组名称</string>
+    <string name="do_you_want_to_duplicate_this_group">确定要复制此分组吗？</string>
+    <string name="do_you_want_to_remove_this_group">确定要删除此分组吗？</string>
+    <string name="do_you_want_to_duplicate_this_process">确定要复制此进程吗？</string>
+    <string name="do_you_want_to_remove_this_process">确定要删除此进程吗？</string>
+    <string name="do_you_want_to_remove_this_variable">确定要删除此变量吗？</string>
+    <string name="variable_name">变量名</string>
+    <string name="variable_already_exists">变量已存在</string>
+    <string name="cannot_remove_default_profile">无法删除默认配置文件。</string>
+    <string name="cannot_edit_default_profile">无法编辑默认配置文件。</string>
+    <string name="do_you_want_to_restore_default_profile">确定要恢复默认配置文件吗？</string>
+    <string name="simulate_touch_screen">模拟触摸屏</string>
+    <string name="install_content">安装扩展内容</string>
+    <string name="content_type">内容类型</string>
+    <string name="contents">扩展内容</string>
+    <string name="do_you_want_to_install_content">确定要安装此扩展内容吗？</string>
+    <string name="pls_make_sure_content_trustworthy">扩展内容包含可执行文件。不安全的可执行文件可能会危害你的数据或设备安全。安装前，请务必确认该扩展内容来源可信。</string>
+    <string name="content_suffix_is_wcp_packed_xz_zst">内容文件扩展名为 .wcp，并使用 xz 或 zst 格式压缩。</string>
+    <string name="installing_content">正在安装扩展内容…</string>
+    <string name="unable_to_install_content">无法安装扩展内容。</string>
+    <string name="install_failed">安装失败</string>
+    <string name="file_cannot_be_recognied">无法识别文件。</string>
+    <string name="profile_not_found_in_content">扩展内容中未找到配置文件。</string>
+    <string name="profile_cannot_be_recognized">无法识别配置文件</string>
+    <string name="content_already_exist">你尝试安装的扩展内容已存在。</string>
+    <string name="content_info">内容信息</string>
+    <string name="version_code">版本号</string>
+    <string name="description">描述</string>
+    <string name="file_list">文件列表</string>
+    <string name="_continue">继续</string>
+    <string name="content_installed_success">内容安装成功！</string>
+    <string name="content_cannot_be_trusted">无法信任该内容。</string>
+    <string name="content_is_incomplete">内容不完整。</string>
+    <string name="warning_content_has_untrusted_files">警告：附加内容包含不受信任的文件。通常不应修改以下文件，请决定是否继续安装。</string>
+    <string name="warning">警告</string>
+    <string name="do_you_want_to_remove_this_content">确定要移除此内容吗？</string>
+    <string name="add_to_home_screen">添加到主屏幕</string>
+    <string name="shortcut_not_available">此快捷方式已失效，请删除或重新创建。</string>
+    <string name="enable_file_provider">启用文件提供程序</string>
+    <string name="take_effect_next_startup">此选项将在下次启动时生效。</string>
+    <string name="imagefs">Imagefs</string>
+    <string name="reinstall_imagefs">重新安装 Imagefs</string>
+    <string name="do_you_want_to_reinstall_imagefs">确定要重新安装 Imagefs 吗？此操作将恢复系统文件，不会更改你的容器。</string>
+    <string name="unable_to_remove_content_since_container_using">无法移除此内容，因为当前有容器正在使用此 Wine。</string>
+    <string name="get_more_contents_form_github">你可以访问 https://github.com/The412Banner/Bannerlator/releases 获取更多内容。</string>
+    <string name="setup_failed">配置失败</string>
+    <string name="graphics_driver_configuration">Turnip/封装驱动配置</string>
+    <string name="select_graphics_driver_version">选择图形驱动版本：</string>
+    <string name="graphics_driver_version">图形驱动版本</string>
+    <string name="graphics_driver_available_extensions">可用扩展</string>
+    <string name="add_to_homescreen">添加到主屏幕</string>
+    <string name="add_save">添加存档</string>
+    <string name="saves">存档</string>
+    <string name="import_save">导入存档</string>
+    <string name="transfer">传输</string>
+    <string name="share">分享</string>
+    <string name="unregister">取消注册</string>
+    <string name="no_saves_to_display">暂无可显示的存档</string>
+    <string name="new_save">注册存档</string>
+    <string name="save_path">存档路径</string>
+    <string name="save_title">存档名称</string>
+    <string name="save_container">已选容器</string>
+    <string name="select_save_path">定位存档文件夹</string>
+    <string name="select_container_first">请先选择包含存档的容器。</string>
+    <string name="fill_all_fields">路径和存档名称均为必填项</string>
+    <string name="invalid_path">无效的存档目录路径</string>
+    <string name="confirm_selection">确认选择</string>
+    <string name="select_directory">选择存档目录</string>
+    <string name="invalid_container">无效路径</string>
+    <string name="up_directory">上一级目录</string>
+    <string name="edit_save_title">更新存档名称</string>
+    <string name="edit_save">编辑存档</string>
+    <string name="original_save_path">已注册存档路径</string>
+    <string name="updated_save_path">更新后存档路径</string>
+    <string name="confirmation">确认</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="path_not_changed_prompt">路径未更改，是否继续？</string>
+    <string name="save_transfer">传输存档</string>
+    <string name="select_container">目标容器：</string>
+    <string name="transfer_complete">传输完成</string>
+    <string name="transfer_failed">传输失败</string>
+    <string name="unable_to_transfer_save">无法传输存档</string>
+    <string name="spinner_container_selection">正在传输...</string>
+    <string name="name_required">名称不能为空</string>
+    <string name="exporting_save">正在导出存档...</string>
+    <string name="importing_save">正在导入存档...</string>
+    <string name="_copy">副本</string>
+    <string name="backing_up_data">正在备份数据...</string>
+    <string name="restoring_data">正在恢复数据...</string>
+    <string name="midi_sound_font">MIDI SoundFont</string>
+    <string name="sound">声音</string>
+    <string name="do_you_want_to_remove_this_sound_font">确定要移除此 SoundFont 吗？</string>
+    <string name="sound_font_removed_success">SoundFont 移除成功！</string>
+    <string name="sound_font_removed_failed">SoundFont 移除失败！</string>
+    <string name="sound_font_installed_success">SoundFont 安装成功！</string>
+    <string name="sound_font_installed_failed">SoundFont 安装失败！</string>
+    <string name="sound_font_already_exist">要安装的 SoundFont 已存在。</string>
+    <string name="unable_to_install_soundfont">无法安装 SoundFont</string>
+    <string name="installing_soundfont">正在安装 SoundFont…</string>
+    <string name="sound_font_bad_format">SoundFont 格式无效。</string>
+    <string name="cannot_remove_default_sound_font">无法移除默认 SoundFont</string>
+    <string name="enable_dinput_for_wine_game">为 Wine 游戏启用 DInput</string>
+    <string name="enable_xinput_for_wine_game">为 Wine 游戏启用 XInput</string>
+    <string name="dinput_visible">允许 DirectInput 游戏识别手柄</string>
+    <string name="help_dinput_visible"><![CDATA[允许 DirectInput 游戏（许多老游戏、赛车游戏、方向盘等）识别手柄。关闭时对 DirectInput 隐藏手柄，避免同时支持 XInput 和 DirectInput 的游戏重复识别。使用“经典 DirectInput 手柄”身份时会始终开启此项。]]></string>
+    <string name="help_dinput_visible_game"><![CDATA[允许 DirectInput 游戏（许多老游戏、赛车游戏、方向盘等）识别手柄。关闭时对 DirectInput 隐藏手柄，避免同时支持 XInput 和 DirectInput 的游戏重复识别。使用“经典 DirectInput 手柄”身份时会始终开启此项。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="dinput_vibration">DirectInput 震动</string>
+    <string name="dinput_vibration_summary">允许 DirectInput 游戏（赛车、飞行及许多老游戏）触发手柄震动。默认开启。</string>
+    <string name="help_dinput_vibration"><![CDATA[<b>DirectInput 震动</b><br /><br />允许 DirectInput 游戏触发手柄震动：包括普通震动，以及赛车和飞行游戏发送给方向盘或摇杆的力反馈效果，均通过手柄的双马达呈现。遵循“震动”设置（震动目标和强度）。默认开启。<br /><br />持续性的恒定力（例如赛车游戏中保持方向盘回正）会在几秒后淡出，避免手柄持续嗡嗡作响。<br /><br />DirectInput 游戏仅在可见手柄时才会触发此效果（见<i>允许 DirectInput 游戏识别手柄</i>）。关闭时，DirectInput 游戏无法使手柄震动。<br /><br />更改将在手柄重新连接时（可在游戏内“控制 › 手柄”中操作）或下次启动时生效。环境变量中的 BANNERIN_DINPUT_FF 优先于此设置。]]></string>
+    <string name="help_dinput_vibration_game"><![CDATA[<b>DirectInput 震动</b><br /><br />允许 DirectInput 游戏触发手柄震动：包括普通震动，以及赛车和飞行游戏发送给方向盘或摇杆的力反馈效果，均通过手柄的双马达呈现。遵循“震动”设置（震动目标和强度）。默认开启。<br /><br />持续性的恒定力（例如赛车游戏中保持方向盘回正）会在几秒后淡出，避免手柄持续嗡嗡作响。<br /><br />DirectInput 游戏仅在可见手柄时才会触发此效果（见<i>允许 DirectInput 游戏识别手柄</i>）。关闭时，DirectInput 游戏无法使手柄震动。<br /><br />更改将在手柄重新连接时（可在游戏内“控制 › 手柄”中操作）或下次启动时生效。环境变量中的 BANNERIN_DINPUT_FF 优先于此设置。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="direct_controller">直连手柄</string>
+    <string name="direct_controller_summary">游戏直接从 Bannerlator 读取手柄输入，XInput 与 DirectInput 均适用。默认开启。</string>
+    <string name="help_direct_controller"><![CDATA[<b>直连手柄</b><br /><br />无论使用 XInput 还是 DirectInput，游戏都直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟，支持震动。默认开启。<br /><br />DirectInput 游戏可独立识别手柄：使用 XInput 的游戏不会同时通过 DirectInput 重复识别，避免手柄出现两次。<br /><br />关闭：两者均经由 Wine 处理。游戏运行时可在游戏内菜单（控制 › 手柄）中随时切换。若某款游戏表现异常，可单独为该游戏关闭。<br /><br />环境变量中的 BANNERIN_XINPUT / BANNERIN_DINPUT 仍各自决定对应 API；BANNERIN_DINPUT_VISIBLE=1 或 0 可强制对 DirectInput 始终可见或隐藏手柄。]]></string>
+    <string name="help_direct_controller_game"><![CDATA[<b>直连手柄</b><br /><br />无论使用 XInput 还是 DirectInput，游戏都直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟，支持震动。默认开启。<br /><br />DirectInput 游戏可独立识别手柄：使用 XInput 的游戏不会同时通过 DirectInput 重复识别，避免手柄出现两次。<br /><br />关闭：两者均经由 Wine 处理。游戏运行时可在游戏内菜单（控制 › 手柄）中随时切换。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="bannerin_xinput_switching">允许游戏内切换</string>
+    <string name="bannerin_xinput_switching_summary">无需重启，直接在游戏内菜单切换直连 XInput 与直连 DInput。</string>
+    <string name="help_bannerin_xinput_switching"><![CDATA[<b>允许游戏内切换</b><br /><br />无论直连 XInput 和直连 DInput 是否开启，都会同时安装 Bannerlator 的 XInput/DirectInput DLL 并保留 Wine 自带版本，以便在游戏运行时通过游戏内菜单的“控制 › 手柄”即时切换（XInput 会重新连接手柄；DirectInput 立即生效）。<br /><br />默认开启。关闭时，仅在启动时开启了直连 XInput 或直连 DInput 才会安装 Bannerlator 的 DLL，且开启任一项均需重启游戏。]]></string>
+    <string name="help_bannerin_xinput_switching_game"><![CDATA[<b>允许游戏内切换</b><br /><br />无论直连 XInput 和直连 DInput 是否开启，都会同时安装 Bannerlator 的 XInput/DirectInput DLL 并保留 Wine 自带版本，以便在游戏运行时通过游戏内菜单的“控制 › 手柄”即时切换（XInput 会重新连接手柄；DirectInput 立即生效）。<br /><br />默认开启。关闭时，仅在启动时开启了直连 XInput 或直连 DInput 才会安装 Bannerlator 的 DLL，且开启任一项均需重启游戏。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="bannerin_xinput_over_game_dll">优先使用直连 XInput 替代游戏自带的 XInput DLL</string>
+    <string name="help_bannerin_xinput_over_game_dll"><![CDATA[<b>优先使用直连 XInput 替代游戏自带的 XInput DLL</b><br /><br />部分游戏会在 EXE 同级目录附带自己的 XInput DLL（常见为微软的 xinput1_3.dll）。Wine 会优先加载该副本而非 Bannerlator 的版本，而微软原版需要仅限 Windows 的驱动，导致游戏无法识别手柄。因此默认情况下，Bannerlator 会为该 DLL 提供 Wine 自带的 XInput（与直连 XInput 出现前一致），并提示一次。<br /><br /><b>开启</b>：游戏运行期间，会将其副本临时重命名（xinput1_3.dll 变为 xinput1_3.dll.bannerin-disabled）以启用直连 XInput，并在会话结束后恢复原名；若会话异常中断，则在下次启动应用或游戏时自动恢复。不会删除或覆盖任何文件。<br /><br />若环境变量中为同一 DLL 设置了<i>优先使用游戏目录 DLL</i>，则以环境变量为准。<br /><br />默认关闭。仅针对当前游戏生效。]]></string>
+    <string name="stick_pacing_label">摇杆更新频率</string>
+    <string name="help_stick_pacing"><![CDATA[控制摇杆移动信号传递给游戏的频率。<br /><br /><b>自动</b>（默认）：游戏每渲染一帧更新一次摇杆，最高不超过设定上限（默认每秒 60 次）。即使游戏渲染快于读取输入也不会产生堆积，松开摇杆后立即停止。<br /><b>固定</b>：无论游戏帧率如何，始终按设定次数每秒更新。<br /><b>不限速</b>：每次变动立即发送（最顺滑，但读取输入较慢的游戏可能出现摇杆滞后）。<br /><br />立即生效，支持游戏内调整。环境变量中的 BANNERIN_AXIS_HZ / BANNERIN_AXIS_AUTO_MAX 优先于此设置。]]></string>
+    <string name="help_stick_pacing_game"><![CDATA[控制摇杆移动信号传递给游戏的频率。<br /><br /><b>自动</b>（默认）：游戏每渲染一帧更新一次摇杆，最高不超过设定上限（默认每秒 60 次）。即使游戏渲染快于读取输入也不会产生堆积，松开摇杆后立即停止。<br /><b>固定</b>：无论游戏帧率如何，始终按设定次数每秒更新。<br /><b>不限速</b>：每次变动立即发送（最顺滑，但读取输入较慢的游戏可能出现摇杆滞后）。<br /><br />立即生效，支持游戏内调整。环境变量中的 BANNERIN_AXIS_HZ / BANNERIN_AXIS_AUTO_MAX 优先于此设置。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="bannerin_xinput">直连 XInput (BANNERIN)</string>
+    <string name="bannerin_xinput_summary">XInput 游戏直接读取手柄，跳过输入队列。新建容器默认开启。</string>
+    <string name="help_bannerin_xinput"><![CDATA[<b>直连 XInput (BANNERIN)</b><br /><br />XInput 游戏直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟，支持震动。新建容器默认开启；3.1.7-pre4 之前创建的容器保留原有设置。<br /><br />关闭：像以前一样经由 Wine 处理 XInput。若某款游戏表现异常，可单独为该游戏关闭。]]></string>
+    <string name="help_bannerin_xinput_game"><![CDATA[<b>直连 XInput (BANNERIN)</b><br /><br />XInput 游戏直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟，支持震动。<br /><br />关闭：像以前一样经由 Wine 处理 XInput。若某款游戏表现异常，可单独为该游戏关闭。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="bannerin_dinput">直连 DInput (BANNERIN)</string>
+    <string name="bannerin_dinput_summary">DirectInput 游戏直接读取手柄，跳过输入队列。默认关闭。</string>
+    <string name="help_bannerin_dinput"><![CDATA[<b>直连 DInput (BANNERIN)</b><br /><br />DirectInput 游戏（许多老游戏、赛车及飞行游戏）直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟。其余功能仍由 Wine 自带 DirectInput 处理，包括手柄按键与摇杆轴、力反馈以及键盘鼠标。<br /><br />游戏运行时可通过游戏内菜单的“控制 › 手柄”在直连与 Wine 间切换。默认关闭。若某款游戏表现异常，可单独为该游戏关闭。环境变量中的 BANNERIN_DINPUT 优先于此设置。]]></string>
+    <string name="help_bannerin_dinput_game"><![CDATA[<b>直连 DInput (BANNERIN)</b><br /><br />DirectInput 游戏（许多老游戏、赛车及飞行游戏）直接从 Bannerlator 读取手柄，而非经过 Wine 的手柄输入队列：始终获取实时摇杆位置，无额外延迟。其余功能仍由 Wine 自带 DirectInput 处理，包括手柄按键与摇杆轴、力反馈以及键盘鼠标。<br /><br />游戏运行时可通过游戏内菜单的“控制 › 手柄”在直连与 Wine 间切换。默认关闭。若某款游戏表现异常，可单独为该游戏关闭。环境变量中的 BANNERIN_DINPUT 优先于此设置。<br /><br /><i>仅对此游戏生效，覆盖容器设置。</i>]]></string>
+    <string name="enable_xinput_and_dinput_same_time">部分游戏可能同时支持两种 API。在这类游戏中同时启用 XInput 和 DInput 可能会导致控制异常，例如《以撒的结合》和《生化危机》系列。</string>
+    <string name="startup_normal">常规（加载所有服务）</string>
+    <string name="startup_essential">精简（仅加载必要服务）</string>
+    <string name="startup_aggressive">激进（启动时停止服务）</string>
+    <string name="toggle_orientation">切换屏幕方向</string>
+    <string name="help_file_provider"><![CDATA[
+        <i><b>文件提供程序</b></i>允许通过 Android 文件管理器访问 Winlator 的内部数据。<br/><br/>
+    ]]></string>
+    <string name="reconfigure">重新配置</string>
+    <string name="do_you_want_to_reconfigure_wine">确定要在下次启动时重新配置此容器吗？此操作将清除时间戳以触发 Wine 配置。</string>
+    <string name="primary_controller">主手柄</string>
+    <string name="left_controller">左手柄</string>
+    <string name="right_controller">右手柄</string>
+    <string name="button_a">A 键</string>
+    <string name="button_b">B 键</string>
+    <string name="button_x">X 键</string>
+    <string name="button_y">Y 键</string>
+    <string name="button_grip">握把键</string>
+    <string name="button_trigger">扳机键</string>
+    <string name="thumbstick_left">摇杆向左</string>
+    <string name="thumbstick_right">摇杆向右</string>
+    <string name="thumbstick_up">摇杆向上</string>
+    <string name="thumbstick_down">摇杆向下</string>
+    <string name="secondary_executable">路径：</string>
+    <string name="enter_secondary_exec_path"> 例如："D:/Games/My Game/My Game.exe"</string>
+    <string name="exec_delay">延迟执行（秒）：</string>
+    <string name="enter_delay_seconds">输入延迟秒数：</string>
+    <string name="use_secondary_executable">使用附加可执行文件？</string>
+    <string name="secondary_exec">附加可执行文件</string>
+    <string name="secondary_exe_path_subtext">（含空格的路径必须用引号括起来）</string>
+    <string name="pip_mode">画中画模式</string>
+    <string name="configure">配置</string>
+    <string name="enable_sendinput_mode">使用 Windows SendInput 模式</string>
+    <string name="help_steamgrid">SteamGrid API 密钥</string>
+    <string name="steam_libsearch_hint">搜索游戏库…</string>
+    <string name="steam_libsearch_clear">清除搜索</string>
+    <string name="steam_libsearch_empty_title">无匹配结果</string>
+    <string name="steam_libsearch_empty_body">游戏库中没有与“%1$s”匹配的内容。</string>
+    <string name="steam_libsearch_empty_body_filtered">在“%2$s”下没有与“%1$s”匹配的内容，请尝试切换至“全部”筛选。</string>
+    <string name="steam_libsort_cd">排序方式（当前：%1$s）</string>
+    <string name="steam_libsort_name">按名称 A–Z</string>
+    <string name="steam_libsort_rating">按 Steam 评分从高到低</string>
+    <string name="steam_libsort_rating_hint">需至少 %1$d 条评测才参与排名</string>
+    <string name="steam_libsort_unranked">评测数量不足（少于 %1$d 条）</string>
+    <string name="steam_libsort_section">%1$s · %2$d</string>
+    <string name="steam_libreview_label">%1$s · %2$d%%</string>
+    <string name="steam_libreview_pct_only">%1$d%% 好评</string>
+    <string name="steam_libreview_loading">正在加载 Steam 评分… 剩余 %1$d 个</string>
+    <string name="disable_xinput_for_shortcut">禁用 XInput（用于纯键鼠控制）</string>
+    <string name="num_controllers">手柄数量</string>
+    <string name="fullscreen_stretched">启用全屏（拉伸）</string>
+    <string name="fullscreen_mode">全屏模式</string>
+    <string name="fullscreen_mode_off">关闭（窗口化）</string>
+    <string name="fullscreen_mode_fit">适应（保留比例）</string>
+    <string name="fullscreen_mode_stretch">拉伸（铺满）</string>
+    <string name="fullscreen_mode_fill">填充（裁剪）</string>
+    <string name="fullscreen_mode_integer">整数缩放（像素点对点）</string>
+    <string name="fullscreen_mode_default">使用容器默认</string>
+    <string name="fullscreen_mode_off_short">关闭</string>
+    <string name="fullscreen_mode_fit_short">适应</string>
+    <string name="fullscreen_mode_stretch_short">拉伸</string>
+    <string name="fullscreen_mode_fill_short">填充</string>
+    <string name="fullscreen_mode_integer_short">整数</string>
+    <string name="screen_alignment">画面对齐</string>
+    <string name="screen_alignment_center">居中</string>
+    <string name="screen_alignment_top">顶部</string>
+    <string name="screen_alignment_bottom">底部</string>
+    <string name="screen_alignment_center_short">居中</string>
+    <string name="screen_alignment_top_short">顶部</string>
+    <string name="screen_alignment_bottom_short">底部</string>
+    <string name="screen_alignment_disabled_hint">在拉伸或填充模式下无效（无黑边可调整）。</string>
+    <string name="frame_generation">帧生成 (AI)</string>
+    <string name="frame_generation_off">关闭</string>
+    <string name="frame_generation_bionic">Win-FG Native（内置）</string>
+    <string name="frame_generation_lsfg">lsfg-vk (Lossless Scaling)</string>
+    <string name="frame_generation_lsfg_native">LSFG Native (Lossless Scaling)</string>
+    <string name="frame_generation_wfg">WFG (WinNative，内置)</string>
+    <string name="frame_generation_multiplier">倍率</string>
+    <string name="frame_generation_lsfg_needs_dll">lsfg-vk 不可用——请在设置底部导入 Lossless.dll 以启用。</string>
+    <string name="frame_generation_requires_vulkan">帧生成需要 Vulkan 渲染器。</string>
+    <string name="present_mode_fg_locked">开启帧生成时必须使用 Mailbox 模式。</string>
+    <string name="frame_generation_ingame_hint">可在游戏内侧边菜单实时调节倍率与光流缩放。</string>
+    <string name="frame_generation_model">插帧模型</string>
+    <string name="frame_generation_model_default">光流</string>
+    <string name="frame_generation_model_bidirectional">光流 · 双向</string>
+    <string name="frame_generation_model_bidirectional_hint">双向计算运动以减少运动物体边缘伪影，但 GPU 开销明显更高。如帧率下降，请切回“光流”。</string>
+    <string name="frame_generation_lsfg_hint">使用你导入的 Lossless.dll（可在设置底部配置）。可在游戏内侧边菜单实时调节倍率与光流缩放。</string>
+    <string name="frame_generation_lsfg_native_hint">在 Bannerlator 内部直接运行 Lossless Scaling 着色器而非游戏内部，使生成帧直达屏幕。需要导入 Lossless.dll、使用 Vulkan 渲染器以及支持 Vulkan 1.3 的渲染驱动（较旧的 Adreno GPU 请在“渲染驱动”中选择 Turnip 驱动）。画面更流畅，但与所有插帧技术一样会增加约 1 帧输入延迟。</string>
+    <string name="frame_generation_lsfg_native_unsupported">此设备不支持 LSFG Native：%1$s</string>
+    <string name="frame_generation_lsfg_model">LSFG 模型</string>
+    <string name="frame_generation_lsfg_model_auto">自动</string>
+    <string name="frame_generation_lsfg4_motion_detail">运动细节</string>
+    <string name="frame_generation_lsfg4_motion_detail_low">低</string>
+    <string name="frame_generation_lsfg4_motion_detail_medium">中</string>
+    <string name="frame_generation_lsfg4_motion_detail_high">高</string>
+    <string name="fg_experimental_header">实验性功能 (LSFG Native)</string>
+    <string name="fg_capture_resolution">捕获分辨率</string>
+    <string name="fg_capture_resolution_hint">帧生成链路运行的高度；宽度随屏幕比例自动匹配。越低则 GPU 开销越低、画面越柔和。面板 = 全屏分辨率（默认）；游戏分辨率 = 游戏实际渲染高度（含单游戏屏幕尺寸与渲染缩放）。不会低于屏幕高度的四分之一。后处理、超分与渲染缩放均按所选尺寸正常工作。</string>
+    <string name="fg_capture_panel">面板（默认）</string>
+    <string name="fg_capture_game">游戏分辨率</string>
+    <string name="lsfg_vk11_compat">在 Vulkan 1.1 驱动上启用 LSFG（兼容模式）</string>
+    <string name="lsfg_vk11_compat_hint">允许 LSFG Native 在仅报告 Vulkan 1.1 但具备所需扩展的系统合成器驱动上运行（适用于许多 Adreno 手机）。每次启动游戏时应用，因此也可在游戏内菜单中开启 LSFG Native。若着色器加载失败，游戏会提示并自动关闭帧生成。</string>
+    <string name="frame_generation_lsfg_native_preparing">正在从 Lossless.dll 准备帧生成着色器…</string>
+    <string name="fg_performance_mode">性能模式</string>
+    <string name="fg_performance_mode_hint">降低画质以换取更高 FPS——适合中低端设备。也可在游戏内侧边菜单实时开关。</string>
+    <string name="lsfg_auto_enable">启动时自动启用</string>
+    <string name="lsfg_auto_enable_hint">游戏启动时即按已保存的倍率自动开启帧生成，而非默认关闭。关闭此项则仅加载图层，需每次在游戏内侧边菜单手动启用。</string>
+    <string name="fps_limiter">FPS 限制器</string>
+    <string name="fps_limiter_ingame_hint">加载帧率限制器；可在游戏内 FPS 菜单实时设置上限（10–200）。</string>
+    <string name="match_refresh_rate">匹配刷新率至 FPS</string>
+    <string name="match_refresh_rate_hint">请求屏幕刷新率跟随游戏 FPS（画面更顺滑且省电）。仅在 FPS 限制器生效时起作用，否则屏幕自由运行。</string>
+    <string name="match_refresh_rate_unsupported">此屏幕不支持（仅支持单一刷新率或系统为 Android 10 及以下）。</string>
+    <string name="auto_match_fps">自动（匹配 FPS）</string>
+    <string name="manual_refresh_rate">手动刷新率</string>
+    <string name="manual_refresh_rate_hint">关闭“自动”时，将屏幕锁定为指定刷新率（独立于 FPS 上限）。关闭 = 屏幕自由运行。</string>
+    <string name="max_game_refresh_rate_unlimited">无限制</string>
+    <string name="in_game_refresh_rate">游戏内刷新率</string>
+    <string name="in_game_refresh_locked">锁定 (60)</string>
+    <string name="in_game_refresh_rate_hint">游戏在其显示菜单中可选的最高刷新率。“锁定”将游戏限制在 60 Hz；指定刷新率或“无限制”可解锁（需要支持刷新率解锁的 Proton 层）。多数游戏仅在启动时读取此项。</string>
+    <string name="refresh_unlock_needs_compatible_layer">游戏内刷新率解锁需要支持该功能的 Proton 层——请安装 Refreshed Proton 10.0-4 / 11.0-1 构建版本。</string>
+    <string name="refresh_unlock_layer_incompatible_hint">此容器所选的 Proton 不支持刷新率解锁——请安装 Refreshed Proton 10.0-4 / 11.0-1 构建版本以使其生效。</string>
+    <string name="use_container_default">使用容器默认</string>
+    <string name="export_container">导出容器</string>
+    <string name="exporting_container">正在导出容器...</string>
+    <string name="importing_container">正在导入容器...</string>
+    <string name="brightness">亮度</string>
+    <string name="contrast">对比度</string>
+    <string name="gamma">伽马</string>
+    <string name="color_adjustment">色彩调整</string>
+    <string name="enable_fxaa">启用 FXAA</string>
+    <string name="enable_crt_shader">启用 CRT 着色器</string>
+    <string name="do_you_want_to_add_a_new_profile">确定要添加新配置吗？</string>
+    <string name="default_profile">默认配置</string>
+    <string name="reset">重置</string>
+    <string name="screen_effect">屏幕效果</string>
+    <string name="enable_toon_shader">启用卡通着色器</string>
+    <string name="enable_ntsc_effect">启用 NTSC 效果</string>
+    <string name="enter_profile_name">输入配置名称</string>
+    <string name="configure_analog_sticks">配置模拟摇杆</string>
+    <string name="analog_stick_settings">模拟摇杆设置</string>
+    <string name="left_analog_stick_settings">左模拟摇杆设置</string>
+    <string name="right_analog_stick_settings">右模拟摇杆设置</string>
+    <string name="deadzone">死区：%1$d%%</string>
+    <string name="sensitivity">灵敏度：%1$d%%</string>
+    <string name="invert_x_axis_left">反转 X 轴（左摇杆）</string>
+    <string name="invert_y_axis_left">反转 Y 轴（左摇杆）</string>
+    <string name="invert_x_axis_right">反转 X 轴（右摇杆）</string>
+    <string name="invert_y_axis_right">反转 Y 轴（右摇杆）</string>
+    <string name="save">保存</string>
+    <string name="use_xr">使用 OpenXR 集成</string>
+    <string name="not_connected">未连接</string>
+    <string name="preferences_button_text">   偏好设置   </string>
+    <string name="help_button_text">   帮助   </string>
+    <string name="exit_button_text">   退出   </string>
+    <string name="extra_keys_config_desc">在此可像 Termux 应用一样配置 extra-keys 变量（参考<a href="http://wiki.termux.com/wiki/Touch_Keyboard#Extra_Keys_Row">此文档</a>）及更多功能 \n
+例如：<b>META</b> 表示 <i>META 键</i>，\n
+<b>KEYBOARD</b> 表示<i>切换软键盘键</i>，\n
+<b>PREFERENCES</b> 表示<i>打开偏好设置键</i>，\n
+<b>MOUSE_HELPER</b> 表示<i>切换鼠标辅助键</i>，\n
+<b>STYLUS_HELPER</b> 表示<i>切换触控笔点击覆盖层键</i>，\n
+<b>EXIT</b> 表示<i>退出应用键</i>。</string>
+    <string name="notification_content_text">下拉以显示选项</string>
+    <string name="notification_open_preferences">偏好设置</string>
+    <string name="notification_exit">退出</string>
+    <string name="notification_restart_activity">重启</string>
+    <string name="notification_toggle_soft_keyboard">切换输入法</string>
+    <string name="notification_toggle_additional_key_bar">切换扩展按键栏</string>
+    <string name="notification_release_pointer_and_keyboard_capture">释放键鼠捕获</string>
+    <string name="notification_toggle_fullscreen">切换全屏</string>
+    <string name="pref_main">偏好设置</string>
+    <string name="pref_output">输出</string>
+    <string name="pref_pointer">指针</string>
+    <string name="pref_kbd">键盘</string>
+    <string name="pref_other">其他</string>
+    <string name="pref_version">版本</string>
+    <string name="pref_ekbar">扩展按键栏偏好设置</string>
+    <string name="pref_userActions">用户操作响应</string>
+    <string name="pref_displayResolutionMode">显示分辨率模式</string>
+    <string name="pref_displayScale">显示缩放（%）</string>
+    <string name="pref_displayResolutionExact">显示分辨率</string>
+    <string name="pref_displayResolutionCustom">显示分辨率</string>
+    <string name="pref_adjustResolution">根据屏幕方向自动调整所设分辨率</string>
+    <string name="pref_displayStretch">拉伸以适应屏幕</string>
+    <string name="pref_Reseed">软键盘打开时重调画面</string>
+    <string name="pref_Reseed_summary">打开软键盘时自动调整屏幕显示尺寸。</string>
+    <string name="pref_PIP">画中画 (PiP) 模式</string>
+    <string name="pref_PIP_summary">按下主页键或最近任务键时以画中画模式显示应用</string>
+    <string name="pref_fullscreen">全屏</string>
+    <string name="pref_fullscreen_summary">在设备屏幕上切换沉浸模式</string>
+    <string name="pref_forceOrientation">屏幕方向</string>
+    <string name="pref_hideCutout">隐藏屏幕挖孔/刘海（如有）</string>
+    <string name="pref_keepScreenOn">保持屏幕常亮</string>
+    <string name="pref_touchMode">触屏输入模式</string>
+    <string name="pref_scaleTouchpad">对触控板应用显示缩放比例</string>
+    <string name="pref_showStylusClickOverride">显示触控笔点击选项</string>
+    <string name="pref_showStylusClickOverride_summary">触控笔触摸覆盖：左键、中键或右键点击（仅限触控笔）</string>
+    <string name="pref_stylusIsMouse">启用触控笔鼠标模式</string>
+    <string name="pref_stylusIsMouse_summary">让触控笔像鼠标一样工作。启用后，触控笔仅移动光标并发送鼠标点击，忽略压感、角度与倾斜。</string>
+    <string name="pref_stylusButtonContactModifierMode">触控笔按键触屏修饰模式</string>
+    <string name="pref_stylusButtonContactModifierMode_summary">启用后，仅在按住触控笔按键并接触屏幕时发送鼠标右键或中键。</string>
+    <string name="pref_showMouseHelper">显示鼠标点击辅助浮层</string>
+    <string name="pref_showMouseHelper_summary">可配合触控板使用的屏幕鼠标按键</string>
+    <string name="pref_pointerCapture">尽可能捕获外部指针设备</string>
+    <string name="pref_pointerCapture_summary">拦截所有硬件指针事件。按 Esc 键可将指针交还给 Android。</string>
+    <string name="pref_transformCapturedPointer">转换已捕获的指针移动</string>
+    <string name="pref_capturedPointerSpeedFactor">已捕获指针速度系数（%）</string>
+    <string name="pref_tapToMove">为触控板启用轻触移动</string>
+    <string name="pref_showAdditionalKbd">显示扩展按键栏</string>
+    <string name="pref_showAdditionalKbd_summary">显示包含扩展按键的键盘。</string>
+    <string name="pref_showIMEWhileExternalConnected">连接外接键盘时显示输入法</string>
+    <string name="pref_showIMEWhileExternalConnected_summary">连接硬件键盘时仍显示软键盘。</string>
+    <string name="pref_preferScancodes">尽可能优先使用扫描码</string>
+    <string name="pref_preferScancodes_summary">交由 X 服务器处理硬件键盘布局（通过桌面环境设置或 setxkbmap）。</string>
+    <string name="pref_hardwareKbdScancodesWorkaround">硬件键盘扫描码兼容修复</string>
+    <string name="pref_hardwareKbdScancodesWorkaround_summary">修复部分设备的扫描码问题，可能导致多键盘布局异常。</string>
+    <string name="pref_dexMetaKeyCapture">拦截系统快捷键</string>
+    <string name="pref_dexMetaKeyCapture_summary">仅限 Samsung DeX。允许拦截 &quot;Alt+F4&quot;、&quot;Meta+D&quot;、&quot;Meta+E&quot; 等快捷键。</string>
+    <string name="pref_enableAccessibilityService">手动启用无障碍服务以拦截系统快捷键。</string>
+    <string name="pref_enableAccessibilityService_summary">打开无障碍设置。</string>
+    <string name="pref_enableAccessibilityServiceAutomatically">自动启用无障碍服务以拦截系统快捷键。</string>
+    <string name="pref_enableAccessibilityServiceAutomatically_summary">需要 WRITE_SECURE_SETTINGS 权限。</string>
+    <string name="pref_pauseKeyInterceptingWithEsc">按 Esc 键暂停按键拦截</string>
+    <string name="pref_filterOutWinkey">过滤被拦截的 Win (Meta/Mod4) 键。</string>
+    <string name="pref_filterOutWinkey_summary">允许在拦截期间继续使用 DeX 快捷键，需要无障碍服务支持。</string>
+    <string name="pref_enableGboardCJK">启用 Gboard 中日韩 (CJK) 输入兼容修复</string>
+    <string name="pref_enableGboardCJK_summary">可能需要 Android 14 及 Gboard 14</string>
+    <string name="pref_clipboardEnable">剪贴板共享</string>
+    <string name="pref_requestNotificationPermission">请求通知权限</string>
+    <string name="pref_xrMode">Meta Oculus XR 模式</string>
+    <string name="pref_configureResponseToUserActions">配置用户操作响应</string>
+    <string name="pref_storeSecondaryDisplayPreferencesSeparately">为副屏单独保存偏好设置</string>
+    <string name="pref_storeSecondaryDisplayPreferencesSeparately_summary">请在要配置的屏幕上打开此界面</string>
+    <string name="pref_adjustHeightForEK">为扩展按键栏调整显示高度</string>
+    <string name="pref_adjustHeightForEK_summary">切换扩展按键栏时可能导致屏幕闪烁。</string>
+    <string name="pref_useTermuxEKBarBehaviour">每次按键后自动取消扩展按键栏的特殊键状态</string>
+    <string name="pref_useTermuxEKBarBehaviour_summary">长按可锁定特殊键</string>
+    <string name="pref_opacityEKBar">扩展按键栏不透明度（%）</string>
+    <string name="pref_extra_keys_config">扩展按键配置</string>
+    <string name="pref_swipeUpAction">三指上滑</string>
+    <string name="pref_swipeDownAction">三指下滑</string>
+    <string name="pref_volumeUpAction">音量加</string>
+    <string name="pref_volumeDownAction">音量减</string>
+    <string name="pref_backButtonAction">返回键</string>
+    <string name="pref_notificationTapAction">点击通知</string>
+    <string name="pref_notificationButton0Action">通知第一个按钮</string>
+    <string name="pref_notificationButton1Action">通知第二个按钮</string>
+    <string name="pref_mediaKeysAction">媒体键</string>
+    <string name="pref_summary_requiresExactOrCustom">需要将"显示分辨率模式"设为"精确"或"自定义"</string>
+    <string name="pref_summary_requiresIntercepting">需要在 DeX 模式下或通过无障碍服务拦截系统快捷键</string>
+    <string name="pref_summary_requiresTrackpadAndNative">需要将"触屏输入模式"设为"触控板"且"显示分辨率模式"不为"原生"</string>
+    <string name="fexcore_config">FEXCore</string>
+    <string name="fexcore_preset">FEXCore 预设</string>
+    <string name="sync_cpu_topology">同步 CPU 拓扑</string>
+    <string name="help_idle_throttle"><![CDATA[
+        <b>空闲线程节流</b><br /><br />
+        部分游戏会在无事可做时让线程持续空转，白白占满一整颗 CPU 核心，导致发热增加、续航下降。Wine 会对这类线程降速。<br /><br />
+        帧率极高的游戏（每秒数百至数千帧，多为老旧的 DirectX 7 游戏）也可能被误判为空闲而遭到限速。<br /><br />
+        关闭某项 API 可让对应游戏全速运行；开启则更省电。<br /><br />
+        需要 v17 或更新版本的 Wine 层。
+    ]]></string>
+    <string name="help_sync_cpu_topology"><![CDATA[
+        <b>同步 CPU 拓扑</b><br /><br />
+        Windows 游戏会查询设备的 CPU 核心数并启动相应数量的工作线程。即使你在“处理器亲和性”中只勾选了部分核心，游戏仍会看到全部核心，并将所有线程挤在允许使用的核心上。<br /><br />
+        开启此项后，Wine 仅向游戏暴露你勾选的核心（WINE_CPU_TOPOLOGY），并将游戏线程固定在这些核心上运行。<br /><br />
+        适用于 Bannerlator 的 Proton 构建版本。是否带来提升因游戏而异，默认关闭。若你在环境变量中手动设置了 WINE_CPU_TOPOLOGY，则以环境变量为准。“容器默认”表示沿用容器设置。
+    ]]></string>
+    <string name="help_force_ssbs"><![CDATA[
+        <b>强制启用 SSBS（CPU 速度修复）</b><br /><br />
+        Wine 在 ARM 设备上存在一个缺陷：每当处理特定内部事件时，都会为游戏线程关闭名为 SSBS 的 CPU 加速特性。关闭后，CPU 会采用更慢、额外保守的方式处理内存读写。<br /><br />
+        开启此项会在游戏运行期间保持 SSBS 启用：<br />
+        • 在包含该修复的 Proton 构建版本上（基于上游 Wine 修复 MR 12262 的 Bannerlator 层），Wine 不再关闭它，保留 Android 的默认状态。<br />
+        • 在较旧或第三方 Proton 构建版本（如 Proton 9 或 10）上，由 Bannerlator 内置的小型附加组件将其重新开启。<br /><br />
+        实际收益取决于设备与游戏。在 CPU 密集型游戏中，Snapdragon 8 Elite (Oryon) 设备预计提升最明显；其他芯片上的差异可能较小或无变化。<br /><br />
+        仅适用于 arm64ec Proton 容器。SSBS 是一种针对 Spectre 类攻击的防护机制；开启它会放宽对该游戏的防护，以此换取额外性能。<br /><br />
+        默认开启。若某款游戏表现异常，可为该游戏或容器关闭此项。“容器默认”表示沿用容器设置。
+    ]]></string>
+    <string name="preset_action_add">添加</string>
+    <string name="preset_action_edit">编辑</string>
+    <string name="preset_action_duplicate">复制</string>
+    <string name="preset_action_delete">删除</string>
+    <string name="preset_action_export">导出</string>
+    <string name="preset_action_import">导入</string>
+    <string name="preset_customised_badge">\u270E 自定义</string>
+    <string name="adrenotools_gpu_drivers">Adrenotools GPU 驱动</string>
+    <string name="install_drivers">安装驱动</string>
+    <string name="install_drivers_message">接下来将提示你选择驱动。这些驱动与 Yuzu、Dolphin、Citra 等其他模拟器使用的驱动相同。</string>
+    <string name="install_drivers_warning">请注意，受限于当前 PC 模拟器条件，Qualcomm 官方驱动在 8 Gen2 以下的芯片上未经修补可能无法正常工作。</string>
+    <string name="enable_vulkan_api_dump">启用将 Vulkan API 调用转储到文件。</string>
+    <string name="dll_emulator">32 位模拟器</string>
+    <string name="open_with_android_browser">在 Wine 中调用 Android 浏览器</string>
+    <string name="share_android_clipboard">与 Wine 共享 Android 剪贴板</string>
+    <string name="settings_show_uninstalled_found">重新显示已从 Bannerlator 卸载的游戏</string>
+    <string name="ddraw_wrapper">DDraw 封装</string>
+    <string name="fexcore_version">FEXCore 版本</string>
+    <string name="graphics_driver_max_device_memory">最大设备显存</string>
+    <string name="graphics_driver_sync_frame">每帧同步</string>
+    <string name="graphics_driver_disable_present_wait">禁用 KHR_present_wait</string>
+    <string name="graphics_driver_present_modes">呈现模式</string>
+    <string name="graphics_driver_resource_type">内存资源类型</string>
+    <string name="graphics_driver_vulkan_version">Vulkan 版本</string>
+    <string name="graphics_driver_bcn_emulation">BCn 模拟</string>
+    <string name="graphics_driver_bcn_emulation_type">BCn 模拟类型</string>
+    <string name="graphics_driver_bcn_emulation_cache">BCn 模拟缓存</string>
+    <string name="graphics_driver_bcn_emulation_astc">BCn → ASTC 转码</string>
+    <string name="bcn_layer_section">BCn 层设置</string>
+    <string name="bcn_layer_section_hint">在不支持原生 BCn 的 GPU（Mali / Xclipse / PowerVR）上对 BC 压缩纹理进行转码。该层作为隐式 Vulkan 层内置，以下选项用于控制其环境变量。</string>
+    <string name="bcn_layer_force_decode">在所有 GPU 上强制解码</string>
+    <string name="bcn_layer_force_decode_hint">开启：始终转码（BCN_COMPUTE_AUTO=0——Mali 修复方案）。关闭：交由层自动检测（AUTO=1）。</string>
+    <string name="bcn_layer_transcode_etc2">转码为 ETC2</string>
+    <string name="bcn_layer_transcode_astc">转码为 ASTC</string>
+    <string name="bcn_layer_transcode_hint">ETC2 与 ASTC 实际互斥，同时开启无意义。两者均关闭则解码为 RGBA8。</string>
+    <string name="bcn_layer_image_view">存储图像路径</string>
+    <string name="bcn_layer_image_view_hint">开启：存储图像（默认）。关闭：暂存缓冲区。</string>
+    <string name="bcn_layer_debug_log">BCn 调试日志</string>
+    <string name="bcn_layer_debug_log_hint">将 BCn 层日志输出至 Wine 调试日志（请在“设置 &#8250; 日志 &#8250; Wine 调试”中开启以捕获）。</string>
+    <string name="bcn_compat_sparse">模拟稀疏绑定 (DX12)</string>
+    <string name="bcn_compat_sparse_hint">适用于使用平铺/稀疏资源的 D3D12 游戏。除非 DX12 游戏需要，否则保持关闭。</string>
+    <string name="compat_use_gamenative">使用 GameNative 引擎 (DX12)</string>
+    <string name="compat_use_gamenative_hint">DX12 游戏必需。使此驱动运行在 GameNative 封装（Vulkan 1.3 + 内置 BCn）而非 leegao 层之上。关闭 = 仅处理 BCn 纹理（默认）。仅限 Valhall Mali (r32p1+)。</string>
+    <string name="opengl_version">OpenGL 版本</string>
+    <string name="disableVertexArrayBGRA">禁用 "Vertex array BGRA"</string>
+    <string name="disableKHRdebug">禁用 "KHR debug"</string>
+    <string name="disableTextureSRGBdecode">禁用 "Texture sRGB decode"</string>
+    <string name="useOldVirGL">使用旧版 VirGL 服务器</string>
+    <string name="useOldVirGLinfo">（兼容性更好，速度较慢）</string>
+    <string name="vkbasalt">vkBasalt</string>
+    <string name="vkbasalt_sharpness_effects">锐化效果</string>
+    <string name="vkbasalt_sharpness_level">锐化强度</string>
+    <string name="vkbasalt_sharpness_denoise">锐化降噪</string>
+    <string name="vulkan_settings">Vulkan 设置</string>
+    <string name="renderer_native">原生渲染器</string>
+    <string name="renderer_native_backend">原生后端</string>
+    <string name="renderer_native_backend_auto">自动（推荐）</string>
+    <string name="renderer_native_backend_asr">SurfaceFlinger</string>
+    <string name="renderer_native_backend_flip">Vulkan 直接扫描输出</string>
+    <string name="renderer_present_mode">呈现模式</string>
+    <string name="renderer_driver_id">渲染驱动</string>
+    <string name="renderer_filter_mode">过滤模式</string>
+    <string name="renderer_swap_rb">交换红/蓝通道 (R/B)</string>
+    <string name="renderer_colors">色彩</string>
+    <string name="renderer_sf_compat">校正 SurfaceFlinger 色彩</string>
+    <string name="renderer_sf_compat_hint">修复 SurfaceFlinger 渲染器上的红蓝通道互换问题（BGRA→RGBA）。仅在关闭后颜色显示正常时才需停用。</string>
+    <string name="renderer_present_mode_fifo">FIFO</string>
+    <string name="renderer_present_mode_mailbox">Mailbox</string>
+    <string name="renderer_present_mode_immediate">立即</string>
+    <string name="renderer_filter_mode_nearest">最近邻</string>
+    <string name="renderer_filter_mode_linear">线性</string>
+    <string name="renderer_driver_system">系统</string>
+    <string name="renderer_driver_turnip">Turnip</string>
+    <string name="shutdown">正在关闭…</string>
+    <string name="exit_screen_exiting">正在退出…</string>
+    <string name="xbox_saving_on_exit">正在保存并上传 Xbox 存档…</string>
+    <string name="saving_on_exit">正在备份存档…</string>
+    <string name="ubisoft_diag_saving">正在保存 Ubisoft 诊断信息…</string>
+    <string name="ubisoft_diag_report_title">Ubisoft 诊断报告</string>
+    <string name="ubisoft_diag_report_hint">仅用于 Ubisoft 游戏，关闭游戏时会增加等待时间</string>
+    <string name="ubisoft_diag_report_info">默认关闭。仅在需要提交问题报告时开启。\n\n开启后，每次启动 Ubisoft 游戏（需要 Ubisoft Connect 的 Epic 游戏，或通过 Ubisoft 链路启动的 Steam 游戏）时会收集以下内容：启动决策与设置、Wine 注册表中的 Ubisoft 与 Uplay 项、Ubisoft Connect 与游戏的 Ubisoft 文件和日志、容器内文件列表（仅含文件名、大小和日期，不含文件内容）、运行中的进程、应用自身日志，以及对以下主机的网络检查（仅执行 DNS 查询、TCP 连接和 TLS 握手，之后不发送任何数据）：public-ubiservices.ubi.com、public-ws-ubiservices.ubi.com、dmx.upc.ubisoft.com、ubiservices.cdn.ubi.com、static3.cdn.ubi.com、uplaypc-s-ubisoft.cdn.ubi.com、ubisoft-avatars.akamaized.net，以及作为对照的 www.cloudflare.com。\n\n报告将以 \"ubisoft_diag.txt\" 和 \"ubisoft_diag_files\" 文件夹的形式保存在该游戏其他日志旁边，位于共享 Documents 存储中，其他具备存储权限的应用也可读取。报告在游戏关闭时完成写入，可能导致关闭界面停留最长一分钟。\n\n密码、令牌、电子邮箱地址和 ID 均会脱敏处理，但文件列表中的文件名不会脱敏（可能包含你的用户名）。分享前请检查整个文件夹。\n\n关闭时不会执行上述收集，仅会为 Ubisoft 游戏写入几行 \"launch_decisions.txt\"。也可通过附加参数 ubisoftDiagReport=1 为单个容器单独开启（快捷方式无法开启）。</string>
+    <string name="ubisoft_deep_trace_title">Ubisoft 深度追踪</string>
+    <string name="ubisoft_deep_trace_hint">会降低 Ubisoft 游戏性能，需要开启 Wine 调试</string>
+    <string name="ubisoft_deep_trace_info">会降低 Ubisoft 游戏运行速度，默认关闭。\n\n该开关与上方的 \"Ubisoft 诊断报告\" 相互独立：前者负责生成报告文件，本项仅添加 Wine 调试通道。\n\n开启后仅在启动 Ubisoft 游戏时额外附加两个 Wine 调试通道：+reg（每次注册表读写）和 +file（每次文件打开），以便在 wine_debug.log 中准确查看游戏或 Connect 访问了哪些 Ubisoft Connect 键值和文件。开销很大：日志会迅速膨胀，游戏也会明显变慢。\n\n仅当上方 \"Wine 调试\" 已开启并配置了通道列表时生效（追踪内容写入 wine_debug.log），且仅作用于 Ubisoft 启动。也可通过附加参数 ubisoftDeepTrace=1 为单个容器单独开启（快捷方式无法开启）。</string>
+    <string name="downloading_on_launch">正在同步云存档…</string>
+    <string name="disable_mouse">切换鼠标</string>
+    <string name="custom_icon">自定义图标</string>
+    <string name="select_png_jpg_jpeg_ico">选择 PNG/JPG/JPEG/ICO</string>
+    <string name="shortcuticon">快捷方式图标</string>
+    <string name="active_windows">活动窗口</string>
+    <string name="contact_us">帮助与支持</string>
+    <string name="graphics_driver_show_incompatible">显示不兼容的驱动</string>
+    <string name="emu_id_conflict_title">此备份使用了不同的 %1$s 账号</string>
+    <string name="emu_id_conflict_body">免验证版游戏会以运行时的账号编号命名存档文件夹，且无法读取其他账号生成的存档。你刚刚恢复的存档只能在备份记录的账号下加载。</string>
+    <string name="emu_id_conflict_from_backup">此备份中</string>
+    <string name="emu_id_conflict_in_container">当前容器中</string>
+    <string name="emu_id_conflict_account">%1$s：%2$s</string>
+    <string name="emu_id_conflict_account_with_folder">%1$s：%2$s（存档文件夹 %3$s）</string>
+    <string name="emu_id_conflict_warning">此容器内的所有模拟运行游戏共用同一账号。切换后可加载已恢复的存档，但本容器内使用当前账号保存的其他免验证版游戏将无法找到原有存档。</string>
+    <string name="emu_id_conflict_apply">使用备份中的账号</string>
+    <string name="emu_id_conflict_keep">保留当前账号</string>
+    <string name="save_flow_caution_title">尚未万无一失 — 删除原文件前请先验证</string>
+    <string name="save_flow_caution_body">部分游戏会将存档保存在备份范围之外（例如游戏安装目录、Windows 注册表或 Steam 云），因此备份可能无法覆盖全部数据。删除原始存档前，请务必复查备份内容（或自行复制文件）并测试恢复是否正常。</string>
+    <string name="save_backup_scope_title">备份存档</string>
+    <string name="save_backup_scope_prompt">你想备份什么？</string>
+    <string name="save_backup_scope_whole">所有游戏存档（整个用户配置文件）</string>
+    <string name="save_backup_scope_game">指定游戏</string>
+    <string name="save_backup_pick_game_title">选择游戏</string>
+    <string name="save_backup_pick_game_empty">此容器中未找到游戏。</string>
+    <string name="save_backup_discovering">正在查找存档文件夹…</string>
+    <string name="save_backup_confirm_title">选择存档文件夹</string>
+    <string name="save_backup_confirm_prompt">勾选要包含在备份中的文件夹。</string>
+    <string name="save_backup_confirm_none">未检测到存档文件夹，请在下方手动添加。</string>
+    <string name="save_backup_confirm_remembered">已沿用上次备份的选择，点击重新扫描可再次查找。</string>
+    <string name="save_backup_rescan">重新扫描</string>
+    <string name="save_backup_emu_included">同时备份 — Steam 应用 %1$d 的模拟器存档：</string>
+    <string name="save_backup_overlap_note">所选文件夹存在重叠，公共文件仅备份一次。</string>
+    <string name="save_backup_format_title">备份格式</string>
+    <string name="save_backup_format_prompt">此备份用于哪款工具？</string>
+    <string name="save_backup_format_gamehub">GameHub 兼容 .zip</string>
+    <string name="save_backup_format_gamehub_sub">GameHub、基于 Proton 的工具（默认）</string>
+    <string name="save_backup_format_winlator">Winlator 原生 .zip</string>
+    <string name="save_backup_format_winlator_sub">同系 Winlator / WinNative 版本</string>
+    <string name="save_backup_next">下一步</string>
+    <string name="wrapper_manager_title">管理包装层</string>
+    <string name="wrapper_manager_header">使用更新的文件替换内置图形驱动包装层；更新内容保存在本地设备中，并优先于内置版本生效。</string>
+    <string name="wrapper_update">更新</string>
+    <string name="wrapper_update_from_file">从文件更新</string>
+    <string name="wrapper_update_from_catalog">从目录更新</string>
+    <string name="wrapper_reset">重置</string>
+    <string name="wrapper_reset_all">全部重置</string>
+    <string name="wrapper_reset_all_confirm_title">重置全部包装层？</string>
+    <string name="wrapper_reset_all_confirm_message">移除所有包装层更新并恢复为内置版本？</string>
+    <string name="wrapper_select_title">选择包装层 .tzst</string>
+    <string name="wrapper_bundled">内置</string>
+    <string name="wrapper_updated_label">已更新</string>
+    <string name="wrapper_updated_toast">包装层已更新</string>
+    <string name="wrapper_reset_toast">已恢复为内置包装层</string>
+    <string name="wrapper_invalid_toast">该文件不是有效的包装层（.tzst）</string>
+    <string name="wrapper_manager_open">管理包装层</string>
+    <string name="wrapper_manager_close">关闭</string>
+    <string name="wrapper_imported_label">已导入</string>
+    <string name="wrapper_import_title">导入包装层…</string>
+    <string name="wrapper_import_subtitle">添加自定义包装层（.tzst），导入后将显示在图形驱动菜单中。</string>
+    <string name="wrapper_import_name_title">命名此包装层</string>
+    <string name="wrapper_import_name_message">此名称将显示在图形驱动菜单中。</string>
+    <string name="wrapper_import_name_empty_toast">请输入包装层名称</string>
+    <string name="wrapper_import_reserved_toast">该名称为内置包装层保留，请更换其他名称</string>
+    <string name="wrapper_imported_toast">包装层已导入</string>
+    <string name="wrapper_delete">删除</string>
+    <string name="wrapper_delete_confirm_title">删除此包装层？</string>
+    <string name="wrapper_delete_confirm_message">移除此已导入的包装层。所有正在使用它的容器或游戏都将回退到默认包装层。</string>
+    <string name="wrapper_more_actions">更多操作</string>
+    <string name="wrapper_details">详情</string>
+    <string name="wrapper_edit_settings">编辑设置</string>
+    <string name="wrapper_edit_settings_title">编辑检测到的设置</string>
+    <string name="wrapper_edit_settings_message">选择此包装层的图形驱动选项中要显示哪些已检测设置，未勾选的项将被隐藏。</string>
+    <string name="wrapper_edit_settings_empty">没有可配置的已检测设置。</string>
+    <string name="wrapper_update_available">有可用更新</string>
+    <string name="wrapper_updating_progress">正在更新… %1$d%%</string>
+    <string name="wrapper_installed">已安装</string>
+    <string name="wrapper_from_catalog">从目录获取</string>
+    <string name="wrapper_catalog_title">下载包装层…</string>
+    <string name="wrapper_catalog_subtitle">浏览来自其他项目的精选包装层，并直接下载到管理器中。</string>
+    <string name="wrapper_catalog_dialog_title">包装层目录</string>
+    <string name="wrapper_catalog_empty">暂无可用包装层。</string>
+    <string name="wrapper_catalog_offline">当前离线 — 请联网以浏览和下载目录。</string>
+    <string name="wrapper_catalog_offline_cache">当前离线 — 正在显示缓存列表，请联网下载。</string>
+    <string name="wrapper_catalog_needs_connection">需要网络连接才能下载</string>
+    <string name="wrapper_catalog_download">下载</string>
+    <string name="wrapper_catalog_downloading">正在下载</string>
+    <string name="wrapper_catalog_installing">正在安装</string>
+    <string name="wrapper_catalog_download_ok">已添加 %1$s</string>
+    <string name="wrapper_catalog_download_failed">无法下载 %1$s</string>
+    <string name="wrapper_catalog_close">完成</string>
+    <string name="no_wine_version_installed">未安装任何 Wine 版本 — 请先从应用内目录下载一个 Proton（容器 → 下载图标）。</string>
+    <string name="help_player_slots"><![CDATA[
+        <b>玩家槽位</b><br /><br />
+        决定每个手柄在游戏中对应哪位 XInput <b>玩家</b>。<b>玩家 1</b> 为槽位 0，玩家 2 为槽位 1，以此类推。<br /><br />
+        <b>自动</b> — 按手柄连接顺序依次分配下一个空闲玩家（默认行为）。<br />
+        <b>玩家 1–4</b> — 每次启动都将该手柄固定到指定玩家。<br />
+        <b>忽略</b> — 该手柄不占用任何玩家槽位。<br /><br />
+        <b>共享 / 合并控制</b> — 将两个（或多个）设备分配给同一位玩家后，它们会同时控制该玩家（例如虚拟触屏按键与实体手柄共用）。输入会自动合并，互不冲突。<br /><br />
+        <b>屏幕触控</b> — 触屏虚拟手柄同样可以固定到任意玩家。启动前已连接的实体手柄在连接顺序中具有优先权。屏幕触控优先级设置决定了游戏途中连接手柄时的行为：<b>保留</b>让触屏手柄留在原位，<b>让位</b>将玩家 1 交给实体手柄并将触屏手柄顺移，<b>共享</b>让实体手柄与触屏手柄共用同一玩家。<br /><br />
+        <b>重置输入</b>（游戏内侧边菜单）可在不重启游戏的情况下重建手柄连接。<br /><br />
+        此处（游戏外）所做更改将在游戏<b>下次启动</b>时生效；游戏内侧边菜单则实时生效。应用侧边栏“输入控制”中的同名设置用于指定<b>新建容器</b>的默认值。
+    ]]></string>
+    <string name="help_menu_button"><![CDATA[
+        <b>菜单键</b><br /><br />
+        选择设备上的一个按键，用于打开 Bannerlator 的<b>游戏内侧边菜单</b>（与从屏幕左边缘滑动打开的菜单相同）。<br /><br />
+        <b>适用设备</b> — 自带实体按键的掌机，例如 <b>AYANEO Pocket FIT</b>、<b>AYN Odin 2 Portal</b>、Retroid 等设备。游玩时按键输入会直接发送给游戏，若不设置此项，包括返回键在内的所有按键都无法呼出菜单。<br /><br />
+        默认处于<b>关闭状态</b>：未设置前不会有任何手柄按键打开菜单。B 键永远不会打开菜单，也无法被选定。<br /><br />
+        <b>设置按键</b> — 点击后按下设备上想要的按键即可。推荐使用 Guide/Home、返回键、Select 或摇杆下压键。请选择游戏用不到的按键：<b>该按键将仅用于打开菜单，不再发送给游戏</b>。再次按下即可关闭菜单。<br />
+        <b>无</b> — 关闭菜单键。<br /><br />
+        如果当前手柄配置文件也绑定了同一按键，则以配置文件为准。在 Linux Steam 会话中，Guide 键仍保留为 Steam 键。<br /><br />
+        设置将在下次启动游戏时生效。
+    ]]></string>
+    <string name="help_audio_preset_auto"><![CDATA[
+        <b>自动 / 智能</b> — 推荐设置。<br /><br />
+        从较低延迟起步，仅在真正检测到爆音时才增加缓冲。在 DirectAudio 下对应 576 帧缓冲，<b>总延迟约 33 ms</b>。<br /><br />
+        其核心优势在于安全兜底：固定低缓冲在重负载场景导致 GPU 卡顿时就会立刻爆音，而此模式只会增长到刚好消除爆音的程度，不会无故增大延迟。<br /><br />
+        如无特殊需求，建议直接选择此项。
+    ]]></string>
+    <string name="help_audio_preset_low"><![CDATA[
+        <b>低延迟</b> — 延迟下限。<br /><br />
+        单个硬件突发周期：在 DirectAudio 下<b>总延迟约 25 ms</b>，已是 Android 平台能达到的最低水平。自适应缓冲仍保持开启，若某款游戏扛不住低延迟，会自动上调一档，而不至于整局持续爆音。<br /><br />
+        实测三款游戏中，一款稳定运行，另两款需要上调一档。无论哪种情况都不会出错，但如果听到杂音，切回“自动”即可。
+    ]]></string>
+    <string name="help_audio_preset_balanced"><![CDATA[
+        <b>均衡</b> — 更稳妥的自适应缓冲。<br /><br />
+        在 DirectAudio 下<b>总延迟约 47 ms</b>（1248 帧）。延迟比“自动”略明显，但在性能吃紧的设备上也稳妥得多。<br /><br />
+        如果“自动”模式在加载画面或复杂场景下出现爆音，可以尝试此项。
+    ]]></string>
+    <string name="help_audio_preset_stable"><![CDATA[
+        <b>稳定</b> — 最大安全余量，延迟也最高。<br /><br />
+        在 DirectAudio 下<b>总延迟约 83 ms</b>（3000 帧）。在快节奏游戏中声音会明显慢于画面，这就是换取稳定性的代价。<br /><br />
+        适合性能较弱的设备、极高负载游戏，或其他所有模式都会爆音的情况。
+    ]]></string>
+    <string name="help_audio_preset_custom"><![CDATA[
+        <b>自定义</b> — 解锁下方的微调选项。<br /><br />
+        其他预设会自动填充下方数值并将其置灰；它们仍会<i>显示</i>对应预设的实际参数，方便你在切换前查看参考。<br /><br />
+        仅当需要手动调整缓冲区时才选择此项。每行旁的“?”会说明该项的具体作用。
+    ]]></string>
+    <string name="help_audio_perf_mode"><![CDATA[
+        <b>输出模式</b> — 请求使用的 Android 音频通路。<br /><br />
+        <b>低延迟</b>请求快速通路与高优先级音频线程。在本模拟器中这是经过验证的首选：在 box64/FEX 环境下，普通优先级线程容易被游戏抢占，导致声音断续。<br /><br />
+        <b>无</b>为普通通路，理论上更平稳，但因上述原因在此处反而更容易卡顿。<br /><br />
+        <b>省电</b>优先续航而非低延迟。<br /><br />
+        无论此处如何设置，DirectAudio 在所有命名预设下都会强制使用<b>低延迟</b>；本项仅在“自定义”模式下生效。
+    ]]></string>
+    <string name="help_audio_adaptive"><![CDATA[
+        <b>自适应缓冲</b> — 仅在实际出错时才增大缓冲。<br /><br />
+        缓冲区以较小值启动，每次发生音频欠载就略微增大一点，最终稳定在<i>当前游戏</i>于<i>你的设备</i>上所能承受的最低延迟，而不是拍脑袋设定的固定值。<br /><br />
+        关闭后会锁定缓冲区大小。一旦游戏跟不上节奏，<b>就会一直爆音直到重启游戏</b>，不会自动恢复。<br /><br />
+        所有预设目前均默认开启此项，仅在“自定义”模式下可主动关闭。除非你正在测试固定缓冲且不希望有动态介入，否则请保持开启。
+    ]]></string>
+    <string name="help_audio_direct_buffer"><![CDATA[
+        <b>音频缓冲</b> — DirectAudio 预先准备的音频时长（毫秒）。<br /><br />
+        数值越小越紧致但也越容易爆音；数值越大越能抗卡顿，但会增加延迟。<br /><br />
+        此处显示的是<b>总延迟</b>，因为 Android 系统本身会附加固定的 <b>21 ms</b>，任何应用都无法绕过。12 ms 缓冲即对应 33 ms 总延迟。理论最低值为单次硬件突发周期——4 ms 缓冲、<b>25 ms 总延迟</b>，这也是此设备上所有应用的延迟下限。<br /><br />
+        开启自适应缓冲时，该值既是起点，也是系统恢复平稳后的回落基准——缓冲区永远不会低于此处设定值。
+    ]]></string>
+    <string name="help_audio_guest_buffer"><![CDATA[
+        <b>客户机缓冲</b> — Windows 每次交给 PulseAudio 的音频数据量。<br /><br />
+        这是客户机一侧的延迟，与下方的输出端缓冲相互独立。它在游戏建立音频连接时固定，因此修改后将在<b>下次启动</b>时生效。<br /><br />
+        数值越低同步越紧凑，但每秒处理开销更高；数值越高则越稳定。
+    ]]></string>
+    <string name="help_audio_buffer_frames"><![CDATA[
+        <b>初始缓冲</b> — 以音频帧数（而非毫秒）指定的起始缓冲大小。<br /><br />
+        48 帧等于 1 ms，因此 576 帧即 12 ms 缓冲（总延迟 33 ms）。设为 <b>auto</b> 则交由引擎自动决定。<br /><br />
+        这是上方毫秒选项的高级形式。若两项同时设置，<b>以帧数为准</b>——清空并恢复为 auto 即可重新按毫秒生效。
+    ]]></string>
+    <string name="help_audio_max_buffer_frames"><![CDATA[
+        <b>最大缓冲</b> — 允许自适应缓冲增长的上限。<br /><br />
+        这是上限而非目标值：只有当游戏反复欠载时缓冲区才会达到此处，用于防止异常卡顿导致延迟无限膨胀。<br /><br />
+        <b>device max</b> 使用驱动默认值（100 ms）。设得过低会导致高负载游戏没有余地可调，从而持续爆音。
+    ]]></string>
+    <string name="help_audio_latency_unused"><![CDATA[
+        <b>ALSA 不使用此项。</b><br /><br />
+        此项设置的是客户机侧缓冲，仅对 PulseAudio 有效。ALSA 通过应用自带的音频服务对接 Android，其缓冲大小由下方的<b>初始缓冲</b>和<b>最大缓冲</b>控制。<br /><br />
+        如需调整 ALSA 延迟，请修改下方这两项。由于没有任何模块读取此项，当前滑块呈置灰状态。
+    ]]></string>
+    <string name="winfg_capture_consent_title">贡献帧生成训练采集数据</string>
+    <string name="winfg_capture_consent_v1">开启此功能会在你游玩时录制原始游戏画面帧，用于帮助训练一个开放、纯净的帧生成模型。开启前请先阅读以下说明。\n\n采集内容\n• 仅采集游戏运行期间直接渲染输出的原始画面帧。\n\n不采集的内容\n• 不采集任何形式的个人信息。\n• 不采集账号、登录凭据、姓名或电子邮箱。\n• 不采集 Android 系统数据。\n• 不采集音频。\n• 不采集全屏或系统级视频——游戏渲染画面之外的一切内容（含 HUD 与悬浮层）均不会被采集。\n\n原生匿名设计\n• 每个采集文件仅附带一条极小的匿名同意记录：随机匿名 ID、条款版本、时间戳和应用版本（以及可选的设备型号，仅用于数据集多样性统计），无法识别你的个人身份。\n\n保存位置\n• 文件将保存在本设备的 Download/win-fg 文件夹中，由你自行决定是否分享给我们。\n\n注意事项\n• 录制期间会降低游戏 FPS。\n• 你可以随时在“设置”中关闭此功能。\n\n勾选下方 \"我已了解\" 即表示你同意将采集的游戏画面用于模型训练，并确认数据系你自愿生成和分享。</string>
+    <string name="env_var_help__banner_audio_direct_decay"><![CDATA[
+        在一段平稳播放后是否将缓冲区缩回原状，从而收回此前为应对卡顿而增加的延迟。<br /><br />
+<b>0</b>：保持增大后的缓冲。<br />
+<b>1</b>：平稳后自动回缩。<br /><br />
+<b>何时修改：</b>建议保持开启——这样不会因为一次短暂卡顿而在整局游戏里一直承受高延迟。如果反复缩扩导致听感不适，可以关闭。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_decay_maxbackoff"><![CDATA[
+        驱动在反复出现断音后可退让的最大上限。<br /><br />
+<b>何时修改：</b>如果设备持续吃力，调高此值可让驱动稳定在一个真正安全的缓冲区间；调低则可限制延迟上限。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_decay_punish_ms"><![CDATA[
+        发生断音后，驱动暂停回缩缓冲的等待时间。<br /><br />
+<b>何时修改：</b>如果缓冲区回缩过快导致断音反复出现，可调高此值。它相当于回缩机制的刹车。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_decay_quiet_ms"><![CDATA[
+        音频通路需持续无异常运行多久，驱动才会考虑回缩缓冲。<br /><br />
+<b>何时修改：</b>调高可让回缩更谨慎，适合偶发高负载波动的设备；调低则能在卡顿结束后更快恢复低延迟。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_exclusive"><![CDATA[
+        向 Android 请求独占音频设备访问权限，绕过常规混音器。<br /><br />
+<b>0</b>：共享模式。<br />
+<b>1</b>：独占模式——在设备支持时可进一步降低延迟。<br /><br />
+<b>何时修改：</b>追求极致低延迟时可尝试开启。并非所有设备都允许独占；一旦启用，其他应用可能无法同时发声。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_log"><![CDATA[
+        DirectAudio 驱动的日志开关。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>提交音频问题报告时开启，以便记录缓冲大小和断音次数。排查完毕后请重新关闭。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_maxms"><![CDATA[
+        自适应路径允许缓冲区增长的最大值（毫秒）。<br /><br />
+<b>何时修改：</b>DirectAudio 检测到断音时会自动增大缓冲，此项决定其上限。如果设备高负载下仍持续爆音，可调高；若宁可偶发断音也要控制延迟上限，可调低。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_minperiod_ms"><![CDATA[
+        驱动唤醒间隔的下限，防止驱动轮询过快。<br /><br />
+<b>何时修改：</b>如果音频处理占用明显的 CPU 或电量，可适当调高。设得过高会导致驱动来不及补充缓冲。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_ms"><![CDATA[
+        DirectAudio 驱动的目标音频缓冲大小（毫秒）。<br /><br />
+数值越小，操作与声音之间的延迟越低，但也越容易爆音；数值越大越稳妥。<br /><br />
+<b>何时修改：</b>音频设置界面会根据预设自动配置此值——仅在自定义模式下手动调整。音频爆音时调高，声画滞后时调低。超过约 62.5 ms 后即超出已验证的安全范围。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_period_ms"><![CDATA[
+        音频驱动每次唤醒并提交新采样数据的间隔。<br /><br />
+<b>何时修改：</b>周期越短，时序越紧致，但 CPU 唤醒越频繁。除非你在针对特定断音规律调优，否则保持默认即可。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_stall_ms"><![CDATA[
+        音频通路无输出多久后，看门狗会将其判定为卡死。<br /><br />
+<b>何时修改：</b>调低可更快从卡死中恢复，但可能在正常的安静片段误触发重启；若无故听到音频重启，请调高此值。
+        ]]></string>
+    <string name="env_var_help__banner_audio_direct_watchdog"><![CDATA[
+        监测音频通路是否卡死并在必要时自动重启。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>保持开启。若关闭，一旦音频卡死，本局游戏将彻底无声且无法恢复。
+        ]]></string>
+    <string name="env_var_help__bcn_astc_only_2p"><![CDATA[
+        强制每个纹理块都使用双分区，而不再逐块判断。<br /><br />
+<b>0</b>：逐块决定。<br />
+<b>1</b>：始终双分区。<br /><br />
+<b>何时修改：</b>主要用于画质实验。对于双分区无益的纹理块也会白白耗费时间，通常性价比不如单独开启 BCN_ASTC_TRY_2P。
+        ]]></string>
+    <string name="env_var_help__bcn_astc_try_2p"><![CDATA[
+        允许 ASTC 编码器尝试双分区块，更好地保留细节区域。<br /><br />
+<b>0</b>：仅单分区，速度更快。<br />
+<b>1</b>：尝试双分区，画质更高但更慢。<br /><br />
+<b>何时修改：</b>如果转码后的纹理出现明显块状失真，可开启此项，但加载时间会变长。
+        ]]></string>
+    <string name="env_var_help__bcn_astc_use_large_steps"><![CDATA[
+        让 ASTC 编码器以更粗的步长进行搜索。<br /><br />
+<b>0</b>：精细搜索，较慢但画质更好。<br />
+<b>1</b>：粗略搜索，更快但画质偏低。<br /><br />
+<b>何时修改：</b>源自 Fcharan 分支的 BCn 层。如果你更在意加载速度而非纹理画质，可以开启。
+        ]]></string>
+    <string name="env_var_help__bcn_compute_auto"><![CDATA[
+        让计算层自行判断是否需要转码。<br /><br />
+<b>0</b>：遵循显式设置。<br />
+<b>1</b>：自动检测。<br /><br />
+<b>何时修改：</b>自动模式是合理的默认选择。仅当你想无视自动策略、强制指定目标格式时再关闭。
+        ]]></string>
+    <string name="env_var_help__bcn_compute_image_view"><![CDATA[
+        计算转码改用存储图像路径（storage-image），而非缓冲区路径。<br /><br />
+<b>0</b>：缓冲区路径。<br />
+<b>1</b>：存储图像路径。<br /><br />
+<b>何时修改：</b>另一种实现路径——如果纹理花屏或该层崩溃，可尝试切换为另一项。
+        ]]></string>
+    <string name="env_var_help__bcn_layer_log_level"><![CDATA[
+        控制 BCn 层的日志详细程度，例如 <b>info</b> 或 <b>error</b>。<br /><br />
+<b>何时修改：</b>排查纹理问题时调高，完成后改回。纹理转码持续高频发生，详细日志的性能开销很大。
+        ]]></string>
+    <string name="env_var_help__bcn_max_staging_cache_mb"><![CDATA[
+        等待转码纹理的暂存内存上限（MB）。<br /><br />
+<b>何时修改：</b>如果加载偏慢且设备内存充裕，调高可减少卡顿；如果游戏在加载阶段内存不足，请调低。
+        ]]></string>
+    <string name="env_var_help__bcn_profile_transfers"><![CDATA[
+        记录该层处理的每次纹理传输耗时。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>仅用于诊断——判断加载慢是否由转码引起。日志非常冗长，且本身会拖慢性能。
+        ]]></string>
+    <string name="env_var_help__bcn_queue_throttle_limit"><![CDATA[
+        允许同时排队的转码任务数量上限。<br /><br />
+<b>何时修改：</b>如果转码抢占过多 GPU 时间导致加载时掉帧，可调低；若希望优先更快完成纹理准备，可调高。
+        ]]></string>
+    <string name="env_var_help__bcn_transcode_to_astc"><![CDATA[
+        将 BCn 纹理重新编码为 ASTC 格式。ASTC 是 Mali GPU 支持最好的格式。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>Mali 设备的常用选项，需先启用计算层。画质优于 ETC，但编码耗时略长。
+        ]]></string>
+    <string name="env_var_help__bcn_transcode_to_etc1"><![CDATA[
+        目标格式设为 ETC1——最古老、支持范围最广的压缩格式。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>仅作最后手段。ETC1 不含 Alpha 通道，透明效果会受损，尽量优先使用 ETC2 或 ASTC。
+        ]]></string>
+    <string name="env_var_help__bcn_transcode_to_etc2"><![CDATA[
+        目标格式设为 ETC2 而非 ASTC。几乎所有 Android GPU 都支持 ETC2。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>当 ASTC 不可用或太慢时使用。画质不如 ASTC，在锐利细节和透明边缘上尤为明显。
+        ]]></string>
+    <string name="env_var_help__compat_emulate_null_descriptors"><![CDATA[
+        模拟空描述符（null descriptors），允许着色器引用未绑定的资源。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：模拟。<br /><br />
+<b>何时修改：</b>兼容层运行 DX12 的必要条件。若关闭，留有未绑定槽位的游戏会在首次触发相关绘制调用时崩溃。
+        ]]></string>
+    <string name="env_var_help__compat_emulate_push_descriptors"><![CDATA[
+        模拟推送描述符（push descriptors），一种向 GPU 快速传递着色器参数的机制。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：模拟。<br /><br />
+<b>何时修改：</b>在兼容层运行 DX12 游戏时保持开启——不少游戏依赖推送描述符，关闭将无法启动。
+        ]]></string>
+    <string name="env_var_help__compat_emulate_sparse_binding"><![CDATA[
+        模拟稀疏绑定（sparse binding，即用分散内存块拼装大型资源），Mali 原生不支持该特性。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：模拟。<br /><br />
+<b>何时修改：</b>使用分块或流式资源的游戏需要此项，否则会在启动时失败。模拟会额外消耗内存与性能，不需要的游戏请保持关闭。
+        ]]></string>
+    <string name="env_var_help__compat_force_masking"><![CDATA[
+        强制由兼容层处理写入遮罩（write masking），而非依赖驱动。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：强制。<br /><br />
+<b>何时修改：</b>用于修正渲染异常的绕过方案。如果在 Mali 上出现其他设置都无法解释的颜色或透明错误，可尝试开启。
+        ]]></string>
+    <string name="env_var_help__dxvk_async"><![CDATA[
+        在后台异步编译着色器管线，避免暂停游戏等待编译。<br /><br />
+<b>0</b>：关闭。画面准确，但首次遇到新特效时会卡顿。<br />
+<b>1</b>：开启。流畅得多，代价是着色器编译期间部分物体可能短暂渲染异常或暂不显示。<br /><br />
+<b>何时修改：</b>容易着色器卡顿的游戏建议开启。仅适用于支持 async 的 DXVK 构建——内置的 gplasync 版本已包含此功能。
+        ]]></string>
+    <string name="env_var_help__dxvk_config"><![CDATA[
+        以内联形式编写的 DXVK 配置，格式为分号分隔的 <b>key=value</b> 键值对。<br /><br />
+<b>何时修改：</b>适合无需维护配置文件的临时微调——例如用 <b>d3d11.maxFeatureLevel=11_0</b> 为误判硬件的游戏强制降级特性级别。配置项较多时改用 DXVK_CONFIG_FILE 更方便。
+        ]]></string>
+    <string name="env_var_help__dxvk_config_file"><![CDATA[
+        指向包含 DXVK 设置的 dxvk.conf 文件路径。<br /><br />
+<b>何时修改：</b>需要复用一组微调参数，或套用他人分享的单游戏配置时使用。路径位于容器内部，通常在游戏目录或 Windows 磁盘下。
+        ]]></string>
+    <string name="env_var_help__dxvk_disable_timeline_semaphores"><![CDATA[
+        让 DXVK 避开 Vulkan 时间线信号量（timeline semaphores），改用旧版同步路径。<br /><br />
+<b>0</b>：启用。（默认）<br />
+<b>1</b>：禁用。<br /><br />
+<b>何时修改：</b>当驱动的时间线信号量实现有缺陷时的兼容回退方案——典型症状是卡死或 GPU 崩溃，而非单纯画面异常。
+        ]]></string>
+    <string name="env_var_help__dxvk_filter_device_name"><![CDATA[
+        限制 DXVK 只使用名称包含指定文本的 GPU。<br /><br />
+<b>何时修改：</b>仅当设备暴露多个 Vulkan GPU 且 DXVK 选错设备时有用。其余情况请留空——若名称匹配不到任何设备，游戏将无法找到 GPU。
+        ]]></string>
+    <string name="env_var_help__dxvk_frame_rate"><![CDATA[
+        直接在 DXVK 内部限制帧率。<br /><br />
+<b>0</b>：不限帧。<br />
+其他数值：对应每秒帧数上限。<br /><br />
+<b>何时修改：</b>在手机上锁 30 或 60 帧往往比满载狂奔更顺滑、更凉爽、续航更久；也适合高帧率下物理或计时器异常的老游戏。
+        ]]></string>
+    <string name="env_var_help__dxvk_gplasynccache"><![CDATA[
+        在多次运行间缓存异步管线编译的结果。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>与 DXVK_ASYNC 配合使用——两者同开后，着色器编译引起的短暂画面异常只会出现一次，后续运行不再重现。
+        ]]></string>
+    <string name="env_var_help__dxvk_hud"><![CDATA[
+        DXVK 的屏幕信息悬浮层，可任意组合以下项目。<br /><br />
+<b>fps</b> 帧率 · <b>frametimes</b> 帧时间曲线 · <b>gpuload</b> GPU 占用 · <b>memory</b> 显存 · <b>devinfo</b> GPU 名称与驱动 · <b>drawcalls</b>、<b>pipelines</b>、<b>compiler</b> 负载明细 · <b>scale=</b> 和 <b>opacity=</b> 控制外观。<br /><br />
+<b>何时修改：</b>想判断游戏是受限于 GPU 还是其他瓶颈时，可添加 <b>fps</b> 和 <b>gpuload</b>；排查卡顿时加上 <b>compiler</b> 可观察是否正在编译着色器。正常游玩时建议全部关闭，悬浮层本身也有少量开销。
+        ]]></string>
+    <string name="env_var_help__dxvk_log_level"><![CDATA[
+        控制 DXVK 写入日志文件的详细程度。<br /><br />
+<b>none</b> · <b>error</b> · <b>warn</b> · <b>info</b> · <b>debug</b>，按详细程度递增。<br /><br />
+<b>何时修改：</b>排查图形问题时可调至 <b>info</b> 或 <b>debug</b>——日志会记录 GPU、驱动、扩展及 DXVK 版本，往往是首要排查依据。排查完请改回，debug 日志会明显拖慢性能。
+        ]]></string>
+    <string name="env_var_help__dxvk_state_cache"><![CDATA[
+        是否将已编译的着色器管线保存到磁盘，以便后续启动直接复用。<br /><br />
+<b>0</b>：关闭，每次运行重新编译。<br />
+<b>1</b>：开启。（默认）<br /><br />
+<b>何时修改：</b>保持开启——首次进入新区域会因编译着色器而卡顿，缓存能避免日后重复卡顿。仅当缓存损坏导致崩溃时才需临时关闭并删除缓存文件。
+        ]]></string>
+    <string name="env_var_help__enable_bcn_compute"><![CDATA[
+        启用独立于驱动包装层的 BCn 计算层。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>在 Mali 设备使用 Original 包装层时非常关键，因为该包装层自身不支持 BCn，此时只能靠计算层处理压缩纹理。请配合 WRAPPER_EMULATE_BCN=0 以免重复转码。Adreno 设备无需开启。
+        ]]></string>
+    <string name="env_var_help__enable_dxvk_mali_compat_layer"><![CDATA[
+        启用用于补全 Mali GPU 所缺 D3D 特性的兼容层。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>仅适用于 Mali 设备，且是许多 DX11 与 DX12 游戏在 Mali 上运行的必备项。在 Adreno 上无效果。
+        ]]></string>
+    <string name="env_var_help__fex_diskcache"><![CDATA[
+        是否让 FEX 将已转译的 x86 代码保存到磁盘，以便下次启动直接复用。通常每次启动都会重新转译，并在退出游戏后丢弃。<br /><br />
+<b>0</b>：关闭，每次启动重新转译。（默认）<br />
+<b>1</b>：开启，复用历史转译结果。<br /><br />
+<b>何时修改：</b>适合进入新区域会卡顿或首次加载很慢的游戏。缓存写入后，从第二次启动起就能看到改善。需要 FEXCore 2609 或更新版本，旧版本会忽略此变量。<br /><br />
+<b>风险：</b>上游尚未加入清理机制，缓存没有容量上限也不会淘汰旧条目——只会持续增长，尤其是会动态生成代码的游戏增长最快。此外游戏更新后也可能未能识别而继续沿用旧缓存。缓存位于容器的 AppData 文件夹中，如空间不足或游戏更新后异常，直接删除即可。
+        ]]></string>
+    <string name="env_var_help__fd_dev_features"><![CDATA[
+        覆盖 freedreno/Turnip 驱动的设备特性标志。<br /><br />
+<b>enable_tp_ubwc_flag_hint=1</b> 和 <b>storage_8bit=1</b> 可开启驱动默认关闭的特性。<br /><br />
+<b>何时修改：</b>仅在针对某款游戏的专门教程明确要求时修改。这些标志会改变驱动对外宣称的支持能力，填错往往直接导致画面花屏而非清晰报错。
+        ]]></string>
+    <string name="env_var_help__gallium_hud"><![CDATA[
+        由 Mesa 的 Gallium 驱动绘制的性能悬浮层，与 DXVK 悬浮层相互独立。<br /><br />
+<b>simple</b> · <b>fps</b> · <b>frametime</b>。<br /><br />
+<b>何时修改：</b>仅对 OpenGL 游戏有效，DXVK 游戏不会显示。D3D 游戏请改用 DXVK_HUD。
+        ]]></string>
+    <string name="env_var_help__vblank_mode"><![CDATA[
+        Mesa 的 OpenGL 垂直同步（Vsync）控制。<br /><br />
+<b>0</b>：不等待屏幕刷新（关闭 Vsync）。<br /><br />
+<b>何时修改：</b>建议直接在“常规”选项卡的 OpenGL 卡片或游戏内设置中关闭 Vsync（它会自动写入 vblank_mode=0）。此处手动输入的值会被保留并优先生效。
+        ]]></string>
+    <string name="env_var_help__ir3_shader_debug"><![CDATA[
+        Mesa 内部 Adreno 着色器编译器的调试标志。<br /><br />
+<b>nouboopt</b>、<b>nopreamble</b>、<b>noearlypreamble</b> 分别禁用对应的编译器优化。<br /><br />
+<b>何时修改：</b>仅用于绕过特定游戏中因着色器编译器缺陷导致的画面错误。每启用一项都会带来性能损失。
+        ]]></string>
+    <string name="env_var_help__mesa_extension_max_year"><![CDATA[
+        隐藏指定年份之后引入的所有 OpenGL 扩展。<br /><br />
+<b>何时修改：</b>适用于遍历扩展列表并在遇到不认识的扩展时报错的老游戏。例如设为 2005 可让驱动看起来像那个年代的硬件。
+        ]]></string>
+    <string name="env_var_help__mesa_gl_version_override"><![CDATA[
+        强制更改上报给游戏的 OpenGL 版本字符串，例如 <b>4.6</b> 或 <b>3.3COMPAT</b>。<br /><br />
+<b>何时修改：</b>适合因误判驱动版本过旧而拒绝启动的 OpenGL 游戏。但如果伪报的版本超出驱动实际能力，往往还是会崩溃，属于碰运气的手段。
+        ]]></string>
+    <string name="env_var_help__mesa_glthread"><![CDATA[
+        在独立线程上提交 OpenGL 命令。<br /><br />
+<b>false</b>：关闭。<br />
+<b>true</b>：开启——当游戏主线程成为瓶颈时可能提升性能。<br /><br />
+<b>何时修改：</b>受限于 CPU 的 OpenGL 游戏值得一试。但对于自身已多线程调用 GL 的游戏，也可能引起卡顿或崩溃。
+        ]]></string>
+    <string name="env_var_help__mesa_no_error"><![CDATA[
+        跳过 OpenGL 错误检查以换取小幅性能提升。<br /><br />
+<b>0</b>：正常检查。（默认）<br />
+<b>1</b>：跳过检查。<br /><br />
+<b>何时修改：</b>通常不划算。原本会产生错误的游戏不再干净报错，而是出现不可预测的异常，反而让问题极难排查。
+        ]]></string>
+    <string name="env_var_help__mesa_shader_cache_disable"><![CDATA[
+        禁用 Mesa 的磁盘着色器缓存。<br /><br />
+<b>false</b>：启用缓存。（默认）<br />
+<b>true</b>：禁用——每次运行重新编译。<br /><br />
+<b>何时修改：</b>几乎不需要改动，仅用于排查损坏的缓存是否导致崩溃或花屏。长期禁用会让每次运行都像首次启动一样卡顿。
+        ]]></string>
+    <string name="env_var_help__mesa_vk_wsi_present_mode"><![CDATA[
+        决定渲染完成的画面帧如何提交给屏幕显示。<br /><br />
+<b>fifo</b>：等待屏幕刷新。无撕裂、锁在刷新率上限，最省电。<br />
+<b>mailbox</b>：始终保留最新一帧、丢弃旧帧。流畅且无撕裂，但更耗电。<br />
+<b>immediate</b>：画完立刻显示。延迟最低，但可能撕裂。<br />
+<b>relaxed</b>：类似 fifo，但游戏跟不上刷新率时允许撕裂。<br /><br />
+<b>何时修改：</b>帧生成需要 <b>mailbox</b> 或 <b>immediate</b>——在 fifo 下不生效。其他情况下 fifo 是稳妥默认值，immediate 则适合追求最低输入延迟。
+        ]]></string>
+    <string name="env_var_help__pulse_latency_msec"><![CDATA[
+        PulseAudio 预先缓冲的音频时长（毫秒）。<br /><br />
+数值越低响应越快，但爆音风险更高；数值越高越稳定，但延迟更明显。<br /><br />
+<b>何时修改：</b>高负载下音频爆音或断断续续时调高（60-120）；声音明显慢于画面时调低（20-40）。仅适用于 PulseAudio 后端。
+        ]]></string>
+    <string name="env_var_help__tu_debug"><![CDATA[
+        Adreno GPU 开源 Vulkan 驱动 Turnip 的调试与行为标志。<br /><br />
+多数用于诊断（<b>startup</b>、<b>perf</b>、<b>nir</b>），另一些用于禁用特定优化（<b>noubwc</b>、<b>nolrz</b>、<b>sysmem</b>、<b>forcebin</b>）。<br /><br />
+<b>何时修改：</b>禁用类标志用于兼容性绕过——尤其是 <b>nolrz</b> 和 <b>noubwc</b> 可修复部分游戏的渲染故障，代价是性能下降。诊断类标志仅用于反馈问题，正常游玩请勿开启。
+        ]]></string>
+    <string name="env_var_help__vkd3d_config"><![CDATA[
+        VKD3D 的行为控制标志，支持同时指定多项。<br /><br />
+<b>何时修改：</b>均为针对性兼容开关，多数用于特定游戏的特定问题。除非单游戏教程明确要求，否则保持留空。
+        ]]></string>
+    <string name="env_var_help__vkd3d_debug"><![CDATA[
+        控制 VKD3D 写入日志的详细程度。<br /><br />
+<b>none</b> · <b>err</b> · <b>fixme</b> · <b>warn</b> · <b>trace</b>，按详细程度递增。<br /><br />
+<b>何时修改：</b>D3D12 游戏异常时可调高。<b>trace</b> 体积庞大且极慢，仅作短时抓取使用。
+        ]]></string>
+    <string name="env_var_help__vkd3d_feature_level"><![CDATA[
+        VKD3D 上报的最高 D3D12 特性级别。<br /><br />
+从 <b>12_2</b> 到 <b>11_0</b>。<br /><br />
+<b>何时修改：</b>如果游戏请求了 GPU 不支持的特性且直接崩溃而不回退，可调低此项；仅当游戏因嫌硬件太旧而拒绝启动时再调高。
+        ]]></string>
+    <string name="env_var_help__vkd3d_shader_model"><![CDATA[
+        VKD3D 上报给游戏的最高 D3D12 Shader Model。这是上限而非开关：面向旧版本构建的游戏仍会请求并使用旧版本。DirectX 11、9 和 OpenGL 游戏不会读取此项。<br /><br />
+<b>6_6</b>：默认值。基于 Shader Model 6 的 Unreal Engine 5.3+ 游戏低于此值会拒绝启动（提示“DirectX 12 is not supported on your system”），而 Turnip 自身默认仅上报 6.5。<br />
+<b>6_5</b> 至 <b>5_1</b>：驱动原生上报值或更低版本。<br /><br />
+<b>何时修改：</b>当游戏请求的着色器无法被当前驱动编译时调低此项——典型症状是加载后不久崩溃或黑屏，而非启动阶段报错。若清空此项，Unreal Engine 5 游戏会再次拒绝启动。
+        ]]></string>
+    <string name="env_var_help__vkd3d_swapchain_latency_frames"><![CDATA[
+        允许 VKD3D 在显示前预先排队的帧数。<br /><br />
+数值越低输入延迟越小，但 GPU 空等概率更高；数值越高帧节奏更平滑，但延迟更大。<br /><br />
+<b>何时修改：</b>如果 D3D12 游戏操控有黏滞感，可调低至 1 或 2；若 GPU 明明有余量却帧率不稳，可适当调高。
+        ]]></string>
+    <string name="env_var_help__wine_disable_fullscreen_hack"><![CDATA[
+        Wine 默认会拦截游戏的分辨率切换并模拟全屏，使桌面保持真实分辨率不变。<br /><br />
+<b>0</b>：保留该机制。（默认）<br />
+<b>1</b>：禁用，允许游戏真实切换显示模式。<br /><br />
+<b>何时修改：</b>如果游戏全屏时画面拉伸、偏移或只显示了屏幕错误区域，可尝试禁用。
+        ]]></string>
+    <string name="env_var_help__wine_do_not_create_dxgi_device_manager"><![CDATA[
+        阻止 Wine 创建供硬件视频解码挂载的 DXGI 设备管理器。<br /><br />
+<b>0</b>：正常行为。<br />
+<b>1</b>：跳过创建。<br /><br />
+<b>何时修改：</b>适合在初始化视频播放（通常是片头动画或过场视频）时启动崩溃或卡死的游戏。
+        ]]></string>
+    <string name="env_var_help__wine_fast_yield"><![CDATA[
+        内置的快速让出（fast-yield）开关。部分游戏的工作线程会反复请求系统让出时间片；在手机上即使已经锁帧，也可能导致单个大核持续 100% 满载。<br /><br />
+<b>0</b>：正常让出行为。（默认）<br />
+<b>1</b>：将让出视为空操作，避免该线程持续空转烧核。<br /><br />
+<b>何时修改：</b>如果游戏锁帧流畅但某个核心长期 100% 占用且机身发烫，可尝试开启。在 Cyberpunk 上的实测结果：超大核占用从 100% 降至约 0–3%，功耗从约 5.3W 降至约 3.9W，帧率不变。<br /><br />
+<b>风险：</b>空操作让出可能饿死等待调度的线程，导致部分游戏卡死。同时需要底层兼容层支持该开关——Proton 10.0-2 及以上版本已内置，旧版本会直接忽略。
+        ]]></string>
+    <string name="env_var_help__wine_fullscreen_fsr"><![CDATA[
+        面向全屏游戏的 AMD FidelityFX Super Resolution 超分缩放。先以较低内部分辨率渲染再放大输出，往往能带来显著帧率提升。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>当游戏在原生分辨率下帧率偏低时开启。仅对以低于原生分辨率运行且处于真全屏的游戏生效——已是原生分辨率的游戏没有可放大的空间。
+        ]]></string>
+    <string name="env_var_help__wine_fullscreen_fsr_strength"><![CDATA[
+        控制 FSR 放大后画面的锐化强度，数值越低越锐利。<br /><br />
+常见范围为 <b>0</b> 到 <b>5</b>，<b>2</b> 是常用的折中值。<br /><br />
+<b>何时修改：</b>仅在开启 WINE_FULLSCREEN_FSR 时有效。画面偏糊就调低，边缘显得生硬或噪点过多就调高。
+        ]]></string>
+    <string name="env_var_help__wine_gst_no_gl"><![CDATA[
+        禁止用于解码游戏内视频的 GStreamer 使用 GPU。<br /><br />
+<b>0</b>：允许 GPU 解码。<br />
+<b>1</b>：强制 CPU 解码。<br /><br />
+<b>何时修改：</b>若过场动画导致崩溃、画面定格或视频花屏，请设为 1。CPU 解码较慢，但在模拟环境下可靠得多。
+        ]]></string>
+    <string name="env_var_help__wine_new_mediasource"><![CDATA[
+        切换 Wine 处理游戏内视频的新版媒体管线。<br /><br />
+<b>0</b>：旧管线。<br />
+<b>1</b>：新管线。<br /><br />
+<b>何时修改：</b>过场动画出现黑屏、无声、卡顿或卡死时尝试切换为另一项。具体哪项有效因游戏而异。
+        ]]></string>
+    <string name="env_var_help__wine_x11forceglx"><![CDATA[
+        强制 X11 驱动走 GLX 路径，而非较新的默认路径。<br /><br />
+<b>0</b>：正常。<br />
+<b>1</b>：强制 GLX。<br /><br />
+<b>何时修改：</b>针对 OpenGL 游戏黑屏或创建渲染上下文失败的兼容回退选项。
+        ]]></string>
+    <string name="env_var_help__winedebug"><![CDATA[
+        Wine 的日志通道设置，控制写入 wine_debug.log 的内容。<br /><br />
+<b>-all</b>：关闭所有输出，速度最快。<br />
+<b>fixme-all</b>：隐藏刷屏的 fixme 信息，保留报错。<br />
+<b>+seh</b>：异常详情，适合排查崩溃。<br />
+<b>+relay</b>：记录每次 API 调用，体积极大且非常慢。<br />
+<b>warn+all</b>：输出所有警告及以上级别信息。<br /><br />
+<b>何时修改：</b>非排查问题时请勿改动。如 "+loaddll,+seh" 这类自定义值会按原样保留。开启日志会切实拖慢性能，游戏卡死时甚至可能写入数百 MB 日志。
+        ]]></string>
+    <string name="env_var_help__banner_x11_egl"><![CDATA[
+        覆盖 X11 上的“快速 OpenGL”设置。<br /><br />
+<b>1</b>：强制通过 Wine 的 EGL 后端开启，即便界面选项已关闭或置灰（仍需应用内置库及包含 EGL 后端的 Wine 11 arm64ec 兼容层）。<br />
+<b>0</b>：无论界面如何设置一律关闭（同时覆盖 BANNER_X11_GLX）。<br /><br />
+<b>何时修改：</b>几乎无需手动设置——请直接使用“常规”选项卡的 OpenGL 卡片或游戏设置中的“快速”选项，系统会按兼容层自动选择 EGL 或 GLX。此项仅用于在未开放该开关的兼容层或驱动上进行测试。
+        ]]></string>
+    <string name="env_var_help__banner_x11_glx"><![CDATA[
+        强制在 X11 上通过 GLX 启用快速 OpenGL：X 服务器将为本次会话开启 GLX 支持（及 DRI3/Present 1.2），Wine 的 GLX 通过 Zink 加载内置 OpenGL 库。<br /><br />
+<b>1</b>：无论兼容层类型，一律走 GLX 路径。<br /><br />
+<b>何时修改：</b>适用于想在默认走 EGL 的 Wine 11 arm64ec 兼容层上改试 GLX 路径。旧版 Wine 及 x86-64 兼容层本就走此路径。BANNER_X11_EGL=0 仍可关闭快速 OpenGL。在 Wayland 下无效。
+        ]]></string>
+    <string name="env_var_help__winedlloverrides"><![CDATA[
+        告知 Wine 是使用自带 DLL 还是游戏附带的 DLL。<br /><br />
+格式为 <b>name=b</b>（Wine 内置）、<b>name=n</b>（游戏原生）或 <b>name=n,b</b>（优先原生，失败回退内置），多项用分号分隔。<br /><br />
+<b>何时修改：</b>常见于游戏自带的库比 Wine 内置版更兼容，或相反的情况。编辑器会自动检测游戏目录中的 DLL 并提供逐文件开关，比手写变量更方便。
+        ]]></string>
+    <string name="env_var_help__wineesync"><![CDATA[
+        基于 eventfd 的线程同步机制（esync）。Windows 程序会频繁相互等待，esync 比走 Wine 服务器往返开销低得多。<br /><br />
+<b>由“同步”设置自动写入：</b>容器的“常规”选项卡（兼容层下方）与单游戏设置可选择 esync、ntsync 或 wineserver，并在启动时自动写入此变量——此处手填的值会被覆盖。esync 对应 WINEESYNC=1，wineserver 对应 WINEESYNC=0。
+        ]]></string>
+    <string name="env_var_help__winefsync"><![CDATA[
+        基于 futex 的同步机制（fsync），常用于 Steam Deck 等 Linux PC。<br /><br />
+<b>在此平台上无效：</b>它依赖 Android 对普通应用禁用的 Linux 内核特性，且内置兼容层未编译该功能，因此启动时会自动移除此变量。请改在“同步”设置中选择 esync、ntsync 或 wineserver。
+        ]]></string>
+    <string name="env_var_help__winentsync"><![CDATA[
+        Windows 风格的线程同步机制（ntsync）——精准度最高且速度快。<br /><br />
+<b>由“同步”设置自动写入：</b>在设置中选择 ntsync 后，启动时会自动写入 WINENTSYNC=1（并附带 WINEESYNC=1 作为回退）；此处手填的值会被覆盖。仅 v9 Proton 11 兼容层支持。
+        ]]></string>
+    <string name="env_var_help__winevmemmaxsize"><![CDATA[
+        限制 Wine 上报给游戏的显存容量上限（MB）。<br /><br />
+<b>何时修改：</b>部分游戏看到异常大的显存数值会出现问题——要么过度分配导致内存耗尽，要么直接拒绝启动。设为 2048 或 4096 等常见数值通常可解决。若无显存相关异常请留空。
+        ]]></string>
+    <string name="env_var_help__wrapper_bcn_astc"><![CDATA[
+        将 BCn 纹理重新编码为 Mali GPU 可原生读取的 ASTC 格式，属于包装层内置路径。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>在 Mali 设备上使用支持内置路径的包装层运行含压缩纹理的游戏时开启。此路径仅支持 ASTC，如需 ETC 请使用独立计算层。
+        ]]></string>
+    <string name="env_var_help__wrapper_bcn_gpu"><![CDATA[
+        将 BCn 解码交给 GPU 而非 CPU 处理。<br /><br />
+<b>0</b>：CPU。<br />
+<b>1</b>：GPU。<br /><br />
+<b>何时修改：</b>GPU 解码通常快得多且能缩短加载时间，但会与游戏争抢 GPU 资源。若开启后导致掉帧，切回 CPU 即可。
+        ]]></string>
+    <string name="env_var_help__wrapper_device_id"><![CDATA[
+        向游戏伪报另一个 Vulkan 设备 ID。<br /><br />
+<b>何时修改：</b>通常与厂商 ID 配合使用，适用于按硬件编号识别 GPU 并启用特定渲染路径的游戏。极少需要修改。
+        ]]></string>
+    <string name="env_var_help__wrapper_device_name"><![CDATA[
+        向游戏伪报另一个 GPU 名称。<br /><br />
+<b>何时修改：</b>适合检测 GPU 名称后拒绝启动、或误启用异常厂商路径的游戏。对驱动本身无实质影响，仅改变告知游戏的名称。
+        ]]></string>
+    <string name="env_var_help__wrapper_diag"><![CDATA[
+        开启包装层自身的诊断日志。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>用于排查驱动级问题；排查结束后务必关闭，图形通路日志会消耗性能。
+        ]]></string>
+    <string name="env_var_help__wrapper_disable_placed"><![CDATA[
+        在包装层中禁用定位内存分配（placed memory allocations）。<br /><br />
+<b>0</b>：正常。<br />
+<b>1</b>：禁用。<br /><br />
+<b>何时修改：</b>面向对该分配方式处理有误的驱动的兼容开关。当其他设置均无法解决内存相关崩溃时可以尝试。
+        ]]></string>
+    <string name="env_var_help__wrapper_disable_present_wait"><![CDATA[
+        禁止包装层使用 present-wait 扩展进行帧节奏控制。<br /><br />
+<b>0</b>：启用。<br />
+<b>1</b>：禁用。<br /><br />
+<b>何时修改：</b>面向 present-wait 实现有缺陷驱动的回退选项。典型症状是游戏在准备显示第一帧时卡死。
+        ]]></string>
+    <string name="env_var_help__wrapper_driver_id"><![CDATA[
+        覆盖包装层对外上报的驱动标识字符串。<br /><br />
+<b>何时修改：</b>部分游戏和兼容层会按驱动厂商走不同代码路径。修改此项可绕过在当前环境反而帮倒忙的特定厂商适配。
+        ]]></string>
+    <string name="env_var_help__wrapper_emulate_bcn"><![CDATA[
+        驱动包装层内置的 BCn 纹理模拟。PC 游戏普遍使用 BC/DXT 压缩纹理，而 Mali GPU 无法原生读取。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：基础。<br />
+<b>2</b>：完整。<br />
+<b>3</b>：自动。（默认）<br /><br />
+<b>何时修改：</b>仅 leegao 和 GameNative 包装层实现了此项——Winlator 基础版与 Bionic 包装层会忽略它。Adreno GPU 原生支持 BCn，无需开启。若改用独立计算层，请将此项设为 0 以免重复转码。
+        ]]></string>
+    <string name="env_var_help__wrapper_extension_blacklist"><![CDATA[
+        以逗号分隔的 Vulkan 扩展列表，用于向游戏隐藏指定扩展。<br /><br />
+<b>何时修改：</b>当驱动上报了某扩展但实现有缺陷（通常表现为画面损坏或 GPU 卡死）时，将其隐藏可迫使游戏改走正常路径。
+        ]]></string>
+    <string name="env_var_help__wrapper_max_image_count"><![CDATA[
+        限制交换链（swapchain）最多可容纳的图像数量。<br /><br />
+数量越少延迟越低、内存占用越小；数量越多帧节奏越平滑。<br /><br />
+<b>何时修改：</b>设为 2 或 3 可降低输入延迟；过小则可能因 GPU 等待空闲图像而导致帧率抖动。
+        ]]></string>
+    <string name="env_var_help__wrapper_no_bcn_thread"><![CDATA[
+        改由请求纹理的当前线程直接执行转码，而非交给后台工作线程。<br /><br />
+<b>0</b>：后台线程。（默认）<br />
+<b>1</b>：同步内联。<br /><br />
+<b>何时修改：</b>用于调试和稳定性回退。同步转码会阻塞游戏进程，加载停顿时间会明显拉长。
+        ]]></string>
+    <string name="env_var_help__wrapper_no_patch_opconstcomp"><![CDATA[
+        阻止包装层在将着色器交给驱动前改写特定的 SPIR-V 结构。<br /><br />
+<b>0</b>：正常修补。（默认）<br />
+<b>1</b>：保持着色器原样。<br /><br />
+<b>何时修改：</b>该修补原本用于绕过驱动缺陷；如果在不需要该修补的驱动上出现着色器编译失败或渲染错误，可尝试禁用。
+        ]]></string>
+    <string name="env_var_help__wrapper_reduce_depth_format"><![CDATA[
+        使用比游戏请求的更简单的深度缓冲格式。<br /><br />
+<b>0</b>：按游戏请求。<br />
+<b>1</b>：降级简化。<br /><br />
+<b>何时修改：</b>面向对特定深度格式支持不佳的 GPU 的兼容选项。常见症状包括深度冲突闪烁（z-fighting）、模型缺失或阴影错误。
+        ]]></string>
+    <string name="env_var_help__wrapper_resource_type"><![CDATA[
+        覆盖包装层对图形资源的分类方式。<br /><br />
+<b>何时修改：</b>高级兼容参数——除非单游戏教程明确给出取值，否则留空即可。
+        ]]></string>
+    <string name="env_var_help__wrapper_safe_create_device"><![CDATA[
+        以更保守的方式创建 Vulkan 设备，一次性请求更少的可选特性。<br /><br />
+<b>0</b>：正常。<br />
+<b>1</b>：安全路径。<br /><br />
+<b>何时修改：</b>如果游戏刚启动、尚未渲染任何画面就立刻闪退，可尝试此项——这种现象往往意味着设备创建失败。
+        ]]></string>
+    <string name="env_var_help__wrapper_use_bcn_cache"><![CDATA[
+        缓存已转码的纹理，避免每次加载纹理都重新转码。<br /><br />
+<b>0</b>：关闭。<br />
+<b>1</b>：开启。<br /><br />
+<b>何时修改：</b>如果存储空间充裕建议开启，可显著缩短重复加载时间；空间紧张时再关闭。
+        ]]></string>
+    <string name="env_var_help__wrapper_vendor_id"><![CDATA[
+        向游戏伪报另一个 GPU 厂商 ID。<br /><br />
+<b>何时修改：</b>适用于会启用特定厂商渲染路径的游戏。若伪报的厂商依赖当前驱动所缺的扩展，往往适得其反，仅在有明确建议时修改。
+        ]]></string>
+    <string name="env_var_help__wrapper_vk_version"><![CDATA[
+        包装层上报给游戏的 Vulkan 版本，例如 <b>1.4</b>。<br /><br />
+<b>何时修改：</b>适用于因嫌驱动实际 Vulkan 版本过低而拒绝启动的游戏或转译层。若伪报驱动实际无法支持的版本，通常只会把崩溃推迟而不是彻底解决。
+        ]]></string>
+    <string name="env_var_help__wrapper_vmem_max_size"><![CDATA[
+        限制包装层上报的显存容量上限（MB），设为 <b>0</b> 表示不限制。<br /><br />
+<b>何时修改：</b>适合按上报显存过度分配导致爆内存，或因数值异常而拒绝启动的游戏。可先尝试 2048 或 4096 等常见整数。
+        ]]></string>
+    <string name="env_var_help__zink_debug"><![CDATA[
+        Zink（OpenGL-on-Vulkan 转换层）的调试标志。<br /><br />
+<b>validation</b> 启用 Vulkan 验证层；<b>sync</b> 强制同步提交；<b>nir</b>、<b>spirv</b> 和 <b>tgsi</b> 转储着色器阶段。<br /><br />
+<b>何时修改：</b>仅用于诊断。<b>sync</b> 偶尔可用于确认崩溃是否由同步问题引发，但这里的所有选项都会显著拖慢速度。
+        ]]></string>
+    <string name="env_var_help__zink_descriptors"><![CDATA[
+        控制 Zink（在 Vulkan 之上运行 OpenGL）管理描述符的方式。<br /><br />
+<b>auto</b>：由 Zink 自动决定。（默认）<br />
+<b>lazy</b>：最简单，通常也最快。<br />
+<b>cached</b>：复用描述符集。<br />
+<b>notemplates</b>：不使用更新模板，兼容回退方案。<br /><br />
+<b>何时修改：</b>仅对经由 Zink 运行的 OpenGL 游戏有效。追求速度可试 <b>lazy</b>，遇到驱动崩溃可试 <b>notemplates</b>。
+        ]]></string>
+    <string name="gog_login_title">登录 GOG</string>
+    <string name="gog_login_provider_title">使用第三方账号登录</string>
+    <string name="gog_login_finishing">正在完成登录…</string>
+    <string name="gog_login_reload">重新加载</string>
+    <string name="gog_login_close">关闭</string>
+    <string name="gog_login_retry">重试</string>
+    <string name="gog_login_error_network">无法加载 GOG 登录页面。\n\n%1$s</string>
+    <string name="gog_login_error_http">GOG 登录页面返回错误（HTTP %1$d）。</string>
+    <string name="gog_login_error_ssl">登录页面未通过安全校验，已停止加载。</string>
+    <string name="gog_login_error_verification">登录验证失败，请重试</string>
+    <string name="gog_login_error_generic">登录出错，请重试</string>
+    <string name="gog_login_error_idp_blocked">此登录方式拒绝在应用内加载。\n\n请改用你的 GOG 邮箱和密码登录。如果该 GOG 账号尚未设置密码，请先在手机浏览器中访问 gog.com 设置密码。</string>
+    <string name="help_linux_name"><![CDATA[
+        <b>名称</b><br /><br />
+        该条目在游戏库卡片上显示的标签。既不会传给 Steam 客户端，也不会影响客户端启动的游戏——仅用于你在应用内识别此条目。
+    ]]></string>
+    <string name="help_linux_icon"><![CDATA[
+        <b>图标</b><br /><br />
+        该条目在游戏库卡片上显示的图标。既不会传给 Steam 客户端，也不会影响客户端启动的游戏——仅作为应用内的展示图片。
+    ]]></string>
+    <string name="help_linux_screen_size"><![CDATA[
+        <b>屏幕分辨率</b><br /><br />
+        Linux 会话的渲染分辨率。它决定 gamescope 的输出尺寸，因此会<b>同时</b>作用于 Steam 客户端及其启动的所有游戏——大屏幕模式（Big Picture）和其中的游戏都会绘制到同一输出画面。较低分辨率可减轻 GPU 负担，再缩放铺满屏幕。
+    ]]></string>
+    <string name="help_linux_screen_alignment"><![CDATA[
+        <b>画面对齐</b><br /><br />
+        当会话画面未铺满屏幕时，指定画面的停靠位置——居中、靠顶或靠底。由于共用同一输出，此项会<b>同时</b>影响 Steam 客户端及其启动的游戏。选择靠顶或靠底可将另一半屏幕留给屏幕触控按键。
+    ]]></string>
+    <string name="help_linux_fullscreen_mode"><![CDATA[
+        <b>全屏模式</b><br /><br />
+        当会话画面比例与屏幕不一致时的适配方式——保持原样、留黑边等比适配、拉伸、填充或整数倍缩放。由于渲染到同一输出，此项会<b>同时</b>作用于 Steam 客户端及其启动的游戏。
+    ]]></string>
+    <string name="help_linux_hdr_output"><![CDATA[
+        <b>HDR 输出</b><br /><br />
+        以 HDR 方式将会话画面输出到屏幕。合成器会为整个会话开启 HDR 通路，因此会<b>同时</b>影响 Steam 客户端及其启动的游戏。如果屏幕未上报支持 HDR10，此项将置灰，会话以普通 SDR 运行。
+    ]]></string>
+    <string name="help_linux_prefer_game_dlls"><![CDATA[
+        <b>优先使用游戏目录 DLL</b><br /><br />
+        让游戏优先加载自带的特定支持 DLL，而非 Proton 附带的版本，许多包装层和 Mod 加载器需要此项。此设置仅作用于<b>客户端启动的游戏</b>——Steam 客户端本身是原生 Linux 程序，不存在 Windows DLL。由于会话共用同一环境，此项会对从客户端启动的所有游戏生效，而非单个游戏。
+    ]]></string>
+    <string name="help_linux_env_vars"><![CDATA[
+        <b>环境变量</b><br /><br />
+        启动 Linux 会话时传入的额外配置。它们会<b>同时</b>作用于 Steam 客户端及其启动的游戏：客户端带着这些变量启动，每款游戏又通过 Steam 和 Proton 继承它们。此处设置的变量会覆盖 FEXCore 预设中的同名变量。
+    ]]></string>
+    <string name="help_linux_fps_limiter"><![CDATA[ <b>帧率限制器</b><br /><br /> Steam 客户端不使用此项。合成器的刷新率针对整个会话统一设定，若在此限帧，客户端界面也会被一并锁帧——例如在 144 Hz 屏幕上锁 60 帧会让大屏幕模式也只能跑 60 帧。因此 Linux 会话始终以屏幕最高刷新率运行。如需为特定游戏限帧，请在该游戏内部设置。 ]]></string>
+    <string name="help_linux_fexcore_preset"><![CDATA[
+        <b>FEXCore 预设</b><br /><br />
+        调节用于将游戏 x86 代码转译为 ARM 的 FEX。仅作用于<b>客户端启动的游戏</b>：游戏在 Proton 中运行 x86 代码，而 Steam 客户端本身是原生 ARM64 构建，完全不经过 FEX。预设在会话启动时传入，你在环境变量中手动设置的同名项会覆盖它。
+    ]]></string>
+    <string name="help_linux_controls_profile"><![CDATA[
+        <b>控制配置</b><br /><br />
+        指定会话使用的屏幕虚拟按键布局。它会<b>同时</b>作用于 Steam 客户端及其启动的游戏：悬浮层覆盖整个会话，同一套按键既可操作大屏幕模式也可操控游戏。设为“无”时，若未连接实体手柄，会话会自动弹出内置的虚拟手柄布局。
+    ]]></string>
+    <string name="help_linux_touchscreen_mode"><![CDATA[
+        <b>触屏模式</b><br /><br />
+        让触摸直接表现为点击触摸位置，而非移动鼠标指针。由于改变了整个会话接收触摸输入的方式，此项会<b>同时</b>影响 Steam 客户端及其启动的游戏。
+    ]]></string>
+    <string name="help_linux_autohide_controls"><![CDATA[
+        <b>连接手柄时隐藏屏幕触控</b><br /><br />
+        检测到实体手柄连接时自动隐藏屏幕虚拟按键，断开后重新显示。由于触控悬浮层覆盖整个会话，此项会<b>同时</b>作用于 Steam 客户端及其启动的游戏。
+    ]]></string>
+    <string name="help_linux_player_slots"><![CDATA[
+        <b>玩家槽位</b><br /><br />
+        将手柄固定到玩家 1、2、3、4，防止每次启动时顺序错乱。由于会话按此处顺序透传手柄，此项会<b>同时</b>作用于 Steam 客户端及其启动的游戏。除非手柄反复分配到错误玩家，否则保持容器默认即可。
+    ]]></string>
+    <string name="help_linux_gyro_enabled"><![CDATA[
+        <b>体感瞄准</b><br /><br />
+        将设备倾斜映射为瞄准或指针移动。体感数据会作为整个会话的手柄或鼠标输入传入，因此<b>同时</b>作用于 Steam 客户端及其启动的游戏。死区与平滑度等细项参数请在“容器设置”中调整。
+    ]]></string>
+    <string name="help_linux_processor_affinity"><![CDATA[
+        <b>处理器亲和性</b><br /><br />
+        指定允许会话运行在哪些 CPU 核心上。此项会<b>同时</b>作用于 Steam 客户端及其启动的游戏：合成器通过真实进程 ID 定位各程序并绑定到所选核心。勾选全部核心可交由 Android 自行调度，通常是最优选择。
+    ]]></string>
+    <string name="help_linux_client_cores"><![CDATA[
+        <b>Steam 客户端核心</b><br /><br />
+        指定 <b>Steam 客户端</b>及绘制其界面的合成器可使用的 CPU 核心。仅影响客户端和菜单，不影响所启动的游戏（游戏由下方列表单独控制）。Steam 默认会将界面渲染限制在部分核心上，这也是大屏幕模式容易发卡的原因；你在此勾选的核心将覆盖该默认行为。
+    ]]></string>
+    <string name="help_linux_game_cores"><![CDATA[
+        <b>游戏核心</b><br /><br />
+        指定<b>从 Steam 客户端启动的游戏</b>可使用的 CPU 核心。仅作用于游戏——客户端及其菜单仍沿用上方列表。勾选全部核心可交由 Android 自行调度，通常是最优选择。
+    ]]></string>
+    <string name="linux_steam_closing">正在关闭 Steam 客户端</string>
+    <string name="linux_steam_closing_hint">会话正在关闭并将自动退出；只要计时仍在走动就说明并未卡死。</string>
+    <string name="linux_steam_closing_saving_hint">Steam 正在保存并关闭；完成后会话会自动退出。</string>
+    <string name="help_linux_draw_driver">"<b>渲染驱动（Linux 运行时）</b> — 仅适用于 Linux Steam 客户端。\n\n这是在 Linux 运行时内部负责<b>绘制画面</b>的 Vulkan 驱动。会话中的一切都依赖它：gamescope 合成、Steam 客户端自身界面（其 OpenGL 通过运行时的 Zink 转到 Vulkan）以及客户端启动的每款游戏（Direct3D 通过 Proton 的 DXVK/VKD3D 转到 Vulkan）。这一个选项同时涵盖客户端和游戏。\n\n<b>运行时默认</b>指运行时内置编译的 Turnip。其余选项为你在“内容 → 已安装 → Linux 运行时驱动”中导入的驱动。仅支持导入 <b>-Linux</b> 版本的 Turnip 压缩包：客户端和游戏均为 Linux 进程，完全无法加载 Android 或 Wayland 驱动。\n\n运行时内部文件不会被改动——Vulkan 加载器只是指向你选中的驱动，因此切回默认立即可生效。如果已导入的驱动被删除，会话会自动悄然回退到运行时默认驱动。\n\n它不是负责把画面送上屏幕的驱动。负责上屏的是上方的<b>显示驱动（Android 侧）</b>，两者始终协同工作：本项负责画帧，上项负责显示。"</string>
+    <string name="help_linux_display_driver"><![CDATA[
+        <b>显示驱动（Android 侧）</b><br /><br />
+        Linux 会话涉及两个图形驱动，本项是其中之一。它是应用在 Android 侧加载的驱动，负责接收会话渲染完成的帧并显示到屏幕上。由于你看到的一切画面都经过它，此项会<b>同时</b>影响 Steam 客户端及其游戏。设为“系统”会导致黑屏。客户端和游戏实际用于渲染的是 Linux 运行时内部的另一个驱动，不在此处选择。
+    ]]></string>
+    <string name="help_linux_audio_driver"><![CDATA[
+        <b>音频驱动</b><br /><br />
+        决定声音如何从会话传到 Android。在此路径下只有 <b>PulseAudio</b> 能正常传输声音，且<b>同时</b>承载 Steam 客户端和所启动游戏的音频。选择其他任何选项都会导致整个会话无声，请保持为 PulseAudio。
+    ]]></string>
+    <string name="help_linux_microphone"><![CDATA[
+        <b>麦克风</b><br /><br />
+        允许游戏使用麦克风进行语音聊天。此功能面向<b>客户端启动的游戏</b>，而非 Steam 客户端。目前在 Linux 会话中尚不生效：该开关仅对接了 Windows 侧，Linux 侧传入音频的通道尚未就绪。
+    ]]></string>
+    <string name="steam_lib_title">Steam 库位置</string>
+    <string name="steam_lib_uninstall_kept">已从 Bannerlator 移除 %1$s。其文件归属于其他 Steam 客户端，已予以保留。</string>
+    <string name="dm_remove_library_card">移除</string>
+    <string name="steam_lib_settings_subtitle">位于共享存储或 SD 卡上的游戏文件夹，采用标准 Steam 库结构（steamapps 文件夹），方便其他 Steam 客户端和模拟器共用同一批游戏。每次安装游戏时均可自由选择安装位置。</string>
+    <string name="steam_lib_intro">游戏默认安装到应用私有存储中。在共享存储或 SD 卡上添加“Games”文件夹后，应用会在其中创建（或复用）标准的 Steam steamapps 目录——游戏连同 appmanifest 文件存放在 steamapps/common 下，与所有 Steam 客户端布局完全一致，因此其他启动器和模拟器无需重新下载即可直接使用。已有 steamapps 文件夹会被保留并沿用，不会重置，其中已安装的游戏也会自动识别。移除位置只会从列表中忘掉它，绝不会删除任何文件。</string>
+    <string name="steam_lib_manage">管理位置</string>
+    <string name="steam_lib_manage_ellipsis">管理位置…</string>
+    <string name="steam_lib_add">添加文件夹…</string>
+    <string name="steam_lib_done">完成</string>
+    <string name="steam_lib_cancel">取消</string>
+    <string name="steam_lib_pick_title">选择库文件夹</string>
+    <string name="steam_lib_internal_label">内部存储</string>
+    <string name="steam_lib_internal_desc">应用存储 — 速度最快</string>
+    <string name="steam_lib_default_badge">默认</string>
+    <string name="steam_lib_make_default">设为默认</string>
+    <string name="steam_lib_remove">移除</string>
+    <string name="steam_lib_loading">正在检查位置…</string>
+    <string name="steam_lib_free">可用 %1$s</string>
+    <string name="steam_lib_unavailable">不可用 — 存储卡已移除或文件夹缺失</string>
+    <string name="steam_lib_games_none">未安装游戏</string>
+    <string name="steam_lib_games_list">已安装：%1$s</string>
+    <string name="steam_lib_game_downloading">%1$s（下载中）</string>
+    <string name="steam_lib_added">已添加“%1$s”</string>
+    <string name="steam_lib_added_found">已添加“%1$s”——检测到其中已有 %2$d 款已安装游戏。</string>
+    <string name="steam_lib_removed">已从列表移除“%1$s”，原有文件未被改动。</string>
+    <string name="steam_lib_remove_confirm_title">移除此位置？</string>
+    <string name="steam_lib_remove_confirm_body">将从列表中移除“%1$s”。磁盘上的文件不会被删除，之后你仍可随时重新添加该文件夹。</string>
+    <string name="steam_lib_remove_blocked">无法移除“%1$s”：%2$s 仍安装或正在下载于此。请先移动或卸载它们。</string>
+    <string name="steam_lib_err_missing">该文件夹不存在。</string>
+    <string name="steam_lib_err_volume">请选择内部存储或 SD 卡上的文件夹——Wine 只能访问这些位置的游戏。</string>
+    <string name="steam_lib_err_name">该文件夹路径包含“steam_games”，会干扰游戏检测。请选择其他文件夹或先重命名。</string>
+    <string name="steam_lib_err_duplicate">该位置已在列表中。</string>
+    <string name="steam_lib_err_write">无法写入该文件夹。请检查其是否为只读，并确认应用已获得存储权限。</string>
+    <string name="steam_lib_low_space">该位置剩余空间较少，新游戏可能无法装下；但仍可正常启动和导入其中已有游戏。</string>
+    <string name="steam_lib_install_location">安装位置</string>
+    <string name="steam_lib_install_size">此游戏大约需要 %1$s 磁盘空间。</string>
+    <string name="steam_lib_no_room">⛔ 此处可用空间不足：该游戏需要约 %1$s，但当前仅剩 %2$s。请选择其他位置。</string>
+    <string name="steam_lib_sd_warning">⚠️ SD 卡读写速度慢于内部存储。如游戏卡顿，可在快捷方式中使用“复制游戏到 C 盘”以从内部存储运行副本。</string>
+    <string name="steam_lib_slow_warning">⚠️ SD 卡与共享文件夹速度慢于内部存储。如游戏卡顿，可在快捷方式中使用“复制游戏到 C 盘”以从内部存储运行副本。</string>
+    <string name="xmb_all_games">全部游戏</string>
+    <string name="xmb_tab_stores">商店</string>
+    <string name="xmb_tab_downloads">下载</string>
+    <string name="xmb_tab_friends">好友</string>
+    <string name="xmb_store_no_games">暂无游戏</string>
+    <string name="xmb_hint_add_game">添加游戏</string>
+    <string name="xmb_store_card_signed_out">登录</string>
+    <string name="xmb_all_games_open">打开</string>
+    <string name="xmb_all_games_more">还有 +%1$d 项</string>
+    <string name="xmb_all_back">返回</string>
+    <string name="xmb_all_view">视图</string>
+    <string name="xmb_all_sort">排序</string>
+    <string name="xmb_all_view_grid">网格</string>
+    <string name="xmb_all_view_list">列表</string>
+    <string name="xmb_all_view_big">大封面</string>
+    <string name="xmb_all_sort_recent">最近游玩</string>
+    <string name="xmb_all_sort_name">名称 A–Z</string>
+    <string name="xmb_all_sort_name_desc">名称 Z–A</string>
+    <string name="xmb_all_sort_playtime">游玩时长最多</string>
+    <string name="xmb_all_sort_store">商店</string>
+    <string name="xmb_all_sort_container">容器</string>
+    <string name="steam_lib_move_another">移动到其他位置…</string>
+    <string name="steam_lib_move_title">移动到…</string>
+    <string name="steam_lib_move_hint">选择 %1$s 的目标位置。系统会先复制文件，确认新副本无误后才会删除旧副本。</string>
+    <string name="ubisoft_setup_title">配置 Ubisoft Connect</string>
+    <string name="ubisoft_setup_message">“%1$s”是 Ubisoft 游戏，启动时需要 Ubisoft Connect，而此容器尚未安装。Bannerlator 将打开一次安装会话，静默运行游戏自带的安装程序。安装完成后会话会自动关闭、返回应用并启动游戏。每个容器仅需配置一次。</string>
+    <string name="ubisoft_setup_confirm">开始配置</string>
+    <string name="ubisoft_setup_starting">正在启动…</string>
+    <string name="ubisoft_setup_launch_anyway">仍然启动</string>
+    <string name="ubisoft_setup_no_folder">无法定位游戏安装文件夹（%1$s）</string>
+    <string name="ubisoft_setup_no_app_id">无法识别此游戏的 Steam app id — 请从 Steam 库中重新添加</string>
+    <string name="ubisoft_setup_not_started">无法启动 Ubisoft Connect 配置：该游戏未附带启动器安装程序</string>
+    <string name="ubisoft_setup_failed">无法启动 Ubisoft Connect 配置</string>
+    <string name="ubisoft_download_message">“%1$s”是 Ubisoft 游戏，需要 Ubisoft Connect，但此容器尚未安装且游戏未附带安装程序。Bannerlator 可从 static3.cdn.ubi.com 一次性下载 Ubisoft 官方安装程序（约 %2$d MB），然后打开安装会话静默安装。下载仅通过 HTTPS 连接与文件大小校验，安装完成后会立即删除安装包。安装 Ubisoft Connect 即表示你接受 Ubisoft 的相关条款。在点击“下载并配置”前不会执行任何下载。安装完成后会话会自动关闭、返回应用并启动游戏。每个容器仅需配置一次。</string>
+    <string name="ubisoft_download_legacy_message">“%1$s”是 Ubisoft 游戏，需要 Ubisoft Connect，而此容器尚未安装。游戏自带的 Ubisoft 安装程序来自 2019 年，无法在此设备上运行。Bannerlator 可从 static3.cdn.ubi.com 一次性下载最新版 Ubisoft Connect（约 %2$d MB），然后打开安装会话静默安装。下载仅通过 HTTPS 连接与文件大小校验，安装完成后会立即删除安装包。安装 Ubisoft Connect 即表示你接受 Ubisoft 的相关条款。在点击“下载并配置”前不会执行任何下载。安装完成后会话会自动关闭、返回应用并启动游戏。每个容器仅需配置一次。</string>
+    <string name="ubisoft_setup_unfinished">Ubisoft Connect 尚未安装完成，因此未启动“%1$s”。点击“开始游戏”可重新配置。</string>
+    <string name="ubisoft_download_confirm">下载并配置</string>
+    <string name="ubisoft_download_downloading">正在下载…</string>
+    <string name="ubisoft_download_cancelling">正在取消…</string>
+    <string name="ubisoft_download_connecting">正在连接 Ubisoft…</string>
+    <string name="ubisoft_download_progress">%1$d / %2$d MB（%3$d%%）</string>
+    <string name="ubisoft_download_failed_network">无法下载 Ubisoft Connect 安装程序：无法连接到 Ubisoft 服务器。请检查网络后重试，或选择仍然启动。</string>
+    <string name="ubisoft_download_failed_http">无法下载 Ubisoft Connect 安装程序：Ubisoft 服务器返回错误（%1$s）。请稍后重试，或选择仍然启动。</string>
+    <string name="ubisoft_download_failed_size">Ubisoft Connect 安装程序下载中断或文件大小异常，已丢弃。请重试，或选择仍然启动。</string>
+    <string name="ubisoft_download_failed_invalid">Ubisoft 服务器返回的文件不是有效的 Windows 程序，已丢弃。请稍后重试，或选择仍然启动。</string>
+    <string name="ubisoft_download_failed_space">可用存储空间不足，无法下载 Ubisoft Connect 安装程序（大约需要 %1$d MB 可用空间）。请清理空间后重试，或选择仍然启动。</string>
+    <string name="ubisoft_download_failed_io">无法将 Ubisoft Connect 安装程序保存到此设备。请重试，或选择仍然启动。</string>
+    <string name="xmb_cover_add">添加自定义封面</string>
+    <string name="xmb_cover_add_hint">从设备存储中选择图片</string>
+    <string name="xmb_cover_browser_title">选择封面图片</string>
+    <string name="xmb_cover_applied">封面已更新。</string>
+    <string name="xmb_cover_unreadable">无法读取该图片。</string>
+    <string name="xmb_cover_remove">移除自定义封面</string>
+    <string name="xmb_cover_remove_hint">恢复此游戏原来的封面</string>
+    <string name="xmb_cover_removed">封面已移除。</string>
+    <string name="xmb_cover_remove_failed">无法移除封面。</string>
+    <string name="xmb_backdrop_add">添加自定义背景</string>
+    <string name="xmb_backdrop_add_hint">选择宽幅主视觉图片</string>
+    <string name="xmb_backdrop_browser_title">选择背景图片</string>
+    <string name="xmb_backdrop_yours">你的图片</string>
+    <string name="xmb_backdrop_failed">无法使用该图片。</string>
+    <string name="xmb_wide_add">添加自定义宽幅封面</string>
+    <string name="xmb_wide_add_hint">选择宽幅横版封面图</string>
+    <string name="xmb_wide_browser_title">选择宽幅封面图片</string>
+    <string name="xmb_kb_esc">Esc</string>
+    <string name="xmb_kb_up">上</string>
+    <string name="xmb_kb_down">下</string>
+    <string name="ig_keyboard_hint_xmb">屏幕软键盘，向游戏输入文本。使用手柄时可按 Select + X 打开或关闭。</string>
+    <string name="ig_keyboard_hint_android">Android 系统键盘，向游戏输入文本。</string>
+    <string name="xmb_store_details">详情</string>
+    <string name="xmb_shell_exit_prompt">再按一次 B 键退出</string>
+    <string name="neuralscale_title">游戏超分辨率</string>
+    <string name="neuralscale_enabled">超分辨率</string>
+    <string name="neuralscale_engine">引擎</string>
+    <string name="neuralscale_engine_auto">自动</string>
+    <string name="neuralscale_engine_fsr4_full">FSR 4 Full</string>
+    <string name="neuralscale_engine_fsr4_lite">FSR 4 Lite</string>
+    <string name="neuralscale_engine_sgsr2">Snapdragon GSR 2</string>
+    <string name="neuralscale_engine_fsr3">FSR 3</string>
+    <string name="neuralscale_use_npu">使用 NPU</string>
+    <string name="neuralscale_npu_power">NPU 功耗模式</string>
+    <string name="neuralscale_power_turbo">极速</string>
+    <string name="neuralscale_power_burst">爆发</string>
+    <string name="neuralscale_power_balanced">均衡</string>
+    <string name="neuralscale_power_low">低功耗</string>
+    <string name="neuralscale_npu_sync">NPU 同步模式</string>
+    <string name="neuralscale_sync_async">异步</string>
+    <string name="neuralscale_sync_sync">同步</string>
+    <string name="neuralscale_sharpness">锐度</string>
+    <string name="neuralscale_gpu_spoof">NVIDIA 伪装（DLSS）</string>
+    <string name="neuralscale_npu_gpu_engine">仅 GPU 引擎</string>
+    <string name="neuralscale_npu_checking">正在检测 NPU…</string>
+    <string name="neuralscale_npu_pack_needed">需要 NPU 资源包</string>
+    <string name="neuralscale_npu_download">下载 NPU 资源包</string>
+    <string name="neuralscale_npu_download_size">下载 NPU 资源包（%1$s）</string>
+    <string name="neuralscale_npu_downloading">正在下载 NPU 资源包… %1$d%%</string>
+    <string name="neuralscale_npu_download_failed">下载失败：%1$s</string>
+    <string name="neuralscale_same_as_container">与容器相同</string>
+    <string name="neuralscale_use_container">使用容器设置</string>
+    <string name="neuralscale_status_idle">未运行</string>
+    <string name="neuralscale_status_gpu_ms">GPU %1$s ms</string>
+    <string name="neuralscale_status_npu_ms">NPU %1$s ms</string>
+    <string name="neuralscale_status_gpu_fallback">GPU 回退</string>
+    <string name="neuralscale_res_title">分辨率</string>
+    <string name="neuralscale_res_output">超分输出至 %1$s（屏幕尺寸）</string>
+    <string name="neuralscale_res_modes">按游戏内 DLSS / FSR / XeSS 档位的渲染分辨率：质量约 %1$s · 平衡约 %2$s · 性能约 %3$s · 超级性能约 %4$s</string>
+    <string name="neuralscale_mode_auto">自动</string>
+    <string name="neuralscale_mode_on">开启</string>
+    <string name="neuralscale_mode_off">关闭</string>
+    <string name="neuralscale_next_launch">下次启动时生效</string>
+    <string name="neuralscale_status_waiting">等待游戏接入：请在游戏图形设置中选择 DLSS、XeSS 或 FSR</string>
+    <string name="neuralscale_npu_off">此设备的 NPU 已关闭</string>
+    <string name="neuralscale_npu_off_odin">NPU 已关闭：请在“设置 › 以 Root 身份运行脚本”中运行 NPU 脚本（Odin3Portal-Tools）</string>
+    <string name="neuralscale_prep">准备 NPU</string>
+    <string name="neuralscale_prep_ready">NPU 已就绪（FSR 4 Lite + Full）</string>
+    <string name="neuralscale_prep_running">正在准备 NPU：%1$s…</string>
+    <string name="neuralscale_prep_failed">NPU 准备失败</string>
+    <string name="neuralscale_prep_progress">正在准备… %1$d %%</string>
+    <string name="neuralscale_prep_button_ready">已就绪 · %1$d %%</string>
 </resources>

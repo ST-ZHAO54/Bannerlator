@@ -428,9 +428,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private static final long LAUNCH_STILL_WORKING_MS = 90_000L;
     private final Handler launchTimerHandler = new Handler(Looper.getMainLooper());
     private final Runnable launchSlowHintRunnable = () -> preloaderDialog.hint(
-            "Taking longer than usual — first launch can compile shaders. Not frozen, please wait.");
+            com.winlator.star.ui.simple.LabTextKt.T("Taking longer than usual — first launch can compile shaders. Not frozen, please wait."));
     private final Runnable launchStillWorkingRunnable = () -> preloaderDialog.hint(
-            "Still working. If this seems stuck, check the log.");
+            com.winlator.star.ui.simple.LabTextKt.T("Still working. If this seems stuck, check the log."));
     private Runnable configChangedCallback = null;
     private boolean isPaused = false;
     // ReShade "freeze-frame preview" (Live preview OFF): the guest is SIGSTOP'd while tuning and each
@@ -2294,8 +2294,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (isFinishing() || isDestroyed()) return;
             setPausedState(true);
             XServerDialogState.INSTANCE.showInfoToast(
-                    "TV DISCONNECTED", "paused",
-                    "The game is paused. Resume from the drawer.");
+                    com.winlator.star.ui.simple.LabTextKt.T("TV DISCONNECTED"), com.winlator.star.ui.simple.LabTextKt.T("paused"),
+                    com.winlator.star.ui.simple.LabTextKt.T("The game is paused. Resume from the drawer."));
         }, 500);
     }
 
@@ -2576,7 +2576,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // warn (don't block — the count can be transiently >1 during splash/child popups) when
             // the user enables it with more than one mapped application window on screen.
             if (next && countMappedAppWindows() > 1)
-                showToast(this, "Native Rendering is best with a single fullscreen window — extra windows may be hidden");
+                showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Native Rendering is best with a single fullscreen window — extra windows may be hidden"));
             // Actually drive the renderer (this was previously only flipping the UI flag, so the
             // toggle had no effect and no "Native Rendering+ Enabled" toast). Native (direct
             // scanout) only exists on the Vulkan renderer.
@@ -3151,7 +3151,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // an empty file would throw in the Shortcut constructor.
             if (!new File(shortcutPath).isFile()) {
                 Log.e("XServerDisplayActivity", "Shortcut file missing: " + shortcutPath);
-                Toast.makeText(this, "This game isn't here anymore. It was moved to another container or removed.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, com.winlator.star.ui.simple.LabTextKt.T("This game isn't here anymore. It was moved to another container or removed."), Toast.LENGTH_LONG).show();
                 finish();
                 return;
             }
@@ -3407,7 +3407,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.w("XServerDisplayActivity", "wayland: layer " + wineVersion + " (" + wineInfo.path
                     + ") lacks winewayland.so and/or lib/libvulkan_freedreno_wayland.so; launching on X11");
             waylandMode = false;
-            showToast(this, "Wayland needs the Wayland Proton layer (11.0-2.1 arm64ec); launching on X11.");
+            showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Wayland needs the Wayland Proton layer (11.0-2.1 arm64ec); launching on X11."));
         }
 
         imageFs.setWinePath(wineInfo.path);
@@ -3571,7 +3571,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.star.ui.screens.LaunchSpecBuilderKt.buildLaunchDetails(shortcut));
         }
         if (gamescopeMode) preloaderDialog.planLinuxSession();
-        preloaderDialog.step(1, "Preparing container…");
+        preloaderDialog.step(1, com.winlator.star.ui.simple.LabTextKt.T("Preparing container…"));
 
         // TV render resolution (v2): when launching with an external display connected, honor the TV
         // render-resolution choice (2 = 1080p, 3 = 1440p) before ScreenInfo is built. "Match TV" (0) /
@@ -3727,7 +3727,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.d("XServerDisplayActivity", "onMapWindow: Detected window className: " + window.getClassName());
                 // A window mapped (before its content paints) — nudge the tail label so the user sees
                 // progress past the guest-boot spinner. The real dismiss is still onUpdateWindowContent.
-                if (!winStarted) preloaderDialog.enterGuest("Game window detected…");
+                if (!winStarted) preloaderDialog.enterGuest(com.winlator.star.ui.simple.LabTextKt.T("Game window detected…"));
                 assignTaskAffinity(window);
             }
 
@@ -3798,7 +3798,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             }
             Executors.newSingleThreadExecutor().execute(() -> {
                 // Track which app-side stage is running so a failure surfaces on the right card.
-                final String[] stage = { "Preparing Wine & graphics driver" };
+                final String[] stage = { com.winlator.star.ui.simple.LabTextKt.T("Preparing Wine & graphics driver") };
                 try {
                     // A previous session may have been killed without a clean exit (recents-swipe /
                     // background optimisation / force-stop) — none of those run onDestroy, so exit()
@@ -3819,7 +3819,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     // all of it. Nothing below is read by the Linux session; setupXEnvironment
                     // branches into it before any of this would matter.
                     if (!gamescopeMode) {
-                        preloaderDialog.step(2, "Preparing Wine & graphics driver…");
+                        preloaderDialog.step(2, com.winlator.star.ui.simple.LabTextKt.T("Preparing Wine & graphics driver…"));
                         setWineDisplayDriver();   // BEFORE setupWineSystemFiles starts the first wineserver
                         // Controller input log (Log Manager, default off): this launch's recorder, before
                         // the controller setup below starts filling it. Wine sessions only.
@@ -3839,12 +3839,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         applyTahomaFontFallback();
                         applyUbisoftInstallRecord();
                         provisionEpicOverlay();
-                        stage[0] = "Preparing the Xbox game";
+                        stage[0] = com.winlator.star.ui.simple.LabTextKt.T("Preparing the Xbox game");
                         prepareXboxLaunch();
                     } else {
-                        preloaderDialog.step(2, "Preparing the Linux runtime…");
+                        preloaderDialog.step(2, com.winlator.star.ui.simple.LabTextKt.T("Preparing the Linux runtime…"));
                     }
-                    stage[0] = "Building environment";
+                    stage[0] = com.winlator.star.ui.simple.LabTextKt.T("Building environment");
                     setupXEnvironment();
                 } catch (LaunchClosedException e) {
                     Log.i("XServerDisplayActivity", "Launch closed by the user at stage: " + stage[0]);
@@ -3856,7 +3856,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     final boolean loggingEnabled = isLaunchLoggingEnabled();
                     runOnUiThread(() -> {
                         cancelLaunchTimers();
-                        preloaderDialog.fail(stageName, "Setup step failed", detail, logDir, loggingEnabled);
+                        preloaderDialog.fail(stageName, com.winlator.star.ui.simple.LabTextKt.T("Setup step failed"), detail, logDir, loggingEnabled);
                     });
                 }
             });
@@ -5978,31 +5978,31 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 // Wait for the first segment (~2-4s of video) before pointing the TV at the playlist.
                 long deadline = System.currentTimeMillis() + 15000;
                 while (!seg.hasSegments() && System.currentTimeMillis() < deadline) Thread.sleep(200);
-                if (!seg.hasSegments()) { castFail("No video yet — try again."); return; }
+                if (!seg.hasSegments()) { castFail(com.winlator.star.ui.simple.LabTextKt.T("No video yet — try again.")); return; }
                 String ip = com.winlator.star.cast.HttpFileServer.localIpv4();
-                if (ip == null) { castFail("Couldn't find this phone's Wi-Fi address."); return; }
+                if (ip == null) { castFail(com.winlator.star.ui.simple.LabTextKt.T("Couldn't find this phone's Wi-Fi address.")); return; }
                 castHttp = new com.winlator.star.cast.HttpFileServer(seg);
                 int port = castHttp.start();
                 // Cast the master (multivariant) playlist so the receiver sees the CODECS up front.
                 String url = "http://" + ip + ":" + port + "/master.m3u8";
                 android.util.Log.i("CastSession", "live url: " + url);
-                runOnUiThread(() -> XServerDialogState.INSTANCE.setCastStatusDetail("Sending to the TV…"));
+                runOnUiThread(() -> XServerDialogState.INSTANCE.setCastStatusDetail(com.winlator.star.ui.simple.LabTextKt.T("Sending to the TV…")));
                 castSession = new com.winlator.star.cast.CastSession(device.host,
                         new com.winlator.star.cast.CastSession.Callback() {
                     @Override public void onConnected() {
-                        runOnUiThread(() -> XServerDialogState.INSTANCE.setCastStatusDetail("Loading on the TV…"));
+                        runOnUiThread(() -> XServerDialogState.INSTANCE.setCastStatusDetail(com.winlator.star.ui.simple.LabTextKt.T("Loading on the TV…")));
                     }
                     @Override public void onLoaded() {
                         runOnUiThread(() -> {
                             XServerDialogState.INSTANCE.setCastStatus(XServerDialogState.CastStatus.CONNECTED);
-                            XServerDialogState.INSTANCE.setCastStatusDetail("Live on your TV (a few seconds behind).");
+                            XServerDialogState.INSTANCE.setCastStatusDetail(com.winlator.star.ui.simple.LabTextKt.T("Live on your TV (a few seconds behind)."));
                         });
                     }
                     @Override public void onError(String message) { castFail(message); }
                 });
                 castSession.connectAndLoad(url, "application/vnd.apple.mpegurl", "LIVE");
             } catch (Exception e) {
-                castFail("Cast failed: " + e.getMessage());
+                castFail(com.winlator.star.ui.simple.LabTextKt.T("Cast failed: ") + e.getMessage());
             }
         }, "cast-start").start();
     }
@@ -7011,7 +7011,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.i("BH_APPSTEAM", "AppSteam launch armed (appId=" + appSteamPlan.appId
                         + (agentPort > 0 ? ", agent channel port " + agentPort : ", no agent channel")
                         + ", layerHasLsteamclient=" + appSteamPlan.layerHasLsteamclient + ")");
-                preloaderHint("Starting the app's Steam session host…");
+                preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Starting the app's Steam session host…"));
                 armAgentWatchdog();
             } else {
                 Log.w("BH_APPSTEAM", "AppSteam prep incomplete — falling back to normal launch");
@@ -7035,31 +7035,31 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private void awaitAppSteamHost() {
         if (appSteamPlan == null) return;
         long deadline = System.currentTimeMillis() + APPSTEAM_HOST_WAIT_MS;
-        preloaderHint("Signing in to Steam (app session host)…");
+        preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Signing in to Steam (app session host)…"));
         boolean loggedIn = false;
         long loggedInAt = 0L;
         while (System.currentTimeMillis() < deadline && !exiting) {
             com.winlator.star.store.SteamAgentChannel ch = steamAgentChannel;
             if (appSteamHostReady) {
-                preloaderHint("Steam session ready — launching the game…");
+                preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam session ready — launching the game…"));
                 return;
             }
             if (ch != null && ch.getLoggedIn() && !loggedIn) { loggedIn = true; loggedInAt = System.currentTimeMillis(); }
             // logged_in without host_ready for 15 s: the app-info/ownership warm-up is still running —
             // good enough, the game will ask again itself.
             if (loggedIn && System.currentTimeMillis() - loggedInAt > 15_000L) {
-                preloaderHint("Signed in to Steam — launching the game…");
+                preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Signed in to Steam — launching the game…"));
                 return;
             }
             if (!com.winlator.star.store.SteamHost.INSTANCE.isAlive()) {
-                String why = ch != null && ch.getLastFailure() != null ? ch.getLastFailure() : "the host process exited";
-                showAgentFailure("Steam session host", "The app's Steam session host stopped",
-                        why + ". Retry, launch with SteamLite (in-container Steam), or offline with Goldberg.", true);
+                String why = ch != null && ch.getLastFailure() != null ? ch.getLastFailure() : com.winlator.star.ui.simple.LabTextKt.T("the host process exited");
+                showAgentFailure(com.winlator.star.ui.simple.LabTextKt.T("Steam session host"), com.winlator.star.ui.simple.LabTextKt.T("The app's Steam session host stopped"),
+                        why + com.winlator.star.ui.simple.LabTextKt.T(". Retry, launch with SteamLite (in-container Steam), or offline with Goldberg."), true);
                 return;
             }
             if (ch != null && ch.getLastFailure() != null && !loggedIn) {
-                showAgentFailure("Steam session host", "Steam rejected the app session's sign-in",
-                        ch.getLastFailure() + " — the saved sign-in did not work for the session host. Retry, or use SteamLite / Goldberg.", true);
+                showAgentFailure(com.winlator.star.ui.simple.LabTextKt.T("Steam session host"), com.winlator.star.ui.simple.LabTextKt.T("Steam rejected the app session's sign-in"),
+                        ch.getLastFailure() + com.winlator.star.ui.simple.LabTextKt.T(" — the saved sign-in did not work for the session host. Retry, or use SteamLite / Goldberg."), true);
                 return;
             }
             try { Thread.sleep(100); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
@@ -7162,16 +7162,15 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     /** Plain-words version of EA's OOALaunchFailure string (EA's own wording is kept in the detail). */
     private static String eaRefusalInPlainWords(String reason) {
-        if (reason == null) return "EA Desktop refused to license the game and did not start it.";
+        if (reason == null) return com.winlator.star.ui.simple.LabTextKt.T("EA Desktop refused to license the game and did not start it.");
         String r = reason.toLowerCase();
         if (r.contains("concurrency") || r.contains("limit"))
-            return "EA's activation limit for this game was hit: too many activations in a short time, or too many "
-                    + "computers holding it (every Bannerlator container counts as a separate PC to EA).";
+            return "已触发此游戏的 EA 激活次数上限：短时间内激活过多，或过多设备占用授权（EA 会将每个 Bannerlator 容器视为独立电脑）。";
         if (r.contains("entitle") || r.contains("not owned") || r.contains("ownership"))
-            return "EA reports this account does not own the game.";
+            return com.winlator.star.ui.simple.LabTextKt.T("EA reports this account does not own the game.");
         if (r.contains("offline") || r.contains("network") || r.contains("connect"))
-            return "EA Desktop could not reach EA's licence servers.";
-        return "EA Desktop refused to license the game and did not start it.";
+            return com.winlator.star.ui.simple.LabTextKt.T("EA Desktop could not reach EA's licence servers.");
+        return com.winlator.star.ui.simple.LabTextKt.T("EA Desktop refused to license the game and did not start it.");
     }
 
     private void showEaRefusal(String reason) {
@@ -7183,11 +7182,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         final boolean logging = isLaunchLoggingEnabled();
         final Shortcut sc = shortcut;
         final Container c = container;
-        final String game = sc != null ? sc.name : "the game";
+        final String game = sc != null ? sc.name : com.winlator.star.ui.simple.LabTextKt.T("the game");
         final String detail = eaRefusalInPlainWords(reason)
-                + (reason != null ? " EA's reason: \"" + reason + "\"." : "")
-                + " Try again later; if it keeps happening, use \"Deauthorize computers\" in your EA account's "
-                + "security settings.";
+                + (reason != null ? com.winlator.star.ui.simple.LabTextKt.T(" EA's reason: \"") + reason + "\"。" : "")
+                + com.winlator.star.ui.simple.LabTextKt.T("security settings.");
         // The agent is still holding the Steam session for a game that will not come — release it so
         // the guest tears down cleanly behind the card (Close finishes the session either way).
         try { if (steamAgentChannel != null) steamAgentChannel.requestLogoff(); } catch (Throwable ignored) {}
@@ -7196,14 +7194,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
             cancelLaunchTimers();
             java.util.List<com.winlator.star.core.FailureAction> actions = new ArrayList<>();
             if (sc != null && c != null) {
-                actions.add(new com.winlator.star.core.FailureAction("Retry", true, () -> {
+                actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Retry"), true, () -> {
                     com.winlator.star.store.SteamSessionManager.INSTANCE.setPendingRelaunch(
                             getApplicationContext(), sc.file.getPath(), c.id,
                             com.winlator.star.store.SteamSessionManager.RelaunchMode.STEAMLITE);
                     exit();
                 }));
             }
-            preloaderDialog.fail("EA Desktop", "EA Desktop couldn't start " + game, detail, logDir, logging, actions);
+            preloaderDialog.fail("EA Desktop", com.winlator.star.ui.simple.LabTextKt.T("EA Desktop couldn't start ") + game, detail, logDir, logging, actions);
         });
     }
 
@@ -7239,17 +7237,17 @@ public class XServerDisplayActivity extends AppCompatActivity {
             return;
         }
         Log.w(AGENT_TAG, "watchdog: no sign-in result from the agent within " + (AGENT_LOGIN_TIMEOUT_MS / 1000) + "s");
-        showAgentFailure("Steam sign-in",
-                "Steam sign-in did not complete",
-                (appSteamPlan != null ? "The app's Steam session host" : "The Steam client inside the container")
-                        + " reported no sign-in result within " + (AGENT_LOGIN_TIMEOUT_MS / 1000) + "s.");
+        showAgentFailure(com.winlator.star.ui.simple.LabTextKt.T("Steam sign-in"),
+                com.winlator.star.ui.simple.LabTextKt.T("Steam sign-in did not complete"),
+                (appSteamPlan != null ? com.winlator.star.ui.simple.LabTextKt.T("The app's Steam session host") : com.winlator.star.ui.simple.LabTextKt.T("The Steam client inside the container"))
+                        + com.winlator.star.ui.simple.LabTextKt.T(" reported no sign-in result within ") + (AGENT_LOGIN_TIMEOUT_MS / 1000) + " 秒内未返回登录结果。");
     };
 
     private final com.winlator.star.store.SteamAgentChannel.Listener agentChannelListener =
             new com.winlator.star.store.SteamAgentChannel.Listener() {
         @Override public void onAgentConnected() {
             agentConnected = true;
-            preloaderHint("Steam client started — signing in…");
+            preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam client started — signing in…"));
         }
         @Override public void onAgentDisconnected() {
             // game_exited / shutdown already said why; the Friends tab swaps to its "relay stopped" line.
@@ -7258,36 +7256,36 @@ public class XServerDisplayActivity extends AppCompatActivity {
         @Override public void onAgentEvent(String ev, org.json.JSONObject obj) {
             switch (ev) {
                 case "started":
-                    preloaderHint("Signing in to Steam…");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Signing in to Steam…"));
                     break;
                 case "logged_in":
                     agentLoginResolved = true;
-                    preloaderHint("Signed in to Steam — launching the game…");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Signed in to Steam — launching the game…"));
                     break;
                 case "login_failed": {
                     agentLoginResolved = true;
                     int er = obj.optInt("eresult", 0);
                     String reason = obj.optString("reason", "");
-                    showAgentFailure("Steam sign-in",
-                            "Steam rejected the sign-in" + (reason.isEmpty() ? "" : " (" + reason + ")"),
+                    showAgentFailure(com.winlator.star.ui.simple.LabTextKt.T("Steam sign-in"),
+                            com.winlator.star.ui.simple.LabTextKt.T("Steam rejected the sign-in") + (reason.isEmpty() ? "" : "（" + reason + "）"),
                             (er != 0 ? "EResult " + er + " — " : "")
-                                    + "The saved Steam sign-in did not work inside the container. "
-                                    + "Retry, sign in again from the Steam tab, or launch offline with Goldberg.");
+                                    + com.winlator.star.ui.simple.LabTextKt.T("The saved Steam sign-in did not work inside the container. ")
+                                    + com.winlator.star.ui.simple.LabTextKt.T("Retry, sign in again from the Steam tab, or launch offline with Goldberg."));
                     break;
                 }
                 case "appinfo": {
                     String st = obj.optString("state", "");
                     if ("not_installed".equals(st) || "timeout".equals(st))
-                        preloaderHint("Steam doesn't see the game as installed — launching anyway…");
+                        preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam doesn't see the game as installed — launching anyway…"));
                     break;
                 }
                 case "launch_accepted":
                     preloaderHint(realSteamEaChain
-                            ? "Steam accepted the launch — starting EA Desktop (sign in to EA if it asks)…"
-                            : "Steam accepted the launch — starting the game…");
+                            ? com.winlator.star.ui.simple.LabTextKt.T("Steam accepted the launch — starting EA Desktop (sign in to EA if it asks)…")
+                            : com.winlator.star.ui.simple.LabTextKt.T("Steam accepted the launch — starting the game…"));
                     break;
                 case "launch_refused":
-                    preloaderHint("Steam refused the launch (" + obj.optString("reason", "") + ") — trying a direct start…");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam refused the launch (") + obj.optString("reason", "") + com.winlator.star.ui.simple.LabTextKt.T(") — trying a direct start…"));
                     break;
                 case "insecure_fallback": {
                     agentLoginResolved = true;
@@ -7298,16 +7296,15 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     boolean vac = obj.optBoolean("vac", true);
                     agentFallbackVac = vac;
                     if (!vac) {
-                        preloaderHint("Steam couldn't start the game itself — started it directly (fine for this title)");
+                        preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam couldn't start the game itself — started it directly (fine for this title)"));
                     } else if (!winStarted) {
-                        showAgentFailure("Steam launch",
-                                "Steam did not start the game — insecure fallback",
-                                "Steam's LaunchApp refused (" + obj.optString("reason", "") + "). The game can still run "
-                                        + "WITHOUT Steam protection: VAC servers will reject it and live-service titles may "
-                                        + "report a wrong build. Retry, launch offline with Goldberg, or keep going insecure.",
+                        showAgentFailure(com.winlator.star.ui.simple.LabTextKt.T("Steam launch"),
+                                com.winlator.star.ui.simple.LabTextKt.T("Steam did not start the game — insecure fallback"),
+                                com.winlator.star.ui.simple.LabTextKt.T("Steam's LaunchApp refused (") + obj.optString("reason", "") + com.winlator.star.ui.simple.LabTextKt.T("). The game can still run ")
+                                        + com.winlator.star.ui.simple.LabTextKt.T("report a wrong build. Retry, launch offline with Goldberg, or keep going insecure."),
                                 true);
                     } else {
-                        preloaderHint("Running WITHOUT Steam protection (insecure fallback)");
+                        preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Running WITHOUT Steam protection (insecure fallback)"));
                     }
                     break;
                 }
@@ -7322,7 +7319,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     break;
                 case "direct_exe":
                     agentLoginResolved = true;
-                    preloaderHint("Starting the selected exe directly (no Steam launch)…");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Starting the selected exe directly (no Steam launch)…"));
                     break;
                 case "game_spawned": {
                     agentLoginResolved = true;
@@ -7331,22 +7328,22 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     // An insecure spawn after a vac=false fallback (agentFallbackVac, from the
                     // insecure_fallback event) is the normal outcome for a title without VAC — say
                     // so, instead of the warning that fits a VAC title's fallback.
-                    preloaderHint(secure ? "Game running (secure Steam launch)"
-                            : agentFallbackVac ? "Game running (insecure — no VAC)"
-                            : "Game running (started directly — this title doesn't need a secure launch)");
+                    preloaderHint(secure ? com.winlator.star.ui.simple.LabTextKt.T("Game running (secure Steam launch)")
+                            : agentFallbackVac ? com.winlator.star.ui.simple.LabTextKt.T("Game running (insecure — no VAC)")
+                            : com.winlator.star.ui.simple.LabTextKt.T("Game running (started directly — this title doesn't need a secure launch)"));
                     break;
                 }
                 case "session_lost":
-                    preloaderHint("Steam session lost — online features may drop");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam session lost — online features may drop"));
                     break;
                 // App Steam session host (bl-steam-host) — same channel, a few extra events.
                 case "host_ready":
                     agentLoginResolved = true;
                     appSteamHostReady = true;
-                    preloaderHint("Steam session ready — launching the game…");
+                    preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Steam session ready — launching the game…"));
                     break;
                 case "ownership":
-                    preloaderHint(obj.optBoolean("ok", false) ? "Steam ownership ticket ready" : "Steam ownership ticket not confirmed (continuing)");
+                    preloaderHint(obj.optBoolean("ok", false) ? com.winlator.star.ui.simple.LabTextKt.T("Steam ownership ticket ready") : com.winlator.star.ui.simple.LabTextKt.T("Steam ownership ticket not confirmed (continuing)"));
                     break;
                 case "port_busy":
                 case "host_failed": {
@@ -7355,15 +7352,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (steamAgentChannel != null) steamAgentChannel.setLastFailure(ev + " " + reason);
                     Log.w(AGENT_TAG, ev + ": " + obj);
                     showAgentFailure("Headless Steam",
-                            "port_busy".equals(ev) ? "The Steam session host could not start: its port is in use"
-                                                   : "The Steam session host failed to start",
+                            "port_busy".equals(ev) ? com.winlator.star.ui.simple.LabTextKt.T("The Steam session host could not start: its port is in use")
+                                                   : com.winlator.star.ui.simple.LabTextKt.T("The Steam session host failed to start"),
                             (reason.isEmpty() ? "" : reason + "\n\n")
                                     + ("port_busy".equals(ev)
-                                        ? "Another Steam client is holding 127.0.0.1:57343 — usually a Steam client "
-                                          + "left running in the background by another app (e.g. a Linux Steam session). "
-                                          + "Close it and retry. Without the host the game will report "
-                                          + "\"Steam client must be running\"."
-                                        : "See the Headless Steam log for the host's own message."),
+                                        ? com.winlator.star.ui.simple.LabTextKt.T("Another Steam client is holding 127.0.0.1:57343 — usually a Steam client ")
+                                          + com.winlator.star.ui.simple.LabTextKt.T("left running in the background by another app (e.g. a Linux Steam session). ")
+                                        : com.winlator.star.ui.simple.LabTextKt.T("See the Headless Steam log for the host's own message.")),
                             true);
                     break;
                 }
@@ -7411,12 +7406,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
             cancelLaunchTimers();
             java.util.List<com.winlator.star.core.FailureAction> actions = new ArrayList<>();
             if (offerContinue) {
-                actions.add(new com.winlator.star.core.FailureAction("Keep going", false,
-                        () -> { try { preloaderDialog.enterGuest("Waiting for the game to render…"); } catch (Throwable ignored) {} }));
+                actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Keep going"), false,
+                        () -> { try { preloaderDialog.enterGuest(com.winlator.star.ui.simple.LabTextKt.T("Waiting for the game to render…")); } catch (Throwable ignored) {} }));
             }
             if (sc != null && c != null) {
                 final boolean appSteam = appSteamPlan != null;
-                actions.add(new com.winlator.star.core.FailureAction("Launch with Goldberg", false, () -> {
+                actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Launch with Goldberg"), false, () -> {
                     com.winlator.star.store.SteamSessionManager.INSTANCE.setPendingRelaunch(
                             getApplicationContext(), sc.file.getPath(), c.id,
                             com.winlator.star.store.SteamSessionManager.RelaunchMode.GOLDBERG);
@@ -7424,14 +7419,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 }));
                 if (appSteam) {
                     // App Steam failed: the proven in-container path is one tap away.
-                    actions.add(new com.winlator.star.core.FailureAction("Launch with SteamLite", false, () -> {
+                    actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Launch with SteamLite"), false, () -> {
                         com.winlator.star.store.SteamSessionManager.INSTANCE.setPendingRelaunch(
                                 getApplicationContext(), sc.file.getPath(), c.id,
                                 com.winlator.star.store.SteamSessionManager.RelaunchMode.STEAMLITE);
                         exit();
                     }));
                 }
-                actions.add(new com.winlator.star.core.FailureAction("Retry", true, () -> {
+                actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Retry"), true, () -> {
                     com.winlator.star.store.SteamSessionManager.INSTANCE.setPendingRelaunch(
                             getApplicationContext(), sc.file.getPath(), c.id,
                             appSteam ? com.winlator.star.store.SteamSessionManager.RelaunchMode.APPSTEAM
@@ -8257,9 +8252,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(Uri.parse(dir.getAbsolutePath()), "resource/folder");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(Intent.createChooser(intent, "Open log folder"));
+            startActivity(Intent.createChooser(intent, com.winlator.star.ui.simple.LabTextKt.T("Open log folder")));
         } catch (Exception e) {
-            showToast(this, "Log folder: " + dir.getAbsolutePath());
+            showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Log folder: ") + dir.getAbsolutePath());
         }
     }
 
@@ -8764,7 +8759,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             final com.winlator.star.linux.LinuxComponents.Snapshot result = snap;
             runOnUiThread(() -> {
                 XServerDrawerState.INSTANCE.setLinuxComponents(result);
-                if (!done.isEmpty()) showToast(this, "Applied: " + String.join(", ", done));
+                if (!done.isEmpty()) showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Applied: ") + String.join(", ", done));
             });
         }, "linux-components").start();
     }
@@ -8785,7 +8780,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (st != null && st.getQueued() != null && value.equals(current)) {
                     // Picking what is already in place again cancels the swap waiting for the game.
                     com.winlator.star.linux.LinuxComponents.cancelQueued(this, protonId, comp);
-                    message = "The waiting swap was cancelled.";
+                    message = com.winlator.star.ui.simple.LabTextKt.T("The waiting swap was cancelled.");
                 } else if (value.startsWith("orig:")) {
                     message = com.winlator.star.linux.LinuxComponents.restore(this, protonId, comp, value.substring("orig:".length()));
                 } else {
@@ -8793,7 +8788,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 }
             } catch (Throwable t) {
                 Log.w("XServerDisplayActivity", "Steam (Linux): component swap", t);
-                message = "Swap failed: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName());
+                message = com.winlator.star.ui.simple.LabTextKt.T("Swap failed: ") + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName());
             }
             final String text = message;
             runOnUiThread(() -> {
@@ -10295,9 +10290,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // setup, before the game starts (launch worker thread, right before startEnvironmentComponents).
         if (com.winlator.star.core.PrepareShaders.INSTANCE.markedForNextStart(shortcut)) {
             com.winlator.star.core.PrepareShaders.INSTANCE.markForNextStart(shortcut, false);
-            preloaderDialog.step(4, "Preparing shaders…");
+            preloaderDialog.step(4, com.winlator.star.ui.simple.LabTextKt.T("Preparing shaders…"));
             String err = com.winlator.star.core.PrepareShaders.INSTANCE.run(this, shortcut, p -> {
-                if (p.getTotal() > 0) preloaderDialog.step(4, "Preparing shaders… " + (p.getDone() * 100 / p.getTotal()) + "%");
+                if (p.getTotal() > 0) preloaderDialog.step(4, com.winlator.star.ui.simple.LabTextKt.T("Preparing shaders… ") + (p.getDone() * 100 / p.getTotal()) + "%");
                 return kotlin.Unit.INSTANCE;
             });
             Log.i("XServerDisplayActivity", "caches: prepare at start " + (err == null ? "done" : "stopped: " + err));
@@ -11863,10 +11858,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (chunk.contains("Session Replaced")) {
                         java.util.List<String> installed = installedCompetingSteamClients();
                         String hint = installed.isEmpty()
-                                ? "another app on this device is signed into your Steam account. Close it and launch again."
-                                : "close " + competingClientName(installed.get(0)) + " - it is signed into your Steam account too - and launch again.";
+                                ? com.winlator.star.ui.simple.LabTextKt.T("another app on this device is signed into your Steam account. Close it and launch again.")
+                                : com.winlator.star.ui.simple.LabTextKt.T("close ") + competingClientName(installed.get(0)) + com.winlator.star.ui.simple.LabTextKt.T(" - it is signed into your Steam account too - and launch again.");
                         Log.w("BH_REALSTEAM", "Linux Steam client was signed out ('Session Replaced'); installed rivals: " + installed);
-                        runOnUiThread(() -> showToast(this, "Steam signed the Linux client out: " + hint));
+                        runOnUiThread(() -> showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Steam signed the Linux client out: ") + hint));
                         return;
                     }
                 } catch (Throwable ignore) {}
@@ -11905,9 +11900,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // whether the sign-out actually happened.
             final boolean stopped = asked;
             runOnUiThread(() -> showToast(this, stopped
-                    ? "Closed " + who + " in the background - it signs into your Steam account."
-                    : "If " + who + " is open, close it first - it signs into your Steam account "
-                      + "and will sign the Linux client out."));
+                    ? com.winlator.star.ui.simple.LabTextKt.T("Closed ") + who + com.winlator.star.ui.simple.LabTextKt.T(" in the background - it signs into your Steam account.")
+                    : "如果 " + who + " 正在运行，请先关闭它——它会登录你的 Steam 账号并将 Linux 客户端挤下线。"));
         }
         watchLinuxSteamForSessionReplaced();
         if (realSteamSessionHeld) return;
@@ -12571,9 +12565,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     // black: leave its exit status and the log folder readable for a moment first.
                     final File endedLogs = linuxSessionLogDir;
                     if (!winStarted && status != 0 && endedLogs != null && preloaderDialog != null && preloaderDialog.isShowing()) {
-                        preloaderDialog.failOnUiThread("Linux session",
-                                "The session ended (" + status + ") before the client drew anything",
-                                "Its logs are in " + endedLogs, endedLogs.getPath(), true);
+                        preloaderDialog.failOnUiThread(com.winlator.star.ui.simple.LabTextKt.T("Linux session"),
+                                com.winlator.star.ui.simple.LabTextKt.T("The session ended (") + status + "）",
+                                com.winlator.star.ui.simple.LabTextKt.T("Its logs are in ") + endedLogs, endedLogs.getPath(), true);
                         new android.os.Handler(getMainLooper()).postDelayed(() -> {
                             if (!isFinishing() && !isDestroyed()) exit();
                         }, 4000L);
@@ -12582,7 +12576,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     exit();
                 }));
 
-        preloaderDialog.step(4, "Launching Linux session…");
+        preloaderDialog.step(4, com.winlator.star.ui.simple.LabTextKt.T("Launching Linux session…"));
         environment.startEnvironmentComponents();
         // The loading screen: the centered status card, driven from the session log by
         // showLinuxFirstRunProgress until the compositor presents the client's first frame (the
@@ -13019,7 +13013,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     // normal launch is untouched.
                     if (WinFgCapture.applyLaunchEnv(this, envVars, xServer.screenInfo.width, xServer.screenInfo.height)) {
                         // Subtle in-session indicator so the volunteer knows recording is live.
-                        AppUtils.showToast(this, "Frame-gen training capture is recording to Download/win-fg (lowers FPS)");
+                        AppUtils.showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Frame-gen training capture is recording to Download/win-fg (lowers FPS)"));
                     }
                 }
             }
@@ -13271,7 +13265,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         applySyncModeEnv();
 
         // Create our overall XEnvironment with various components
-        preloaderDialog.step(3, "Building environment…");
+        preloaderDialog.step(3, com.winlator.star.ui.simple.LabTextKt.T("Building environment…"));
         environment = new XEnvironment(this, imageFs);
         environment.addComponent(
                 new SysVSharedMemoryComponent(
@@ -13466,9 +13460,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     cancelLaunchTimers();
                     preloaderDialog.fail(
-                            "Launching Windows",
-                            "The game exited before rendering",
-                            "exit code " + status,
+                            com.winlator.star.ui.simple.LabTextKt.T("Launching Windows"),
+                            com.winlator.star.ui.simple.LabTextKt.T("The game exited before rendering"),
+                            com.winlator.star.ui.simple.LabTextKt.T("exit code ") + status,
                             logDir,
                             launchLoggingEnabled);
                 });
@@ -13558,14 +13552,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
         writeUbisoftDiagnostics();
 
         // Start all environment components (XServer, Audio, Wine, etc.)
-        preloaderDialog.step(4, "Launching Windows…");
+        preloaderDialog.step(4, com.winlator.star.ui.simple.LabTextKt.T("Launching Windows…"));
         environment.startEnvironmentComponents();
         runOnUiThread(this::startLiveControllerSession);
 
         // Guest is now booting — the tail is unmeasurable, so switch to the indeterminate spinner and
         // arm the not-frozen reassurance timers (cancelled on first render or termination).
         String preloaderGameName = (shortcut != null) ? shortcut.name : container.getName();
-        preloaderDialog.enterGuest("Waiting for " + preloaderGameName + " to render…");
+        preloaderDialog.enterGuest(com.winlator.star.ui.simple.LabTextKt.T("Waiting for ") + preloaderGameName + com.winlator.star.ui.simple.LabTextKt.T(" to render…"));
         runOnUiThread(this::startLaunchTimers);
 
         // Wayland: the launch overlay must ALWAYS clear so the guest is visible — the compositor
@@ -13935,8 +13929,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             tvLaunchDeclinedNotified = true;
             try {
                 XServerDialogState.INSTANCE.showInfoToast(
-                        "TV LAUNCH REFUSED", "handheld",
-                        "The system wouldn't open this game on the TV. It's running on the handheld screen.");
+                        com.winlator.star.ui.simple.LabTextKt.T("TV LAUNCH REFUSED"), com.winlator.star.ui.simple.LabTextKt.T("handheld"),
+                        com.winlator.star.ui.simple.LabTextKt.T("The system wouldn't open this game on the TV. It's running on the handheld screen."));
             } catch (Throwable ignored) {}
         }
         startHdrCapabilityReport();
@@ -13971,8 +13965,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         // When auto-switch is off we only notify and wait for the user to open the TV tab.
                         if (connected && externalDisplayController != null && !externalDisplayController.isAutoSwap()) {
                             XServerDialogState.INSTANCE.showInfoToast(
-                                    "EXTERNAL DISPLAY DETECTED", "TV",
-                                    "Open the TV tab in the menu to switch displays");
+                                    com.winlator.star.ui.simple.LabTextKt.T("EXTERNAL DISPLAY DETECTED"), "电视",
+                                    com.winlator.star.ui.simple.LabTextKt.T("Open the TV tab in the menu to switch displays"));
                         }
                     }
                     @Override public void onGameOnExternalChanged(boolean onExternal) {
@@ -13983,10 +13977,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         applyHandheldDim(); // dim the phone when the game is on the TV (restore when back)
                         if (onExternal) {
                             XServerDialogState.INSTANCE.showInfoToast(
-                                    "GAME MOVED TO TV", "now", "Use the handheld as the controller");
+                                    com.winlator.star.ui.simple.LabTextKt.T("GAME MOVED TO TV"), com.winlator.star.ui.simple.LabTextKt.T("now"), com.winlator.star.ui.simple.LabTextKt.T("Use the handheld as the controller"));
                         } else {
                             XServerDialogState.INSTANCE.showInfoToast(
-                                    "GAME ON HANDHELD", "now", "Returned to the phone screen");
+                                    com.winlator.star.ui.simple.LabTextKt.T("GAME ON HANDHELD"), com.winlator.star.ui.simple.LabTextKt.T("now"), com.winlator.star.ui.simple.LabTextKt.T("Returned to the phone screen"));
                         }
                     }
                 };
@@ -14080,8 +14074,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             switch (castState) {
                 case "STREAMING":
                     XServerDialogState.INSTANCE.setCastStatus(XServerDialogState.CastStatus.CONNECTED);
-                    XServerDialogState.INSTANCE.setCastStatusDetail("Capturing the game (test recording). " +
-                            "TV playback is the next update — tap Disconnect to stop & save.");
+                    XServerDialogState.INSTANCE.setCastStatusDetail(com.winlator.star.ui.simple.LabTextKt.T("Capturing the game (test recording). ") +
+                            com.winlator.star.ui.simple.LabTextKt.T("TV playback is the next update — tap Disconnect to stop & save."));
                     break;
                 case "FAILED":
                     XServerDialogState.INSTANCE.setCastStatus(XServerDialogState.CastStatus.FAILED);
@@ -14096,7 +14090,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         XServerDialogState.INSTANCE.onCastConnect = (device) -> {
             XServerDialogState.INSTANCE.setCastTargetName(device.name);
             XServerDialogState.INSTANCE.setCastStatus(XServerDialogState.CastStatus.CONNECTING);
-            XServerDialogState.INSTANCE.setCastStatusDetail("Starting the live stream…");
+            XServerDialogState.INSTANCE.setCastStatusDetail(com.winlator.star.ui.simple.LabTextKt.T("Starting the live stream…"));
             // Step 2b: encode the game live into HLS segments, host them, and cast the live playlist.
             if (externalDisplayController != null) externalDisplayController.pauseForCast();
             castSegmenter = new com.winlator.star.cast.TsSegmenter();
@@ -14504,7 +14498,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (r instanceof com.winlator.star.renderer.vulkan.VulkanRenderer)
             ((com.winlator.star.renderer.vulkan.VulkanRenderer) r).setNativeMode(false);
         XServerDrawerState.INSTANCE.setNativeRenderingEnabled(false); // flips the toggle UI off
-        showToast(this, "Native Rendering off — needed for post-processing");
+        showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Native Rendering off — needed for post-processing"));
     }
 
     /** Count mapped, real-sized top-level application windows. Native Rendering (direct scanout)
@@ -15163,7 +15157,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 linkMissingDrives(c);
             } catch (Exception e) {
                 Log.w("XServerDisplayActivity", "Run a program: no Windows path for " + path, e);
-                runOnUiThread(() -> Toast.makeText(this, "Can't reach " + new File(path).getName() + " from this container", Toast.LENGTH_LONG).show());
+                runOnUiThread(() -> Toast.makeText(this, "无法从此容器访问 " + new File(path).getName(), Toast.LENGTH_LONG).show());
                 return;
             }
             final String windowsPath = win;
@@ -15177,7 +15171,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             }
             boolean sent = winHandler != null && winHandler.execInFolder(windowsPath, "");
             runOnUiThread(() -> Toast.makeText(this,
-                    (sent ? "Starting " : "Couldn't start ") + new File(path).getName(), Toast.LENGTH_SHORT).show());
+                    (sent ? com.winlator.star.ui.simple.LabTextKt.T("Starting ") : com.winlator.star.ui.simple.LabTextKt.T("Couldn't start ")) + new File(path).getName(), Toast.LENGTH_SHORT).show());
         }, "RunProgram").start();
     }
 
@@ -15963,9 +15957,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     + gnRenderer + "' — WRAPPER_SAFE_CREATE_DEVICE=1 WRAPPER_DRIVER_ID=24(ARM_PROPRIETARY)"
                     + " WRAPPER_EMULATE_BCN=3 WRAPPER_DIAG=1 (leegao bcn_layer/compat_layer left dormant)");
         } else {
-            showToast(this, "Wrapper + compat + bcn: GameNative DX12 engine needs a Valhall Mali (r32p1+)"
-                    + " GPU — it is disabled on this device (" + GPUInformation.extractModelName(gnRenderer)
-                    + "). No DX12 overrides applied.");
+            showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Wrapper + compat + bcn: GameNative DX12 engine needs a Valhall Mali (r32p1+)")
+                    + GPUInformation.extractModelName(gnRenderer)
+                    + com.winlator.star.ui.simple.LabTextKt.T("). No DX12 overrides applied."));
             Log.w("GraphicsDriverExtraction", "GameNative DX12 engine disabled: GPU '" + gnRenderer
                     + "' is not on the Valhall (r32p1+) allowlist — no DX12 envs emitted");
         }
@@ -16019,9 +16013,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     envVars.put("COMPAT_EMULATE_SPARSE_BINDING", "1");
             }
             else {
-                showToast(this, "Wrapper + compat + bcn: the DX12 compat layer needs a Valhall Mali (r32p1+)"
-                        + " GPU — it is disabled on this device (" + GPUInformation.extractModelName(renderer)
-                        + "). BCn texture transcode is still active.");
+                showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Wrapper + compat + bcn: the DX12 compat layer needs a Valhall Mali (r32p1+)")
+                        + GPUInformation.extractModelName(renderer)
+                        + com.winlator.star.ui.simple.LabTextKt.T("). BCn texture transcode is still active."));
                 Log.w("GraphicsDriverExtraction", "compat_layer disabled: GPU '" + renderer
                         + "' is not on the Valhall (r32p1+) allowlist");
             }
@@ -17161,7 +17155,7 @@ return true;
             Log.i("BH_GOLDBERG", "launch resolution: " + r.note + " -> " + r.exe.getPath());
             if (gm == GoldbergMode.COLDCLIENT && !r.usedLoader) {
                 // Loud fallback: Goldberg is NOT active for this launch (the original steam_api is in place).
-                AppUtils.showToast(this, "Goldberg ColdClient: loader not found — launching the game without it");
+                AppUtils.showToast(this, com.winlator.star.ui.simple.LabTextKt.T("Goldberg ColdClient: loader not found — launching the game without it"));
             }
             if (r.exe.equals(host)) return null;
             java.io.File hostDir = host.getParentFile();
@@ -17948,7 +17942,7 @@ return true;
         winHandler.setReconnectGapMs(preferences.getInt("live_reconnect_gap_ms", (int) com.winlator.star.winhandler.SlotReconnector.GAP_MS_DEFAULT));
         liveControllerSession = new LiveControllerSession(container, shortcut, winHandler, new LiveControllerSession.Host() {
             @Override public void onReconnecting() {
-                XServerDialogState.INSTANCE.showInfoToast("CONTROLLER RECONNECTING…", "just now", null);
+                XServerDialogState.INSTANCE.showInfoToast(com.winlator.star.ui.simple.LabTextKt.T("CONTROLLER RECONNECTING…"), com.winlator.star.ui.simple.LabTextKt.T("just now"), null);
             }
 
             @Override public void onReconnected(boolean ok, String identityLabel) {
@@ -17957,18 +17951,18 @@ return true;
                 if (ok) {
                     XServerDialogState.INSTANCE.showControllerToastFor("reconnected", buildPlayerSlotRows(), null, identityLabel);
                 } else {
-                    XServerDialogState.INSTANCE.showInfoToast("CONTROLLER NOT BACK YET", "",
-                            "If the game lost the controller: Controls › Players › Reset Input, or restart the game.");
+                    XServerDialogState.INSTANCE.showInfoToast(com.winlator.star.ui.simple.LabTextKt.T("CONTROLLER NOT BACK YET"), "",
+                            com.winlator.star.ui.simple.LabTextKt.T("If the game lost the controller: Controls › Players › Reset Input, or restart the game."));
                 }
             }
 
             @Override public void onXInputApplied(boolean direct, boolean ok) {
                 if (ok) {
-                    XServerDialogState.INSTANCE.showInfoToast("XINPUT SOURCE", "applied in game",
-                            direct ? "Direct XInput (Bannerlator)" : "Wine's XInput");
+                    XServerDialogState.INSTANCE.showInfoToast(com.winlator.star.ui.simple.LabTextKt.T("XINPUT SOURCE"), com.winlator.star.ui.simple.LabTextKt.T("applied in game"),
+                            direct ? "Direct XInput (Bannerlator)" : com.winlator.star.ui.simple.LabTextKt.T("Wine's XInput"));
                 } else {
-                    XServerDialogState.INSTANCE.showInfoToast("XINPUT SOURCE", "",
-                            "Wine's XInput isn't available in this game; it stays on Direct XInput.");
+                    XServerDialogState.INSTANCE.showInfoToast(com.winlator.star.ui.simple.LabTextKt.T("XINPUT SOURCE"), "",
+                            com.winlator.star.ui.simple.LabTextKt.T("Wine's XInput isn't available in this game; it stays on Direct XInput."));
                 }
             }
         }, controllerSaveTarget, launchPadIdentity, launchDInputVisible, launchDInputForcedWhy, direct, switchable, mode, flags);
@@ -17992,9 +17986,8 @@ return true;
         String key = "bxinput_game_dll_toast:" + (shortcut != null ? shortcut.file.getAbsolutePath() : "") + ":" + names;
         if (preferences.getBoolean(key, false)) return;
         preferences.edit().putBoolean(key, true).apply();
-        XServerDialogState.INSTANCE.showInfoToast("DIRECT XINPUT", "",
-                "This game ships its own XInput DLL (" + names + "). Using Wine's XInput for it; Direct XInput can't be "
-                        + "used unless you enable 'Use Direct XInput over the game's own XInput DLL' in its Controller settings.");
+        XServerDialogState.INSTANCE.showInfoToast("Direct XInput", "",
+                "此游戏自带 XInput DLL（" + names + "），当前使用 Wine XInput；如需改用 Direct XInput，请在手柄设置中开启“使用 Direct XInput 覆盖游戏自带 XInput DLL”。");
     }
 
     private void updateAutoHideForControllers() {
@@ -18955,12 +18948,12 @@ return true;
             if (exiting || preloaderDialog == null) return;
             cancelLaunchTimers();
             java.util.List<com.winlator.star.core.FailureAction> actions = new ArrayList<>();
-            actions.add(new com.winlator.star.core.FailureAction("Launch anyway", false, () -> {
+            actions.add(new com.winlator.star.core.FailureAction(com.winlator.star.ui.simple.LabTextKt.T("Launch anyway"), false, () -> {
                 startLaunchTimers();
                 go.countDown();
             }));
-            preloaderDialog.warn("Xbox sign-in", "Xbox sign-in is down",
-                    "Microsoft reports a problem with its sign-in servers. The game may stay on a black screen until it is fixed.",
+            preloaderDialog.warn(com.winlator.star.ui.simple.LabTextKt.T("Xbox sign-in"), com.winlator.star.ui.simple.LabTextKt.T("Xbox sign-in is down"),
+                    com.winlator.star.ui.simple.LabTextKt.T("Microsoft reports a problem with its sign-in servers. The game may stay on a black screen until it is fixed."),
                     actions);
         });
         while (!go.await(500, TimeUnit.MILLISECONDS)) {
@@ -19880,16 +19873,15 @@ return true;
 
     private void installerReminderToast() {
         try {
-            runOnUiThread(() -> showToast(this, "Installing " + installerLabel() + "… follow the installer's prompts if it shows any. "
-                            + "This session closes by itself when it is done."));
+            runOnUiThread(() -> showToast(this, "正在安装 " + installerLabel() + "… 如有安装向导提示请按提示操作，完成后会话将自动关闭。"));
         } catch (Throwable ignored) {}
     }
 
     private void evaluateInstallerTick() {
         if (componentInstallerExe == null) return;
         // Silent installer (no window ever mapped -> overlay still up): keep its status line current.
-        if (!winStarted) preloaderHint("Installing " + installerLabel()
-                + "… this can take a few minutes. Leave it running — this screen closes by itself when it is done.");
+        if (!winStarted) preloaderHint(com.winlator.star.ui.simple.LabTextKt.T("Installing ") + installerLabel()
+                + com.winlator.star.ui.simple.LabTextKt.T("… this can take a few minutes. Leave it running — this screen closes by itself when it is done."));
         // Visible installer: repeat the reminder roughly every 45 s so a long install never looks stuck.
         if (winStarted && (++installerTicksTotal % 45) == 0) installerReminderToast();
         boolean present = false;

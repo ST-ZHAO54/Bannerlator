@@ -53,13 +53,13 @@ internal fun preflightRows(
         return PreflightRow(id, name, markOf(st?.first, launching), st?.second.orEmpty(), current = false)
     }
     val rows = listOf(
-        row(PreflightRowId.SIGN_IN, "Sign in", Step.SESSION),
-        row(PreflightRowId.NETWORK, "Network", Step.NETWORK),
-        row(PreflightRowId.CLOUD, "Cloud saves", Step.CLOUD),
-        row(PreflightRowId.UPDATE, "Update check", Step.UPDATE),
+        row(PreflightRowId.SIGN_IN, com.winlator.star.ui.simple.T("Sign in"), Step.SESSION),
+        row(PreflightRowId.NETWORK, com.winlator.star.ui.simple.T("Network"), Step.NETWORK),
+        row(PreflightRowId.CLOUD, com.winlator.star.ui.simple.T("Cloud saves"), Step.CLOUD),
+        row(PreflightRowId.UPDATE, com.winlator.star.ui.simple.T("Update check"), Step.UPDATE),
         row(PreflightRowId.CLIENT, if (appSteam) "Valve Steam client" else "SteamLite client", Step.CLIENT),
         PreflightRow(
-            PreflightRowId.LAUNCH, "Launch",
+            PreflightRowId.LAUNCH, com.winlator.star.ui.simple.T("Launch"),
             if (launching) PreflightMark.RUNNING else PreflightMark.PENDING,
             if (launching) "Launching $gameName…" else "",
             current = false,

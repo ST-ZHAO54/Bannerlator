@@ -996,15 +996,14 @@ private fun ClassicAppShell(
 private fun AllFilesAccessDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("All Files Access Required") },
+        title = { Text(com.winlator.star.ui.simple.T("All Files Access Required")) },
         text = {
             Text(
-                "In order to grant access to additional storage devices such as USB storage, " +
-                "the All Files Access permission must be granted. Press OK to open Android Settings."
+                com.winlator.star.ui.simple.T("the All Files Access permission must be granted. Press OK to open Android Settings.")
             )
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("OK") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("确定") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
     )
 }
 
@@ -1052,7 +1051,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                         // Read from BuildConfig so it tracks the gradle versionName automatically
                         // and never drifts from the real app version again.
                         text = "V ${BuildConfig.VERSION_NAME}" +
-                            (newer?.let { " · latest V ${it.versionName}" } ?: ""),
+                            (newer?.let { com.winlator.star.ui.simple.T(" · latest V %1$s", it.versionName) } ?: ""),
                         fontSize = 13.sp,
                         color = com.winlator.star.ui.theme.OnSurfaceVariant
                     )
@@ -1063,7 +1062,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                                 containerColor = androidx.compose.ui.graphics.Color(0xFF4CAF50)
                             ),
                             modifier = androidx.compose.ui.Modifier.fillMaxWidth()
-                        ) { Text("Update now", color = androidx.compose.ui.graphics.Color.White) }
+                        ) { Text(com.winlator.star.ui.simple.T("Update now"), color = androidx.compose.ui.graphics.Color.White) }
                     }
 
                     Spacer(androidx.compose.ui.Modifier.height(4.dp))
@@ -1071,11 +1070,11 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     Spacer(androidx.compose.ui.Modifier.height(4.dp))
 
                     // Powered by
-                    AboutSection(title = "Powered By") {
-                        AboutRow("Wine",    "Windows compatibility layer")
-                        AboutRow("Box64",   "x86_64 emulation on ARM")
-                        AboutRow("FEX-Emu", "Fast x86 emulator")
-                        AboutRow("Turnip",  "Open-source Vulkan driver")
+                    AboutSection(title = com.winlator.star.ui.simple.T("Powered By")) {
+                        AboutRow("Wine",    com.winlator.star.ui.simple.T("Windows compatibility layer"))
+                        AboutRow("Box64",   com.winlator.star.ui.simple.T("x86_64 emulation on ARM"))
+                        AboutRow("FEX-Emu", com.winlator.star.ui.simple.T("Fast x86 emulator"))
+                        AboutRow("Turnip",  com.winlator.star.ui.simple.T("Open-source Vulkan driver"))
                     }
 
                     Spacer(androidx.compose.ui.Modifier.height(4.dp))
@@ -1083,20 +1082,20 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     Spacer(androidx.compose.ui.Modifier.height(4.dp))
 
                     // Credits
-                    AboutSection(title = "Credits") {
-                        AboutRow("brunodev85",      "Winlator — original project")
+                    AboutSection(title = com.winlator.star.ui.simple.T("Credits")) {
+                        AboutRow("brunodev85",      com.winlator.star.ui.simple.T("Winlator — original project"))
                         AboutRow("MishaMixXx",      "Winlator Bionic")
                         AboutRow("The412Banner",    "Bannerlator")
                         AboutRow("ptitSeb",         "Box64")
-                        AboutRow("WineHQ",          "Wine project")
-                        AboutRow("Mesa / Freedreno","Turnip Vulkan driver")
+                        AboutRow("WineHQ",          com.winlator.star.ui.simple.T("Wine project"))
+                        AboutRow("Mesa / Freedreno",com.winlator.star.ui.simple.T("Turnip Vulkan driver"))
                     }
 
                     Spacer(androidx.compose.ui.Modifier.height(8.dp))
                     TextButton(
                         onClick = onDismiss,
                         modifier = androidx.compose.ui.Modifier.fillMaxWidth()
-                    ) { Text("Close") }
+                    ) { Text(com.winlator.star.ui.simple.T("Close")) }
                 }
             }
         }

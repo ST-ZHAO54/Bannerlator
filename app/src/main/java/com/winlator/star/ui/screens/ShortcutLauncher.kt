@@ -510,7 +510,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
         OutlinedAlertDialog(
             onDismissRequest = { launcher.androidMissingFor = null },
             title = { Text("${s.name} isn't installed anymore") },
-            text = { Text("The app is no longer on this phone. Remove it from your Games list?") },
+            text = { Text(com.winlator.star.ui.simple.T("The app is no longer on this phone. Remove it from your Games list?")) },
             confirmButton = {
                 TextButton(onClick = {
                     launcher.androidMissingFor = null
@@ -522,7 +522,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
                     ).show()
                 }) { Text("移除") }
             },
-            dismissButton = { TextButton(onClick = { launcher.androidMissingFor = null }) { Text("Keep") } },
+            dismissButton = { TextButton(onClick = { launcher.androidMissingFor = null }) { Text(com.winlator.star.ui.simple.T("Keep")) } },
         )
     }
 
@@ -534,7 +534,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
     if (!lab) launcher.eaUnsupportedFor?.let { s ->
         AlertDialog(
             onDismissRequest = { launcher.eaUnsupportedFor = null },
-            title = { Text("Not supported: EA anti-cheat") },
+            title = { Text(com.winlator.star.ui.simple.T("Not supported: EA anti-cheat")) },
             text = {
                 Text(
                     "\"${s.name}\" ships EA Javelin anti-cheat, which needs a Windows kernel driver. " +
@@ -590,7 +590,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
     if (!lab) launcher.eaSetupFor?.let { s ->
         AlertDialog(
             onDismissRequest = { if (!launcher.eaSetupBusy) launcher.eaSetupFor = null },
-            title = { Text("Set up EA Desktop") },
+            title = { Text(com.winlator.star.ui.simple.T("Set up EA Desktop")) },
             text = {
                 Text(
                     "\"${s.name}\" is an EA title: it launches through EA Desktop, which isn't installed in this " +
@@ -795,7 +795,7 @@ fun ShortcutLaunchDialogs(launcher: ShortcutLauncher, onRemove: (Shortcut) -> Bo
         OutlinedAlertDialog(
             onDismissRequest = { /* keep up until the download finishes */ },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Downloading ${launcher.componentDownloadLabel}", color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text("正在下载${launcher.componentDownloadLabel}", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Column {
                     LinearProgressIndicator(

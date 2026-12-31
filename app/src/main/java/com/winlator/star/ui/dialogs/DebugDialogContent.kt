@@ -62,7 +62,7 @@ fun DebugDialogContent(state: XServerDialogState) {
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Logs",
+                    text = com.winlator.star.ui.simple.T("Logs"),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
@@ -88,7 +88,7 @@ fun DebugDialogContent(state: XServerDialogState) {
                     if (logLines.isEmpty()) {
                         item {
                             Text(
-                                text = "No log output yet.",
+                                text = com.winlator.star.ui.simple.T("No log output yet."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(8.dp)
@@ -107,7 +107,7 @@ fun DebugDialogContent(state: XServerDialogState) {
                     TextButton(onClick = {
                         // Copy the full accumulated log (incl. BCn transfer stats) to the clipboard.
                         clipboard.setText(AnnotatedString(logLines.joinToString("\n")))
-                        Toast.makeText(context, "Log copied", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Log copied"), Toast.LENGTH_SHORT).show()
                     }) {
                         Text("复制")
                     }
@@ -115,7 +115,7 @@ fun DebugDialogContent(state: XServerDialogState) {
                         Text("清除")
                     }
                     TextButton(onClick = { state.setLogPaused(!logPaused) }) {
-                        Text(if (logPaused) "Resume" else "Pause")
+                        Text(if (logPaused) com.winlator.star.ui.simple.T("Resume") else com.winlator.star.ui.simple.T("Pause"))
                     }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { state.dismiss() }) {

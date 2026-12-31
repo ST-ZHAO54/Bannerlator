@@ -178,10 +178,10 @@ private data class DlcTabEntry(
 
 /** Map the steam_dlc `kind` + ownership to the tab's delivery label. */
 private fun dlcKindTag(kind: String, owned: Boolean): String = when {
-    !owned                                 -> "Not owned"
-    kind == "depot" || kind == "app"       -> "Installs with game"
-    kind == "entitlement"                  -> "Owned — no separate download"
-    else                                   -> "Owned"   // owned but not yet resolved
+    !owned                                 -> com.winlator.star.ui.simple.T("Not owned")
+    kind == "depot" || kind == "app"       -> com.winlator.star.ui.simple.T("Installs with game")
+    kind == "entitlement"                  -> com.winlator.star.ui.simple.T("Owned — no separate download")
+    else                                   -> com.winlator.star.ui.simple.T("Owned")   // owned but not yet resolved
 }
 
 /** Format a branch's build timestamp (epoch seconds) as a readable date; "" when unknown. */
@@ -206,10 +206,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
     private var lastSpeedTier = DownloadSpeedConfig.DEFAULT_TIER  // 24 = Fast
 
     // UI state
-    private var nameText by mutableStateOf("Loading…")
+    private var nameText by mutableStateOf(com.winlator.star.ui.simple.T("Loading…"))
     private var typeText by mutableStateOf("GAME")
     // Headline chip = on-disk footprint (estimate with "~", or the real measured size once installed).
-    private var sizeText by mutableStateOf("Size unknown")
+    private var sizeText by mutableStateOf(com.winlator.star.ui.simple.T("Size unknown"))
     // Breakdown lines under the chips: download (compressed), PICS estimate (labeled), free space.
     private var sizeBreakdown by mutableStateOf(SizeBreakdown())
     // "Includes DLC: <names>" — owned DLC that WILL download (excluded ones dropped); "" hides the line.
@@ -240,12 +240,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
     private var branchCheckMessage by mutableStateOf<String?>(null)
     // One-shot guard so the manifest-true size resolve fires at most once per detail view.
     private var sizeResolveStarted = false
-    private var statusText by mutableStateOf("Not installed")
+    private var statusText by mutableStateOf(com.winlator.star.ui.simple.T("Not installed"))
     private var gameStatus by mutableStateOf(GameStatus.NOT_INSTALLED)
-    private var installBtnText by mutableStateOf("Install")
+    private var installBtnText by mutableStateOf(com.winlator.star.ui.simple.T("Install"))
     private var installAction by mutableStateOf(InstallAction.INSTALL)
     private var installBtnEnabled by mutableStateOf(true)
-    private var pauseBtnText by mutableStateOf("Pause")
+    private var pauseBtnText by mutableStateOf(com.winlator.star.ui.simple.T("Pause"))
     private var pauseAction by mutableStateOf(PauseAction.PAUSE)
     private var pauseBtnEnabled by mutableStateOf(false)
     private var launchBtnEnabled by mutableStateOf(false)
@@ -434,12 +434,11 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 if (showCloudDisclaimer) {
                     OutlinedAlertDialog(
                         onDismissRequest = { showCloudDisclaimer = false; pendingCloudMove = null },
-                        title = { Text("Third-party cloud sync") },
+                        title = { Text(com.winlator.star.ui.simple.T("Third-party cloud sync")) },
                         text = {
                             Text(
-                                "Steam Cloud save syncing here is handled by a third-party tool, not " +
-                                    "official Steam. Managing game saves this way can corrupt or lose " +
-                                    "your saves. Use at your own risk."
+                                com.winlator.star.ui.simple.T("Steam Cloud save syncing here is handled by a third-party tool, not ") +
+                                    com.winlator.star.ui.simple.T("your saves. Use at your own risk.")
                             )
                         },
                         confirmButton = {
@@ -448,13 +447,13 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                                 setCloudDisclaimerAccepted()
                                 pendingCloudMove?.let { prepareCloudConfirm(it) }
                                 pendingCloudMove = null
-                            }) { Text("I understand") }
+                            }) { Text(com.winlator.star.ui.simple.T("I understand")) }
                         },
                         dismissButton = {
                             TextButton(onClick = {
                                 showCloudDisclaimer = false
                                 pendingCloudMove = null
-                            }) { Text("Cancel") }
+                            }) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                         },
                     )
                 }
@@ -491,7 +490,7 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                             showSpeedPicker = false
                             lastSpeedTier = tier
                             installBtnEnabled = false
-                            installBtnText = "Starting…"
+                            installBtnText = com.winlator.star.ui.simple.T("Starting…")
                             // installRoot = the chosen location's base: the SD card's steam_games folder, or
                             // a user library's <folder>/steamapps/common; null = internal default.
                             // The user chose to install this game: library import may pick it up once it is done.
@@ -527,24 +526,24 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 // stops the download (the installed game and its files are kept).
                 val askPack = languageMissing
                 if (showLanguageAsk && askPack != null && languageRun == null) {
-                    val gName = game?.name?.takeIf { it.isNotBlank() } ?: "this game"
+                    val gName = game?.name?.takeIf { it.isNotBlank() } ?: com.winlator.star.ui.simple.T("this game")
                     OutlinedAlertDialog(
                         onDismissRequest = { showLanguageAsk = false },
-                        title = { Text("Download language files?") },
+                        title = { Text(com.winlator.star.ui.simple.T("Download language files?")) },
                         text = {
                             Text(
-                                "Downloads the ${SteamGameLanguage.label(askPack)} files for \"$gName\". " +
-                                    "Until that finishes the game stays in its current language."
+                                "将为「$gName」下载 ${SteamGameLanguage.label(askPack)} 语言文件。" +
+                                    com.winlator.star.ui.simple.T("Until that finishes the game stays in its current language.")
                             )
                         },
-                        confirmButton = { TextButton(onClick = { startLanguageDownload() }) { Text("Download") } },
-                        dismissButton = { TextButton(onClick = { showLanguageAsk = false }) { Text("Later") } },
+                        confirmButton = { TextButton(onClick = { startLanguageDownload() }) { Text(com.winlator.star.ui.simple.T("Download")) } },
+                        dismissButton = { TextButton(onClick = { showLanguageAsk = false }) { Text(com.winlator.star.ui.simple.T("Later")) } },
                     )
                 }
                 languageRun?.let { run ->
                     OutlinedAlertDialog(
                         onDismissRequest = { },
-                        title = { Text("Language files") },
+                        title = { Text(com.winlator.star.ui.simple.T("Language files")) },
                         text = {
                             Column {
                                 Text(languageProgressText)
@@ -559,7 +558,7 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                                 }
                             }
                         },
-                        confirmButton = { TextButton(onClick = { run.cancel() }) { Text("Stop") } },
+                        confirmButton = { TextButton(onClick = { run.cancel() }) { Text(com.winlator.star.ui.simple.T("Stop")) } },
                     )
                 }
 
@@ -570,39 +569,38 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                     // An update / verify / language download of the INSTALLED game: stopping it keeps the files.
                     OutlinedAlertDialog(
                         onDismissRequest = { showCancelDeleteConfirm = false },
-                        title = { Text("Stop the download?") },
-                        text = { Text("The installed game and its files are kept.") },
+                        title = { Text(com.winlator.star.ui.simple.T("Stop the download?")) },
+                        text = { Text(com.winlator.star.ui.simple.T("The installed game and its files are kept.")) },
                         confirmButton = {
                             TextButton(onClick = {
                                 showCancelDeleteConfirm = false
                                 performCancelDeleteReset()
-                            }) { Text("Stop") }
+                            }) { Text(com.winlator.star.ui.simple.T("Stop")) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { showCancelDeleteConfirm = false }) { Text("Keep downloading") }
+                            TextButton(onClick = { showCancelDeleteConfirm = false }) { Text(com.winlator.star.ui.simple.T("Keep downloading")) }
                         },
                     )
                 } else if (showCancelDeleteConfirm) {
-                    val gName = game?.name?.takeIf { it.isNotBlank() } ?: "this game"
+                    val gName = game?.name?.takeIf { it.isNotBlank() } ?: com.winlator.star.ui.simple.T("this game")
                     OutlinedAlertDialog(
                         onDismissRequest = { showCancelDeleteConfirm = false },
-                        title = { Text("Cancel & delete download?") },
+                        title = { Text(com.winlator.star.ui.simple.T("Cancel & delete download?")) },
                         text = {
                             Text(
-                                "This stops the download for \"$gName\", deletes every file already " +
-                                    "downloaded, and resets it so the next tap starts a fresh, full " +
-                                    "download from the beginning. This can't be undone."
+                                com.winlator.star.ui.simple.T("This stops the download for \"%1$s\", deletes every file already ", gName) +
+                                    com.winlator.star.ui.simple.T("download from the beginning. This can't be undone.")
                             )
                         },
                         confirmButton = {
                             TextButton(onClick = {
                                 showCancelDeleteConfirm = false
                                 performCancelDeleteReset()
-                            }) { Text("Delete & reset", color = MaterialTheme.colorScheme.error) }
+                            }) { Text(com.winlator.star.ui.simple.T("Delete & reset"), color = MaterialTheme.colorScheme.error) }
                         },
                         dismissButton = {
                             TextButton(onClick = { showCancelDeleteConfirm = false }) {
-                                Text("Keep download")
+                                Text(com.winlator.star.ui.simple.T("Keep download"))
                             }
                         },
                     )
@@ -654,10 +652,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 goldbergMessage?.let { msg ->
                     OutlinedAlertDialog(
                         onDismissRequest = { goldbergMessage = null },
-                        title = { Text("Steam Emulator (Goldberg)") },
+                        title = { Text(com.winlator.star.ui.simple.T("Steam Emulator (Goldberg)")) },
                         text = { Text(msg) },
                         confirmButton = {
-                            TextButton(onClick = { goldbergMessage = null }) { Text("OK") }
+                            TextButton(onClick = { goldbergMessage = null }) { Text("确定") }
                         },
                     )
                 }
@@ -726,12 +724,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                     val s = formatDownloadSpeed(speed); if (s.isNotEmpty()) append("  ·  $s")
                     val e = formatEta(etaSec);          if (e.isNotEmpty()) append("  ·  $e")
                 }
-                progressText = "Downloading… $iPct%  (${fmtSize(iDone)} / ${fmtSize(iTotal)})$speedEta"
+                progressText = com.winlator.star.ui.simple.T("Downloading… %1$s%  (%2$s / %3$s)%4$s", iPct, fmtSize(iDone), fmtSize(iTotal), speedEta)
                 installBtnEnabled = true
-                installBtnText = "Cancel"
+                installBtnText = com.winlator.star.ui.simple.T("Cancel")
                 installAction = InstallAction.CANCEL
                 pauseBtnEnabled = true
-                pauseBtnText = "Pause"
+                pauseBtnText = com.winlator.star.ui.simple.T("Pause")
                 pauseAction = PauseAction.PAUSE
             }
             event.startsWith("DownloadPaused:") -> {
@@ -746,12 +744,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 progressValue = pct
                 downloadProgressValue = pct   // compressed not persisted — mirror install
                 progressTextVisible = true
-                progressText = "Paused — $pct%  (${fmtSize(done)} / ${fmtSize(total)})"
+                progressText = com.winlator.star.ui.simple.T("Paused — %1$s%  (%2$s / %3$s)", pct, fmtSize(done), fmtSize(total))
                 installBtnEnabled = true
-                installBtnText = "Cancel"
+                installBtnText = com.winlator.star.ui.simple.T("Cancel")
                 installAction = InstallAction.CANCEL
                 pauseBtnEnabled = true
-                pauseBtnText = "Resume"
+                pauseBtnText = com.winlator.star.ui.simple.T("Resume")
                 pauseAction = PauseAction.RESUME
             }
             event.startsWith("DownloadQueued:") -> {
@@ -764,9 +762,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 progressValue = 0
                 downloadProgressValue = 0
                 progressTextVisible = true
-                progressText = "Queued…"
+                progressText = com.winlator.star.ui.simple.T("Queued…")
                 installBtnEnabled = true
-                installBtnText = "Cancel"
+                installBtnText = com.winlator.star.ui.simple.T("Cancel")
                 installAction = InstallAction.CANCEL
                 resetPauseBtn()
             }
@@ -800,10 +798,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 downloadProgressValue = 0
                 progressTextVisible = false
                 progressText = ""
-                statusText = "Not installed"
+                statusText = com.winlator.star.ui.simple.T("Not installed")
                 gameStatus = GameStatus.NOT_INSTALLED
                 installBtnEnabled = true
-                installBtnText = "Install"
+                installBtnText = com.winlator.star.ui.simple.T("Install")
                 installAction = InstallAction.INSTALL
                 launchBtnEnabled = false
                 resetPauseBtn()
@@ -822,7 +820,7 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                     resetPauseBtn()
                     loadGame()
                     runOnUiThread {
-                        android.widget.Toast.makeText(this, "Download failed: $reason", android.widget.Toast.LENGTH_LONG).show()
+                        android.widget.Toast.makeText(this, com.winlator.star.ui.simple.T("Download failed: %1$s", reason), android.widget.Toast.LENGTH_LONG).show()
                     }
                     return
                 }
@@ -830,10 +828,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 downloadHandle = null
                 progressVisible = false
                 progressTextVisible = false
-                statusText = "Download failed: $reason\nDebug log: $logPath"
+                statusText = com.winlator.star.ui.simple.T("Download failed: %1$s\nDebug log: %2$s", reason, logPath)
                 gameStatus = GameStatus.FAILED
                 installBtnEnabled = true
-                installBtnText = "Retry"
+                installBtnText = com.winlator.star.ui.simple.T("Retry")
                 installAction = InstallAction.RETRY
                 resetPauseBtn()
             }
@@ -901,9 +899,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         installSizeBytes = if (rows.isEmpty()) g.sizeBytes else install
 
         sizeText = when {
-            footprint > 0L && resolved -> "${fmtSize(footprint)} on disk"
-            footprint > 0L             -> "~${fmtSize(footprint)} on disk"
-            else                       -> "Size unknown"
+            footprint > 0L && resolved -> com.winlator.star.ui.simple.T("%1$s on disk", fmtSize(footprint))
+            footprint > 0L             -> com.winlator.star.ui.simple.T("~%1$s on disk", fmtSize(footprint))
+            else                       -> com.winlator.star.ui.simple.T("Size unknown")
         }
 
         // Download (compressed): the resolved per-depot sum is exclusion-aware; before resolve fall
@@ -914,9 +912,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         val free = try { freeInstallBytes() } catch (_: Throwable) { -1L }
         val fits = g.isInstalled || free < 0L || footprint <= 0L || free >= footprint
         sizeBreakdown = SizeBreakdown(
-            downloadLabel = if (downloadBytes > 0L) "Download: ${fmtSize(downloadBytes)}" else "",
-            picsLabel     = if (pics > 0L) "PICS estimate (Steam): ${fmtSize(pics)}" else "",
-            freeLabel     = if (free >= 0L) "Free space: ${fmtSize(free)}" + (if (!fits) " — won't fit" else "") else "",
+            downloadLabel = if (downloadBytes > 0L) com.winlator.star.ui.simple.T("Download: %1$s", fmtSize(downloadBytes)) else "",
+            picsLabel     = if (pics > 0L) com.winlator.star.ui.simple.T("PICS estimate (Steam): %1$s", fmtSize(pics)) else "",
+            freeLabel     = if (free >= 0L) "可用空间：${fmtSize(free)}" + (if (!fits) com.winlator.star.ui.simple.T(" — won't fit") else "") else "",
             fits          = fits,
         )
     }
@@ -926,8 +924,8 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
     private fun buildIncludedDlcText(): String {
         if (dlcEntries.isEmpty()) return ""
         val included = dlcEntries.filterKeys { it !in excludedDlc }.values
-        return if (included.isEmpty()) "DLC: none selected"
-               else "Includes DLC: " + included.joinToString(", ")
+        return if (included.isEmpty()) com.winlator.star.ui.simple.T("DLC: none selected")
+               else com.winlator.star.ui.simple.T("Includes DLC: ") + included.joinToString(", ")
     }
 
     /** Toggle a DLC's opt-out state, persist it, and refresh the line. */
@@ -1003,13 +1001,13 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         showLanguageAsk = false
         if (languageRun != null) return
         languageProgress = -1f
-        languageProgressText = "Preparing…"
+        languageProgressText = com.winlator.star.ui.simple.T("Preparing…")
         languageRun = SteamGameUpdater.downloadLanguage(
             this, appId,
             { fraction, label -> languageProgress = fraction; languageProgressText = label },
             { result, message ->
                 languageRun = null
-                val text = if (result == SteamGameUpdater.Result.UPDATED) "Language files downloaded" else message
+                val text = if (result == SteamGameUpdater.Result.UPDATED) com.winlator.star.ui.simple.T("Language files downloaded") else message
                 android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show()
                 loadGame()
                 loadLanguages()
@@ -1036,10 +1034,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
             runOnUiThread {
                 branchCheckBusy = false
                 if (ok) {
-                    branchCheckMessage = "Access code accepted"
+                    branchCheckMessage = com.winlator.star.ui.simple.T("Access code accepted")
                     game?.let { refreshBranchState(it) }
                 } else {
-                    branchCheckMessage = "Invalid access code (or not connected to Steam)"
+                    branchCheckMessage = com.winlator.star.ui.simple.T("Invalid access code (or not connected to Steam)")
                 }
             }
         }
@@ -1068,13 +1066,13 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                     }
                 }
             } catch (_: Throwable) { return@Thread }
-            if (sum > 0L) runOnUiThread { sizeText = "${fmtSize(sum)} on disk" }
+            if (sum > 0L) runOnUiThread { sizeText = com.winlator.star.ui.simple.T("%1$s on disk", fmtSize(sum)) }
         }.apply { isDaemon = true; name = "SteamDetailDiskMeasure" }.start()
     }
 
     private fun resetPauseBtn() {
         pauseBtnEnabled = false
-        pauseBtnText = "Pause"
+        pauseBtnText = com.winlator.star.ui.simple.T("Pause")
         pauseAction = PauseAction.PAUSE
     }
 
@@ -1109,12 +1107,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                         progressVisible = true
                         progressValue = pct
                         progressTextVisible = true
-                        progressText = "Downloading… $pct%"
+                        progressText = com.winlator.star.ui.simple.T("Downloading… %1$s%", pct)
                         installBtnEnabled = true
-                        installBtnText = "Cancel"
+                        installBtnText = com.winlator.star.ui.simple.T("Cancel")
                         installAction = InstallAction.CANCEL
                         pauseBtnEnabled = true
-                        pauseBtnText = "Pause"
+                        pauseBtnText = com.winlator.star.ui.simple.T("Pause")
                         pauseAction = PauseAction.PAUSE
                     } else {
                         // Interrupted download: the DB says "downloading" but no live worker exists — the
@@ -1128,12 +1126,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                         progressValue = pct
                         downloadProgressValue = pct
                         progressTextVisible = true
-                        progressText = "Paused — $pct%  (${fmtSize(dlRow.bytesDownloaded)} / ${fmtSize(dlRow.bytesTotal)})"
+                        progressText = com.winlator.star.ui.simple.T("Paused — %1$s%  (%2$s / %3$s)", pct, fmtSize(dlRow.bytesDownloaded), fmtSize(dlRow.bytesTotal))
                         installBtnEnabled = true
-                        installBtnText = "Cancel"
+                        installBtnText = com.winlator.star.ui.simple.T("Cancel")
                         installAction = InstallAction.CANCEL
                         pauseBtnEnabled = true
-                        pauseBtnText = "Resume"
+                        pauseBtnText = com.winlator.star.ui.simple.T("Resume")
                         pauseAction = PauseAction.RESUME
                     }
                 }
@@ -1142,12 +1140,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                     progressValue = pct
                     downloadProgressValue = pct
                     progressTextVisible = true
-                    progressText = "Paused — $pct%  (${fmtSize(dlRow.bytesDownloaded)} / ${fmtSize(dlRow.bytesTotal)})"
+                    progressText = com.winlator.star.ui.simple.T("Paused — %1$s%  (%2$s / %3$s)", pct, fmtSize(dlRow.bytesDownloaded), fmtSize(dlRow.bytesTotal))
                     installBtnEnabled = true
-                    installBtnText = "Cancel"
+                    installBtnText = com.winlator.star.ui.simple.T("Cancel")
                     installAction = InstallAction.CANCEL
                     pauseBtnEnabled = true
-                    pauseBtnText = "Resume"
+                    pauseBtnText = com.winlator.star.ui.simple.T("Resume")
                     pauseAction = PauseAction.RESUME
                 }
                 SteamDatabase.DL_QUEUED -> {
@@ -1159,9 +1157,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                         progressValue = 0
                         downloadProgressValue = 0
                         progressTextVisible = true
-                        progressText = "Queued…"
+                        progressText = com.winlator.star.ui.simple.T("Queued…")
                         installBtnEnabled = true
-                        installBtnText = "Cancel"
+                        installBtnText = com.winlator.star.ui.simple.T("Cancel")
                         installAction = InstallAction.CANCEL
                         resetPauseBtn()
                     } else {
@@ -1174,12 +1172,12 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                         progressValue = pct
                         downloadProgressValue = pct
                         progressTextVisible = true
-                        progressText = "Paused — $pct%  (${fmtSize(dlRow.bytesDownloaded)} / ${fmtSize(dlRow.bytesTotal)})"
+                        progressText = com.winlator.star.ui.simple.T("Paused — %1$s%  (%2$s / %3$s)", pct, fmtSize(dlRow.bytesDownloaded), fmtSize(dlRow.bytesTotal))
                         installBtnEnabled = true
-                        installBtnText = "Cancel"
+                        installBtnText = com.winlator.star.ui.simple.T("Cancel")
                         installAction = InstallAction.CANCEL
                         pauseBtnEnabled = true
-                        pauseBtnText = "Resume"
+                        pauseBtnText = com.winlator.star.ui.simple.T("Resume")
                         pauseAction = PauseAction.RESUME
                     }
                 }
@@ -1189,7 +1187,7 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
 
     private fun refreshUI() {
         val g = game ?: return
-        nameText = g.name.ifEmpty { "App ${g.appId}" }
+        nameText = g.name.ifEmpty { com.winlator.star.ui.simple.T("App %1$s", g.appId) }
         typeText = g.type.uppercase()
         // Paint the manifest-TRUE size instantly if it's already resolved (no "~"), otherwise the PICS
         // "~estimate". A background resolve then drops the "~" once the real size lands. cached() is a
@@ -1204,10 +1202,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         refreshMoveStorageOffer(g)
 
         if (g.isInstalled) {
-            statusText = "Installed"
+            statusText = com.winlator.star.ui.simple.T("Installed")
             gameStatus = GameStatus.INSTALLED
             installBtnText =
-                if (SteamLibraryFound.keepsClientFiles(this, g.appId, File(g.installDir))) "Remove" else "Uninstall"
+                if (SteamLibraryFound.keepsClientFiles(this, g.appId, File(g.installDir))) com.winlator.star.ui.simple.T("Remove") else com.winlator.star.ui.simple.T("Uninstall")
             installAction = InstallAction.UNINSTALL
             installBtnEnabled = true
             launchBtnEnabled = true
@@ -1233,9 +1231,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                 }
             }
         } else {
-            statusText = "Not installed"
+            statusText = com.winlator.star.ui.simple.T("Not installed")
             gameStatus = GameStatus.NOT_INSTALLED
-            installBtnText = "Install"
+            installBtnText = com.winlator.star.ui.simple.T("Install")
             installAction = InstallAction.INSTALL
             installBtnEnabled = true
             launchBtnEnabled = false
@@ -1270,10 +1268,10 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
     private fun onMoveStorageClicked() {
         val g = game ?: return
         if (MoveGameStorage.moveInProgress) {
-            uninstallResult = "A move is already running"
+            uninstallResult = com.winlator.star.ui.simple.T("A move is already running")
             return
         }
-        moveGameName = g.name.ifEmpty { "App ${g.appId}" }
+        moveGameName = g.name.ifEmpty { com.winlator.star.ui.simple.T("App %1$s", g.appId) }
         moveProgress = MoveGameStorage.Progress(MoveGameStorage.Phase.VERIFYING) // "working…" spinner
         Thread {
             // One place to go (internal <-> SD, as before): plan it straight away. Several (extra
@@ -1300,7 +1298,7 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         runOnUiThread {
             moveProgress = null
             result.onSuccess { movePlan = it }.onFailure {
-                uninstallResult = it.message ?: "Couldn't work out where to move this game"
+                uninstallResult = it.message ?: com.winlator.star.ui.simple.T("Couldn't work out where to move this game")
             }
         }
     }
@@ -1319,11 +1317,11 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
             runOnUiThread {
                 moveProgress = null
                 result.onSuccess {
-                    uninstallResult = "${plan.gameName} moved to ${plan.to.label}"
+                    uninstallResult = com.winlator.star.ui.simple.T("%1$s moved to %2$s", plan.gameName, plan.to.label)
                 }.onFailure { t ->
                     uninstallResult = when (t) {
-                        is CopyGameToDriveC.CancelledException -> "Move cancelled — nothing was changed"
-                        else -> t.message ?: "The move failed — the game is still where it was"
+                        is CopyGameToDriveC.CancelledException -> com.winlator.star.ui.simple.T("Move cancelled — nothing was changed")
+                        else -> t.message ?: com.winlator.star.ui.simple.T("The move failed — the game is still where it was")
                     }
                 }
                 // Repaint from the DB either way: on success the install dir, size and the gear's
@@ -1400,8 +1398,8 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
                         // The folder was kept for safety (a library container, another game, or a folder this app did not
                         // create): the record is gone, the files are not.
                         ok && kept -> getString(R.string.xmb_dl_uninstall_files_kept, g.name)
-                        ok -> "${g.name} uninstalled"
-                        else -> "Couldn't fully remove ${g.name}"
+                        ok -> com.winlator.star.ui.simple.T("%1$s uninstalled", g.name)
+                        else -> "无法完全移除 ${g.name}"
                     }
                     loadGame()
                 }
@@ -1571,9 +1569,9 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         downloadProgressValue = 0
         progressTextVisible = false
         progressText = ""
-        statusText = "Not installed"
+        statusText = com.winlator.star.ui.simple.T("Not installed")
         gameStatus = GameStatus.NOT_INSTALLED
-        installBtnText = "Install"
+        installBtnText = com.winlator.star.ui.simple.T("Install")
         installAction = InstallAction.INSTALL
         installBtnEnabled = true
         launchBtnEnabled = false
@@ -1585,20 +1583,20 @@ class SteamGameDetailActivity : ComponentActivity(), SteamRepository.SteamEventL
         if (handle != null) {
             handle.pause.run()
             downloadHandle = null
-            pauseBtnText = "Resume"
+            pauseBtnText = com.winlator.star.ui.simple.T("Resume")
             pauseAction = PauseAction.RESUME
             pauseBtnEnabled = true
-            installBtnText = "Cancel"
+            installBtnText = com.winlator.star.ui.simple.T("Cancel")
             installBtnEnabled = true
             val cur = progressText
-            if (cur.startsWith("Downloading")) progressText = cur.replace("Downloading", "Pausing")
+            if (cur.startsWith("正在下载")) progressText = cur.replace("正在下载", com.winlator.star.ui.simple.T("Pausing"))
         } else {
             val dlRow = SteamRepository.getInstance().database.getDownload(appId) ?: return
             if (dlRow.status != SteamDatabase.DL_PAUSED) return
             pauseBtnEnabled = false
-            pauseBtnText = "Resuming…"
+            pauseBtnText = com.winlator.star.ui.simple.T("Resuming…")
             installBtnEnabled = false
-            installBtnText = "Starting…"
+            installBtnText = com.winlator.star.ui.simple.T("Starting…")
             downloadHandle = SteamDepotDownloader.resumeApp(appId, applicationContext, lastSpeedTier)
         }
     }
@@ -1974,7 +1972,7 @@ private fun SteamGameDetailScreen(
             false -> OutlinedAlertDialog(
                 onDismissRequest = { adoptFolder = null },
                 confirmButton = { TextButton(onClick = { start() }) { Text("Use it") } },
-                dismissButton = { TextButton(onClick = { adoptFolder = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { adoptFolder = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
                 title = { Text(nameText) },
                 text = { Text("\"${folder.name}\" doesn't look like this game's folder. Use it anyway? The game's files will be added there.") },
             )
@@ -2634,7 +2632,7 @@ private fun SteamGameDetailScreen(
                     onClick = onDismissDlcSheet,
                     modifier = Modifier.fillMaxWidth(),
                     shape = deckShape(10.dp),
-                ) { Text("Done") }
+                ) { Text(com.winlator.star.ui.simple.T("Done")) }
             }
         }
     }
@@ -2794,7 +2792,7 @@ private fun SteamGameDetailScreen(
                     onClick = onDismissBranchSheet,
                     modifier = Modifier.fillMaxWidth(),
                     shape = deckShape(10.dp),
-                ) { Text("Done") }
+                ) { Text(com.winlator.star.ui.simple.T("Done")) }
             }
         }
     }
@@ -2913,7 +2911,7 @@ private fun AchievementsTabBody(
                 strokeWidth = 2.dp,
             )
             Spacer(Modifier.width(8.dp))
-            Text("Loading achievements…", fontSize = 13.sp, color = AchvInk2)
+            Text(com.winlator.star.ui.simple.T("Loading achievements…"), fontSize = 13.sp, color = AchvInk2)
         }
         achievements.isEmpty() -> Text(
             text = "This game has no achievements.",
@@ -2969,7 +2967,7 @@ private fun AchievementProgressBlock(done: Int, total: Int, pct: Int) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Achievements", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = AchvInk)
+            Text(com.winlator.star.ui.simple.T("Achievements"), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = AchvInk)
             Text(
                 text = buildAnnotatedString {
                     withStyle(SpanStyle(color = AchvGold, fontWeight = FontWeight.Bold)) { append("$done") }
@@ -3180,7 +3178,7 @@ private fun AchievementHelpDialog(a: SteamAchievement, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Got it") }
+            TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Got it")) }
         },
     )
 }
@@ -3246,9 +3244,9 @@ private fun AchievementCaptionBar(selected: SteamAchievement?, modifier: Modifie
                 horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                AchvLegendItem(swatch = { AchvLegendSwatch(unlocked = true) }, label = "Unlocked")
+                AchvLegendItem(swatch = { AchvLegendSwatch(unlocked = true) }, label = com.winlator.star.ui.simple.T("Unlocked"))
                 AchvLegendItem(swatch = { AchvLegendSwatch(unlocked = false) }, label = "Locked")
-                AchvLegendItem(swatch = { Text("🔒", fontSize = 11.sp) }, label = "Hidden")
+                AchvLegendItem(swatch = { Text("🔒", fontSize = 11.sp) }, label = com.winlator.star.ui.simple.T("Hidden"))
             }
         }
     }
@@ -3355,7 +3353,7 @@ private fun GoldbergModeDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Done")) }
         },
     )
 }
@@ -3823,7 +3821,7 @@ private fun CloudConfirmDialog(
             TextButton(onClick = onConfirm) { Text(action) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) }
         },
     )
 }
@@ -3945,7 +3943,7 @@ private fun DownloadSpeedPickerDialog(
                         IconButton(onClick = { helpRes = R.string.help_download_speed }) {
                             Icon(
                                 Icons.Default.Help,
-                                contentDescription = "What is this?",
+                                contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                                 modifier = Modifier.size(18.dp),
                             )
                         }
@@ -4117,7 +4115,7 @@ private fun DownloadSpeedPickerDialog(
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                     ) {
-                        TextButton(onClick = onDismiss) { Text("Cancel") }
+                        TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                         Spacer(Modifier.width(4.dp))
                         Button(
                             onClick = {
@@ -4125,7 +4123,7 @@ private fun DownloadSpeedPickerDialog(
                                 onDownload(options[selected].second, debugLog, chosenInstallRoot)
                             },
                             enabled = canDownload,
-                        ) { Text("Download") }
+                        ) { Text(com.winlator.star.ui.simple.T("Download")) }
                     }
                 }
             }
@@ -4142,7 +4140,7 @@ private fun DownloadSpeedPickerDialog(
                 IconButton(onClick = { helpRes = R.string.help_download_speed }) {
                     Icon(
                         Icons.Default.Help,
-                        contentDescription = "What is this?",
+                        contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -4173,7 +4171,7 @@ private fun DownloadSpeedPickerDialog(
                         IconButton(onClick = { helpRes = tierHelpRes(tier) }) {
                             Icon(
                                 Icons.Default.Help,
-                                contentDescription = "What is this?",
+                                contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                                 modifier = Modifier.size(18.dp),
                             )
                         }
@@ -4254,11 +4252,11 @@ private fun DownloadSpeedPickerDialog(
                 },
                 enabled = canDownload,
             ) {
-                Text("Download")
+                Text(com.winlator.star.ui.simple.T("Download"))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) }
         },
     )
 }
@@ -4378,7 +4376,7 @@ private fun LocationExtras(
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { pick.launch(com.winlator.star.util.InAppFilePicker.buildDirIntent(ctx, "Choose a download folder")) }) {
-                Text("+ Custom folder…")
+                Text(com.winlator.star.ui.simple.T("+ Custom folder…"))
             }
             for (d in drives) {
                 TextButton(onClick = {
@@ -4394,7 +4392,7 @@ private fun LocationExtras(
                 modifier = Modifier.clickable { onMakeDefault(!makeDefault) },
             ) {
                 androidx.compose.material3.Checkbox(checked = makeDefault, onCheckedChange = onMakeDefault)
-                Text("Use as default")
+                Text(com.winlator.star.ui.simple.T("Use as default"))
             }
         }
     }

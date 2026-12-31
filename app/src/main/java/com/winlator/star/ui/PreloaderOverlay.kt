@@ -529,7 +529,7 @@ private fun NeonCancelButton(onClick: () -> Unit) {
             .padding(horizontal = 21.dp),
     ) {
         Text(
-            text = "Cancel launch",
+            text = com.winlator.star.ui.simple.T("Cancel launch"),
             fontFamily = NunitoSansFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -625,7 +625,7 @@ private fun closingClock(since: Long): String {
             value = closingSeconds(since)
         }
     }
-    return String.format(java.util.Locale.US, "%d:%02d elapsed · still working", seconds / 60, seconds % 60)
+    return String.format(java.util.Locale.US, com.winlator.star.ui.simple.T("%d:%02d elapsed · still working"), seconds / 60, seconds % 60)
 }
 
 private fun closingSeconds(since: Long): Long = maxOf(0L, SystemClock.elapsedRealtime() - since) / 1000
@@ -808,11 +808,11 @@ private fun MetacriticPill(score: Int) {
  * neutral line rather than nothing, so a new action is never left unexplained.
  */
 private fun actionHelp(label: String): String = when (label) {
-    "Retry" -> "runs the Steam checks again and relaunches the game through SteamLite."
-    "Launch with Goldberg" -> "relaunches offline with the stand-in Steam — no online play, no VAC."
-    "Launch anyway" -> "starts the game now; it may stay on a black screen until the service is back."
-    "Keep going" -> "ignores this and keeps waiting for the game; online features may not work."
-    else -> "does what it says; the log folder has the details if it doesn't help."
+    "Retry", "重试" -> "重新执行 Steam 检查并通过 SteamLite 再次启动游戏。"
+    "Launch with Goldberg", "使用 Goldberg 启动" -> "使用替代 Steam 组件离线启动 — 无联机功能，无 VAC。"
+    "Launch anyway", "仍然启动" -> "立即启动游戏；在服务恢复前可能会停留在黑屏。"
+    "Keep going", "继续等待" -> "忽略此提示并继续等待游戏启动；联机功能可能无法使用。"
+    else -> com.winlator.star.ui.simple.T("does what it says; the log folder has the details if it doesn't help.")
 }
 
 /** The launch popup's corner "?" (LaunchMethodSheet.HelpDot), on the card's primary accent. */
@@ -855,7 +855,7 @@ private fun FailureCard(failure: Failure?) {
                 shape = RoundedCornerShape(999.dp),
             ) {
                 Text(
-                    text = "${if (failure.warning) "Warning" else "Failed"} · ${failure.stage}",
+                    text = "${if (failure.warning) "警告" else "失败"} · ${failure.stage}",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (failure.warning) Color.White else MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
@@ -922,14 +922,14 @@ private fun FailureCard(failure: Failure?) {
             if (failure.warning) return@Column
             if (failure.loggingEnabled && !failure.logDir.isNullOrEmpty()) {
                 Text(
-                    text = "Log saved to ${failure.logDir}",
+                    text = com.winlator.star.ui.simple.T("Log saved to %1$s", failure.logDir),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(onClick = { PreloaderState.onOpenLog?.run() }) {
-                        Text("Open log folder")
+                        Text(com.winlator.star.ui.simple.T("Open log folder"))
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(onClick = { PreloaderState.close() }) {
@@ -945,7 +945,7 @@ private fun FailureCard(failure: Failure?) {
                 }
             } else {
                 Text(
-                    text = "Enable logging in Settings → Logs and relaunch to capture the cause.",
+                    text = com.winlator.star.ui.simple.T("Enable logging in Settings → Logs and relaunch to capture the cause."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

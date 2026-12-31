@@ -130,11 +130,11 @@ internal class DownloadActions(
     fun launch(entry: DownloadEntry) {
         val dir = entry.installPath
         if (dir.isNullOrEmpty()) {
-            notice = "Install directory not set"
+            notice = com.winlator.star.ui.simple.T("Install directory not set")
             return
         }
         if (entry.store == Store.XBOX) {
-            notice = "Xbox store was removed"
+            notice = com.winlator.star.ui.simple.T("Xbox store was removed")
             return
         }
         // Only a Steam entry's id is a Steam app ID; GOG ids are numeric too and must not be stamped as Steam.
@@ -145,7 +145,7 @@ internal class DownloadActions(
             AmazonLaunchHelper.collectExe(installDir, exeFiles)
             if (exeFiles.isEmpty()) {
                 activity.runOnUiThread {
-                    notice = "No .exe found in install directory"
+                    notice = com.winlator.star.ui.simple.T("No .exe found in install directory")
                 }
                 return@Thread
             }
@@ -238,8 +238,8 @@ internal class DownloadActions(
                 // The folder was kept for safety (a library container, another game, or a folder this app did not create): the
                 // record is gone, the files are not.
                 ok && kept -> activity.getString(R.string.xmb_dl_uninstall_files_kept, entry.name)
-                ok -> "${entry.name} uninstalled"
-                else -> "Couldn't fully remove ${entry.name}"
+                ok -> com.winlator.star.ui.simple.T("%1$s uninstalled", entry.name)
+                else -> com.winlator.star.ui.simple.T("Couldn't fully remove %1$s", entry.name)
             }
         }
     }
@@ -407,7 +407,7 @@ private fun ExePickerDialogDm(
 ) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Select executable for \"$gameName\"") },
+        title = { Text(com.winlator.star.ui.simple.T("Select executable for \"%1$s\"", gameName)) },
         text = {
             // Cap at ~half the screen height so a long bin/*.exe list still scrolls to the
             // real game exe (same treatment as the Steam screens' exe pickers).

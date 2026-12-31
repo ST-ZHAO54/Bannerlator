@@ -73,7 +73,7 @@ fun UnpackProgressPill(modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        state.archiveName.ifBlank { "Unpacking" },
+                        state.archiveName.ifBlank { com.winlator.star.ui.simple.T("Unpacking") },
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
@@ -81,11 +81,11 @@ fun UnpackProgressPill(modifier: Modifier = Modifier) {
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        if (listing) "Reading archive…"
+                        if (listing) com.winlator.star.ui.simple.T("Reading archive…")
                         else buildString {
                             append("${state.percent}%")
                             if (state.speedBps > 0) append("  •  ${StringUtils.formatBytes(state.speedBps)}/s")
-                            if (state.etaSeconds >= 0) append("  •  ETA ${StringUtils.humanDuration(state.etaSeconds * 1000)}")
+                            if (state.etaSeconds >= 0) append(com.winlator.star.ui.simple.T("  •  ETA %1$s", StringUtils.humanDuration(state.etaSeconds * 1000)))
                         },
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
@@ -94,7 +94,7 @@ fun UnpackProgressPill(modifier: Modifier = Modifier) {
                     )
                 }
                 IconButton(onClick = { UnpackService.cancel(context) }) {
-                    Icon(Icons.Filled.Close, "Cancel unpack", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Cancel unpack"), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.height(6.dp))

@@ -45,7 +45,7 @@ import com.winlator.star.ui.deck.deckShape
 class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
 
     private var qrBitmap by mutableStateOf<Bitmap?>(null)
-    private var statusText by mutableStateOf("Connecting\u2026")
+    private var statusText by mutableStateOf(com.winlator.star.ui.simple.T("Connecting\u2026"))
     private var isLoading by mutableStateOf(true)
     private var isError by mutableStateOf(false)
     private var showRetry by mutableStateOf(false)
@@ -57,10 +57,10 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
         connectWaitListener?.let { SteamRepository.getInstance().removeListener(it) }
         connectWaitListener = null
         val msg = when (reachState) {
-            REACH_OK       -> "Steam servers are reachable but CM connection timed out.\nPort 27017 may be blocked \u2014 try a VPN or mobile data."
-            REACH_BLOCKED  -> "Steam servers are blocked on your network.\nYou need a VPN to use Steam here."
-            REACH_NO_NET   -> "No internet connection detected.\nCheck your Wi-Fi or mobile data."
-            else           -> "Connection timed out. Check your network."
+            REACH_OK       -> com.winlator.star.ui.simple.T("Steam servers are reachable but CM connection timed out.\nPort 27017 may be blocked \u2014 try a VPN or mobile data.")
+            REACH_BLOCKED  -> com.winlator.star.ui.simple.T("Steam servers are blocked on your network.\nYou need a VPN to use Steam here.")
+            REACH_NO_NET   -> com.winlator.star.ui.simple.T("No internet connection detected.\nCheck your Wi-Fi or mobile data.")
+            else           -> com.winlator.star.ui.simple.T("Connection timed out. Check your network.")
         }
         onFailure(msg)
     }
@@ -99,7 +99,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
         connectWaitListener = null
         reachState = REACH_UNKNOWN
 
-        statusText = "Connecting to Steam\u2026"
+        statusText = com.winlator.star.ui.simple.T("Connecting to Steam\u2026")
         isLoading = true
         isError = false
         qrBitmap = null
@@ -114,19 +114,19 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
                     when {
                         event == "Reachable" -> {
                             reachState = REACH_OK
-                            runOnUiThread { statusText = "Connecting to Steam CM server\u2026"; isLoading = true; isError = false }
+                            runOnUiThread { statusText = com.winlator.star.ui.simple.T("Connecting to Steam CM server\u2026"); isLoading = true; isError = false }
                         }
                         event == "SteamBlocked" -> {
                             reachState = REACH_BLOCKED
                             runOnUiThread {
-                                statusText = "Steam is blocked on your network.\nA VPN is required."
+                                statusText = com.winlator.star.ui.simple.T("Steam is blocked on your network.\nA VPN is required.")
                                 isLoading = false; isError = true; showRetry = true
                             }
                         }
                         event == "NoInternet" -> {
                             reachState = REACH_NO_NET
                             runOnUiThread {
-                                statusText = "No internet connection."
+                                statusText = com.winlator.star.ui.simple.T("No internet connection.")
                                 isLoading = false; isError = true; showRetry = true
                             }
                         }
@@ -140,7 +140,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
                             repo.removeListener(this)
                             connectWaitListener = null
                             mainHandler.removeCallbacks(connectTimeoutRunnable)
-                            runOnUiThread { onFailure("Disconnected from Steam.") }
+                            runOnUiThread { onFailure(com.winlator.star.ui.simple.T("Disconnected from Steam.")) }
                         }
                     }
                 }
@@ -152,7 +152,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
     }
 
     override fun onQrReady(challengeUrl: String) {
-        statusText = "Scan with the Steam app on your phone"
+        statusText = com.winlator.star.ui.simple.T("Scan with the Steam app on your phone")
         isLoading = false
         isError = false
         showQr(challengeUrl)
@@ -164,7 +164,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
 
     override fun onSuccess(username: String, refreshToken: String) {
         SteamRepository.getInstance().loginWithToken(username, refreshToken)
-        statusText = "Signed in as $username"
+        statusText = com.winlator.star.ui.simple.T("Signed in as %1$s", username)
         isLoading = false
         isError = false
         // Back to the store-first host (singleTop + CLEAR_TOP reuses the instance that launched
@@ -177,7 +177,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
     }
 
     override fun onFailure(reason: String) {
-        statusText = "Failed: $reason"
+        statusText = com.winlator.star.ui.simple.T("Failed: %1$s", reason)
         isLoading = false
         isError = true
         qrBitmap = null
@@ -197,7 +197,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
             }
             qrBitmap = bmp
         } catch (e: Exception) {
-            statusText = "QR error \u2014 open in browser:\n$url"
+            statusText = com.winlator.star.ui.simple.T("QR error \u2014 open in browser:\n%1$s", url)
             isError = true
         }
     }
@@ -229,13 +229,13 @@ private fun QrLoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Sign in via QR Code",
+            text = com.winlator.star.ui.simple.T("Sign in via QR Code"),
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Open the Steam app \u2192 \u2630 \u2192 Sign in via QR code",
+            text = com.winlator.star.ui.simple.T("Open the Steam app \u2192 \u2630 \u2192 Sign in via QR code"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -252,7 +252,7 @@ private fun QrLoginScreen(
             if (qrBitmap != null) {
                 Image(
                     bitmap = qrBitmap!!.asImageBitmap(),
-                    contentDescription = "QR Code",
+                    contentDescription = com.winlator.star.ui.simple.T("QR Code"),
                     modifier = Modifier.size(260.dp),
                 )
             } else {
@@ -302,9 +302,7 @@ private fun QrLoginScreen(
                 .padding(12.dp),
         ) {
             Text(
-                text = "If downloads or your session keep dropping after signing in with " +
-                        "QR, sign out and use the Username + Password method instead — " +
-                        "it's the more reliable sign-in.",
+                text = "如果使用 QR 码登录后下载或会话频繁断开，请退出登录并改用用户名和密码登录，该方式更稳定。",
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -317,12 +315,12 @@ private fun QrLoginScreen(
                 onClick = onRetry,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = deckShape(8.dp),
-            ) { Text("Retry") }
+            ) { Text(com.winlator.star.ui.simple.T("Retry")) }
             Spacer(Modifier.height(8.dp))
         }
 
         TextButton(onClick = onCancel) {
-            Text("\u2190 Back")
+            Text(com.winlator.star.ui.simple.T("\u2190 Back"))
         }
     }
 }

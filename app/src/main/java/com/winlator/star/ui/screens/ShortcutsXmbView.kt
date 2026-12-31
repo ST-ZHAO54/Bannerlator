@@ -313,8 +313,8 @@ internal fun ShortcutsXmbView(
     // The All Games card offers just "Open".
     val actions = if (focused == null) listOf(XmbAction(allLabel, Icons.Filled.GridView, allCount) { allOpen = true }) else buildList<XmbAction> {
         add(
-            if (selectionMode) XmbAction(if (isSelected) "Deselect" else "Select", Icons.Filled.Checklist) { onToggleSelect(focused) }
-            else XmbAction("Play", Icons.Filled.PlayArrow, playtime?.let { "$it played" } ?: "Not played yet") { onPlay(focused) }
+            if (selectionMode) XmbAction(if (isSelected) com.winlator.star.ui.simple.T("Deselect") else com.winlator.star.ui.simple.T("Select"), Icons.Filled.Checklist) { onToggleSelect(focused) }
+            else XmbAction("启动", Icons.Filled.PlayArrow, playtime?.let { "已玩 $it" } ?: com.winlator.star.ui.simple.T("Not played yet")) { onPlay(focused) }
         )
         addAll(actionsFor(focused))
     }
@@ -656,16 +656,16 @@ internal fun ShortcutsXmbView(
                     if (hasPad && nested) {
                         val hi = nav.hint(xmbScope)
                         XmbButtonHint("A", Color(0xFF3DDC84), hi.a, hs)
-                        XmbButtonHint("B", Color(0xFFFF5252), "Back", hs)
+                        XmbButtonHint("B", Color(0xFFFF5252), com.winlator.star.ui.simple.T("Back"), hs)
                         if (!m.port && m.w >= 600f) {
-                            XmbKeyHint("▲ ▼", "Move", hs)
-                            if (hi.change) XmbKeyHint("◀ ▶", "Change", hs)
+                            XmbKeyHint("▲ ▼", com.winlator.star.ui.simple.T("Move"), hs)
+                            if (hi.change) XmbKeyHint("◀ ▶", com.winlator.star.ui.simple.T("Change"), hs)
                         }
                     } else if (hasPad) {
-                        XmbButtonHint("A", Color(0xFF3DDC84), if (onAll) allLabel else if (centered) "Options" else actions[actIdx].label, hs)
-                        XmbButtonHint("B", Color(0xFFFF5252), "Back", hs)
+                        XmbButtonHint("A", Color(0xFF3DDC84), if (onAll) allLabel else if (centered) com.winlator.star.ui.simple.T("Options") else actions[actIdx].label, hs)
+                        XmbButtonHint("B", Color(0xFFFF5252), com.winlator.star.ui.simple.T("Back"), hs)
                         if (!m.port && m.w >= 600f) {
-                            XmbKeyHint("◀ ▶", "Games", hs); XmbKeyHint("▲ ▼", "Options", hs); XmbKeyHint("L1 R1", if (inDeckShell) "Tabs" else "Jump", hs)
+                            XmbKeyHint("◀ ▶", com.winlator.star.ui.simple.T("Games"), hs); XmbKeyHint("▲ ▼", com.winlator.star.ui.simple.T("Options"), hs); XmbKeyHint("L1 R1", if (inDeckShell) com.winlator.star.ui.simple.T("Tabs") else com.winlator.star.ui.simple.T("Jump"), hs)
                         }
                     }
                 }
@@ -673,7 +673,7 @@ internal fun ShortcutsXmbView(
                     Modifier.align(Alignment.TopEnd).padding(end = 16.dp * hs, top = 8.dp * hs),
                     horizontalArrangement = Arrangement.spacedBy(12.dp * hs),
                 ) {
-                    Text(if (onAll) "All / $allTotal" else "${target + 1} / $n", color = Color(0xFFAAAAAA), fontSize = 12.sp * hs)
+                    Text(if (onAll) com.winlator.star.ui.simple.T("All / %1$s", allTotal) else "${target + 1} / $n", color = Color(0xFFAAAAAA), fontSize = 12.sp * hs)
                     Text(clock, color = Color(0xFFDDDDDD), fontSize = 12.sp * hs, fontWeight = FontWeight.Light)
                 }
 
@@ -1254,7 +1254,7 @@ private fun XmbInfo(s: Shortcut, playtime: String?, descLines: Int, storeBadges:
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Schedule, contentDescription = null, tint = Color(0xFFBBBBBB), modifier = Modifier.size(13.dp))
             Spacer(Modifier.width(4.dp))
-            Text(playtime ?: "Not played yet", color = factColor, fontSize = 12.sp)
+            Text(playtime ?: com.winlator.star.ui.simple.T("Not played yet"), color = factColor, fontSize = 12.sp)
         }
         if (details.genres.isNotEmpty()) Text(details.genres.take(3).joinToString(" · "), color = factColor, fontSize = 12.sp)
         details.releaseYear?.takeIf { it.isNotBlank() }?.let { Text(it, color = factColor, fontSize = 12.sp) }
@@ -1323,7 +1323,7 @@ private fun xmbPlaytime(context: Context, name: String): String? {
     val ms = context.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE).getLong("${name}_playtime", 0L)
     if (ms <= 0L) return null
     val mins = ms / 60_000L
-    return if (mins >= 60) "${mins / 60}h ${mins % 60}m" else "${mins}m"
+    return if (mins >= 60) com.winlator.star.ui.simple.T("%1$sh %2$sm", mins / 60, mins % 60) else com.winlator.star.ui.simple.T("%1$sm", mins)
 }
 
 internal fun xmbInitials(name: String): String {

@@ -315,7 +315,7 @@ internal fun FmRow(
             if (menu != null && !pane.selectionMode) {
                 Box {
                     IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(if (dense) 30.dp else 36.dp)) {
-                        Icon(Icons.Filled.MoreVert, "More", tint = cs.primary)
+                        Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More"), tint = cs.primary)
                     }
                     if (menuOpen) FmMenu(expanded = true, onDismiss = { menuOpen = false }, entries = menu())
                 }
@@ -456,7 +456,7 @@ internal fun FmCapsule(
             Text(text, color = cs.onSurface, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (actionLabel != null && onAction != null) TextButton(onClick = onAction) { Text(actionLabel, fontWeight = FontWeight.SemiBold) }
             if (onClose != null) {
-                IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, "Close", tint = cs.onSurfaceVariant) }
+                IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Close"), tint = cs.onSurfaceVariant) }
             }
         }
         if (showProgress) {
@@ -489,7 +489,7 @@ internal fun FmPasteFab(cut: Boolean, onPaste: (() -> Unit)?, onClear: () -> Uni
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(40.dp).xmbStop(CircleShape).fmGlass(CircleShape).clickable(onClick = onClear),
         ) {
-            Icon(Icons.Filled.Close, "Clear the clipboard", tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Clear the clipboard"), tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
         Box(
             contentAlignment = Alignment.Center,
@@ -503,7 +503,7 @@ internal fun FmPasteFab(cut: Boolean, onPaste: (() -> Unit)?, onClear: () -> Uni
         ) {
             Icon(
                 if (cut) Icons.Filled.DriveFileMove else Icons.Filled.ContentPaste,
-                if (cut) "Move here" else "Paste here",
+                if (cut) "移动到此处" else com.winlator.star.ui.simple.T("Paste here"),
                 tint = cs.onPrimary,
             )
         }
@@ -525,7 +525,7 @@ internal fun FmSelectionBar(count: Int, actions: List<FmSelAction>, onClose: () 
             .fmGlass(RoundedCornerShape(26.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
-        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Done", tint = cs.onSurfaceVariant) }
+        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Done"), tint = cs.onSurfaceVariant) }
         Text("$count", color = cs.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
         Spacer(Modifier.width(8.dp))
         Row(

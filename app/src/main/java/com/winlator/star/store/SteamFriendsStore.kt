@@ -412,7 +412,7 @@ object SteamFriendsStore {
     }
 
     /** Suffix on a last-known status while the relay hasn't confirmed it. */
-    private const val STALE_SUFFIX = " · last known"
+    private const val STALE_SUFFIX = " · 上次已知"
 
     /** One-line "groups: in-game N online N away N offline N unknown N (stale N)" of the roster (diagnostics). */
     private fun agentGroupsSummary(): String {
@@ -452,7 +452,7 @@ object SteamFriendsStore {
                 friendMap[e.steamId] = SteamFriend(
                     e.steamId,
                     e.name.takeIf { it.isNotBlank() } ?: prev?.personaName ?: "",
-                    null, Presence.UNKNOWN, "Status unknown", 0, null,
+                    null, Presence.UNKNOWN, com.winlator.star.ui.simple.T("Status unknown"), 0, null,
                     prev?.avatarHash, prev?.richPresence ?: emptyMap(),
                 )
             }
@@ -523,7 +523,7 @@ object SteamFriendsStore {
                 var changed = false
                 for ((id, f) in friendMap) {
                     when {
-                        f.presence == Presence.UNKNOWN -> { friendMap[id] = f.copy(presence = Presence.OFFLINE, statusText = "Offline"); changed = true }
+                        f.presence == Presence.UNKNOWN -> { friendMap[id] = f.copy(presence = Presence.OFFLINE, statusText = com.winlator.star.ui.simple.T("Offline")); changed = true }
                         f.stale -> { friendMap[id] = f.copy(stale = false, statusText = f.statusText.removeSuffix(STALE_SUFFIX)); changed = true }
                     }
                 }
@@ -549,14 +549,14 @@ object SteamFriendsStore {
     /** Raw EPersonaState code → coarse bucket + label (the engine hands us the code, not the enum). */
     private fun classifyCode(state: Int, gameAppId: Int, gameName: String?): Pair<Presence, String> {
         if (gameAppId != 0 && state != 0) {
-            return Presence.IN_GAME to (gameName?.takeIf { it.isNotBlank() } ?: "In game")
+            return Presence.IN_GAME to (gameName?.takeIf { it.isNotBlank() } ?: com.winlator.star.ui.simple.T("In game"))
         }
         return when (state) {
-            1, 5, 6 -> Presence.ONLINE to "Online"   // Online / LookingToTrade / LookingToPlay
-            2 -> Presence.AWAY to "Busy"
-            3 -> Presence.AWAY to "Away"
-            4 -> Presence.AWAY to "Snooze"
-            else -> Presence.OFFLINE to "Offline"
+            1, 5, 6 -> Presence.ONLINE to com.winlator.star.ui.simple.T("Online")   // Online / LookingToTrade / LookingToPlay
+            2 -> Presence.AWAY to com.winlator.star.ui.simple.T("Busy")
+            3 -> Presence.AWAY to com.winlator.star.ui.simple.T("Away")
+            4 -> Presence.AWAY to com.winlator.star.ui.simple.T("Snooze")
+            else -> Presence.OFFLINE to com.winlator.star.ui.simple.T("Offline")
         }
     }
 
@@ -724,18 +724,18 @@ object SteamFriendsStore {
         if (!repo.isRustEngine) return
         try {
             if (eresult != 1) {
-                _addFeedback.value = "Couldn't send request (${SteamRepository.eresultName(eresult)})"
+                _addFeedback.value = com.winlator.star.ui.simple.T("Couldn't send request (%1$s)", SteamRepository.eresultName(eresult))
                 return
             }
             if (steamId != 0L) {
                 friendIds.add(steamId)
                 if (friendMap[steamId] == null) {
-                    friendMap[steamId] = SteamFriend(steamId, personaName, null, Presence.OFFLINE, "Offline", 0, null, null)
+                    friendMap[steamId] = SteamFriend(steamId, personaName, null, Presence.OFFLINE, com.winlator.star.ui.simple.T("Offline"), 0, null, null)
                 }
                 publish()
                 io.execute { try { rustSession()?.requestFriendPersonas(longArrayOf(steamId), RUST_PERSONA_FLAGS) } catch (_: Throwable) {} }
             }
-            _addFeedback.value = if (personaName.isNotBlank()) "Friend request sent to $personaName" else "Friend request sent"
+            _addFeedback.value = if (personaName.isNotBlank()) "已向 $personaName 发送好友请求" else com.winlator.star.ui.simple.T("Friend request sent")
         } catch (t: Throwable) {
             Log.w(TAG, "rustOnAddFriendResponse failed", t)
         }
@@ -1045,21 +1045,21 @@ object SteamFriendsStore {
                 rustSession()?.let { rs ->
                     val ok = if (id64 != null && id64 > STEAMID64_BASE) rs.addFriend(id64) else rs.addFriend(0L, q)
                     _addFeedback.value = when {
-                        !ok -> "Not connected to Steam"
-                        id64 != null && id64 > STEAMID64_BASE -> "Friend request sent"
-                        else -> "Looking up “$q”…"
+                        !ok -> com.winlator.star.ui.simple.T("Not connected to Steam")
+                        id64 != null && id64 > STEAMID64_BASE -> com.winlator.star.ui.simple.T("Friend request sent")
+                        else -> com.winlator.star.ui.simple.T("Looking up “%1$s”…", q)
                     }
                     return@execute
                 }
-                val sf = repo.steamFriends ?: run { _addFeedback.value = "Not connected to Steam"; return@execute }
+                val sf = repo.steamFriends ?: run { _addFeedback.value = com.winlator.star.ui.simple.T("Not connected to Steam"); return@execute }
                 if (id64 != null && id64 > STEAMID64_BASE) {
-                    sf.addFriend(SteamID(id64)); _addFeedback.value = "Friend request sent"
+                    sf.addFriend(SteamID(id64)); _addFeedback.value = com.winlator.star.ui.simple.T("Friend request sent")
                 } else {
-                    sf.addFriend(q); _addFeedback.value = "Looking up “$q”…"
+                    sf.addFriend(q); _addFeedback.value = com.winlator.star.ui.simple.T("Looking up “%1$s”…", q)
                 }
             } catch (t: Throwable) {
                 Log.w(TAG, "addFriend failed", t)
-                _addFeedback.value = "Couldn't send request"
+                _addFeedback.value = com.winlator.star.ui.simple.T("Couldn't send request")
             }
         }
     }
@@ -1067,7 +1067,7 @@ object SteamFriendsStore {
     /** Add/invite a friend by their numeric Steam Friend Code (the account-ID number). */
     fun addByFriendCode(code: String) {
         val accountId = code.filter { it.isDigit() }.toLongOrNull()
-        if (accountId == null || accountId <= 0L) { _addFeedback.value = "Enter a valid Friend Code"; return }
+        if (accountId == null || accountId <= 0L) { _addFeedback.value = com.winlator.star.ui.simple.T("Enter a valid Friend Code"); return }
         addFriendById(STEAMID64_BASE + accountId)
     }
 
@@ -1077,14 +1077,14 @@ object SteamFriendsStore {
         io.execute {
             try {
                 rustSession()?.let { rs ->
-                    _addFeedback.value = if (rs.addFriend(id64)) "Friend request sent" else "Not connected to Steam"
+                    _addFeedback.value = if (rs.addFriend(id64)) com.winlator.star.ui.simple.T("Friend request sent") else com.winlator.star.ui.simple.T("Not connected to Steam")
                     return@execute
                 }
-                repo.steamFriends?.addFriend(SteamID(id64)) ?: run { _addFeedback.value = "Not connected to Steam"; return@execute }
-                _addFeedback.value = "Friend request sent"
+                repo.steamFriends?.addFriend(SteamID(id64)) ?: run { _addFeedback.value = com.winlator.star.ui.simple.T("Not connected to Steam"); return@execute }
+                _addFeedback.value = com.winlator.star.ui.simple.T("Friend request sent")
             } catch (t: Throwable) {
                 Log.w(TAG, "addFriendById failed", t)
-                _addFeedback.value = "Couldn't send request"
+                _addFeedback.value = com.winlator.star.ui.simple.T("Couldn't send request")
             }
         }
     }
@@ -1240,7 +1240,7 @@ object SteamFriendsStore {
             friendIds.add(id)
             if (friendMap[id] == null) {
                 friendMap[id] = SteamFriend(
-                    id, cb.personaName ?: "", null, Presence.OFFLINE, "Offline", 0, null, null,
+                    id, cb.personaName ?: "", null, Presence.OFFLINE, com.winlator.star.ui.simple.T("Offline"), 0, null, null,
                 )
             }
             publish()
@@ -2060,7 +2060,7 @@ object SteamFriendsStore {
     }
 
     private fun placeholder(id: Long) =
-        SteamFriend(id, "", null, Presence.OFFLINE, "Offline", 0, null, null)
+        SteamFriend(id, "", null, Presence.OFFLINE, com.winlator.star.ui.simple.T("Offline"), 0, null, null)
 
     private fun relationshipOf(sf: SteamFriends?, sid: SteamID): EFriendRelationship? =
         try { sf?.getFriendRelationship(sid) } catch (_: Throwable) { null }
@@ -2073,15 +2073,15 @@ object SteamFriendsStore {
     ): Pair<Presence, String> {
         val s = state ?: EPersonaState.Offline
         if (gameAppId != 0 && s != EPersonaState.Offline) {
-            return Presence.IN_GAME to (gameName?.takeIf { it.isNotBlank() } ?: "In game")
+            return Presence.IN_GAME to (gameName?.takeIf { it.isNotBlank() } ?: com.winlator.star.ui.simple.T("In game"))
         }
         return when (s) {
             EPersonaState.Online, EPersonaState.LookingToPlay, EPersonaState.LookingToTrade ->
-                Presence.ONLINE to "Online"
-            EPersonaState.Busy -> Presence.AWAY to "Busy"
-            EPersonaState.Away -> Presence.AWAY to "Away"
-            EPersonaState.Snooze -> Presence.AWAY to "Snooze"
-            else -> Presence.OFFLINE to "Offline"
+                Presence.ONLINE to com.winlator.star.ui.simple.T("Online")
+            EPersonaState.Busy -> Presence.AWAY to com.winlator.star.ui.simple.T("Busy")
+            EPersonaState.Away -> Presence.AWAY to com.winlator.star.ui.simple.T("Away")
+            EPersonaState.Snooze -> Presence.AWAY to com.winlator.star.ui.simple.T("Snooze")
+            else -> Presence.OFFLINE to com.winlator.star.ui.simple.T("Offline")
         }
     }
 

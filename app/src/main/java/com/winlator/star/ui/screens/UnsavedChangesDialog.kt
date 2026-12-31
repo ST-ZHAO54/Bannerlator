@@ -16,13 +16,13 @@ internal fun UnsavedChangesDialog(
 ) {
     OutlinedAlertDialog(
         onDismissRequest = onKeepEditing,
-        title = { Text("Save changes?") },
-        text = { Text("You changed settings that haven't been saved yet.") },
+        title = { Text(com.winlator.star.ui.simple.T("Save changes?")) },
+        text = { Text(com.winlator.star.ui.simple.T("You changed settings that haven't been saved yet.")) },
         confirmButton = { TextButton(onClick = onSave) { Text("保存") } },
         dismissButton = {
             Row {
-                TextButton(onClick = onDiscard) { Text("Discard", color = Color(0xFFE57373)) } // intentional: destructive-action red
-                TextButton(onClick = onKeepEditing) { Text("Keep editing") }
+                TextButton(onClick = onDiscard) { Text(com.winlator.star.ui.simple.T("Discard"), color = Color(0xFFE57373)) } // intentional: destructive-action red
+                TextButton(onClick = onKeepEditing) { Text(com.winlator.star.ui.simple.T("Keep editing")) }
             }
         },
     )

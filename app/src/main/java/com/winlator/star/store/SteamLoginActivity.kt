@@ -72,10 +72,10 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
         connectWaitListener = null
         pendingUsername = null; pendingPassword = null
         val msg = when (reachState) {
-            1    -> "Steam CM connection timed out. Port 27017 may be blocked — try a VPN or mobile data."
-            2    -> "Steam is blocked on your network. A VPN is required."
-            3    -> "No internet connection detected."
-            else -> "Could not reach Steam servers. Check your network."
+            1    -> com.winlator.star.ui.simple.T("Steam CM connection timed out. Port 27017 may be blocked — try a VPN or mobile data.")
+            2    -> com.winlator.star.ui.simple.T("Steam is blocked on your network. A VPN is required.")
+            3    -> com.winlator.star.ui.simple.T("No internet connection detected.")
+            else -> com.winlator.star.ui.simple.T("Could not reach Steam servers. Check your network.")
         }
         onFailure(msg)
     }
@@ -123,7 +123,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
                         onDismiss = { guardDialog = null },
                         onSubmit = { code ->
                             guardDialog = null
-                            statusText = "Verifying…"
+                            statusText = com.winlator.star.ui.simple.T("Verifying…")
                             isStatusError = false
                             isLoading = true
                             SteamAuthManager.getInstance().submitGuardCode(code)
@@ -131,7 +131,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
                         onCancel = {
                             guardDialog = null
                             SteamAuthManager.getInstance().cancelAuth()
-                            statusText = "Sign-in cancelled."
+                            statusText = com.winlator.star.ui.simple.T("Sign-in cancelled.")
                             isStatusError = false
                             isLoading = false
                         },
@@ -192,11 +192,11 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
     private fun onLoginClicked() {
         val u = username.trim()
         val p = password
-        if (u.isEmpty()) { statusText = "Enter your username."; isStatusError = true; return }
-        if (p.isEmpty())  { statusText = "Enter your password."; isStatusError = true; return }
+        if (u.isEmpty()) { statusText = com.winlator.star.ui.simple.T("Enter your username."); isStatusError = true; return }
+        if (p.isEmpty())  { statusText = com.winlator.star.ui.simple.T("Enter your password."); isStatusError = true; return }
         hideKeyboard()
         isStatusError = false
-        statusText = "Connecting to Steam\u2026"
+        statusText = com.winlator.star.ui.simple.T("Connecting to Steam\u2026")
         isLoading = true
 
         val repo = SteamRepository.getInstance()
@@ -224,7 +224,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
                             repo.removeListener(this)
                             connectWaitListener = null
                             pendingUsername = null; pendingPassword = null
-                            runOnUiThread { onFailure("Could not connect to Steam") }
+                            runOnUiThread { onFailure(com.winlator.star.ui.simple.T("Could not connect to Steam")) }
                         }
                     }
                 }
@@ -240,8 +240,8 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
         isLoading = false
         statusText = ""
         guardDialog = GuardDialogData(
-            title     = if (codeWrong) "Incorrect code — try again" else "Steam Guard",
-            message   = "Enter the code Steam sent to your email ending in \u2026$emailDomain",
+            title     = if (codeWrong) com.winlator.star.ui.simple.T("Incorrect code — try again") else "Steam Guard",
+            message   = com.winlator.star.ui.simple.T("Enter the code Steam sent to your email ending in \u2026%1$s", emailDomain),
             isNumeric = false,
         )
     }
@@ -250,21 +250,21 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
         isLoading = false
         statusText = ""
         guardDialog = GuardDialogData(
-            title     = if (codeWrong) "Incorrect code — try again" else "Steam Guard",
-            message   = "Enter the code from your Steam Guard Mobile Authenticator app",
+            title     = if (codeWrong) com.winlator.star.ui.simple.T("Incorrect code — try again") else "Steam Guard",
+            message   = com.winlator.star.ui.simple.T("Enter the code from your Steam Guard Mobile Authenticator app"),
             isNumeric = true,
         )
     }
 
     override fun onDeviceConfirmationRequired() {
-        statusText = "Approve the login in your Steam mobile app\u2026"
+        statusText = com.winlator.star.ui.simple.T("Approve the login in your Steam mobile app\u2026")
         isStatusError = false
         isLoading = true
     }
 
     override fun onSuccess(username: String, refreshToken: String) {
         SteamRepository.getInstance().loginWithToken(username, refreshToken)
-        statusText = "Signed in!"
+        statusText = com.winlator.star.ui.simple.T("Signed in!")
         isStatusError = false
         isLoading = false
         // Back to the store-first host (singleTop + CLEAR_TOP reuses the instance that launched
@@ -278,7 +278,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
 
     override fun onFailure(reason: String) {
         isLoading = false
-        statusText = "Sign-in failed: $reason"
+        statusText = com.winlator.star.ui.simple.T("Sign-in failed: %1$s", reason)
         isStatusError = true
     }
 
@@ -333,9 +333,9 @@ private fun SteamGuardDialog(
                 OutlinedTextField(
                     value = code,
                     onValueChange = { code = it.take(5) },
-                    label = { Text("Code") },
+                    label = { Text(com.winlator.star.ui.simple.T("Code")) },
                     singleLine = true,
-                    placeholder = { Text(if (title.contains("Authenticator")) "5-digit code" else "5-character code") },
+                    placeholder = { Text(if (title.contains("Authenticator")) com.winlator.star.ui.simple.T("5-digit code") else com.winlator.star.ui.simple.T("5-character code")) },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = if (title.contains("Authenticator")) KeyboardType.Number else KeyboardType.Text,
                         imeAction = ImeAction.Done,
@@ -348,12 +348,12 @@ private fun SteamGuardDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(onClick = onCancel) { Text("Cancel") }
+                    TextButton(onClick = onCancel) { Text(com.winlator.star.ui.simple.T("Cancel")) }
                     Spacer(Modifier.width(8.dp))
                     Button(
                         onClick = { onSubmit(code.trim()) },
                         enabled = code.trim().isNotEmpty(),
-                    ) { Text("Submit") }
+                    ) { Text(com.winlator.star.ui.simple.T("Submit")) }
                 }
             }
         }
@@ -388,7 +388,7 @@ private fun SteamLoginScreen(
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Sign in to your account",
+            text = com.winlator.star.ui.simple.T("Sign in to your account"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -397,7 +397,7 @@ private fun SteamLoginScreen(
         OutlinedTextField(
             value = username,
             onValueChange = onUsernameChange,
-            label = { Text("Username") },
+            label = { Text(com.winlator.star.ui.simple.T("Username")) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth(),
@@ -407,7 +407,7 @@ private fun SteamLoginScreen(
         OutlinedTextField(
             value = password,
             onValueChange = onPasswordChange,
-            label = { Text("Password") },
+            label = { Text(com.winlator.star.ui.simple.T("Password")) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
@@ -424,7 +424,7 @@ private fun SteamLoginScreen(
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = deckShape(8.dp),
-        ) { Text("Sign In") }
+        ) { Text(com.winlator.star.ui.simple.T("Sign In")) }
         Spacer(Modifier.height(12.dp))
 
         // QR sign-in re-enabled: a QR-originated session stores the same
@@ -434,7 +434,7 @@ private fun SteamLoginScreen(
         // advisory to fall back to username + password if downloads or the
         // session keep dropping after signing in this way.
         TextButton(onClick = onQrClick) {
-            Text("Sign in with QR Code")
+            Text(com.winlator.star.ui.simple.T("Sign in with QR Code"))
         }
         if (onSavedAccountsClick != null) {
             // Accounts signed in to before: pick one to switch without typing the password again.

@@ -508,7 +508,7 @@ internal fun LabNpuPage(onNavigate: (String) -> Unit, vm: ShortcutsViewModel = v
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(start = pad, end = pad, top = 4.dp, bottom = pad + 12.dp),
         ) {
-            Text("NPU", color = SimpleStrong, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("NPU"), color = SimpleStrong, fontFamily = SoraFamily, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, maxLines = 1)
             if (game != null) {
                 NpuGamePage(
                     game = game, games = games, kit = kit, version = version,

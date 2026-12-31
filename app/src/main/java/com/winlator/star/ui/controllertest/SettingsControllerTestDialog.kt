@@ -159,8 +159,8 @@ fun SettingsControllerTestDialog(
                         } else {
                             ControllerTestPanel(
                                 snapshot = snap,
-                                title = "Test your controller",
-                                subtitle = snap?.deviceName?.takeIf { it.isNotEmpty() } ?: (padName ?: "Press any button on your controller"),
+                                title = com.winlator.star.ui.simple.T("Test your controller"),
+                                subtitle = snap?.deviceName?.takeIf { it.isNotEmpty() } ?: (padName ?: com.winlator.star.ui.simple.T("Press any button on your controller")),
                                 resetKey = Unit,
                                 manualArt = manualArt,
                                 onArtChange = { manualArt = it },
@@ -186,8 +186,8 @@ internal fun TestBindToggle(bind: Boolean, onChange: (Boolean) -> Unit) {
             .clip(RoundedCornerShape(10.dp))
             .border(1.dp, cs.outline, RoundedCornerShape(10.dp))
     ) {
-        SegItem("Test", !bind, cs.primary, cs.onPrimary, cs.onSurfaceVariant) { onChange(false) }
-        SegItem("Bind", bind, cs.primary, cs.onPrimary, cs.onSurfaceVariant) { onChange(true) }
+        SegItem(com.winlator.star.ui.simple.T("Test"), !bind, cs.primary, cs.onPrimary, cs.onSurfaceVariant) { onChange(false) }
+        SegItem(com.winlator.star.ui.simple.T("Bind"), bind, cs.primary, cs.onPrimary, cs.onSurfaceVariant) { onChange(true) }
     }
 }
 

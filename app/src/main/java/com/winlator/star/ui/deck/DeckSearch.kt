@@ -93,20 +93,20 @@ internal data class SearchDestination(
 
 /** Everything the search lists besides games. Keywords widen the match beyond the title. */
 private val DESTINATIONS = listOf(
-    SearchDestination("Home", "Library", Icons.Filled.SportsEsports, "library games shelf continue playing all games shortcuts add game import folder", route = DeckRoutes.HOME),
-    SearchDestination("Stores", "Steam", Icons.Filled.Storefront, "store sign in library download", route = DeckRoutes.STORES),
-    SearchDestination("Steam", "Stores › Steam", Icons.Filled.Storefront, "steam valve store friends", store = Screen.Steam),
-    SearchDestination("Containers", "Wine prefixes and their settings", Icons.Filled.Inventory2, "container wine prefix drive c new container", route = Screen.Containers.route),
-    SearchDestination("Components", "Wine, Proton, DXVK, VKD3D, Box64, FEX, drivers", Icons.Filled.Extension, "components contents dxvk vkd3d proton wine box64 fex fexcore wowbox64 d7vk wcp driver turnip install", route = DeckRoutes.COMPONENTS),
-    SearchDestination("Controls", "On-screen profiles, bindings, controller test", Icons.Filled.SportsEsports, "controls input controller gamepad bindings on-screen touch profile test", route = DeckRoutes.CONTROLS),
-    SearchDestination("Tools", "Files, saves, logs", Icons.Filled.Build, "tools", route = DeckRoutes.TOOLS),
-    SearchDestination("File Manager", "Tools › Files", Icons.Filled.FolderOpen, "files folders browse unpack archive 7z zip", route = Screen.FileManager.route),
-    SearchDestination("Save Manager", "Tools › Saves", Icons.Filled.Save, "saves backup restore cloud sync", route = Screen.SaveManager.route),
-    SearchDestination("Wrappers", "Components › Wrappers", Icons.Filled.Layers, "wrapper vulkan graphics", route = Screen.Wrappers.route),
-    SearchDestination("Adrenotools", "Components › Adrenotools", Icons.Filled.Memory, "gpu driver adreno turnip mesa", route = Screen.AdrenoTools.route),
-    SearchDestination("Settings", "App settings", Icons.Filled.Settings, "settings preferences appearance theme accent interface style font performance network storage backup advanced", route = DeckSettingsRoutes.APP),
-    SearchDestination("Logs", "Tools › Logs", Icons.Filled.Description, "logs log manager debug wine dxvk", route = DeckRoutes.TOOLS, toolsTab = DeckToolsTabs.LOGS),
-    SearchDestination("About", "Version, updates and credits", Icons.Filled.Info, "about version update credits license", about = true),
+    SearchDestination(com.winlator.star.ui.simple.T("Home"), com.winlator.star.ui.simple.T("Library"), Icons.Filled.SportsEsports, com.winlator.star.ui.simple.T("library games shelf continue playing all games shortcuts add game import folder"), route = DeckRoutes.HOME),
+    SearchDestination(com.winlator.star.ui.simple.T("Stores"), "Steam", Icons.Filled.Storefront, com.winlator.star.ui.simple.T("store sign in library download"), route = DeckRoutes.STORES),
+    SearchDestination("Steam", com.winlator.star.ui.simple.T("Stores › Steam"), Icons.Filled.Storefront, com.winlator.star.ui.simple.T("steam valve store friends"), store = Screen.Steam),
+    SearchDestination(com.winlator.star.ui.simple.T("Containers"), com.winlator.star.ui.simple.T("Wine prefixes and their settings"), Icons.Filled.Inventory2, com.winlator.star.ui.simple.T("container wine prefix drive c new container"), route = Screen.Containers.route),
+    SearchDestination(com.winlator.star.ui.simple.T("Components"), com.winlator.star.ui.simple.T("Wine, Proton, DXVK, VKD3D, Box64, FEX, drivers"), Icons.Filled.Extension, com.winlator.star.ui.simple.T("components contents dxvk vkd3d proton wine box64 fex fexcore wowbox64 d7vk wcp driver turnip install"), route = DeckRoutes.COMPONENTS),
+    SearchDestination(com.winlator.star.ui.simple.T("Controls"), com.winlator.star.ui.simple.T("On-screen profiles, bindings, controller test"), Icons.Filled.SportsEsports, com.winlator.star.ui.simple.T("controls input controller gamepad bindings on-screen touch profile test"), route = DeckRoutes.CONTROLS),
+    SearchDestination(com.winlator.star.ui.simple.T("Tools"), com.winlator.star.ui.simple.T("Files, saves, logs"), Icons.Filled.Build, com.winlator.star.ui.simple.T("tools"), route = DeckRoutes.TOOLS),
+    SearchDestination(com.winlator.star.ui.simple.T("File Manager"), com.winlator.star.ui.simple.T("Tools › Files"), Icons.Filled.FolderOpen, com.winlator.star.ui.simple.T("files folders browse unpack archive 7z zip"), route = Screen.FileManager.route),
+    SearchDestination(com.winlator.star.ui.simple.T("Save Manager"), com.winlator.star.ui.simple.T("Tools › Saves"), Icons.Filled.Save, com.winlator.star.ui.simple.T("saves backup restore cloud sync"), route = Screen.SaveManager.route),
+    SearchDestination(com.winlator.star.ui.simple.T("Wrappers"), com.winlator.star.ui.simple.T("Components › Wrappers"), Icons.Filled.Layers, com.winlator.star.ui.simple.T("wrapper vulkan graphics"), route = Screen.Wrappers.route),
+    SearchDestination("Adrenotools", com.winlator.star.ui.simple.T("Components › Adrenotools"), Icons.Filled.Memory, com.winlator.star.ui.simple.T("gpu driver adreno turnip mesa"), route = Screen.AdrenoTools.route),
+    SearchDestination(com.winlator.star.ui.simple.T("Settings"), com.winlator.star.ui.simple.T("App settings"), Icons.Filled.Settings, com.winlator.star.ui.simple.T("settings preferences appearance theme accent interface style font performance network storage backup advanced"), route = DeckSettingsRoutes.APP),
+    SearchDestination(com.winlator.star.ui.simple.T("Logs"), com.winlator.star.ui.simple.T("Tools › Logs"), Icons.Filled.Description, com.winlator.star.ui.simple.T("logs log manager debug wine dxvk"), route = DeckRoutes.TOOLS, toolsTab = DeckToolsTabs.LOGS),
+    SearchDestination("关于", com.winlator.star.ui.simple.T("Version, updates and credits"), Icons.Filled.Info, com.winlator.star.ui.simple.T("about version update credits license"), about = true),
 )
 
 /**
@@ -184,7 +184,7 @@ private fun DeckSearchPanel(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Search everything",
+                            com.winlator.star.ui.simple.T("Search everything"),
                             color = cs.onSurface,
                             fontFamily = SoraFamily,
                             fontWeight = FontWeight.Bold,
@@ -200,7 +200,7 @@ private fun DeckSearchPanel(
                                     .clickable(onClick = onDismiss)
                                     .size(44.dp),
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = "Close", tint = ink.onSurface)
+                                Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = ink.onSurface)
                             }
                         }
                     }
@@ -208,7 +208,7 @@ private fun DeckSearchPanel(
                         value = query,
                         onValueChange = { query = it },
                         singleLine = true,
-                        placeholder = { Text("Games, screens and tools") },
+                        placeholder = { Text(com.winlator.star.ui.simple.T("Games, screens and tools")) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = {
@@ -224,7 +224,7 @@ private fun DeckSearchPanel(
                     LazyColumn(modifier = Modifier.heightIn(max = 560.dp)) {
                         if (games.isNotEmpty()) {
                             item(key = "h-games") {
-                                DeckSectionLabel(if (q.isEmpty()) "Recently played" else "Games · ${games.size}")
+                                DeckSectionLabel(if (q.isEmpty()) com.winlator.star.ui.simple.T("Recently played") else "游戏 · ${games.size}")
                             }
                             items(games, key = { "g:" + it.file.path }) { s ->
                                 SearchResultRow(
@@ -237,7 +237,7 @@ private fun DeckSearchPanel(
                             }
                         }
                         if (places.isNotEmpty()) {
-                            item(key = "h-places") { DeckSectionLabel("Screens and tools · ${places.size}", Modifier.padding(top = 8.dp)) }
+                            item(key = "h-places") { DeckSectionLabel(com.winlator.star.ui.simple.T("Screens and tools · %1$s", places.size), Modifier.padding(top = 8.dp)) }
                             items(places, key = { "d:" + it.title }) { d ->
                                 SearchResultRow(d.title, d.path, d.icon, null) { openDestination(d, onOpenRoute, onLaunchStore, onAbout) }
                             }
@@ -245,7 +245,7 @@ private fun DeckSearchPanel(
                         if (q.isNotEmpty() && games.isEmpty() && places.isEmpty()) {
                             item(key = "none") {
                                 Text(
-                                    "Nothing matches \"${query.trim()}\".",
+                                    com.winlator.star.ui.simple.T("Nothing matches \"%1$s\".", query.trim()),
                                     color = cs.onSurfaceVariant,
                                     fontSize = 14.sp,
                                     modifier = Modifier.padding(12.dp),

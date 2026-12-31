@@ -136,7 +136,7 @@ internal fun UninstallProgressDialog(gameName: String) {
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
                     Text(
-                        text = "Uninstalling $gameName…",
+                        text = com.winlator.star.ui.simple.T("Uninstalling %1$s…", gameName),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(start = 20.dp),

@@ -414,7 +414,7 @@ internal fun SimpleSettingsEditor(
         if (control == null) textFor = null
         else OutlinedAlertDialog(
             onDismissRequest = { textFor = null },
-            confirmButton = { TextButton(onClick = { textFor = null }) { Text("Done") } },
+            confirmButton = { TextButton(onClick = { textFor = null }) { Text(com.winlator.star.ui.simple.T("Done")) } },
             title = { Text(def.label) },
             text = { TextControl(control, source.value(def), enabled = true) { v -> pick(def, v) } },
         )
@@ -422,7 +422,7 @@ internal fun SimpleSettingsEditor(
     coresFor?.let { def ->
         OutlinedAlertDialog(
             onDismissRequest = { coresFor = null },
-            confirmButton = { TextButton(onClick = { coresFor = null }) { Text("Done") } },
+            confirmButton = { TextButton(onClick = { coresFor = null }) { Text(com.winlator.star.ui.simple.T("Done")) } },
             title = { Text(def.label) },
             text = { CoresControl(source.value(def), enabled = true) { v -> pick(def, v) } },
         )
@@ -471,7 +471,7 @@ internal fun SimpleSettingsEditor(
             OutlinedAlertDialog(
                 onDismissRequest = { pendingConfirm = null },
                 confirmButton = { TextButton(onClick = { pendingConfirm = null; source.set(def, v) }) { Text(ask.confirmLabel) } },
-                dismissButton = { TextButton(onClick = { pendingConfirm = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { pendingConfirm = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
                 title = { Text(ask.title) },
                 text = { Text(ask.body) },
             )
@@ -548,7 +548,7 @@ private fun EditorTitle(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.background(accent.copy(alpha = 0.2f), SimpleShape).padding(horizontal = 10.dp, vertical = 3.dp),
                 ) {
-                    Text("Unsaved", color = SimpleStrong, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text(com.winlator.star.ui.simple.T("Unsaved"), color = SimpleStrong, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     SimpleGlyph("X")
                 }
             }

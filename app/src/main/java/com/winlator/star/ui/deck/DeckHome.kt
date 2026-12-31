@@ -143,15 +143,15 @@ import kotlinx.coroutines.withContext
 
 /** How the Deck library lays out games. Wall and console live in Big Picture, which the toolbar links to. */
 private enum class LibraryMode(val label: String, val icon: ImageVector) {
-    SHELF("Shelf", Icons.Filled.ViewDay),
-    GRID("Grid", Icons.Filled.GridView),
-    COMPACT("Compact", Icons.Filled.GridOn),
-    LIST("List", Icons.AutoMirrored.Filled.List),
+    SHELF(com.winlator.star.ui.simple.T("Shelf"), Icons.Filled.ViewDay),
+    GRID(com.winlator.star.ui.simple.T("Grid"), Icons.Filled.GridView),
+    COMPACT(com.winlator.star.ui.simple.T("Compact"), Icons.Filled.GridOn),
+    LIST(com.winlator.star.ui.simple.T("List"), Icons.AutoMirrored.Filled.List),
     // The Games screen's XMB (cover row + options column), drawn in Home's library area.
     XMB("XMB", Icons.Filled.ViewCarousel),
 }
 
-private enum class PlayedFilter(val label: String) { ANY("Any"), PLAYED("Played"), NEVER("Never played") }
+private enum class PlayedFilter(val label: String) { ANY(com.winlator.star.ui.simple.T("Any")), PLAYED("已游玩"), NEVER(com.winlator.star.ui.simple.T("Never played")) }
 
 private const val PREF_MODE = "deck_library_mode"
 private const val PREF_SORT = "deck_library_sort"
@@ -320,7 +320,7 @@ internal fun DeckHome(
         if (xmbHome) return@DisposableEffect onDispose {}
         val open: () -> Unit = { focusedNow?.let { menuFor = it } }
         deckActions.options.value = open
-        deckActions.optionsLabel.value = "Game options"
+        deckActions.optionsLabel.value = com.winlator.star.ui.simple.T("Game options")
         onDispose { if (deckActions.options.value === open) deckActions.options.value = null }
     }
 
@@ -443,14 +443,14 @@ internal fun DeckHome(
                 DeckHero(
                     shortcut = s,
                     eyebrow = when {
-                        continuePlaying.firstOrNull() == s && (st.lastPlayed > 0L || st.ms > 0L) -> "Continue playing"
-                        st.ms > 0L || st.lastPlayed > 0L -> "In your library"
-                        else -> "Ready to play"
+                        continuePlaying.firstOrNull() == s && (st.lastPlayed > 0L || st.ms > 0L) -> com.winlator.star.ui.simple.T("Continue playing")
+                        st.ms > 0L || st.lastPlayed > 0L -> com.winlator.star.ui.simple.T("In your library")
+                        else -> com.winlator.star.ui.simple.T("Ready to play")
                     },
                     meta = buildList {
                         add(Icons.Filled.Storefront to storeLabelOf(s))
                         add(Icons.Filled.Schedule to playtimeLabel(st.ms))
-                        if (last != null) add(Icons.Filled.CalendarMonth to "Last played ${last.lowercase().takeIf { last == "Today" || last == "Yesterday" } ?: last}")
+                        if (last != null) add(Icons.Filled.CalendarMonth to "上次游玩：$last")
                         if (!AndroidGames.isAndroidEntry(s)) s.container?.name?.takeIf { it.isNotEmpty() }?.let { add(Icons.Filled.Inventory2 to it) }
                     },
                     height = heroHeight,
@@ -480,18 +480,18 @@ internal fun DeckHome(
                 emptyFiltered()
             } else {
                 if (continuePlaying.isNotEmpty() && filter.activeCount == 0) {
-                    DeckShelf("Continue playing", "continue", continuePlaying, wide = true, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { s ->
+                    DeckShelf(com.winlator.star.ui.simple.T("Continue playing"), "continue", continuePlaying, wide = true, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { s ->
                         val st = stats[s.file.path]
-                        lastPlayedLabel(context, st?.lastPlayed ?: 0L)?.let { "Last played " + (if (it == "Today" || it == "Yesterday") it.lowercase() else it) }
+                        lastPlayedLabel(context, st?.lastPlayed ?: 0L)?.let { "上次游玩：$it" }
                             ?: playtimeLabel(st?.ms ?: 0L)
                     }
                 }
-                DeckShelf("Installed", "installed", visible, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { playtimeLabel(stats[it.file.path]?.ms ?: 0L) }
+                DeckShelf(com.winlator.star.ui.simple.T("Installed"), "installed", visible, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { playtimeLabel(stats[it.file.path]?.ms ?: 0L) }
                 storeShelves.forEach { (label, list) ->
                     DeckShelf(label, "store-$label", list, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { playtimeLabel(stats[it.file.path]?.ms ?: 0L) }
                 }
                 if (shortcuts.size > 1 && filter.activeCount == 0) {
-                    DeckShelf("Recently added", "recent", recentlyAdded, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { storeLabelOf(it) }
+                    DeckShelf(com.winlator.star.ui.simple.T("Recently added"), "recent", recentlyAdded, onFocus = onFocus, onOpen = onOpenGame, onMenu = onMenu) { storeLabelOf(it) }
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -657,9 +657,9 @@ private fun LibraryToolbar(
             }
             Spacer(Modifier.width(8.dp))
         }
-        DeckButton(if (filterCount > 0) "Filters · $filterCount" else "Filter & sort", Icons.Filled.FilterList, onFilter)
-        DeckButton("Add games", Icons.Filled.Add, onAddGame)
-        IconTile(Icons.Filled.Public, "Community configs", onCommunity)
+        DeckButton(if (filterCount > 0) "筛选 · $filterCount" else com.winlator.star.ui.simple.T("Filter & sort"), Icons.Filled.FilterList, onFilter)
+        DeckButton(com.winlator.star.ui.simple.T("Add games"), Icons.Filled.Add, onAddGame)
+        IconTile(Icons.Filled.Public, com.winlator.star.ui.simple.T("Community configs"), onCommunity)
         // Steam friends and chat; renders only while signed in to Steam.
         Box(
             contentAlignment = Alignment.Center,
@@ -667,7 +667,7 @@ private fun LibraryToolbar(
         ) {
             SteamFriendsAction(tint = cs.onSurface)
         }
-        IconTile(Icons.Filled.Tv, "Big Picture", onBigPicture)
+        IconTile(Icons.Filled.Tv, com.winlator.star.ui.simple.T("Big Picture"), onBigPicture)
     }
 }
 
@@ -718,11 +718,11 @@ private fun FilteredEmpty(onClear: () -> Unit, onAddGame: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
     ) {
         Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = cs.primary, modifier = Modifier.size(40.dp))
-        Text("No games match these filters", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp)
-        Text("Clear the filters to see your whole library.", color = cs.onSurfaceVariant, fontSize = 14.sp)
+        Text(com.winlator.star.ui.simple.T("No games match these filters"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp)
+        Text(com.winlator.star.ui.simple.T("Clear the filters to see your whole library."), color = cs.onSurfaceVariant, fontSize = 14.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DeckButton("Clear filters", Icons.Filled.Close, onClear, primary = true)
-            DeckButton("Add games", Icons.Filled.Add, onAddGame)
+            DeckButton(com.winlator.star.ui.simple.T("Clear filters"), Icons.Filled.Close, onClear, primary = true)
+            DeckButton(com.winlator.star.ui.simple.T("Add games"), Icons.Filled.Add, onAddGame)
         }
     }
 }
@@ -759,10 +759,10 @@ private fun LibraryFilterDialog(
                     .padding(22.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Filter & sort", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.weight(1f))
-                    Text("Showing $shown of $total", color = cs.onSurfaceVariant, fontSize = 13.5.sp)
+                    Text(com.winlator.star.ui.simple.T("Filter & sort"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.weight(1f))
+                    Text(com.winlator.star.ui.simple.T("Showing %1$s of %2$s", shown, total), color = cs.onSurfaceVariant, fontSize = 13.5.sp)
                 }
-                DeckSectionLabel("Sort by", Modifier.padding(top = 8.dp))
+                DeckSectionLabel(com.winlator.star.ui.simple.T("Sort by"), Modifier.padding(top = 8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     LibrarySort.entries.forEachIndexed { i, s ->
                         DeckChoiceChip(
@@ -772,7 +772,7 @@ private fun LibraryFilterDialog(
                         ) { onChange(filter.copy(sort = s)) }
                     }
                 }
-                DeckSectionLabel("Store", Modifier.padding(top = 8.dp))
+                DeckSectionLabel(com.winlator.star.ui.simple.T("Store"), Modifier.padding(top = 8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     (STORE_SHELVES.map { it.first } + "Linux").forEach { label ->
                         val on = label in filter.stores
@@ -781,16 +781,16 @@ private fun LibraryFilterDialog(
                         }
                     }
                 }
-                DeckSectionLabel("Played", Modifier.padding(top = 8.dp))
+                DeckSectionLabel(com.winlator.star.ui.simple.T("Played"), Modifier.padding(top = 8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PlayedFilter.entries.forEach { p ->
                         DeckChoiceChip(p.label, selected = filter.played == p) { onChange(filter.copy(played = p)) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 14.dp)) {
-                    DeckButton("Clear filters", Icons.Filled.Close, { onChange(LibraryFilter(sort = filter.sort)) })
+                    DeckButton(com.winlator.star.ui.simple.T("Clear filters"), Icons.Filled.Close, { onChange(LibraryFilter(sort = filter.sort)) })
                     Spacer(Modifier.weight(1f))
-                    DeckButton("Done", null, onDismiss, primary = true, glyph = "B")
+                    DeckButton(com.winlator.star.ui.simple.T("Done"), null, onDismiss, primary = true, glyph = "B")
                 }
             }
         }
@@ -904,10 +904,10 @@ private fun DeckHero(
                     // Room for the focus glow, which a scroll container would otherwise clip.
                     .padding(6.dp),
             ) {
-                DeckButton("Play", Icons.Filled.PlayArrow, onPlay, primary = true, big = true, modifier = Modifier.focusRequester(playRequester))
-                DeckButton("Game page", Icons.Filled.Info, onGamePage)
-                if (onSettings != null) DeckButton("Settings", Icons.Filled.Tune, onSettings)
-                DeckButton("Options", Icons.Filled.MoreHoriz, onOptions, glyph = "X")
+                DeckButton(com.winlator.star.ui.simple.T("Play"), Icons.Filled.PlayArrow, onPlay, primary = true, big = true, modifier = Modifier.focusRequester(playRequester))
+                DeckButton(com.winlator.star.ui.simple.T("Game page"), Icons.Filled.Info, onGamePage)
+                if (onSettings != null) DeckButton(com.winlator.star.ui.simple.T("Settings"), Icons.Filled.Tune, onSettings)
+                DeckButton(com.winlator.star.ui.simple.T("Options"), Icons.Filled.MoreHoriz, onOptions, glyph = "X")
             }
         }
     }
@@ -1086,9 +1086,9 @@ private fun DeckListRow(
         }
         Spacer(Modifier.width(10.dp))
         if (compact) {
-            IconTile(Icons.Filled.PlayArrow, "Play", onPlay)
+            IconTile(Icons.Filled.PlayArrow, com.winlator.star.ui.simple.T("Play"), onPlay)
         } else {
-            DeckButton("Play", Icons.Filled.PlayArrow, onPlay, primary = true)
+            DeckButton(com.winlator.star.ui.simple.T("Play"), Icons.Filled.PlayArrow, onPlay, primary = true)
         }
         Spacer(Modifier.width(6.dp))
         Box(
@@ -1099,7 +1099,7 @@ private fun DeckListRow(
                 .clickable(onClick = onMenu)
                 .size(44.dp),
         ) {
-            Icon(Icons.Filled.MoreVert, contentDescription = "Game options", tint = cs.onSurfaceVariant)
+            Icon(Icons.Filled.MoreVert, contentDescription = com.winlator.star.ui.simple.T("Game options"), tint = cs.onSurfaceVariant)
         }
     }
 }
@@ -1120,14 +1120,14 @@ private fun DeckEmptyLibrary(modifier: Modifier, addRequester: FocusRequester, o
                 .padding(28.dp),
         ) {
             Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = cs.primary, modifier = Modifier.size(48.dp))
-            Text("Your library is empty", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+            Text(com.winlator.star.ui.simple.T("Your library is empty"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp)
             Text(
-                "Add a game you already have on this device, or install one from a store on the Stores tab.",
+                com.winlator.star.ui.simple.T("Add a game you already have on this device, or install one from a store on the Stores tab."),
                 color = cs.onSurfaceVariant,
                 fontSize = 14.sp,
             )
             Spacer(Modifier.height(6.dp))
-            DeckButton("Add a game", Icons.Filled.Add, onAddGame, primary = true, big = true, modifier = Modifier.focusRequester(addRequester))
+            DeckButton(com.winlator.star.ui.simple.T("Add a game"), Icons.Filled.Add, onAddGame, primary = true, big = true, modifier = Modifier.focusRequester(addRequester))
         }
     }
 }

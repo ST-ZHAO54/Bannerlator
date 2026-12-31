@@ -113,7 +113,7 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
     Box(modifier = Modifier.fillMaxSize()) {
         if (saves.isEmpty() && !isLoading) {
             Text(
-                text = "No saves yet. Tap + to add one.",
+                text = com.winlator.star.ui.simple.T("No saves yet. Tap + to add one."),
                 color = OnSurfaceVariant,
                 modifier = Modifier.align(Alignment.Center),
             )
@@ -149,7 +149,7 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
                     containerColor = Surface,
                     modifier = Modifier.size(48.dp),
                 ) {
-                    Icon(imageVector = Icons.Filled.FolderOpen, contentDescription = "Import save", tint = MaterialTheme.colorScheme.primary)
+                    Icon(imageVector = Icons.Filled.FolderOpen, contentDescription = com.winlator.star.ui.simple.T("Import save"), tint = MaterialTheme.colorScheme.primary)
                 }
                 DropdownMenu(
                     expanded = showImportMenu,
@@ -158,7 +158,7 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
                 ) {
                     DropdownMenuItem(text = { Text("浏览文件") }, onClick = {
                         showImportMenu = false
-                        importInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, "Select save archive"))
+                        importInAppLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.SAVE, com.winlator.star.ui.simple.T("Select save archive")))
                     })
                     MenuItemDivider()
                     DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = {
@@ -171,7 +171,7 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
                 onClick = { showNewSaveDialog = true },
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
-                Icon(imageVector = Icons.Filled.Add, contentDescription = "Add save", tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(imageVector = Icons.Filled.Add, contentDescription = com.winlator.star.ui.simple.T("Add save"), tint = MaterialTheme.colorScheme.onPrimary)
             }
         }
 
@@ -221,7 +221,7 @@ fun SavesScreen(vm: SavesViewModel = viewModel()) {
             onConfirm = { container ->
                 transferTarget = null
                 vm.transferSave(save, container) { ok, msg ->
-                    Toast.makeText(context, if (ok) "Transfer complete" else msg, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, if (ok) com.winlator.star.ui.simple.T("Transfer complete") else msg, Toast.LENGTH_SHORT).show()
                 }
             },
         )
@@ -282,7 +282,7 @@ private fun SaveItem(
         }
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(imageVector = Icons.Filled.MoreVert, contentDescription = "Options", tint = OnSurfaceVariant)
+                Icon(imageVector = Icons.Filled.MoreVert, contentDescription = com.winlator.star.ui.simple.T("Options"), tint = OnSurfaceVariant)
             }
             DropdownMenu(
                 expanded = menuExpanded,
@@ -362,7 +362,7 @@ private fun NewSaveDialog(
                     onExpandedChange = { dropdownExpanded = it },
                 ) {
                     OutlinedTextField(
-                        value = selectedContainer?.getName() ?: if (containers.isEmpty()) "No containers" else "",
+                        value = selectedContainer?.getName() ?: if (containers.isEmpty()) com.winlator.star.ui.simple.T("No containers") else "",
                         onValueChange = {},
                         readOnly = true,
                         label = { Text("容器") },
@@ -395,7 +395,7 @@ private fun NewSaveDialog(
                             }
                             filePickerLauncher.launch(intent)
                         } else {
-                            Toast.makeText(context, "Select a container first", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("Select a container first"), Toast.LENGTH_SHORT).show()
                         }
                     },
                     shape = RoundedCornerShape(20.dp),
@@ -413,7 +413,7 @@ private fun NewSaveDialog(
                 if (title.isNotBlank() && selectedPath.isNotEmpty() && selectedContainer != null) {
                     onConfirm(title.trim(), selectedPath, selectedContainer)
                 } else {
-                    Toast.makeText(context, "Fill all fields", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Fill all fields"), Toast.LENGTH_SHORT).show()
                 }
             }) { Text("确定") }
         },
@@ -453,7 +453,7 @@ private fun EditSaveDialog(
                 if (title.isNotBlank()) {
                     onConfirm(title.trim())
                 } else {
-                    Toast.makeText(context, "Name is required", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Name is required"), Toast.LENGTH_SHORT).show()
                 }
             }) { Text("确定") }
         },
@@ -480,7 +480,7 @@ private fun TransferSaveDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "Transfer \"${save.getTitle()}\" to:",
+                    com.winlator.star.ui.simple.T("Transfer \"%1$s\" to:", save.getTitle()),
                     fontSize = 13.sp,
                     color = OnSurfaceVariant,
                 )
@@ -489,7 +489,7 @@ private fun TransferSaveDialog(
                     onExpandedChange = { dropdownExpanded = it },
                 ) {
                     OutlinedTextField(
-                        value = containers.getOrNull(selectedIndex)?.getName() ?: "No containers",
+                        value = containers.getOrNull(selectedIndex)?.getName() ?: com.winlator.star.ui.simple.T("No containers"),
                         onValueChange = {},
                         readOnly = true,
                         label = { Text("容器") },
@@ -539,7 +539,7 @@ private fun ImportContainerSelectDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "Select target container:",
+                    com.winlator.star.ui.simple.T("Select target container:"),
                     fontSize = 13.sp,
                     color = OnSurfaceVariant,
                 )
@@ -548,7 +548,7 @@ private fun ImportContainerSelectDialog(
                     onExpandedChange = { dropdownExpanded = it },
                 ) {
                     OutlinedTextField(
-                        value = containers.getOrNull(selectedIndex)?.getName() ?: "No containers",
+                        value = containers.getOrNull(selectedIndex)?.getName() ?: com.winlator.star.ui.simple.T("No containers"),
                         onValueChange = {},
                         readOnly = true,
                         label = { Text("容器") },

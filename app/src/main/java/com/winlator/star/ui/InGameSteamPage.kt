@@ -254,15 +254,15 @@ internal fun SteamGameContent(state: XServerDrawerState) {
     val appId by state.steamAppId.collectAsState()
     val menuOpen by XServerDialogState.menuOpen.collectAsState()
     val ach = rememberInGameAchievements(appId, active = menuOpen)
-    Text("Steam", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = cs.onSurface)
+    Text(com.winlator.star.ui.simple.T("Steam"), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = cs.onSurface)
     Spacer(Modifier.height(2.dp))
-    Text("Steam achievements, guides and friends", color = cs.onSurfaceVariant, fontSize = 12.sp)
+    Text(com.winlator.star.ui.simple.T("Steam achievements, guides and friends"), color = cs.onSurfaceVariant, fontSize = 12.sp)
     Spacer(Modifier.height(8.dp))
     if (appId > 0) SteamGameSections(state, appId, ach, menuOpen)
     val friendsSource by com.winlator.star.store.InGameFriendsSource.state.collectAsState()
     var friendsOpen by remember(appId) { mutableStateOf(false) }
     if (friendsSource.tabVisible) {
-        ClassicDropHeader("Friends", null, friendsOpen) { friendsOpen = !friendsOpen }
+        ClassicDropHeader(com.winlator.star.ui.simple.T("Friends"), null, friendsOpen) { friendsOpen = !friendsOpen }
         // The roster scrolls by itself (a lazy list), so it gets a fixed height inside the drawer's scrolling column.
         if (friendsOpen) Box(Modifier.fillMaxWidth().height(420.dp)) { FriendsContent(state) }
     }
@@ -274,11 +274,11 @@ private fun SteamGameSections(state: XServerDrawerState, appId: Int, ach: SteamP
     var achOpen by remember(appId) { mutableStateOf(false) }
     var guidesOpen by remember(appId) { mutableStateOf(false) }
     val message = steamPageMessage(ach)
-    ClassicDropHeader("Achievements", if (message == null && ach.total > 0) "${ach.done}/${ach.total}" else null, achOpen) { achOpen = !achOpen }
+    ClassicDropHeader(com.winlator.star.ui.simple.T("Achievements"), if (message == null && ach.total > 0) "${ach.done}/${ach.total}" else null, achOpen) { achOpen = !achOpen }
     if (achOpen) {
         if (message != null) Text(message, color = cs.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(4.dp))
         else {
-            AchievementProgress(ach.done, ach.total, "${ach.done} of ${ach.total} achievements", barHeight = 6.dp)
+            AchievementProgress(ach.done, ach.total, com.winlator.star.ui.simple.T("%1$s of %2$s achievements", ach.done, ach.total), barHeight = 6.dp)
             steamPageNote(ach)?.let {
                 Text(it, color = cs.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
             }
@@ -288,12 +288,12 @@ private fun SteamGameSections(state: XServerDrawerState, appId: Int, ach: SteamP
     }
     val (guides, guidesFailed) = rememberSteamGuides(appId, guidesOpen && menuOpen)
     var reading by remember { mutableStateOf<SteamGuide?>(null) }
-    ClassicDropHeader("Guides", guides?.takeIf { it.isNotEmpty() }?.size?.toString(), guidesOpen) { guidesOpen = !guidesOpen }
+    ClassicDropHeader(com.winlator.star.ui.simple.T("Guides"), guides?.takeIf { it.isNotEmpty() }?.size?.toString(), guidesOpen) { guidesOpen = !guidesOpen }
     if (guidesOpen) {
         val info = when {
-            guidesFailed -> "Steam could not be reached. Try again later."
-            guides == null -> "Loading guides…"
-            guides.isEmpty() -> "This game has no guides yet."
+            guidesFailed -> com.winlator.star.ui.simple.T("Steam could not be reached. Try again later.")
+            guides == null -> com.winlator.star.ui.simple.T("Loading guides…")
+            guides.isEmpty() -> com.winlator.star.ui.simple.T("This game has no guides yet.")
             else -> null
         }
         if (info != null) Text(info, color = cs.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(4.dp))
@@ -339,7 +339,7 @@ private fun ClassicGuideRow(g: SteamGuide, onOpen: () -> Unit) {
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(g.title, color = cs.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            val line = listOf(guideStars(g.stars), if (g.author.isNotEmpty()) "by ${g.author}" else "").filter { it.isNotEmpty() }.joinToString("  ")
+            val line = listOf(guideStars(g.stars), if (g.author.isNotEmpty()) com.winlator.star.ui.simple.T("by %1$s", g.author) else "").filter { it.isNotEmpty() }.joinToString("  ")
             if (line.isNotEmpty()) Text(line, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -361,7 +361,7 @@ private fun ClassicAchievementRow(a: SteamAchievement) {
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                if (hiddenLocked) "Hidden achievement" else a.displayName.ifEmpty { a.apiName },
+                if (hiddenLocked) com.winlator.star.ui.simple.T("Hidden achievement") else a.displayName.ifEmpty { a.apiName },
                 color = if (a.unlocked) cs.onSurface else cs.onSurfaceVariant,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -371,7 +371,7 @@ private fun ClassicAchievementRow(a: SteamAchievement) {
             }
             if (a.unlocked) {
                 val date = achievementDate(a.unlockTimeSec, Locale.getDefault())
-                Text(if (date.isEmpty()) "Unlocked" else "Unlocked $date", color = cs.primary, fontSize = 10.5.sp)
+                Text(if (date.isEmpty()) com.winlator.star.ui.simple.T("Unlocked") else "解锁于 $date", color = cs.primary, fontSize = 10.5.sp)
             }
         }
     }

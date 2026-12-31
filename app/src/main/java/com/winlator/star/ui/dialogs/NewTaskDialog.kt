@@ -52,7 +52,7 @@ fun NewTaskDialog(state: XServerDialogState) {
                 if (state.onNewTaskBrowse != null) TextButton(onClick = {
                     state.dismiss()
                     state.onNewTaskBrowse?.run()
-                }) { Text("Browse…") }
+                }) { Text(com.winlator.star.ui.simple.T("Browse…")) }
                 TextButton(onClick = { state.dismiss() }) { Text("取消") }
             }
         }

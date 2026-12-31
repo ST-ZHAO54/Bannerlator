@@ -320,9 +320,9 @@ fun FileManagerRoot(
 
     // ── Dialogs ──
 
-    newFolderIn?.let { dir -> NameDialog("New folder", "", "Create", { newFolderIn = null }) { newFolderIn = null; createFolder(dir, it) } }
-    newFileIn?.let { dir -> NameDialog("New file", "new.txt", "Create", { newFileIn = null }) { newFileIn = null; createFile(dir, it) } }
-    renameTarget?.let { f -> NameDialog("Rename", f.name, "Rename", { renameTarget = null }) { renameTarget = null; rename(f, it) } }
+    newFolderIn?.let { dir -> NameDialog(com.winlator.star.ui.simple.T("New folder"), "", com.winlator.star.ui.simple.T("Create"), { newFolderIn = null }) { newFolderIn = null; createFolder(dir, it) } }
+    newFileIn?.let { dir -> NameDialog(com.winlator.star.ui.simple.T("New file"), "new.txt", com.winlator.star.ui.simple.T("Create"), { newFileIn = null }) { newFileIn = null; createFile(dir, it) } }
+    renameTarget?.let { f -> NameDialog(com.winlator.star.ui.simple.T("Rename"), f.name, com.winlator.star.ui.simple.T("Rename"), { renameTarget = null }) { renameTarget = null; rename(f, it) } }
     if (deleteTargets.isNotEmpty()) {
         val victims = deleteTargets
         DeleteDialog(victims.map { it.name }, { deleteTargets = emptyList() }) {
@@ -354,8 +354,8 @@ fun FileManagerRoot(
     conflict?.let { (name, isDir, batch) ->
         ConflictDialog(name, isDir, batch) { choice, all -> ops.answerConflict(choice, all) }
     }
-    runChoice?.let { f -> ContainerChoiceDialog("Run in which container?", containers, { runChoice = null }) { c -> runChoice = null; runIn(f, c) } }
-    shortcutChoice?.let { f -> ContainerChoiceDialog("Add to which container?", containers, { shortcutChoice = null }) { c -> shortcutChoice = null; addShortcutIn(f, c) } }
+    runChoice?.let { f -> ContainerChoiceDialog(com.winlator.star.ui.simple.T("Run in which container?"), containers, { runChoice = null }) { c -> runChoice = null; runIn(f, c) } }
+    shortcutChoice?.let { f -> ContainerChoiceDialog(com.winlator.star.ui.simple.T("Add to which container?"), containers, { shortcutChoice = null }) { c -> shortcutChoice = null; addShortcutIn(f, c) } }
     panes.forEach { p ->
         val unlistable = p.unlistable
         LaunchedEffect(unlistable) {
@@ -385,7 +385,7 @@ fun FileManagerRoot(
                     ExtractTarget.NEXT_TO_ARCHIVE -> extractEntries(srcPane, entries, parent)
                     ExtractTarget.NEW_FOLDER -> extractEntries(srcPane, entries, uniqueDestination(parent, archive.name.substringBeforeLast('.').ifBlank { archive.name }))
                     ExtractTarget.OTHER_PANE -> other?.let { extractEntries(srcPane, entries, it) }
-                    ExtractTarget.CHOOSE -> chooseFolder("Extract to") { dest -> extractEntries(srcPane, entries, dest) }
+                    ExtractTarget.CHOOSE -> chooseFolder(com.winlator.star.ui.simple.T("Extract to")) { dest -> extractEntries(srcPane, entries, dest) }
                 }
             }
         }
@@ -398,26 +398,26 @@ fun FileManagerRoot(
     /** [note] is an inert first line (the compact toolbar puts the free space there when the row is too narrow for it). */
     fun moreMenuEntries(dir: File?, note: String?): List<FmMenuEntry> = buildList {
         if (note != null) add(FmMenuEntry(note, Icons.Filled.Info) { })
-        add(FmMenuEntry(if (pane.showHidden) "Hide hidden files" else "Show hidden files", if (pane.showHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility) {
+        add(FmMenuEntry(if (pane.showHidden) com.winlator.star.ui.simple.T("Hide hidden files") else com.winlator.star.ui.simple.T("Show hidden files"), if (pane.showHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility) {
             val v = !pane.showHidden
             panes.forEach { it.applyShowHidden(v) }
         })
-        if (pane.loc != FmLoc.Home) add(FmMenuEntry("Select all", Icons.Filled.SelectAll) { pane.selectAll() })
-        add(FmMenuEntry("Refresh", Icons.Filled.Refresh) { storageTick++; pane.refresh() })
-        if (pick == null) add(FmMenuEntry(if (dualPref) "One pane" else "Two panes", Icons.Filled.ViewColumn) {
+        if (pane.loc != FmLoc.Home) add(FmMenuEntry(com.winlator.star.ui.simple.T("Select all"), Icons.Filled.SelectAll) { pane.selectAll() })
+        add(FmMenuEntry(com.winlator.star.ui.simple.T("Refresh"), Icons.Filled.Refresh) { storageTick++; pane.refresh() })
+        if (pick == null) add(FmMenuEntry(if (dualPref) com.winlator.star.ui.simple.T("One pane") else com.winlator.star.ui.simple.T("Two panes"), Icons.Filled.ViewColumn) {
             dualPref = !dualPref
             FmPrefs.setDualPane(context, dualPref)
             if (!dualPref) active = 0
         })
         if (pick == null && dir != null) {
             val fav = FavoritesStore.isFavorite(context, dir.absolutePath)
-            add(FmMenuEntry(if (fav) "Remove folder from Favorites" else "Add folder to Favorites", if (fav) Icons.Filled.Star else Icons.Filled.StarBorder) { toggleFavorite(dir) })
-            add(FmMenuEntry("Folder properties", Icons.Filled.Info) { propsTarget = diskItem(dir) })
+            add(FmMenuEntry(if (fav) com.winlator.star.ui.simple.T("Remove folder from Favorites") else com.winlator.star.ui.simple.T("Add folder to Favorites"), if (fav) Icons.Filled.Star else Icons.Filled.StarBorder) { toggleFavorite(dir) })
+            add(FmMenuEntry(com.winlator.star.ui.simple.T("Folder properties"), Icons.Filled.Info) { propsTarget = diskItem(dir) })
         }
         val l = pane.loc
-        if (pick == null && l is FmLoc.InArchive) add(FmMenuEntry("Extract all…", Icons.Filled.Unarchive) { extractReq = pane to emptyList() })
+        if (pick == null && l is FmLoc.InArchive) add(FmMenuEntry(com.winlator.star.ui.simple.T("Extract all…"), Icons.Filled.Unarchive) { extractReq = pane to emptyList() })
         // The compact toolbar has no paste capsule: the controller reaches the clipboard's clear action from here too.
-        if (compactToolbar && pick == null && ops.net.clipSummary() != null) add(FmMenuEntry("Clear clipboard", Icons.Filled.Close) { ops.net.clearClips() })
+        if (compactToolbar && pick == null && ops.net.clipSummary() != null) add(FmMenuEntry(com.winlator.star.ui.simple.T("Clear clipboard"), Icons.Filled.Close) { ops.net.clearClips() })
     }
 
     // ── Layout ──
@@ -453,7 +453,7 @@ fun FileManagerRoot(
                         if (barDir == null) 0L else runCatching { barDir.usableSpace }.getOrDefault(0L)
                     }
                     val sizeText: String? = when {
-                        barDir != null && barFree > 0 -> "${StringUtils.formatBytes(barFree)} free"
+                        barDir != null && barFree > 0 -> com.winlator.star.ui.simple.T("%1$s free", StringUtils.formatBytes(barFree))
                         barLoc is FmLoc.InArchive -> pane.index?.formatLabel
                         else -> null
                     }
@@ -463,10 +463,10 @@ fun FileManagerRoot(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp).height(tb).fmGlass(RoundedCornerShape(20.dp)).padding(horizontal = 2.dp),
                         ) {
                             IconButton(onClick = { pane.goBack() }, enabled = pane.canGoBack, modifier = Modifier.size(tb)) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = if (pane.canGoBack) cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(tbIcon))
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, com.winlator.star.ui.simple.T("Back"), tint = if (pane.canGoBack) cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(tbIcon))
                             }
                             IconButton(onClick = { pane.up() }, enabled = pane.loc != FmLoc.Home, modifier = Modifier.size(tb)) {
-                                Icon(Icons.Filled.ArrowUpward, "Up", tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(tbIcon))
+                                Icon(Icons.Filled.ArrowUpward, "上一级", tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(tbIcon))
                             }
                             if (dualBar) {
                                 Spacer(Modifier.weight(1f))
@@ -479,7 +479,7 @@ fun FileManagerRoot(
                                 }
                             }
                             IconButton(onClick = { searchOpen = !searchOpen; if (!searchOpen) pane.clearSearch() }, enabled = pane.loc != FmLoc.Home, modifier = Modifier.size(tb)) {
-                                Icon(Icons.Filled.Search, "Search", modifier = Modifier.size(tbIcon))
+                                Icon(Icons.Filled.Search, com.winlator.star.ui.simple.T("Search"), modifier = Modifier.size(tbIcon))
                             }
                             IconButton(onClick = {
                                 val next = when (pane.viewMode) { FmViewMode.LIST -> FmViewMode.COMPACT; FmViewMode.COMPACT -> FmViewMode.GRID; FmViewMode.GRID -> FmViewMode.LIST }
@@ -487,20 +487,20 @@ fun FileManagerRoot(
                             }, modifier = Modifier.size(tb)) {
                                 Icon(
                                     when (pane.viewMode) { FmViewMode.LIST -> Icons.Filled.ViewAgenda; FmViewMode.COMPACT -> Icons.Filled.ViewList; FmViewMode.GRID -> Icons.Filled.GridView },
-                                    "View",
+                                    com.winlator.star.ui.simple.T("View"),
                                     modifier = Modifier.size(tbIcon),
                                 )
                             }
-                            IconButton(onClick = { sortFor = pane }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.Sort, "Sort", modifier = Modifier.size(tbIcon)) }
+                            IconButton(onClick = { sortFor = pane }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.Sort, com.winlator.star.ui.simple.T("Sort"), modifier = Modifier.size(tbIcon)) }
                             val barNet = pane.currentNet
                             if (pick == null && (barDir != null || barNet != null)) {
                                 Box {
-                                    IconButton(onClick = { newOpen = true }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.Add, "New", tint = cs.primary, modifier = Modifier.size(tbIcon)) }
+                                    IconButton(onClick = { newOpen = true }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.Add, com.winlator.star.ui.simple.T("New"), tint = cs.primary, modifier = Modifier.size(tbIcon)) }
                                     if (newOpen) FmMenu(true, { newOpen = false }, if (barDir != null) newMenuEntries(barDir) else ops.net.newMenuEntries(barNet!!))
                                 }
                             }
                             Box {
-                                IconButton(onClick = { moreOpen = true }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.MoreVert, "More", modifier = Modifier.size(tbIcon)) }
+                                IconButton(onClick = { moreOpen = true }, modifier = Modifier.size(tb)) { Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More"), modifier = Modifier.size(tbIcon)) }
                                 if (moreOpen) FmMenu(true, { moreOpen = false }, moreMenuEntries(barDir, if (narrow) sizeText else null))
                             }
                         }
@@ -511,17 +511,17 @@ fun FileManagerRoot(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp).fmGlass(RoundedCornerShape(28.dp)).padding(horizontal = 4.dp),
             ) {
                 IconButton(onClick = { pane.clearSelection(); pane.open(FmLoc.Home) }, enabled = pane.loc != FmLoc.Home) {
-                    Icon(Icons.Filled.Home, "Home", tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant)
+                    Icon(Icons.Filled.Home, com.winlator.star.ui.simple.T("Home"), tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant)
                 }
                 IconButton(onClick = { pane.goBack() }, enabled = pane.canGoBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = if (pane.canGoBack) cs.primary else cs.onSurfaceVariant)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, com.winlator.star.ui.simple.T("Back"), tint = if (pane.canGoBack) cs.primary else cs.onSurfaceVariant)
                 }
                 IconButton(onClick = { pane.up() }, enabled = pane.loc != FmLoc.Home) {
-                    Icon(Icons.Filled.ArrowUpward, "Up", tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant)
+                    Icon(Icons.Filled.ArrowUpward, "上一级", tint = if (pane.loc != FmLoc.Home) cs.primary else cs.onSurfaceVariant)
                 }
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = { searchOpen = !searchOpen; if (!searchOpen) pane.clearSearch() }, enabled = pane.loc != FmLoc.Home) {
-                    Icon(Icons.Filled.Search, "Search")
+                    Icon(Icons.Filled.Search, com.winlator.star.ui.simple.T("Search"))
                 }
                 IconButton(onClick = {
                     val next = when (pane.viewMode) { FmViewMode.LIST -> FmViewMode.COMPACT; FmViewMode.COMPACT -> FmViewMode.GRID; FmViewMode.GRID -> FmViewMode.LIST }
@@ -529,20 +529,20 @@ fun FileManagerRoot(
                 }) {
                     Icon(
                         when (pane.viewMode) { FmViewMode.LIST -> Icons.Filled.ViewAgenda; FmViewMode.COMPACT -> Icons.Filled.ViewList; FmViewMode.GRID -> Icons.Filled.GridView },
-                        "View",
+                        com.winlator.star.ui.simple.T("View"),
                     )
                 }
-                IconButton(onClick = { sortFor = pane }) { Icon(Icons.Filled.Sort, "Sort") }
+                IconButton(onClick = { sortFor = pane }) { Icon(Icons.Filled.Sort, com.winlator.star.ui.simple.T("Sort")) }
                 val dir = pane.currentDir
                 val netLoc = pane.currentNet
                 if (pick == null && (dir != null || netLoc != null)) {
                     Box {
-                        IconButton(onClick = { newOpen = true }) { Icon(Icons.Filled.Add, "New", tint = cs.primary) }
+                        IconButton(onClick = { newOpen = true }) { Icon(Icons.Filled.Add, com.winlator.star.ui.simple.T("New"), tint = cs.primary) }
                         if (newOpen) FmMenu(true, { newOpen = false }, if (dir != null) newMenuEntries(dir) else ops.net.newMenuEntries(netLoc!!))
                     }
                 }
                 Box {
-                    IconButton(onClick = { moreOpen = true }) { Icon(Icons.Filled.MoreVert, "More") }
+                    IconButton(onClick = { moreOpen = true }) { Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More")) }
                     if (moreOpen) FmMenu(true, { moreOpen = false }, moreMenuEntries(dir, null))
                 }
             }
@@ -554,7 +554,7 @@ fun FileManagerRoot(
                             value = pane.query,
                             onValueChange = { pane.query = it },
                             singleLine = true,
-                            placeholder = { Text("Search this folder", fontSize = 13.sp) },
+                            placeholder = { Text(com.winlator.star.ui.simple.T("Search this folder"), fontSize = 13.sp) },
                             leadingIcon = { Icon(Icons.Filled.Search, null) },
                             keyboardActions = xmbDoneActions(stopEditing),
                             modifier = fieldModifier,
@@ -563,10 +563,10 @@ fun FileManagerRoot(
                     }
                     if (pane.currentDir != null) {
                         TextButton(onClick = { pane.searchSubfolders() }, enabled = pane.query.isNotBlank() && !pane.deepSearching) {
-                            Text("In subfolders")
+                            Text(com.winlator.star.ui.simple.T("In subfolders"))
                         }
                     }
-                    IconButton(onClick = { searchOpen = false; pane.clearSearch() }) { Icon(Icons.Filled.Close, "Close search") }
+                    IconButton(onClick = { searchOpen = false; pane.clearSearch() }) { Icon(Icons.Filled.Close, com.winlator.star.ui.simple.T("Close search")) }
                 }
             }
 
@@ -578,7 +578,7 @@ fun FileManagerRoot(
                 FmCapsule(
                     icon = Icons.Filled.ContentPaste,
                     text = clipText,
-                    actionLabel = if (can) "Paste here" else null,
+                    actionLabel = if (can) com.winlator.star.ui.simple.T("Paste here") else null,
                     onAction = if (can) ({ ops.net.pasteInto(dest) }) else null,
                     onClose = { ops.net.clearClips() },
                 )
@@ -587,7 +587,7 @@ fun FileManagerRoot(
                 FmCapsule(
                     icon = Icons.Filled.DriveFileMove,
                     text = label + (opProgress?.let { "  ${(it * 100).toInt()}%" } ?: ""),
-                    actionLabel = "Cancel",
+                    actionLabel = com.winlator.star.ui.simple.T("Cancel"),
                     onAction = { opJob?.cancel() },
                     progress = opProgress,
                     showProgress = true,
@@ -598,7 +598,7 @@ fun FileManagerRoot(
                 FmCapsule(
                     icon = Icons.Filled.DriveFileMove,
                     text = c.label + (c.progress?.let { "  ${(it * 100).toInt()}%" } ?: ""),
-                    actionLabel = "Cancel",
+                    actionLabel = com.winlator.star.ui.simple.T("Cancel"),
                     onAction = { com.winlator.star.netdrive.NetHub.cancelGameCopy() },
                     progress = c.progress,
                     showProgress = true,
@@ -641,34 +641,34 @@ fun FileManagerRoot(
                 val otherDir = if (dualPref) panes[if (active == 0) 1 else 0].currentDir else null
                 val otherNet = if (dualPref) panes[if (active == 0) 1 else 0].currentNet else null
                 val actions = if (pane.inArchive) listOf(
-                    FmSelAction("Extract", Icons.Filled.Unarchive, entries.isNotEmpty()) { extractReq = pane to entries },
-                    FmSelAction("All", Icons.Filled.SelectAll) { pane.selectAll() },
+                    FmSelAction(com.winlator.star.ui.simple.T("Extract"), Icons.Filled.Unarchive, entries.isNotEmpty()) { extractReq = pane to entries },
+                    FmSelAction(com.winlator.star.ui.simple.T("All"), Icons.Filled.SelectAll) { pane.selectAll() },
                 ) else if (pane.currentNet != null) buildList {
-                    add(FmSelAction("Copy", Icons.Filled.ContentCopy, netItems.isNotEmpty()) { ops.net.copy(netItems); pane.clearSelection() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Copy"), Icons.Filled.ContentCopy, netItems.isNotEmpty()) { ops.net.copy(netItems); pane.clearSelection() })
                     val over: FmLoc? = otherDir?.let { FmLoc.Dir(it) } ?: otherNet
-                    if (over != null) add(FmSelAction("Copy over", Icons.Filled.ContentCopy, netItems.isNotEmpty()) { pane.clearSelection(); ops.net.sendItems(netItems, over) })
-                    else add(FmSelAction("Copy to", Icons.Filled.Folder, netItems.isNotEmpty()) { val n = netItems; pane.clearSelection(); chooseFolder("Copy to") { ops.net.sendItems(n, FmLoc.Dir(it)) } })
-                    if (netItems.size == 1) add(FmSelAction("Rename", Icons.Filled.Edit) { ops.net.renameTarget = netItems[0]; pane.clearSelection() })
-                    add(FmSelAction("All", Icons.Filled.SelectAll) { pane.selectAll() })
-                    add(FmSelAction("Delete", Icons.Filled.Delete, netItems.isNotEmpty(), danger = true) { ops.net.deleteTargets = netItems })
+                    if (over != null) add(FmSelAction(com.winlator.star.ui.simple.T("Copy over"), Icons.Filled.ContentCopy, netItems.isNotEmpty()) { pane.clearSelection(); ops.net.sendItems(netItems, over) })
+                    else add(FmSelAction(com.winlator.star.ui.simple.T("Copy to"), Icons.Filled.Folder, netItems.isNotEmpty()) { val n = netItems; pane.clearSelection(); chooseFolder(com.winlator.star.ui.simple.T("Copy to")) { ops.net.sendItems(n, FmLoc.Dir(it)) } })
+                    if (netItems.size == 1) add(FmSelAction(com.winlator.star.ui.simple.T("Rename"), Icons.Filled.Edit) { ops.net.renameTarget = netItems[0]; pane.clearSelection() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("All"), Icons.Filled.SelectAll) { pane.selectAll() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Delete"), Icons.Filled.Delete, netItems.isNotEmpty(), danger = true) { ops.net.deleteTargets = netItems })
                 } else buildList {
-                    add(FmSelAction("Copy", Icons.Filled.ContentCopy, disk.isNotEmpty()) { clipboard = disk; clipCut = false; pane.clearSelection() })
-                    add(FmSelAction("Cut", Icons.Filled.ContentCut, disk.isNotEmpty()) { clipboard = disk; clipCut = true; pane.clearSelection() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Copy"), Icons.Filled.ContentCopy, disk.isNotEmpty()) { clipboard = disk; clipCut = false; pane.clearSelection() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Cut"), Icons.Filled.ContentCut, disk.isNotEmpty()) { clipboard = disk; clipCut = true; pane.clearSelection() })
                     if (otherNet != null) {
-                        add(FmSelAction("Copy over", Icons.Filled.ContentCopy, disk.isNotEmpty()) { pane.clearSelection(); ops.net.sendFiles(disk, otherNet, false) })
-                        add(FmSelAction("Move over", Icons.Filled.DriveFileMove, disk.isNotEmpty()) { pane.clearSelection(); ops.net.sendFiles(disk, otherNet, true) })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Copy over"), Icons.Filled.ContentCopy, disk.isNotEmpty()) { pane.clearSelection(); ops.net.sendFiles(disk, otherNet, false) })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Move over"), Icons.Filled.DriveFileMove, disk.isNotEmpty()) { pane.clearSelection(); ops.net.sendFiles(disk, otherNet, true) })
                     } else if (otherDir != null) {
-                        add(FmSelAction("Copy over", Icons.Filled.ContentCopy, disk.isNotEmpty()) { pane.clearSelection(); paste(disk, otherDir, false) })
-                        add(FmSelAction("Move over", Icons.Filled.DriveFileMove, disk.isNotEmpty()) { pane.clearSelection(); paste(disk, otherDir, true) })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Copy over"), Icons.Filled.ContentCopy, disk.isNotEmpty()) { pane.clearSelection(); paste(disk, otherDir, false) })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Move over"), Icons.Filled.DriveFileMove, disk.isNotEmpty()) { pane.clearSelection(); paste(disk, otherDir, true) })
                     } else {
-                        add(FmSelAction("Copy to", Icons.Filled.Folder, disk.isNotEmpty()) { val d = disk; pane.clearSelection(); chooseFolder("Copy to") { paste(d, it, false) } })
-                        add(FmSelAction("Move to", Icons.Filled.DriveFileMove, disk.isNotEmpty()) { val d = disk; pane.clearSelection(); chooseFolder("Move to") { paste(d, it, true) } })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Copy to"), Icons.Filled.Folder, disk.isNotEmpty()) { val d = disk; pane.clearSelection(); chooseFolder(com.winlator.star.ui.simple.T("Copy to")) { paste(d, it, false) } })
+                        add(FmSelAction(com.winlator.star.ui.simple.T("Move to"), Icons.Filled.DriveFileMove, disk.isNotEmpty()) { val d = disk; pane.clearSelection(); chooseFolder(com.winlator.star.ui.simple.T("Move to")) { paste(d, it, true) } })
                     }
-                    add(FmSelAction("Compress", Icons.Filled.FolderZip, disk.isNotEmpty()) { compressTargets = disk })
-                    add(FmSelAction("Share", Icons.Filled.Share, disk.isNotEmpty() && disk.none { it.isDirectory }) { share(disk) })
-                    if (disk.size == 1) add(FmSelAction("Rename", Icons.Filled.Edit) { renameTarget = disk[0]; pane.clearSelection() })
-                    add(FmSelAction("All", Icons.Filled.SelectAll) { pane.selectAll() })
-                    add(FmSelAction("Delete", Icons.Filled.Delete, disk.isNotEmpty(), danger = true) { deleteTargets = disk })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Compress"), Icons.Filled.FolderZip, disk.isNotEmpty()) { compressTargets = disk })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Share"), Icons.Filled.Share, disk.isNotEmpty() && disk.none { it.isDirectory }) { share(disk) })
+                    if (disk.size == 1) add(FmSelAction(com.winlator.star.ui.simple.T("Rename"), Icons.Filled.Edit) { renameTarget = disk[0]; pane.clearSelection() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("All"), Icons.Filled.SelectAll) { pane.selectAll() })
+                    add(FmSelAction(com.winlator.star.ui.simple.T("Delete"), Icons.Filled.Delete, disk.isNotEmpty(), danger = true) { deleteTargets = disk })
                 }
                 FmSelectionBar(pane.selected.size, actions) { pane.clearSelection() }
             }
@@ -687,7 +687,7 @@ fun FileManagerRoot(
                     Icon(Icons.Filled.Folder, null, modifier = Modifier.size(if (dense) 16.dp else 18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        if (dir != null) "Select \"${dir.name.ifBlank { dir.absolutePath }}\"" else "Open a folder to select it",
+                        if (dir != null) "选择“${dir.name.ifBlank { dir.absolutePath }}”" else com.winlator.star.ui.simple.T("Open a folder to select it"),
                         fontSize = if (dense) 13.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -751,7 +751,7 @@ private fun PaneView(
             val dir = pane.currentDir
             if (dir != null) {
                 val free = remember(dir.absolutePath, pane.listingTick) { runCatching { dir.usableSpace }.getOrDefault(0L) }
-                if (free > 0) Text("${StringUtils.formatBytes(free)} free", color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1)
+                if (free > 0) Text(com.winlator.star.ui.simple.T("%1$s free", StringUtils.formatBytes(free)), color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1)
             } else if (loc is FmLoc.InArchive) {
                 pane.index?.let { Text(it.formatLabel, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1) }
             }
@@ -797,9 +797,9 @@ private fun PaneView(
                 when {
                     pane.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                     shown.isEmpty() && err != null -> FmEmpty(err)
-                    shown.isEmpty() && pane.deepSearching -> FmEmpty("Searching…")
-                    shown.isEmpty() && (pane.query.isNotBlank() || pane.deepResults != null) -> FmEmpty("Nothing matches")
-                    shown.isEmpty() -> FmEmpty("Empty folder")
+                    shown.isEmpty() && pane.deepSearching -> FmEmpty(com.winlator.star.ui.simple.T("Searching…"))
+                    shown.isEmpty() && (pane.query.isNotBlank() || pane.deepResults != null) -> FmEmpty(com.winlator.star.ui.simple.T("Nothing matches"))
+                    shown.isEmpty() -> FmEmpty(com.winlator.star.ui.simple.T("Empty folder"))
                 }
             }
         }
@@ -809,14 +809,14 @@ private fun PaneView(
 /** Path segments for a pane: storage or container name first, then the folders, all clickable. */
 internal fun crumbsFor(pane: FmPane, containers: List<Container>, imagefsDir: File, driveCPath: File?): List<Pair<String, () -> Unit>> {
     val out = ArrayList<Pair<String, () -> Unit>>()
-    out.add("Home" to { pane.open(FmLoc.Home) })
+    out.add(com.winlator.star.ui.simple.T("Home") to { pane.open(FmLoc.Home) })
     fun dirCrumbs(dir: File) {
         val roots = buildList {
-            add(File("/storage/emulated/0") to "Internal")
+            add(File("/storage/emulated/0") to com.winlator.star.ui.simple.T("Internal"))
             containers.forEach { add(File(it.rootDir, ".wine/drive_c") to "${it.name} C:") }
-            driveCPath?.let { add(it to "Drive C:") }
-            add(imagefsDir to "System")
-            volumeRootOf(dir)?.let { r -> if (r.absolutePath != "/storage/emulated/0") add(r to "SD card") }
+            driveCPath?.let { add(it to com.winlator.star.ui.simple.T("Drive C:")) }
+            add(imagefsDir to com.winlator.star.ui.simple.T("System"))
+            volumeRootOf(dir)?.let { r -> if (r.absolutePath != "/storage/emulated/0") add(r to com.winlator.star.ui.simple.T("SD card")) }
         }
         val abs = dir.absolutePath
         val root = roots.filter { (r, _) -> abs == r.absolutePath || abs.startsWith(r.absolutePath + "/") }.maxByOrNull { it.first.absolutePath.length }

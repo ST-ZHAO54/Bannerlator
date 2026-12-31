@@ -127,7 +127,7 @@ internal fun xmbConfirmMenu(nav: XmbNavState, c: XmbConfirm, onOk: () -> Unit): 
         listOf(
             XmbRow.Info("msg", c.message, Icons.Filled.Info),
             XmbRow.Action("ok", c.okLabel, if (c.danger) Icons.Filled.Delete else Icons.Filled.Check, danger = c.danger) { nav.pop(); onOk(); nav.bump() },
-            XmbRow.Action("cancel", "Cancel", Icons.Filled.Close) { nav.pop() },
+            XmbRow.Action("cancel", com.winlator.star.ui.simple.T("Cancel"), Icons.Filled.Close) { nav.pop() },
         )
     }
 
@@ -279,18 +279,18 @@ internal fun XmbNavState.onKey(k: XmbKey, xmb: XmbScope): Boolean {
 /** What the A hint should say, and whether ◀▶ apply right now. */
 internal data class XmbHint(val a: String, val change: Boolean)
 internal fun XmbNavState.hint(xmb: XmbScope): XmbHint {
-    val m = top ?: return XmbHint("Select", false)
-    if (editingKey != null) return XmbHint("Done", false)
-    if (picker != null) return XmbHint("Choose", false)
-    if (m.panel != null) return XmbHint("Select", false)
+    val m = top ?: return XmbHint(com.winlator.star.ui.simple.T("Select"), false)
+    if (editingKey != null) return XmbHint(com.winlator.star.ui.simple.T("Done"), false)
+    if (picker != null) return XmbHint(com.winlator.star.ui.simple.T("Choose"), false)
+    if (m.panel != null) return XmbHint(com.winlator.star.ui.simple.T("Select"), false)
     val rows = rowsOf(m, xmb)
     val row = rows.getOrNull(effectiveSel(m, rows))
     val a = when (row) {
-        is XmbRow.Toggle -> "Toggle"
-        is XmbRow.Link, is XmbRow.Choice -> "Open"
-        is XmbRow.Text -> "Edit"
-        is XmbRow.External -> "Open ↗"
-        else -> "Select"
+        is XmbRow.Toggle -> com.winlator.star.ui.simple.T("Toggle")
+        is XmbRow.Link, is XmbRow.Choice -> com.winlator.star.ui.simple.T("Open")
+        is XmbRow.Text -> com.winlator.star.ui.simple.T("Edit")
+        is XmbRow.External -> com.winlator.star.ui.simple.T("Open ↗")
+        else -> com.winlator.star.ui.simple.T("Select")
     }
     return XmbHint(a, row != null && row.adjustable())
 }
@@ -351,7 +351,7 @@ internal fun XmbNestedLayer(
                 if (flash > 0L && System.currentTimeMillis() - flash < 1500L) { showSaved = true; delay(1200); showSaved = false }
             }
             val sa by animateFloatAsState(if (showSaved) 1f else 0f, tween(250), label = "xmbSaved")
-            Text("✓ Saved", color = Color(0xFF3DDC84), fontSize = 11.sp, modifier = Modifier.graphicsLayer { alpha = sa })
+            Text(com.winlator.star.ui.simple.T("✓ Saved"), color = Color(0xFF3DDC84), fontSize = 11.sp, modifier = Modifier.graphicsLayer { alpha = sa })
         }
 
         // icon strips: the game's options, then each menu behind the active one
@@ -539,7 +539,7 @@ private fun XmbValue(row: XmbRow, selected: Boolean, accent: Color) {
                 Box(
                     Modifier.clip(CircleShape).background(if (row.value) accent else MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 8.dp, vertical = 2.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text(if (row.value) "On" else "Off", color = if (row.value) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.5.sp, fontWeight = FontWeight.Bold) }
+                ) { Text(if (row.value) "开" else com.winlator.star.ui.simple.T("Off"), color = if (row.value) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.5.sp, fontWeight = FontWeight.Bold) }
             }
             is XmbRow.Choice -> { V(row.selected); Chev("›") }
             is XmbRow.Text -> V(row.value.ifEmpty { "—" })

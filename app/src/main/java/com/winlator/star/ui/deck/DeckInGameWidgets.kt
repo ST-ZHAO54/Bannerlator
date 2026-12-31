@@ -91,10 +91,10 @@ internal val LocalIgCompact = compositionLocalOf { false }
  */
 internal data class SaveScope(val label: String, val icon: ImageVector) {
     companion object {
-        val GAME = SaveScope("Saved for this game", Icons.Outlined.SportsEsports)
-        val CONTAINER = SaveScope("Saved for this container", Icons.Outlined.Inventory2)
-        val ALL = SaveScope("Saved for all games", Icons.Outlined.Public)
-        val SESSION = SaveScope("This session only", Icons.Outlined.Schedule)
+        val GAME = SaveScope(com.winlator.star.ui.simple.T("Saved for this game"), Icons.Outlined.SportsEsports)
+        val CONTAINER = SaveScope(com.winlator.star.ui.simple.T("Saved for this container"), Icons.Outlined.Inventory2)
+        val ALL = SaveScope(com.winlator.star.ui.simple.T("Saved for all games"), Icons.Outlined.Public)
+        val SESSION = SaveScope(com.winlator.star.ui.simple.T("This session only"), Icons.Outlined.Schedule)
         val LEGEND = listOf(GAME, CONTAINER, ALL, SESSION)
 
         /** A scope the four standard ones don't cover (a controls profile, a Proton install). */
@@ -530,7 +530,7 @@ internal fun IgConfirmDialog(
                 Text(body, color = cs.onSurfaceVariant, fontFamily = NunitoSansFamily, fontSize = 15.sp, lineHeight = 21.sp)
                 Spacer(Modifier.height(22.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    IgButton("Cancel", null, onDismiss, modifier = Modifier.weight(1f).focusRequester(cancelFocus))
+                    IgButton(com.winlator.star.ui.simple.T("Cancel"), null, onDismiss, modifier = Modifier.weight(1f).focusRequester(cancelFocus))
                     IgButton(confirmLabel, confirmIcon, onConfirm, modifier = Modifier.weight(1f), danger = true)
                 }
             }

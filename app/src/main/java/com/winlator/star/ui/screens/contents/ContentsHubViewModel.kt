@@ -47,7 +47,7 @@ sealed interface HubSource {
 
     data class Driver(val source: RemoteDriverSource) : HubSource {
         override val name get() = source.name
-        override val displayFormat get() = "GPU driver source"
+        override val displayFormat get() = com.winlator.star.ui.simple.T("GPU driver source")
         override val typePills get() = listOf(ContentsTypes.GPU_DRIVERS)
         override val driverOnly get() = true
         override val removeIsHide get() = source.builtIn

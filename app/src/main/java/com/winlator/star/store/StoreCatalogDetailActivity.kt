@@ -135,10 +135,10 @@ private fun CatalogDetailScreen(
         loading = false
     }
 
-    val tabs = listOf("Details", "Media")
+    val tabs = listOf(com.winlator.star.ui.simple.T("Details"), com.winlator.star.ui.simple.T("Media"))
     val primaryLabel = when {
-        item.isFree -> "Get for free on $storeLabel"
-        else -> "View on $storeLabel"
+        item.isFree -> com.winlator.star.ui.simple.T("Get for free on %1$s", storeLabel)
+        else -> com.winlator.star.ui.simple.T("View on %1$s", storeLabel)
     }
 
     StoreDetailScaffold(
@@ -173,10 +173,10 @@ private fun CatalogDetailScreen(
             onClick = { onOpenWeb(item.storeUrl, item.title) },
         ),
         gear = listOf(
-            StoreGearItem("🌐", "Open in browser", enabled = item.storeUrl.isNotBlank()) { onOpenBrowser(item.storeUrl) },
+            StoreGearItem("🌐", com.winlator.star.ui.simple.T("Open in browser"), enabled = item.storeUrl.isNotBlank()) { onOpenBrowser(item.storeUrl) },
         ),
-        infoLine = if (item.isFree) "Free claims go through the store's own checkout — you'll be signed in there."
-        else "Purchases go through $storeLabel. Owned titles appear in your Library after a sync.",
+        infoLine = if (item.isFree) com.winlator.star.ui.simple.T("Free claims go through the store's own checkout — you'll be signed in there.")
+        else com.winlator.star.ui.simple.T("Purchases go through %1$s. Owned titles appear in your Library after a sync.", storeLabel),
         tabs = tabs,
         selectedTab = tab,
         onSelectTab = { tab = it },
@@ -189,7 +189,7 @@ private fun CatalogDetailScreen(
                     if (rel.isNotBlank()) InfoChip(rel.take(10).replace('.', '-'))
                     item.extra["rating"]?.let { InfoChip("★ $it/50") }
                     item.extra["type"]?.let { InfoChip(it.replaceFirstChar { c -> c.uppercase() }) }
-                    if (item.isFree) InfoChip("Free")
+                    if (item.isFree) InfoChip(com.winlator.star.ui.simple.T("Free"))
                 }
                 Spacer(Modifier.height(12.dp))
                 val d = data
@@ -216,15 +216,15 @@ private fun CatalogDetailScreen(
                             )
                         }
                         if (lead.isBlank() && full.isBlank()) {
-                            StoreStatusText("No description available for this title.")
+                            StoreStatusText(com.winlator.star.ui.simple.T("No description available for this title."))
                         }
                     }
                 }
                 Spacer(Modifier.height(16.dp))
-                StoreSection(title = "About this page") {
+                StoreSection(title = com.winlator.star.ui.simple.T("About this page")) {
                     StoreStatusText(
-                        "This title isn't in your $storeLabel library yet. Get it on the store page and it " +
-                            "will show up under Library with install, DLC and cloud-save controls.",
+                        com.winlator.star.ui.simple.T("This title isn't in your %1$s library yet. Get it on the store page and it ", storeLabel) +
+                            com.winlator.star.ui.simple.T("will show up under Library with install, DLC and cloud-save controls."),
                     )
                 }
             }

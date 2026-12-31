@@ -762,7 +762,7 @@ internal fun XmbSearchField(
         }
         if (query.isNotEmpty()) {
             Icon(
-                Icons.Filled.Close, contentDescription = "Clear search", tint = cs.onSurfaceVariant,
+                Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear search"), tint = cs.onSurfaceVariant,
                 modifier = Modifier
                     .size(s.dp(26f))
                     .clip(RoundedCornerShape(50))

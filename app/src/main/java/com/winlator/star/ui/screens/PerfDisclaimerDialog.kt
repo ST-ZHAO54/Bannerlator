@@ -72,7 +72,7 @@ fun PerfInfoDialog(title: String, body: String, onDismiss: () -> Unit) {
                         modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())
                     )
                     Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                        Button(onClick = onDismiss) { Text("Got it") }
+                        Button(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Got it")) }
                     }
                 }
             }
@@ -124,7 +124,7 @@ fun PerfDisclaimerDialog(
                     )
 
                     if (!reachedBottom) {
-                        Text("Scroll to the end to continue.",
+                        Text(com.winlator.star.ui.simple.T("Scroll to the end to continue."),
                             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                     }
 
@@ -134,7 +134,7 @@ fun PerfDisclaimerDialog(
                     ) {
                         Checkbox(checked = accepted, onCheckedChange = { accepted = it }, enabled = reachedBottom)
                         Spacer(Modifier.width(6.dp))
-                        Text("I understand and accept all risk",
+                        Text(com.winlator.star.ui.simple.T("I understand and accept all risk"),
                             color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
                     }
 

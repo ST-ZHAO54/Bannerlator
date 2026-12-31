@@ -333,6 +333,6 @@ internal fun StoreBackTile(
     entry: FocusRequester? = null,
 ) {
     StoreActionTile(onClick = onBack, shape = shape, fill = fill, line = line, modifier = modifier, entry = entry) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = tint)
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = com.winlator.star.ui.simple.T("Back"), tint = tint)
     }
 }

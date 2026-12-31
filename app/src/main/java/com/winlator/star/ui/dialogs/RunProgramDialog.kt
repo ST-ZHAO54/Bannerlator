@@ -98,7 +98,7 @@ fun RunProgramDialog(state: XServerDialogState) {
         shape = RoundedCornerShape(4.dp),
         title = {
             Column {
-                Text("Run a program", fontFamily = NunitoSansFamily, style = MaterialTheme.typography.titleMedium)
+                Text(com.winlator.star.ui.simple.T("Run a program"), fontFamily = NunitoSansFamily, style = MaterialTheme.typography.titleMedium)
                 val d = dir
                 val p = place
                 if (d != null && p != null) {
@@ -123,7 +123,7 @@ fun RunProgramDialog(state: XServerDialogState) {
                         RunRow(p.icon, p.label) { place = p; dir = p.dir }
                     }
                 } else {
-                    item(key = "..") { RunRow(Icons.AutoMirrored.Filled.ArrowBack, "Up", onClick = up) }
+                    item(key = "..") { RunRow(Icons.AutoMirrored.Filled.ArrowBack, "返回上级", onClick = up) }
                     itemsIndexed(entries, key = { _, f -> f.absolutePath }) { _, f ->
                         SimpleRowDivider()
                         when {
@@ -135,7 +135,7 @@ fun RunProgramDialog(state: XServerDialogState) {
                     if (entries.isEmpty()) item(key = "empty") {
                         SimpleRowDivider()
                         Text(
-                            "Nothing here",
+                            com.winlator.star.ui.simple.T("Nothing here"),
                             fontFamily = NunitoSansFamily,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -175,12 +175,12 @@ private fun RunRow(icon: ImageVector, title: String, onClick: () -> Unit) {
 internal fun runPlaces(context: Context, driveC: String?, gameDir: String?): List<RunPlace> {
     val out = ArrayList<RunPlace>()
     @Suppress("DEPRECATION")
-    out.add(RunPlace("Internal storage", Environment.getExternalStorageDirectory(), Icons.Filled.PhoneAndroid))
+    out.add(RunPlace(com.winlator.star.ui.simple.T("Internal storage"), Environment.getExternalStorageDirectory(), Icons.Filled.PhoneAndroid))
     runCatching { StorageRoots.list(context) }.getOrDefault(emptyList())
         .filter { it.removable }
         .forEach { out.add(RunPlace(it.label, it.dir, Icons.Filled.SdStorage)) }
-    driveC?.let { File(it) }?.takeIf { it.isDirectory }?.let { out.add(RunPlace("C: drive", it, Icons.Filled.Computer)) }
-    gameDir?.let { File(it) }?.takeIf { it.isDirectory }?.let { out.add(RunPlace("Game folder", it, Icons.Filled.SportsEsports)) }
+    driveC?.let { File(it) }?.takeIf { it.isDirectory }?.let { out.add(RunPlace(com.winlator.star.ui.simple.T("C: drive"), it, Icons.Filled.Computer)) }
+    gameDir?.let { File(it) }?.takeIf { it.isDirectory }?.let { out.add(RunPlace(com.winlator.star.ui.simple.T("Game folder"), it, Icons.Filled.SportsEsports)) }
     return out
 }
 

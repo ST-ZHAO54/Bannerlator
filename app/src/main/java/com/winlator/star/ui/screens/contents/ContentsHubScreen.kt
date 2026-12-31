@@ -372,7 +372,7 @@ private fun SourceListPane(
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { vm.setQuery("") }) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear search", tint = cs.onSurfaceVariant)
+                            Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear search"), tint = cs.onSurfaceVariant)
                         }
                     }
                 },
@@ -386,11 +386,11 @@ private fun SourceListPane(
             Text("选择在线仓库", style = MaterialTheme.typography.titleMedium,
                 color = cs.onSurface, modifier = Modifier.weight(1f))
             IconButton(onClick = { vm.reloadSources(); vm.refreshSelected() }, modifier = Modifier.xmbBtn(CircleShape)) {
-                Icon(Icons.Filled.Refresh, "Refresh", tint = cs.primary)
+                Icon(Icons.Filled.Refresh, com.winlator.star.ui.simple.T("Refresh"), tint = cs.primary)
             }
-            IconButton(onClick = onImport, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.FileDownload, "Import list", tint = cs.primary) }
-            IconButton(onClick = onSettings, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Settings, "Settings", tint = cs.primary) }
-            IconButton(onClick = onAdd, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Add, "Add repository", tint = cs.primary) }
+            IconButton(onClick = onImport, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.FileDownload, com.winlator.star.ui.simple.T("Import list"), tint = cs.primary) }
+            IconButton(onClick = onSettings, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Settings, com.winlator.star.ui.simple.T("Settings"), tint = cs.primary) }
+            IconButton(onClick = onAdd, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Add, com.winlator.star.ui.simple.T("Add repository"), tint = cs.primary) }
         }
     }
 
@@ -428,13 +428,13 @@ private fun SourceListPane(
                     }
                 } else {
                     item(key = "results-count") {
-                        Text("${searchResults.size} result${if (searchResults.size != 1) "s" else ""}",
+                        Text("${searchResults.size} 条结果",
                             style = MaterialTheme.typography.titleMedium, color = cs.onSurface)
                         Spacer(Modifier.height(8.dp))
                     }
                     if (searchResults.isEmpty()) {
                         item(key = "results-none") {
-                            Text("No components match “$query”.", color = cs.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp))
+                            Text(com.winlator.star.ui.simple.T("No components match “%1$s”.", query), color = cs.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp))
                         }
                     } else {
                         itemsIndexed(searchResults, key = { i, it -> "$i-${it.sourceName}-${it.type}-${it.downloadUrl}" }) { _, item ->
@@ -479,12 +479,12 @@ private fun SearchResultsPane(vm: ContentsHubViewModel, modifier: Modifier = Mod
         if (searching) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = cs.primary) }
         } else {
-            Text("${searchResults.size} result${if (searchResults.size != 1) "s" else ""}",
+            Text("${searchResults.size} 条结果",
                 style = MaterialTheme.typography.titleMedium, color = cs.onSurface)
             Spacer(Modifier.height(8.dp))
             if (searchResults.isEmpty()) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text("No components match “$query”.", color = cs.onSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("No components match “%1$s”.", query), color = cs.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = xmbListPadding()) {
@@ -523,7 +523,7 @@ private fun RepoCard(
                     RepoCardInfo(source, Modifier.weight(1f))
                 }
                 IconButton(onClick = onMenu, modifier = Modifier.xmbBtn(CircleShape)) {
-                    Icon(Icons.Filled.MoreVert, "Options", tint = cs.onSurfaceVariant)
+                    Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("Options"), tint = cs.onSurfaceVariant)
                 }
                 Icon(Icons.Filled.ChevronRight, null, tint = cs.onSurfaceVariant)
             }
@@ -543,7 +543,7 @@ private fun RepoCard(
             tint = cs.primary, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(14.dp))
         RepoCardInfo(source, Modifier.weight(1f))
-        IconButton(onClick = onMenu) { Icon(Icons.Filled.MoreVert, "Options", tint = cs.onSurfaceVariant) }
+        IconButton(onClick = onMenu) { Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("Options"), tint = cs.onSurfaceVariant) }
         Icon(Icons.Filled.ChevronRight, null, tint = cs.onSurfaceVariant)
     }
 }
@@ -562,7 +562,7 @@ private fun RepoCardInfo(source: HubSource, modifier: Modifier) {
                 modifier = Modifier.weight(1f, fill = false))
             if (source.isOfficial) {
                 Spacer(Modifier.width(8.dp))
-                SourceTagBadge("Official", OfficialSourceColor)
+                SourceTagBadge(com.winlator.star.ui.simple.T("Official"), OfficialSourceColor)
             }
         }
         Text(source.displayFormat, style = MaterialTheme.typography.bodySmall,
@@ -622,7 +622,7 @@ private fun RepoDetail(vm: ContentsHubViewModel, showBack: Boolean) {
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             if (showBack) {
-                IconButton(onClick = { vm.selectSource(null) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.ArrowBack, "Back", tint = cs.onSurface) }
+                IconButton(onClick = { vm.selectSource(null) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.ArrowBack, com.winlator.star.ui.simple.T("Back"), tint = cs.onSurface) }
             }
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -631,13 +631,13 @@ private fun RepoDetail(vm: ContentsHubViewModel, showBack: Boolean) {
                         modifier = Modifier.weight(1f, fill = false))
                     if (src.isOfficial) {
                         Spacer(Modifier.width(8.dp))
-                        SourceTagBadge("Official", OfficialSourceColor)
+                        SourceTagBadge(com.winlator.star.ui.simple.T("Official"), OfficialSourceColor)
                     }
                 }
-                Text("${src.displayFormat} · ${items.size} ${if (src.driverOnly) "drivers" else "components"}",
+                Text("${src.displayFormat} · ${items.size} 个${if (src.driverOnly) "驱动" else "组件"}",
                     style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
-            IconButton(onClick = { vm.refreshSelected() }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Refresh, "Refresh", tint = cs.primary) }
+            IconButton(onClick = { vm.refreshSelected() }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Refresh, com.winlator.star.ui.simple.T("Refresh"), tint = cs.primary) }
         }
 
         // Keep-raw is controlled once from Contents settings (single source of truth); no per-repo bar.
@@ -645,7 +645,7 @@ private fun RepoDetail(vm: ContentsHubViewModel, showBack: Boolean) {
         // Filter chips
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterPill("All", filter == "All") { filter = "All" }
+            FilterPill(com.winlator.star.ui.simple.T("All"), filter == "All") { filter = "All" }
             types.forEach { t -> FilterPill(t, filter == t) { filter = t } }
         }
 
@@ -748,8 +748,8 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     StatusBadge(item.type, cs.onSurface.copy(alpha = 0.08f), cs.onSurfaceVariant, typeIcon(item.type))
                     if (gpu != null) StatusBadge(gpu, cs.primary.copy(alpha = 0.14f), cs.primary, Icons.Filled.Memory)
-                    if (installed) StatusBadge("Installed", InstalledGreen.copy(alpha = 0.16f), InstalledGreen, Icons.Filled.CheckCircle)
-                    if (saved) StatusBadge("Saved", SavedBlue.copy(alpha = 0.16f), SavedBlue, Icons.Filled.Save)
+                    if (installed) StatusBadge(com.winlator.star.ui.simple.T("Installed"), InstalledGreen.copy(alpha = 0.16f), InstalledGreen, Icons.Filled.CheckCircle)
+                    if (saved) StatusBadge(com.winlator.star.ui.simple.T("Saved"), SavedBlue.copy(alpha = 0.16f), SavedBlue, Icons.Filled.Save)
                 }
             }
         }
@@ -758,10 +758,10 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
             Spacer(Modifier.height(10.dp))
             // A save-only run shares the key with an install; only the wording differs.
             val label = when (state.phase) {
-                ContentDownloadPhase.DOWNLOADING -> "Downloading ${(state.fraction * 100).toInt()}%"
-                ContentDownloadPhase.INSTALLING -> if (state.saveOnly) "Saving to My Files" else "Installing"
-                ContentDownloadPhase.DONE -> if (state.saveOnly) "Saved" else state.note ?: "Installed"
-                ContentDownloadPhase.ERROR -> state.error ?: "Failed"
+                ContentDownloadPhase.DOWNLOADING -> com.winlator.star.ui.simple.T("Downloading %1$s%", (state.fraction * 100).toInt())
+                ContentDownloadPhase.INSTALLING -> if (state.saveOnly) com.winlator.star.ui.simple.T("Saving to My Files") else com.winlator.star.ui.simple.T("Installing")
+                ContentDownloadPhase.DONE -> if (state.saveOnly) com.winlator.star.ui.simple.T("Saved") else state.note ?: com.winlator.star.ui.simple.T("Installed")
+                ContentDownloadPhase.ERROR -> state.error ?: com.winlator.star.ui.simple.T("Failed")
             }
             if (!state.terminal) {
                 LinearProgressIndicator(progress = { state.fraction.coerceIn(0f, 1f) },
@@ -780,10 +780,10 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
             // A driver with the same name is installed: the same download again overwrites it.
             val replace = state != null && state.phase == ContentDownloadPhase.ERROR && state.replaceable
             if (installed && !replace) {
-                PrimaryButton("Installed", Icons.Filled.CheckCircle, enabled = false,
+                PrimaryButton(com.winlator.star.ui.simple.T("Installed"), Icons.Filled.CheckCircle, enabled = false,
                     container = InstalledGreen.copy(alpha = 0.16f), content = InstalledGreen, modifier = Modifier.weight(1f)) {}
             } else {
-                PrimaryButton(if (busy) "Working…" else if (replace) "Replace" else "Download & Install", Icons.Filled.Download,
+                PrimaryButton(if (busy) com.winlator.star.ui.simple.T("Working…") else if (replace) com.winlator.star.ui.simple.T("Replace") else com.winlator.star.ui.simple.T("Download & Install"), Icons.Filled.Download,
                     enabled = !busy, container = cs.primary, content = Color.Black, modifier = Modifier.weight(1f), first = true) {
                     ContentsInstaller.install(
                         context.applicationContext, item.type, item.sourceName, item.versionName,
@@ -798,7 +798,7 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
                 saved = saved, enabled = !busy,
                 onClick = {
                     if (saved) {
-                        Toast.makeText(context, "Already saved to $baseDisplay${item.type}/. Long-press to re-download.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Already saved to %1$s%2$s/. Long-press to re-download.", baseDisplay, item.type), Toast.LENGTH_SHORT).show()
                     } else vm.saveArchive(item)
                 },
                 onLongClick = { vm.saveArchive(item, force = true) },
@@ -823,13 +823,13 @@ private fun SaveArchiveAction(
             .border(1.dp, if (saved) SavedBlue.copy(alpha = 0.5f) else cs.outline, RoundedCornerShape(11.dp))
             .background(if (saved) SavedBlue.copy(alpha = 0.10f) else cs.onSurface.copy(alpha = 0.04f), RoundedCornerShape(11.dp))
             .then(if (enabled) Modifier.combinedClickable(
-                onClickLabel = "Save archive only",
-                onLongClickLabel = "Re-download archive",
+                onClickLabel = com.winlator.star.ui.simple.T("Save archive only"),
+                onLongClickLabel = com.winlator.star.ui.simple.T("Re-download archive"),
                 onClick = onClick, onLongClick = onLongClick,
             ) else Modifier)
             .alpha(if (!enabled) 0.4f else if (saved) 0.6f else 1f),
     ) {
-        Icon(Icons.Filled.Save, "Save archive only", tint = if (saved) SavedBlue else cs.onSurface, modifier = Modifier.size(18.dp))
+        Icon(Icons.Filled.Save, com.winlator.star.ui.simple.T("Save archive only"), tint = if (saved) SavedBlue else cs.onSurface, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -898,20 +898,20 @@ private fun MyFilesTab(vm: ContentsHubViewModel) {
             .padding(12.dp)) {
             Icon(Icons.Filled.Inventory2, null, tint = cs.primary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(9.dp))
-            Text("Raw .wcp / .zip / .tzst archives you chose to keep, filed by component type. Re-install offline, share, or delete.",
+            Text(com.winlator.star.ui.simple.T("Raw .wcp / .zip / .tzst archives you chose to keep, filed by component type. Re-install offline, share, or delete."),
                 style = MaterialTheme.typography.bodySmall, color = cs.primary)
         }
         Spacer(Modifier.height(12.dp))
         // Save location lives once in Contents settings (the cog) — no duplicate bar here.
-        PrimaryButton("Install content from file…", Icons.Filled.FolderOpen, enabled = true,
+        PrimaryButton(com.winlator.star.ui.simple.T("Install content from file…"), Icons.Filled.FolderOpen, enabled = true,
             container = cs.onSurface.copy(alpha = 0.06f), content = cs.onSurface, modifier = Modifier.fillMaxWidth()) {
-            installPicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, "Select content pack"))
+            installPicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, com.winlator.star.ui.simple.T("Select content pack")))
         }
         Spacer(Modifier.height(14.dp))
 
         if (folders.isEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text("No saved archives yet.\nUse the disk icon on a component to save its archive here, or enable “Keep raw archive” before installing.",
+                Text(com.winlator.star.ui.simple.T("No saved archives yet.\nUse the disk icon on a component to save its archive here, or enable “Keep raw archive” before installing."),
                     color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             }
         } else {
@@ -975,7 +975,7 @@ private fun FolderCard(
                             maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                         // Only the library can tell a save-only archive from one kept on install.
                         Text(
-                            if (f.savedOnly) "${RemoteSourceRepository.formatFileSize(f.sizeBytes)} · saved only, not installed"
+                            if (f.savedOnly) com.winlator.star.ui.simple.T("%1$s · saved only, not installed", RemoteSourceRepository.formatFileSize(f.sizeBytes))
                             else RemoteSourceRepository.formatFileSize(f.sizeBytes),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (f.savedOnly) SavedBlue else cs.onSurfaceVariant,
@@ -987,9 +987,9 @@ private fun FolderCard(
                         ContentsInstaller.installFromFile(context.applicationContext, f.type, f.name, f.uri) { ok ->
                             if (ok) vm.markInstalledFromSaved(f) else vm.refreshStatus()
                         }
-                    }, modifier = Modifier.xmbBtn(CircleShape, first = true)) { Icon(Icons.Filled.InstallDesktop, "Install", tint = cs.primary) }
-                    IconButton(onClick = { shareArchive(context, f) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Share, "Share", tint = cs.onSurfaceVariant) }
-                    IconButton(onClick = { vm.deleteSaved(f) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.DeleteOutline, "Delete", tint = cs.onSurfaceVariant) }
+                    }, modifier = Modifier.xmbBtn(CircleShape, first = true)) { Icon(Icons.Filled.InstallDesktop, com.winlator.star.ui.simple.T("Install"), tint = cs.primary) }
+                    IconButton(onClick = { shareArchive(context, f) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.Share, com.winlator.star.ui.simple.T("Share"), tint = cs.onSurfaceVariant) }
+                    IconButton(onClick = { vm.deleteSaved(f) }, modifier = Modifier.xmbBtn(CircleShape)) { Icon(Icons.Filled.DeleteOutline, com.winlator.star.ui.simple.T("Delete"), tint = cs.onSurfaceVariant) }
                 }
             }
         }
@@ -1007,7 +1007,7 @@ internal fun shareArchive(context: Context, f: ComponentLibrary.SavedFile) {
             putExtra(Intent.EXTRA_STREAM, shareUri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share ${f.name}"))
+        context.startActivity(Intent.createChooser(intent, com.winlator.star.ui.simple.T("Share %1$s", f.name)))
     }
 }
 
@@ -1086,10 +1086,10 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { waylandManager.installDriver(uri, name) } }
                     r.onSuccess { id ->
-                        Toast.makeText(context, "Imported Wayland game driver: ${waylandManager.getDriverName(id)}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Wayland game driver: %1$s", waylandManager.getDriverName(id)), Toast.LENGTH_LONG).show()
                         refreshKey++
                     }.onFailure { e ->
-                        Toast.makeText(context, "Not imported: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -1105,10 +1105,10 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { linuxDriverManager.installDriver(uri, name) } }
                     r.onSuccess { id ->
-                        Toast.makeText(context, "Imported Linux runtime driver: ${linuxDriverManager.getDriverName(id)}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Linux runtime driver: %1$s", linuxDriverManager.getDriverName(id)), Toast.LENGTH_LONG).show()
                         refreshKey++
                     }.onFailure { e ->
-                        Toast.makeText(context, "Not imported: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -1117,15 +1117,15 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
 
     Box(Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
-            InstalledSectionHeader("GPU Drivers", Icons.Filled.ViewInAr)
+            InstalledSectionHeader(com.winlator.star.ui.simple.T("GPU Drivers"), Icons.Filled.ViewInAr)
             Spacer(Modifier.height(10.dp))
-            PrimaryButton("Install content from file…", Icons.Filled.FolderOpen, enabled = true,
+            PrimaryButton(com.winlator.star.ui.simple.T("Install content from file…"), Icons.Filled.FolderOpen, enabled = true,
                 container = cs.onSurface.copy(alpha = 0.06f), content = cs.onSurface, modifier = Modifier.fillMaxWidth()) {
-                filePicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, "Select content pack"))
+                filePicker.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, com.winlator.star.ui.simple.T("Select content pack")))
             }
             Spacer(Modifier.height(12.dp))
             if (drivers.isEmpty()) {
-                InstalledEmpty("No GPU drivers installed.")
+                InstalledEmpty(com.winlator.star.ui.simple.T("No GPU drivers installed."))
             } else {
                 drivers.forEach { id ->
                     InstalledRow(icon = Icons.Filled.ViewInAr, driver = true,
@@ -1138,65 +1138,65 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             }
 
             Spacer(Modifier.height(20.dp))
-            InstalledSectionHeader("Wayland game drivers (Linux ICD)", Icons.Filled.ViewInAr)
+            InstalledSectionHeader(com.winlator.star.ui.simple.T("Wayland game drivers (Linux ICD)"), Icons.Filled.ViewInAr)
             Spacer(Modifier.height(6.dp))
-            Text("The Vulkan driver a game renders on under the Wayland display backend. Import a zip with a " +
-                "libvulkan_freedreno*.so built for Wayland/Linux (optional libdrm.so, meta.json). Android Turnip " +
-                "zips (vulkan.adXXXX.so) belong under GPU Drivers above and are rejected here.",
+            Text(com.winlator.star.ui.simple.T("The Vulkan driver a game renders on under the Wayland display backend. Import a zip with a ") +
+                com.winlator.star.ui.simple.T("libvulkan_freedreno*.so built for Wayland/Linux (optional libdrm.so, meta.json). Android Turnip ") +
+                com.winlator.star.ui.simple.T("zips (vulkan.adXXXX.so) belong under GPU Drivers above and are rejected here."),
                 style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             Spacer(Modifier.height(10.dp))
-            PrimaryButton("Import Wayland game driver (.zip)…", Icons.Filled.FolderOpen, enabled = true,
+            PrimaryButton(com.winlator.star.ui.simple.T("Import Wayland game driver (.zip)…"), Icons.Filled.FolderOpen, enabled = true,
                 container = cs.onSurface.copy(alpha = 0.06f), content = cs.onSurface, modifier = Modifier.fillMaxWidth()) {
-                waylandDriverPicker.launch(InAppFilePicker.buildIntent(context, arrayOf("zip"), "Select Wayland game driver zip"))
+                waylandDriverPicker.launch(InAppFilePicker.buildIntent(context, arrayOf("zip"), com.winlator.star.ui.simple.T("Select Wayland game driver zip")))
             }
             Spacer(Modifier.height(12.dp))
             if (waylandDrivers.isEmpty()) {
-                InstalledEmpty("No Wayland game drivers imported. Containers on Wayland use the Turnips bundled in the Proton.")
+                InstalledEmpty(com.winlator.star.ui.simple.T("No Wayland game drivers imported. Containers on Wayland use the Turnips bundled in the Proton."))
             } else {
                 waylandDrivers.forEach { id ->
                     val ver = waylandManager.getDriverVersion(id)
-                    val wsiNote = if (waylandManager.hasWaylandWsi(id)) "" else "  ·  no Wayland WSI detected"
+                    val wsiNote = if (waylandManager.hasWaylandWsi(id)) "" else com.winlator.star.ui.simple.T("  ·  no Wayland WSI detected")
                     InstalledRow(icon = Icons.Filled.ViewInAr, driver = true,
                         title = waylandManager.getDriverName(id),
-                        subtitle = (if (ver.isEmpty()) "imported" else ver) + wsiNote,
+                        subtitle = (if (ver.isEmpty()) com.winlator.star.ui.simple.T("imported") else ver) + wsiNote,
                         onRemove = { confirmRemoveWaylandDriver = id })
                     Spacer(Modifier.height(10.dp))
                 }
             }
 
             Spacer(Modifier.height(20.dp))
-            InstalledSectionHeader("Linux runtime drivers (Steam client)", Icons.Filled.ViewInAr)
+            InstalledSectionHeader(com.winlator.star.ui.simple.T("Linux runtime drivers (Steam client)"), Icons.Filled.ViewInAr)
             Spacer(Modifier.height(6.dp))
-            Text("The Vulkan driver the Linux runtime draws with: the native Steam client\u2019s interface and every " +
-                "game it launches. Import a \"-Linux\" Turnip zip (glibc). The client and its games are Linux " +
-                "processes, so an Android (vulkan.adXXXX.so) or \"-Wayland\" zip cannot be loaded by them and is " +
-                "rejected here. Frames still reach the screen through the GPU driver above.",
+            Text(com.winlator.star.ui.simple.T("The Vulkan driver the Linux runtime draws with: the native Steam client\u2019s interface and every ") +
+                com.winlator.star.ui.simple.T("game it launches. Import a \"-Linux\" Turnip zip (glibc). The client and its games are Linux ") +
+                com.winlator.star.ui.simple.T("processes, so an Android (vulkan.adXXXX.so) or \"-Wayland\" zip cannot be loaded by them and is ") +
+                com.winlator.star.ui.simple.T("rejected here. Frames still reach the screen through the GPU driver above."),
                 style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             Spacer(Modifier.height(10.dp))
-            PrimaryButton("Import Linux runtime driver (.zip)\u2026", Icons.Filled.FolderOpen, enabled = true,
+            PrimaryButton(com.winlator.star.ui.simple.T("Import Linux runtime driver (.zip)\u2026"), Icons.Filled.FolderOpen, enabled = true,
                 container = cs.onSurface.copy(alpha = 0.06f), content = cs.onSurface, modifier = Modifier.fillMaxWidth()) {
-                linuxDriverPicker.launch(InAppFilePicker.buildIntent(context, arrayOf("zip"), "Select Linux runtime driver zip"))
+                linuxDriverPicker.launch(InAppFilePicker.buildIntent(context, arrayOf("zip"), com.winlator.star.ui.simple.T("Select Linux runtime driver zip")))
             }
             Spacer(Modifier.height(12.dp))
             if (linuxDrivers.isEmpty()) {
-                InstalledEmpty("No Linux runtime drivers imported. Linux sessions use the Turnip built into the runtime.")
+                InstalledEmpty(com.winlator.star.ui.simple.T("No Linux runtime drivers imported. Linux sessions use the Turnip built into the runtime."))
             } else {
                 linuxDrivers.forEach { id ->
                     val ver = linuxDriverManager.getDriverVersion(id)
                     val glibc = linuxDriverManager.getMinGlibc(id)
                     InstalledRow(icon = Icons.Filled.ViewInAr, driver = true,
                         title = linuxDriverManager.getDriverName(id),
-                        subtitle = (if (ver.isEmpty()) "imported" else ver) + (if (glibc.isEmpty()) "" else "  \u00b7  glibc $glibc+"),
+                        subtitle = (if (ver.isEmpty()) com.winlator.star.ui.simple.T("imported") else ver) + (if (glibc.isEmpty()) "" else "  \u00b7  glibc $glibc+"),
                         onRemove = { confirmRemoveLinuxDriver = id })
                     Spacer(Modifier.height(10.dp))
                 }
             }
 
             Spacer(Modifier.height(20.dp))
-            InstalledSectionHeader("Components", Icons.Filled.Extension)
+            InstalledSectionHeader(com.winlator.star.ui.simple.T("Components"), Icons.Filled.Extension)
             Spacer(Modifier.height(10.dp))
             if (components.isEmpty()) {
-                InstalledEmpty("No components installed.")
+                InstalledEmpty(com.winlator.star.ui.simple.T("No components installed."))
             } else {
                 components.forEach { (type, profiles) ->
                     val label = type.toString()
@@ -1219,7 +1219,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             setDefaultItem = null
             defaultsKey++
             scope.launch {
-                val r = snackbar.showSnackbar(outcome.message, actionLabel = if (outcome.canUndo) "Undo" else null,
+                val r = snackbar.showSnackbar(outcome.message, actionLabel = if (outcome.canUndo) com.winlator.star.ui.simple.T("Undo") else null,
                     duration = SnackbarDuration.Long)
                 if (r == SnackbarResult.ActionPerformed) {
                     val msg = withContext(Dispatchers.IO) { SetAsDefault.undo(context.applicationContext) }
@@ -1236,7 +1236,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             onDismissRequest = { confirmRemoveDriver = null },
             containerColor = cs.surfaceContainerHigh,
             title = { Text("确定移除此驱动？", color = cs.onSurface) },
-            text = { Text("Remove \"${manager.getDriverName(id)}\"?", color = cs.onSurface) },
+            text = { Text("确定移除“${manager.getDriverName(id)}”？", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     manager.removeDriver(id); confirmRemoveDriver = null; refreshKey++; vm.refreshStatus()
@@ -1253,8 +1253,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             onDismissRequest = { confirmRemoveLinuxDriver = null },
             containerColor = cs.surfaceContainerHigh,
             title = { Text("确定移除 Linux 运行时驱动？", color = cs.onSurface) },
-            text = { Text("Remove \"${linuxDriverManager.getDriverName(id)}\"? Linux sessions set to it go back to the " +
-                    "driver built into the runtime.", color = cs.onSurface) },
+            text = { Text("确定移除“${linuxDriverManager.getDriverName(id)}”？使用该驱动的 Linux 会话将恢复为运行时内置驱动。", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     linuxDriverManager.removeDriver(id); confirmRemoveLinuxDriver = null; refreshKey++
@@ -1271,7 +1270,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             onDismissRequest = { confirmRemoveWaylandDriver = null },
             containerColor = cs.surfaceContainerHigh,
             title = { Text("确定移除 Wayland 游戏驱动？", color = cs.onSurface) },
-            text = { Text("Remove \"${waylandManager.getDriverName(id)}\"? Containers using it switch to Auto.", color = cs.onSurface) },
+            text = { Text(com.winlator.star.ui.simple.T("Remove \"%1$s\"? Containers using it switch to Auto.", waylandManager.getDriverName(id)), color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     waylandManager.removeDriver(id); confirmRemoveWaylandDriver = null; refreshKey++
@@ -1287,7 +1286,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             onDismissRequest = { confirmRemoveProfile = null },
             containerColor = cs.surfaceContainerHigh,
             title = { Text("确定移除此组件？", color = cs.onSurface) },
-            text = { Text("Remove \"${profile.verName}\"?", color = cs.onSurface) },
+            text = { Text("确定移除“${profile.verName}”？", color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     val cm = ContentsManager(context); cm.removeContent(profile); cm.syncContents()
@@ -1347,7 +1346,7 @@ private fun InstalledRow(
         // The trash is the first stop when there is no menu before it.
         onSetDefault?.let { SetDefaultMenuButton(it, first = true) }
         IconButton(onClick = onRemove, modifier = Modifier.xmbBtn(CircleShape, first = onSetDefault == null)) {
-            Icon(Icons.Filled.DeleteOutline, "Remove", tint = cs.onSurfaceVariant)
+            Icon(Icons.Filled.DeleteOutline, com.winlator.star.ui.simple.T("Remove"), tint = cs.onSurfaceVariant)
         }
     }
 }
@@ -1393,12 +1392,12 @@ private fun InstalledComponentFolder(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(p.verName, style = MaterialTheme.typography.bodySmall, color = cs.onSurface,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
-                        Text("Code ${p.verCode}", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("Code %1$s", p.verCode), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
                         DefaultBadges(defaultArchs(p))
                     }
                     setDefault?.let { SetDefaultMenuButton(it, first = true) }
                     IconButton(onClick = { onRemove(p) }, modifier = Modifier.xmbBtn(CircleShape, first = setDefault == null)) {
-                        Icon(Icons.Filled.DeleteOutline, "Remove", tint = cs.onSurfaceVariant)
+                        Icon(Icons.Filled.DeleteOutline, com.winlator.star.ui.simple.T("Remove"), tint = cs.onSurfaceVariant)
                     }
                 }
             }
@@ -1421,13 +1420,13 @@ private fun SetDefaultMenuButton(onSetDefault: () -> Unit, first: Boolean = fals
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }, modifier = Modifier.xmbBtn(CircleShape, first)) {
-            Icon(Icons.Filled.MoreVert, "More options", tint = cs.onSurfaceVariant)
+            Icon(Icons.Filled.MoreVert, com.winlator.star.ui.simple.T("More options"), tint = cs.onSurfaceVariant)
         }
         // The menu is a window of its own: the controller's B closes it (nothing outside the XMB interface).
         DropdownMenu(expanded = open, onDismissRequest = { open = false },
             modifier = Modifier.outlinedMenuCard().xmbMenuBack { open = false }) {
             DropdownMenuItem(
-                text = { Text("Set as default\u2026", color = DefaultGold, fontWeight = FontWeight.Bold) },
+                text = { Text(com.winlator.star.ui.simple.T("Set as default\u2026"), color = DefaultGold, fontWeight = FontWeight.Bold) },
                 leadingIcon = { Icon(Icons.Filled.Star, null, tint = DefaultGold) },
                 onClick = { open = false; onSetDefault() },
             )
@@ -1471,7 +1470,7 @@ internal fun AddRepoDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
                     label = { Text("显示名称") }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = true,
-                    label = { Text(if (isDriver) "GitHub repo (owner/repo) or JSON URL" else "URL (repo, releases API, or JSON)") },
+                    label = { Text(if (isDriver) com.winlator.star.ui.simple.T("GitHub repo (owner/repo) or JSON URL") else com.winlator.star.ui.simple.T("URL (repo, releases API, or JSON)")) },
                     modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 // GPU-driver sources persist through the shared adrenotools store (also visible in
@@ -1542,14 +1541,14 @@ private fun RepoMenuDialog(
         title = { Text(source.name, color = cs.onSurface) },
         text = {
             Column {
-                MenuRow(Icons.Filled.Apps, if (source.driverOnly) "Browse drivers" else "Browse components") { onDismiss(); vm.selectSource(source) }
+                MenuRow(Icons.Filled.Apps, if (source.driverOnly) com.winlator.star.ui.simple.T("Browse drivers") else com.winlator.star.ui.simple.T("Browse components")) { onDismiss(); vm.selectSource(source) }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.OpenInNew, "Open source page") {
+                MenuRow(Icons.Filled.OpenInNew, com.winlator.star.ui.simple.T("Open source page")) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(vm.browseUrl(source)))) }
                     onDismiss()
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.Delete, if (source.removeIsHide) "Hide default repository" else "Remove repository",
+                MenuRow(Icons.Filled.Delete, if (source.removeIsHide) com.winlator.star.ui.simple.T("Hide default repository") else com.winlator.star.ui.simple.T("Remove repository"),
                     tint = cs.error) { vm.removeSource(source); onDismiss() }
             }
         },
@@ -1591,19 +1590,19 @@ private fun ImportExportDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) 
         title = { Text("导入 / 导出源", color = cs.onSurface) },
         text = {
             Column {
-                MenuRow(Icons.Filled.FileDownload, "Import list from file…") {
+                MenuRow(Icons.Filled.FileDownload, com.winlator.star.ui.simple.T("Import list from file…")) {
                     importer.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE); type = "application/json"
                     })
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.FileUpload, "Export current list") {
+                MenuRow(Icons.Filled.FileUpload, com.winlator.star.ui.simple.T("Export current list")) {
                     runCatching {
                         val json = vm.exportRepoListJson()
                         val share = Intent(Intent.ACTION_SEND).apply {
                             type = "application/json"; putExtra(Intent.EXTRA_TEXT, json)
                         }
-                        context.startActivity(Intent.createChooser(share, "Export sources"))
+                        context.startActivity(Intent.createChooser(share, com.winlator.star.ui.simple.T("Export sources")))
                     }
                     onDismiss()
                 }
@@ -1635,7 +1634,7 @@ private fun SettingsDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit, onLo
                         colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = cs.primary))
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.FolderSpecial, "Save location") { onLocation() }
+                MenuRow(Icons.Filled.FolderSpecial, com.winlator.star.ui.simple.T("Save location")) { onLocation() }
                 Text(baseDisplay, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(start = 36.dp))
                 Text("仅保存的压缩包（磁盘图标）也会按类型归档到此目录。",
@@ -1651,7 +1650,7 @@ private fun SettingsDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit, onLo
                         colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = cs.primary))
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.Restore, "Restore default repositories") { vm.restoreDefaultSources(); onDismiss() }
+                MenuRow(Icons.Filled.Restore, com.winlator.star.ui.simple.T("Restore default repositories")) { vm.restoreDefaultSources(); onDismiss() }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = cs.primary) } },
@@ -1679,22 +1678,22 @@ private fun LocationDialog(vm: ContentsHubViewModel, onDismiss: () -> Unit) {
         title = { Text("组件保存位置", color = cs.onSurface) },
         text = {
             Column {
-                Text("Raw archives are filed under <folder>/components/<type>/ — next to Bannerlator's logs and saves.",
+                Text(com.winlator.star.ui.simple.T("Raw archives are filed under <folder>/components/<type>/ — next to Bannerlator's logs and saves."),
                     style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 Spacer(Modifier.height(10.dp))
-                MenuRow(Icons.Filled.Folder, "Downloads › bannerlator (default)") {
+                MenuRow(Icons.Filled.Folder, com.winlator.star.ui.simple.T("Downloads › bannerlator (default)")) {
                     vm.library.setDefaultBase(); vm.refreshBase(); vm.refreshFolders(); onDismiss()
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.FolderSpecial, "App-private storage") {
+                MenuRow(Icons.Filled.FolderSpecial, com.winlator.star.ui.simple.T("App-private storage")) {
                     vm.library.setFileBase(vm.library.appPrivateBasePath()); vm.refreshBase(); vm.refreshFolders(); onDismiss()
                 }
                 MenuItemDivider()
-                MenuRow(Icons.Filled.FolderOpen, "Choose another folder…") {
+                MenuRow(Icons.Filled.FolderOpen, com.winlator.star.ui.simple.T("Choose another folder…")) {
                     dirPicker.launch(
                         InAppFilePicker.buildDirIntent(
                             context,
-                            title = "Select save folder",
+                            title = com.winlator.star.ui.simple.T("Select save folder"),
                             initialDir = vm.library.currentFileBasePath(),
                         ),
                     )

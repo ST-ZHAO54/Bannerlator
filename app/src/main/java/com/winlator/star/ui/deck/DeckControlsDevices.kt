@@ -96,7 +96,7 @@ private fun CtlHelpButton(onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.size(36.dp).xmbBtn(CircleShape)) {
         Icon(
             Icons.Filled.Help,
-            contentDescription = "What is this?",
+            contentDescription = com.winlator.star.ui.simple.T("What is this?"),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp),
         )
@@ -150,21 +150,21 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
                 Spacer(Modifier.height(4.dp))
                 for (slot in 0 until 4) {
                     if (slot > 0) DeckRowDivider()
-                    SlotRow("Player ${slot + 1}", slot, rows) { d, sl -> pin(d, sl) }
+                    SlotRow(com.winlator.star.ui.simple.T("Player %1$s", slot + 1), slot, rows) { d, sl -> pin(d, sl) }
                 }
                 DeckRowDivider()
-                SlotRow("Ignored", SLOT_IGNORE, rows) { d, sl -> pin(d, sl) }
+                SlotRow(com.winlator.star.ui.simple.T("Ignored"), SLOT_IGNORE, rows) { d, sl -> pin(d, sl) }
                 DeckRowDivider()
                 val auto = rows.filter { it.override == SLOT_AUTO }
                 CtlInfoRow { cs ->
-                    Text("Auto", color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.width(76.dp))
+                    Text(com.winlator.star.ui.simple.T("Auto"), color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.width(76.dp))
                     Text(
-                        text = if (auto.isEmpty()) "Nobody left" else auto.joinToString(", ") { slotName(it) },
+                        text = if (auto.isEmpty()) com.winlator.star.ui.simple.T("Nobody left") else auto.joinToString(", ") { slotName(it) },
                         color = cs.onSurfaceVariant,
                         fontSize = 13.sp,
                         modifier = Modifier.weight(1f),
                     )
-                    CtlChip("Launch order", cs.onSurfaceVariant)
+                    CtlChip(com.winlator.star.ui.simple.T("Launch order"), cs.onSurfaceVariant)
                 }
                 Spacer(Modifier.height(4.dp))
             }
@@ -172,11 +172,11 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
         right = {
             DeckCard {
                 Column(modifier = Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp)) {
-                    CtlCardTitle("New containers start with") { CtlHelpButton { helpRes = R.string.help_player_slots } }
+                    CtlCardTitle(com.winlator.star.ui.simple.T("New containers start with")) { CtlHelpButton { helpRes = R.string.help_player_slots } }
                 }
-                val modeLabels = listOf("Keep on-screen player", "Yield Player 1 to pad", "Share the player")
+                val modeLabels = listOf(com.winlator.star.ui.simple.T("Keep on-screen player"), com.winlator.star.ui.simple.T("Yield Player 1 to pad"), com.winlator.star.ui.simple.T("Share the player"))
                 CtlChoiceRow(
-                    label = "On-screen priority",
+                    label = com.winlator.star.ui.simple.T("On-screen priority"),
                     value = modeLabels.getOrElse(onScreenMode) { modeLabels[0] },
                     options = modeLabels,
                     onPick = { i ->
@@ -186,7 +186,7 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
                 )
                 DeckRowDivider()
                 CtlToggleRow(
-                    label = "Hide on-screen controls when a controller connects",
+                    label = com.winlator.star.ui.simple.T("Hide on-screen controls when a controller connects"),
                     checked = autoHide,
                     onChange = { on ->
                         autoHide = on
@@ -194,7 +194,7 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
                     },
                 )
                 DeckRowDivider()
-                CtlNote("Applies to new containers only; existing ones keep their own settings. Two devices on one player share control. The in-game menu can still change it live.")
+                CtlNote(com.winlator.star.ui.simple.T("Applies to new containers only; existing ones keep their own settings. Two devices on one player share control. The in-game menu can still change it live."))
             }
         },
         leftWeight = 1.2f,
@@ -202,7 +202,7 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
     )
 }
 
-private fun slotName(r: PlayerSlotEditorRow): String = if (r.connected) r.displayName else r.displayName + " (not connected)"
+private fun slotName(r: PlayerSlotEditorRow): String = if (r.connected) r.displayName else r.displayName + com.winlator.star.ui.simple.T(" (not connected)")
 
 /** One slot: its name, who is pinned to it and how many (Pinned / Shared); opens the device list. */
 @Composable
@@ -213,16 +213,16 @@ private fun SlotRow(title: String, slot: Int, rows: List<PlayerSlotEditorRow>, o
         CtlRow(onClick = { open = true }) { cs ->
             Text(title, color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.width(76.dp))
             Text(
-                text = if (here.isEmpty()) (if (slot >= 0) "Open" else "Nothing ignored") else here.joinToString(", ") { slotName(it) },
+                text = if (here.isEmpty()) (if (slot >= 0) "空闲" else com.winlator.star.ui.simple.T("Nothing ignored")) else here.joinToString(", ") { slotName(it) },
                 color = if (here.isEmpty()) cs.onSurfaceVariant else cs.onSurface,
                 fontSize = 13.sp,
                 modifier = Modifier.weight(1f),
             )
             when {
                 here.isEmpty() -> Unit
-                slot < 0 -> CtlChip("Ignored", cs.onSurfaceVariant)
-                here.size > 1 -> CtlChip("Shared", cs.primary)
-                else -> CtlChip("Pinned", cs.primary)
+                slot < 0 -> CtlChip(com.winlator.star.ui.simple.T("Ignored"), cs.onSurfaceVariant)
+                here.size > 1 -> CtlChip(com.winlator.star.ui.simple.T("Shared"), cs.primary)
+                else -> CtlChip(com.winlator.star.ui.simple.T("Pinned"), cs.primary)
             }
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = cs.onSurfaceVariant)
         }
@@ -281,10 +281,10 @@ private fun ConnectedDevicesCard(s: InputControlsDeckState) {
     val pads = ExternalController.getControllers()
     DeckCard {
         Column(modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp)) {
-            CtlCardTitle("Connected controllers") { CtlChip("${pads.size}", MaterialTheme.colorScheme.primary) }
+            CtlCardTitle(com.winlator.star.ui.simple.T("Connected controllers")) { CtlChip("${pads.size}", MaterialTheme.colorScheme.primary) }
         }
         if (pads.isEmpty()) {
-            CtlNote("No controller connected. Plug one in or pair it over Bluetooth.")
+            CtlNote(com.winlator.star.ui.simple.T("No controller connected. Plug one in or pair it over Bluetooth."))
         } else {
             Spacer(Modifier.height(4.dp))
             for (c in pads) {
@@ -297,32 +297,32 @@ private fun ConnectedDevicesCard(s: InputControlsDeckState) {
                         Text(deviceLine(pad), color = cs.onSurfaceVariant, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     if (dev != null && pad.vibrator) {
-                        DeckButton("Rumble", Icons.Filled.Vibration, { pulsePad(dev) })
+                        DeckButton(com.winlator.star.ui.simple.T("Rumble"), Icons.Filled.Vibration, { pulsePad(dev) })
                     }
                 }
             }
             Spacer(Modifier.height(4.dp))
         }
         Row(modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp, top = 2.dp)) {
-            DeckButton("Bluetooth settings", null, { openBluetoothSettings(context) })
+            DeckButton(com.winlator.star.ui.simple.T("Bluetooth settings"), null, { openBluetoothSettings(context) })
         }
     }
 }
 
 /** "Xbox · External · 045E:0B13 · battery 80%". */
 private fun deviceLine(pad: CtlPad): String {
-    val dev = pad.device ?: return "Not connected"
+    val dev = pad.device ?: return com.winlator.star.ui.simple.T("Not connected")
     val parts = ArrayList<String>()
     parts.add(
         when (ExternalController.classifyType(dev)) {
             ExternalController.PadType.XBOX -> "Xbox"
             ExternalController.PadType.PS -> "PlayStation"
-            else -> "Generic"
+            else -> com.winlator.star.ui.simple.T("Generic")
         }
     )
-    if (Build.VERSION.SDK_INT >= 29) parts.add(if (dev.isExternal) "External" else "Built-in")
+    if (Build.VERSION.SDK_INT >= 29) parts.add(if (dev.isExternal) com.winlator.star.ui.simple.T("External") else com.winlator.star.ui.simple.T("Built-in"))
     parts.add("%04X:%04X".format(dev.vendorId, dev.productId))
-    if (pad.battery >= 0) parts.add("battery ${pad.battery}%")
+    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1$s%", pad.battery))
     return parts.joinToString(" · ")
 }
 
@@ -360,40 +360,40 @@ private fun GyroCard() {
     DeckCard {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val summary = when {
-                sensor == null -> "No gyroscope on this device"
-                !calibrated -> "Not calibrated"
+                sensor == null -> com.winlator.star.ui.simple.T("No gyroscope on this device")
+                !calibrated -> com.winlator.star.ui.simple.T("Not calibrated")
                 abs(biasX) < GyroCalibrator.NEGLIGIBLE_BIAS && abs(biasY) < GyroCalibrator.NEGLIGIBLE_BIAS ->
-                    "Very little drift: the device already compensates"
-                else -> "Bias removed: x %.4f, y %.4f rad/s".format(biasX, biasY)
+                    com.winlator.star.ui.simple.T("Very little drift: the device already compensates")
+                else -> com.winlator.star.ui.simple.T("Bias removed: x %.4f, y %.4f rad/s").format(biasX, biasY)
             }
-            CtlCardTitle("Gyroscope")
+            CtlCardTitle(com.winlator.star.ui.simple.T("Gyroscope"))
             Text(summary, color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
             if (sensor != null) {
                 Text(
-                    if (status.isNotEmpty()) status else "Rest the device on a flat surface, then calibrate.",
+                    if (status.isNotEmpty()) status else com.winlator.star.ui.simple.T("Rest the device on a flat surface, then calibrate."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (activeRun == null) {
-                        DeckButton("Calibrate", null, {
-                            status = "Hold still…"
+                        DeckButton(com.winlator.star.ui.simple.T("Calibrate"), null, {
+                            status = com.winlator.star.ui.simple.T("Hold still…")
                             activeRun = GyroCalibrator.calibrate(context) { result ->
                                 activeRun = null
                                 status = when (result) {
                                     is GyroCalibrator.Result.Success ->
-                                        if (result.negligible) "Calibrated: nothing to remove" else "Calibrated"
-                                    GyroCalibrator.Result.Moved -> "Hold the device still and try again"
-                                    GyroCalibrator.Result.NotEnoughSamples -> "Couldn't sample, try again"
-                                    GyroCalibrator.Result.Unavailable -> "Gyroscope unavailable"
+                                        if (result.negligible) com.winlator.star.ui.simple.T("Calibrated: nothing to remove") else com.winlator.star.ui.simple.T("Calibrated")
+                                    GyroCalibrator.Result.Moved -> com.winlator.star.ui.simple.T("Hold the device still and try again")
+                                    GyroCalibrator.Result.NotEnoughSamples -> com.winlator.star.ui.simple.T("Couldn't sample, try again")
+                                    GyroCalibrator.Result.Unavailable -> com.winlator.star.ui.simple.T("Gyroscope unavailable")
                                 }
                                 refreshBias()
                             }
                         }, primary = true)
                         if (calibrated) {
-                            DeckButton("Reset", null, {
+                            DeckButton(com.winlator.star.ui.simple.T("Reset"), null, {
                                 GyroCalibrator.clearBias(context)
-                                status = "Calibration reset"
+                                status = com.winlator.star.ui.simple.T("Calibration reset")
                                 refreshBias()
                             })
                         }
@@ -420,21 +420,21 @@ private fun MenuButtonCard() {
 
     DeckCard {
         Column(modifier = Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            CtlCardTitle("Menu button") {
+            CtlCardTitle(com.winlator.star.ui.simple.T("Menu button")) {
                 CtlChip(prefs.menuButtonName(keyCode), MaterialTheme.colorScheme.primary)
                 CtlHelpButton { helpRes = R.string.help_menu_button }
             }
             Text(
-                "Opens the in-game menu on a handheld without a Back key. The button then isn't sent to the game.",
+                com.winlator.star.ui.simple.T("Opens the in-game menu on a handheld without a Back key. The button then isn't sent to the game."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 modifier = Modifier.padding(end = 6.dp),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DeckButton("Set button", null, { capturing = true }, primary = true)
+                DeckButton(com.winlator.star.ui.simple.T("Set button"), null, { capturing = true }, primary = true)
                 if (keyCode != 0) {
-                    DeckButton("Clear", null, {
+                    DeckButton(com.winlator.star.ui.simple.T("Clear"), null, {
                         prefs.setMenuButtonKeyCode(context, 0)
                         keyCode = prefs.getMenuButtonKeyCode(context)
                     })
@@ -473,7 +473,7 @@ private fun SteamControllerCard() {
             permissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
     }
     // Order = the labels; values are SteamControllerBackend.TRACKPAD_MOUSE_*.
-    val trackpadLabels = listOf("Right trackpad", "Left trackpad", "Both trackpads", "Off")
+    val trackpadLabels = listOf(com.winlator.star.ui.simple.T("Right trackpad"), com.winlator.star.ui.simple.T("Left trackpad"), com.winlator.star.ui.simple.T("Both trackpads"), "关闭")
     val trackpadModes = listOf(
         SteamControllerBackend.TRACKPAD_MOUSE_RIGHT, SteamControllerBackend.TRACKPAD_MOUSE_LEFT,
         SteamControllerBackend.TRACKPAD_MOUSE_BOTH, SteamControllerBackend.TRACKPAD_MOUSE_OFF,
@@ -487,9 +487,9 @@ private fun SteamControllerCard() {
             CtlCardTitle("Steam Controller")
         }
         CtlToggleRow(
-            label = "Steam Controller support",
+            label = com.winlator.star.ui.simple.T("Steam Controller support"),
             checked = enabled,
-            sub = "Reads it directly, as Steam does. Pair it in Bluetooth settings or plug it in. Applies from the next game start.",
+            sub = com.winlator.star.ui.simple.T("Reads it directly, as Steam does. Pair it in Bluetooth settings or plug it in. Applies from the next game start."),
             onChange = { on ->
                 enabled = on
                 prefs.setSteamControllerEnabled(context, on)
@@ -499,14 +499,14 @@ private fun SteamControllerCard() {
         if (enabled) {
             DeckRowDivider()
             CtlChoiceRow(
-                label = "Trackpad mouse",
+                label = com.winlator.star.ui.simple.T("Trackpad mouse"),
                 value = trackpadLabels[trackpadModes.indexOf(trackpadMode).coerceAtLeast(0)],
                 options = trackpadLabels,
                 onPick = { i ->
                     trackpadMode = trackpadModes[i.coerceIn(0, trackpadModes.size - 1)]
                     prefs.setSteamTrackpadMouseMode(context, trackpadMode)
                 },
-                sub = "Clicking it is a left click; with both, the left one right-clicks",
+                sub = com.winlator.star.ui.simple.T("Clicking it is a left click; with both, the left one right-clicks"),
             )
             for (i in STEAM_PADDLE_NAMES.indices) {
                 DeckRowDivider()
@@ -525,15 +525,15 @@ private fun SteamControllerCard() {
                 DeckRowDivider()
                 CtlRow(onClick = { requestBluetooth() }) { cs ->
                     Text(
-                        "Bluetooth permission is off: only a USB controller works",
+                        com.winlator.star.ui.simple.T("Bluetooth permission is off: only a USB controller works"),
                         color = cs.onSurface,
                         fontSize = 13.sp,
                         modifier = Modifier.weight(1f),
                     )
-                    if (Build.VERSION.SDK_INT >= 31) Text("Allow", color = cs.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    if (Build.VERSION.SDK_INT >= 31) Text(com.winlator.star.ui.simple.T("Allow"), color = cs.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             }
-            CtlNote("The back buttons and the … button work in every game. The other buttons use the Default / Any controller bindings.")
+            CtlNote(com.winlator.star.ui.simple.T("The back buttons and the … button work in every game. The other buttons use the Default / Any controller bindings."))
         }
         Spacer(Modifier.height(4.dp))
     }

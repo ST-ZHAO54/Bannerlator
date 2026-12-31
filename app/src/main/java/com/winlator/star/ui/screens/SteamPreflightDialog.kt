@@ -96,47 +96,36 @@ import kotlinx.coroutines.delay
 
 // Plain-terms help copy for the "?" bubbles (same idea as LaunchMethodSheet's: what it is, one breath).
 private const val HELP_PREFLIGHT =
-    "Five quick checks before the game opens, so it starts with a working Steam login, your latest " +
-        "saves, a known network shape, the current build and an up-to-date SteamLite client. Cancel " +
-        "stops it at any point."
+    "游戏启动前的五项快速检查，确保 Steam 登录有效、云存档最新、网络状态明确、游戏为最新版本且 SteamLite 客户端已更新。随时可点击取消中止。"
 private const val HELP_SESSION =
-    "Makes sure you're signed in to Steam (and refreshes your login if it's about to expire) before " +
-        "the game starts."
+    "确保游戏启动前已登录 Steam（若登录即将过期则自动刷新）。"
 private const val HELP_CLOUD =
-    "Pulls your newest cloud saves into the game folder first so you don't play on an old save. " +
-        "A newer local save is never overwritten."
+    "先将最新的云存档拉取到游戏目录，避免在旧存档上游玩。较新的本地存档绝不会被覆盖。"
 private const val HELP_NETWORK =
-    "How this network handles online game traffic. Steam sign-in and downloads work on any NAT; " +
-        "games with their own servers (e.g. Brawlhalla) can fail behind a strict/symmetric NAT such " +
-        "as phone hotspots or many VPNs. Fix: home Wi-Fi, a hotspot with port mapping, or a VPN with " +
-        "port forwarding."
+    "检测当前网络处理联机游戏流量的能力。Steam 登录与下载在任何 NAT 下都能工作；但自带服务器的游戏（如 Brawlhalla）在严格/对称型 NAT（如手机热点或部分 VPN）下可能失败。解决方法：使用家庭 Wi-Fi、支持端口映射的热点或支持端口转发的 VPN。"
 private const val HELP_UPDATE =
-    "Checks whether Steam has a newer build of the game; you choose whether to update before playing."
+    com.winlator.star.ui.simple.T("Checks whether Steam has a newer build of the game; you choose whether to update before playing.")
 private const val HELP_NEED_SIGN_IN =
-    "Sign in — open the Steam login, then launch again.\n" +
-        "Launch with Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n" +
-        "Cancel — go back without launching."
+    com.winlator.star.ui.simple.T("Sign in — open the Steam login, then launch again.\n") +
+        com.winlator.star.ui.simple.T("Launch with Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n") +
+        com.winlator.star.ui.simple.T("Cancel — go back without launching.")
 private const val HELP_OFFLINE =
-    "Retry — try to reach Steam again.\n" +
-        "Launch anyway — start the game and let its own Steam client try to sign in.\n" +
-        "Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n" +
-        "Cancel — go back without launching."
+    com.winlator.star.ui.simple.T("Retry — try to reach Steam again.\n") +
+        com.winlator.star.ui.simple.T("Launch anyway — start the game and let its own Steam client try to sign in.\n") +
+        com.winlator.star.ui.simple.T("Goldberg — play offline with the stand-in Steam (no online play, no VAC).\n") +
+        com.winlator.star.ui.simple.T("Cancel — go back without launching.")
 private const val HELP_UPDATE_OFFER =
-    "Update — download the newer build now; launch again when it's done.\n" +
-        "Launch anyway — play the build you have (real Steam may refuse it online).\n" +
-        "Cancel — go back without launching."
+    com.winlator.star.ui.simple.T("Update — download the newer build now; launch again when it's done.\n") +
+        com.winlator.star.ui.simple.T("Launch anyway — play the build you have (real Steam may refuse it online).\n") +
+        com.winlator.star.ui.simple.T("Cancel — go back without launching.")
 private const val HELP_CLIENT =
-    "Bannerlator's small Steam client for online (VAC) launches. Newer versions add features the app " +
-        "relies on (live launch status, in-game friends). Update downloads ~18 MB and re-stages it " +
-        "into your container."
+    "Bannerlator 用于正版联机（VAC）启动的轻量 Steam 客户端。新版本提供应用所需的实时启动状态与游戏内好友功能。更新需下载约 18 MB 并重新部署到容器中。"
 private const val HELP_CLIENT_APPSTEAM =
-    "Valve's own Steam client library set, downloaded from Valve for Headless Steam launches. The app runs " +
-        "it as a separate process on your own Steam session; only builds this app has been verified " +
-        "with are used."
+    "从 Valve 下载的官方 Steam 客户端库文件，用于无头 Steam 启动。应用会使用你自己的 Steam 会话将其作为独立进程运行，且仅使用经过本应用验证的版本。"
 private const val HELP_CLIENT_OFFER =
-    "Update — download the newest SteamLite package, then launch.\n" +
-        "Launch anyway — play with the installed SteamLite; newer app features stay off.\n" +
-        "Cancel — go back without launching."
+    com.winlator.star.ui.simple.T("Update — download the newest SteamLite package, then launch.\n") +
+        com.winlator.star.ui.simple.T("Launch anyway — play with the installed SteamLite; newer app features stay off.\n") +
+        com.winlator.star.ui.simple.T("Cancel — go back without launching.")
 
 // ── Slideshow model ──────────────────────────────────────────────────────────────────────────────
 
@@ -271,7 +260,7 @@ fun SteamPreflightDialog(
         if (offer != null && !clientUpdating) {
             clientUpdating = true
             clientProgress = 0f
-            states[Step.CLIENT] = StepState.RUNNING to "Downloading SteamLite v${offer.latestVersion}…"
+            states[Step.CLIENT] = StepState.RUNNING to com.winlator.star.ui.simple.T("Downloading SteamLite v%1$s…", offer.latestVersion)
             SteamLiteComponent.downloadAsync(
                 context,
                 { f -> clientProgress = f },
@@ -279,11 +268,11 @@ fun SteamPreflightDialog(
                     if (alive.get()) {
                         clientUpdating = false
                         if (ok) {
-                            states[Step.CLIENT] = StepState.DONE to "Updated to v${offer.latestVersion}"
+                            states[Step.CLIENT] = StepState.DONE to com.winlator.star.ui.simple.T("Updated to v%1$s", offer.latestVersion)
                         } else {
                             val installed = SteamLiteComponent.versionLabel(offer.installed)
-                            states[Step.CLIENT] = StepState.WARN to "Update failed — launching installed $installed"
-                            Toast.makeText(context, "SteamLite update failed — launching installed $installed", Toast.LENGTH_LONG).show()
+                            states[Step.CLIENT] = StepState.WARN to com.winlator.star.ui.simple.T("Update failed — launching installed %1$s", installed)
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("SteamLite update failed — launching installed %1$s", installed), Toast.LENGTH_LONG).show()
                         }
                         clientOffer = null
                         launching = true
@@ -332,7 +321,7 @@ fun SteamPreflightDialog(
         clientOffer != null -> HELP_CLIENT_OFFER
         else -> HELP_PREFLIGHT
     }
-    val title = if (launching) "Launching ${shortcut.name}…" else "Getting Steam ready"
+    val title = if (launching) "正在启动 ${shortcut.name}…" else com.winlator.star.ui.simple.T("Getting Steam ready")
     val show = SlideShow(
         shown = shown,
         caption = caption,
@@ -348,9 +337,9 @@ fun SteamPreflightDialog(
         LabPreflight(
             title = title,
             gameName = shortcut.name,
-            clientLabel = if (appSteam) "Headless Steam" else "SteamLite",
+            clientLabel = if (appSteam) com.winlator.star.ui.simple.T("Headless Steam") else "SteamLite",
             show = show,
-            rows = preflightRows(states, launching, appSteam, shortcut.name),
+            rows = localizePreflightRows(preflightRows(states, launching, appSteam, shortcut.name), appSteam, shortcut.name),
             fail = fail,
             help = helpText,
             onHelp = { toggleHelp(titleHelp) },
@@ -364,10 +353,10 @@ fun SteamPreflightDialog(
         val appSteam = request.clientPackage == SteamSessionManager.ClientPackage.APP_STEAM
         XmbPreflight(
             gameName = shortcut.name,
-            clientLabel = if (appSteam) "Headless Steam" else "SteamLite",
+            clientLabel = if (appSteam) com.winlator.star.ui.simple.T("Headless Steam") else "SteamLite",
             launching = launching,
             show = show,
-            rows = preflightRows(states, launching, appSteam, shortcut.name),
+            rows = localizePreflightRows(preflightRows(states, launching, appSteam, shortcut.name), appSteam, shortcut.name),
             fail = fail,
             onDismiss = onDismiss,
         )
@@ -423,6 +412,15 @@ fun SteamPreflightDialog(
 
 // ── Caption / fail-card derivation ───────────────────────────────────────────────────────────────
 
+private fun localizePreflightRows(rows: List<PreflightRow>, appSteam: Boolean, gameName: String): List<PreflightRow> =
+    rows.map { r ->
+        when (r.id) {
+            PreflightRowId.CLIENT -> r.copy(name = if (appSteam) "Valve Steam 客户端" else "SteamLite 客户端")
+            PreflightRowId.LAUNCH -> r.copy(detail = if (r.detail.isNotEmpty()) "正在启动 $gameName…" else "")
+            else -> r
+        }
+    }
+
 /** The caption for slide [slide] from the live step map (each slide reads only its own steps, so a
  *  slide held past its step's completion keeps showing that step's final text + ✓). */
 private fun captionFor(
@@ -437,19 +435,19 @@ private fun captionFor(
         return Caption(label, st?.second ?: pendingLine, toneOf(st?.first), trailOf(st?.first), help)
     }
     return when (slide) {
-        0 -> of("Steam sign-in", Step.SESSION, HELP_SESSION, "Checking Steam sign-in…")
+        0 -> of(com.winlator.star.ui.simple.T("Steam sign-in"), Step.SESSION, HELP_SESSION, com.winlator.star.ui.simple.T("Checking Steam sign-in…"))
         1 -> {
             // "Signed in to Steam" only when that's true; a Launch-anyway pass (session skipped)
             // keeps the plain step name so the photo isn't captioned with a claim it can't make.
             val signedIn = states[Step.SESSION]?.first == StepState.DONE
-            of(if (signedIn) "Signed in to Steam" else "Network", Step.NETWORK, HELP_NETWORK, "Checking network…")
+            of(if (signedIn) com.winlator.star.ui.simple.T("Signed in to Steam") else com.winlator.star.ui.simple.T("Network"), Step.NETWORK, HELP_NETWORK, "正在检查网络…")
         }
-        2 -> of("Cloud saves", Step.CLOUD, HELP_CLOUD, "Syncing cloud saves…")
+        2 -> of(com.winlator.star.ui.simple.T("Cloud saves"), Step.CLOUD, HELP_CLOUD, com.winlator.star.ui.simple.T("Syncing cloud saves…"))
         else -> when {
-            launching -> Caption("Ready", "Launching $gameName…", Tone.OK, Trail.CHECK, HELP_PREFLIGHT)
-            states.containsKey(Step.CLIENT) && appSteam -> of("Valve Steam client", Step.CLIENT, HELP_CLIENT_APPSTEAM, "Checking Valve's Steam client…")
-            states.containsKey(Step.CLIENT) -> of("SteamLite client", Step.CLIENT, HELP_CLIENT, "Checking for SteamLite updates…")
-            else -> of("Game files", Step.UPDATE, HELP_UPDATE, "Checking for updates…")
+            launching -> Caption(com.winlator.star.ui.simple.T("Ready"), "正在启动 $gameName…", Tone.OK, Trail.CHECK, HELP_PREFLIGHT)
+            states.containsKey(Step.CLIENT) && appSteam -> of(com.winlator.star.ui.simple.T("Valve Steam client"), Step.CLIENT, HELP_CLIENT_APPSTEAM, com.winlator.star.ui.simple.T("Checking Valve's Steam client…"))
+            states.containsKey(Step.CLIENT) -> of(com.winlator.star.ui.simple.T("SteamLite client"), Step.CLIENT, HELP_CLIENT, com.winlator.star.ui.simple.T("Checking for SteamLite updates…"))
+            else -> of(com.winlator.star.ui.simple.T("Game files"), Step.UPDATE, HELP_UPDATE, com.winlator.star.ui.simple.T("Checking for updates…"))
         }
     }
 }
@@ -490,71 +488,68 @@ private fun failCardFor(
     val cs = MaterialTheme.colorScheme
     return when {
         needSignIn != null -> FailCardModel(
-            "Steam isn't ready",
-            "$needSignIn. Sign in again to play online with SteamLite, or launch offline with Goldberg.",
+            com.winlator.star.ui.simple.T("Steam isn't ready"),
+            "$needSignIn。请重新登录以通过 SteamLite 联机游玩，或使用 Goldberg 离线启动。",
             red = true,
             help = HELP_NEED_SIGN_IN,
             actions = listOf(
-                PreflightAction("Sign in", true, onSignIn),
-                PreflightAction("Launch with Goldberg", false, onGoldberg),
+                PreflightAction(com.winlator.star.ui.simple.T("Sign in"), true, onSignIn),
+                PreflightAction(com.winlator.star.ui.simple.T("Launch with Goldberg"), false, onGoldberg),
             ),
         ) {
-            TextButton(onClick = onGoldberg) { Text("Launch with Goldberg", color = cs.onSurfaceVariant) }
-            TextButton(onClick = onSignIn) { Text("Sign in", color = cs.primary) }
+            TextButton(onClick = onGoldberg) { Text(com.winlator.star.ui.simple.T("Launch with Goldberg"), color = cs.onSurfaceVariant) }
+            TextButton(onClick = onSignIn) { Text(com.winlator.star.ui.simple.T("Sign in"), color = cs.primary) }
         }
         offline != null -> FailCardModel(
-            "Steam is unreachable",
-            "$offline. You can retry, launch anyway (the game's own Steam client will try to sign in), or launch offline with Goldberg.",
+            com.winlator.star.ui.simple.T("Steam is unreachable"),
+            "$offline。你可以重试、仍然启动（由游戏自带的 Steam 客户端尝试登录），或使用 Goldberg 离线启动。",
             red = true,
             help = HELP_OFFLINE,
             actions = listOf(
-                PreflightAction("Retry", true, retry),
-                PreflightAction("Launch anyway", false, launchAnyway),
-                PreflightAction("Launch with Goldberg", false, onGoldberg),
+                PreflightAction(com.winlator.star.ui.simple.T("Retry"), true, retry),
+                PreflightAction(com.winlator.star.ui.simple.T("Launch anyway"), false, launchAnyway),
+                PreflightAction(com.winlator.star.ui.simple.T("Launch with Goldberg"), false, onGoldberg),
             ),
         ) {
             TextButton(onClick = onGoldberg) { Text("Goldberg", color = cs.onSurfaceVariant) }
-            TextButton(onClick = launchAnyway) { Text("Launch anyway", color = cs.onSurfaceVariant) }
+            TextButton(onClick = launchAnyway) { Text(com.winlator.star.ui.simple.T("Launch anyway"), color = cs.onSurfaceVariant) }
             TextButton(onClick = retry) { Text("重试", color = cs.primary) }
         }
         updateOffer != null -> FailCardModel(
-            "Update available",
+            com.winlator.star.ui.simple.T("Update available"),
             if (updateOffer.installedBuild > 0L && updateOffer.liveBuild > 0L)
-                "Build ${updateOffer.installedBuild} → ${updateOffer.liveBuild}. Real Steam may refuse an out-of-date build online."
-            else "A newer build of ${shortcut.name} is available.",
+                com.winlator.star.ui.simple.T("Build %1$s → %2$s. Real Steam may refuse an out-of-date build online.", updateOffer.installedBuild, updateOffer.liveBuild)
+            else com.winlator.star.ui.simple.T("A newer build of %1$s is available.", shortcut.name),
             red = false,
             help = HELP_UPDATE_OFFER,
             actions = listOf(
-                PreflightAction("Update", true, onUpdate),
-                PreflightAction("Launch anyway", false, launchThisBuild),
+                PreflightAction(com.winlator.star.ui.simple.T("Update"), true, onUpdate),
+                PreflightAction(com.winlator.star.ui.simple.T("Launch anyway"), false, launchThisBuild),
             ),
         ) {
-            TextButton(onClick = launchThisBuild) { Text("Launch anyway", color = cs.onSurfaceVariant) }
-            TextButton(onClick = onUpdate) { Text("Update", color = cs.primary) }
+            TextButton(onClick = launchThisBuild) { Text(com.winlator.star.ui.simple.T("Launch anyway"), color = cs.onSurfaceVariant) }
+            TextButton(onClick = onUpdate) { Text(com.winlator.star.ui.simple.T("Update"), color = cs.primary) }
         }
         clientOffer != null && !clientUpdating -> {
-            val size = if (clientOffer.downloadMb > 0) " (~${clientOffer.downloadMb} MB)" else ""
+            val size = if (clientOffer.downloadMb > 0) com.winlator.star.ui.simple.T(" (~%1$s MB)", clientOffer.downloadMb) else ""
             val installed = SteamLiteComponent.versionLabel(clientOffer.installed)
             FailCardModel(
-                if (clientOffer.required) "SteamLite update required" else "SteamLite update available",
+                if (clientOffer.required) com.winlator.star.ui.simple.T("SteamLite update required") else com.winlator.star.ui.simple.T("SteamLite update available"),
                 if (clientOffer.required)
-                    "This version of Bannerlator needs SteamLite v${clientOffer.latestVersion} for live launch " +
-                        "status and in-game friends. Update now$size; if the download fails, the " +
-                        "installed $installed launches instead."
+                    "此版本 Bannerlator 需要 SteamLite v${clientOffer.latestVersion} 以支持实时启动状态和游戏内好友。立即更新$size；若下载失败，将改用已安装的 $installed 启动。"
                 else
-                    "A newer SteamLite (v${clientOffer.latestVersion}) is available$size. Update now, or launch " +
-                        "with the installed $installed.",
+                    "有新版 SteamLite (v${clientOffer.latestVersion}) 可用$size。立即更新，或使用已安装的 $installed 启动。",
                 red = false,
                 help = HELP_CLIENT_OFFER,
-                actions = listOf(PreflightAction("Update", true, updateClient)) +
-                    (if (clientOffer.required) emptyList() else listOf(PreflightAction("Launch anyway", false, launchInstalledClient))),
+                actions = listOf(PreflightAction(com.winlator.star.ui.simple.T("Update"), true, updateClient)) +
+                    (if (clientOffer.required) emptyList() else listOf(PreflightAction(com.winlator.star.ui.simple.T("Launch anyway"), false, launchInstalledClient))),
             ) {
                 // Below MIN_AGENT_VERSION the only offered action is Update (a failed download
                 // still launches the installed package — see updateClientThenLaunch).
                 if (!clientOffer.required) {
-                    TextButton(onClick = launchInstalledClient) { Text("Launch anyway", color = cs.onSurfaceVariant) }
+                    TextButton(onClick = launchInstalledClient) { Text(com.winlator.star.ui.simple.T("Launch anyway"), color = cs.onSurfaceVariant) }
                 }
-                TextButton(onClick = updateClient) { Text("Update", color = cs.primary) }
+                TextButton(onClick = updateClient) { Text(com.winlator.star.ui.simple.T("Update"), color = cs.primary) }
             }
         }
         else -> null
@@ -668,7 +663,7 @@ private fun LandscapeText(
     Text(gameName, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
     if (summary) {
         Spacer(Modifier.height(4.dp))
-        Text("Five quick checks before the game starts.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+        Text(com.winlator.star.ui.simple.T("Five quick checks before the game starts."), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
     }
     Spacer(Modifier.height(8.dp))
     Text(
@@ -1045,7 +1040,7 @@ private fun XmbPreflight(
 ) {
     XmbDialogFrame(
         title = gameName,
-        subtitle = (if (launching) "Launching…" else "Getting Steam ready") + " · " + clientLabel,
+        subtitle = (if (launching) com.winlator.star.ui.simple.T("Launching…") else com.winlator.star.ui.simple.T("Getting Steam ready")) + " · " + clientLabel,
         onDismiss = onDismiss,
         wide = true,
         // Back and B cancel; a stray tap outside must not (the old dialog was modal the same way).
@@ -1054,7 +1049,7 @@ private fun XmbPreflight(
         footer = {
             // Rebuilt when the fail card comes or goes: the focus lands on its recommended button, then back on Cancel.
             key(fail == null) {
-                XmbDialogButton("Cancel", onDismiss, modifier = Modifier.xmbInitialFocus(enabled = fail == null))
+                XmbDialogButton(com.winlator.star.ui.simple.T("Cancel"), onDismiss, modifier = Modifier.xmbInitialFocus(enabled = fail == null))
             }
         },
     ) {
@@ -1299,7 +1294,7 @@ private fun XmbPreflightMore(help: String, expanded: Boolean, onToggle: () -> Un
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         XmbRowCard(onClick = onToggle) {
             Icon(Icons.Filled.Info, contentDescription = null, tint = cs.primary, modifier = Modifier.size(22.dp))
-            XmbRowTitle("More info", Modifier.weight(1f), maxLines = 1)
+            XmbRowTitle(com.winlator.star.ui.simple.T("More info"), Modifier.weight(1f), maxLines = 1)
             Icon(
                 if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                 contentDescription = null, tint = cs.onSurfaceVariant, modifier = Modifier.size(24.dp),

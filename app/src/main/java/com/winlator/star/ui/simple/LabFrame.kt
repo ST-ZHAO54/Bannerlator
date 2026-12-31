@@ -413,7 +413,7 @@ internal fun LabDrawer(current: Int, onSection: (Int) -> Unit, onClose: () -> Un
                 ) {
                     Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Bannerlator", color = SimpleStrong, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text(com.winlator.star.ui.simple.T("Bannerlator"), color = SimpleStrong, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                             Spacer(Modifier.width(8.dp))
                             // Classic's Steam connection status (only while signed in; tap when offline to retry).
                             com.winlator.star.store.SteamConnectionPill()

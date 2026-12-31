@@ -90,8 +90,7 @@ fun AppearanceScreen() {
         SectionLabel("主题预设")
         if (xmbHome) {
             Text(
-                text = "XMB sits on dark frosted glass, tinted to the theme's color family; the accent color marks focus and " +
-                    "selection. The swatches show that look.",
+                text = "XMB 采用深色磨砂玻璃背景，并随主题色系着色；强调色用于标记焦点与选中状态，色板展示的即是该效果。",
                 color = OnSurfaceVariant,
                 fontSize = 12.sp,
             )
@@ -177,8 +176,7 @@ fun AppearanceScreen() {
         // every other mode uses the setting below.
         if (selectedStyle == 2) {
             Text(
-                text = "The XMB home stays in landscape and never turns with the device. " +
-                    "Use the rotate button in its top bar to switch to portrait and back.",
+                text = "XMB 主页默认锁定横屏，不随设备旋转。可使用顶部栏的旋转按钮在竖屏与横屏间切换。",
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 14.sp,
             )
@@ -275,7 +273,7 @@ private fun ScaleSlider(
                 onClick = { onValueChange((value - SCALE_STEP).coerceIn(SCALE_MIN, SCALE_MAX)) },
                 enabled = value > SCALE_MIN,
             ) {
-                Icon(Icons.Filled.Remove, contentDescription = "Decrease $label", tint = OnSurface)
+                Icon(Icons.Filled.Remove, contentDescription = com.winlator.star.ui.simple.T("Decrease %1$s", label), tint = OnSurface)
             }
             Slider(
                 value = value,
@@ -287,7 +285,7 @@ private fun ScaleSlider(
                 onClick = { onValueChange((value + SCALE_STEP).coerceIn(SCALE_MIN, SCALE_MAX)) },
                 enabled = value < SCALE_MAX,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Increase $label", tint = OnSurface)
+                Icon(Icons.Filled.Add, contentDescription = com.winlator.star.ui.simple.T("Increase %1$s", label), tint = OnSurface)
             }
         }
     }

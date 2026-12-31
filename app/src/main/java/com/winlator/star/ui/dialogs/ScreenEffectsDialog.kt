@@ -71,7 +71,7 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
     var showRemoveConfirm       by remember { mutableStateOf(false) }
     var newProfileName          by remember { mutableStateOf("") }
 
-    val profileItems = listOf("-- Default --") + profiles
+    val profileItems = listOf(com.winlator.star.ui.simple.T("-- Default --")) + profiles
 
     fun resetToDefault() {
         brightness = 0f; contrast = 0f; gamma = 1.0f; saturation = 100f
@@ -93,7 +93,7 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                Text("Screen Effects", style = MaterialTheme.typography.titleMedium)
+                Text(com.winlator.star.ui.simple.T("Screen Effects"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(12.dp))
 
                 // Profile selector
@@ -102,10 +102,10 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                     onExpandedChange = { profileDropdownExpanded = it }
                 ) {
                     OutlinedTextField(
-                        value = profileItems.getOrElse(profileIndex) { "-- Default --" },
+                        value = profileItems.getOrElse(profileIndex) { com.winlator.star.ui.simple.T("-- Default --") },
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Profile") },
+                        label = { Text("配置文件") },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = profileDropdownExpanded) },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -142,22 +142,22 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                 // Color adjustment sliders
-                Text("Color Adjustment", style = MaterialTheme.typography.labelMedium)
+                Text(com.winlator.star.ui.simple.T("Color Adjustment"), style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.height(4.dp))
 
-                LabeledSlider("Brightness: ${brightness.toInt()}", brightness, -100f..100f) { brightness = it }
-                LabeledSlider("Contrast: ${contrast.toInt()}",     contrast,   -100f..100f) { contrast   = it }
-                LabeledSlider("Gamma: ${"%.2f".format(gamma)}",    gamma,      0.5f..3.0f)  { gamma      = it }
-                LabeledSlider("Saturation: ${saturation.toInt()}", saturation, 0f..200f)    { saturation = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Brightness: %1$s", brightness.toInt()), brightness, -100f..100f) { brightness = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Contrast: %1$s", contrast.toInt()),     contrast,   -100f..100f) { contrast   = it }
+                LabeledSlider("伽马：${"%.2f".format(gamma)}",    gamma,      0.5f..3.0f)  { gamma      = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Saturation: %1$s", saturation.toInt()), saturation, 0f..200f)    { saturation = it }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                 // Shader toggles
-                Text("Shaders", style = MaterialTheme.typography.labelMedium)
-                SeCheckRow("Enable FXAA",        fxaa) { fxaa = it }
-                SeCheckRow("Enable CRT Shader",  crt)  { crt  = it }
-                SeCheckRow("Enable Toon Shader", toon) { toon = it }
-                SeCheckRow("Enable NTSC Effect", ntsc) { ntsc = it }
+                Text(com.winlator.star.ui.simple.T("Shaders"), style = MaterialTheme.typography.labelMedium)
+                SeCheckRow(com.winlator.star.ui.simple.T("Enable FXAA"),        fxaa) { fxaa = it }
+                SeCheckRow(com.winlator.star.ui.simple.T("Enable CRT Shader"),  crt)  { crt  = it }
+                SeCheckRow(com.winlator.star.ui.simple.T("Enable Toon Shader"), toon) { toon = it }
+                SeCheckRow(com.winlator.star.ui.simple.T("Enable NTSC Effect"), ntsc) { ntsc = it }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
@@ -181,12 +181,12 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
     if (showAddProfileDialog) {
         OutlinedAlertDialog(
             onDismissRequest = { showAddProfileDialog = false },
-            title = { Text("Add Profile") },
+            title = { Text(com.winlator.star.ui.simple.T("Add Profile")) },
             text = {
                 OutlinedTextField(
                     value = newProfileName,
                     onValueChange = { newProfileName = it },
-                    label = { Text("Profile name") },
+                    label = { Text(com.winlator.star.ui.simple.T("Profile name")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -212,8 +212,8 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
     if (showRemoveConfirm) {
         OutlinedAlertDialog(
             onDismissRequest = { showRemoveConfirm = false },
-            title = { Text("Remove Profile") },
-            text = { Text("Remove '${profileItems.getOrElse(profileIndex) { "" }}'?") },
+            title = { Text(com.winlator.star.ui.simple.T("Remove Profile")) },
+            text = { Text("确定移除「${profileItems.getOrElse(profileIndex) { "" }}」？") },
             confirmButton = {
                 TextButton(onClick = {
                     val name = profiles.getOrNull(profileIndex - 1) ?: ""

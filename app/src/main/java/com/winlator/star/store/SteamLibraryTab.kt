@@ -748,7 +748,7 @@ fun SteamLibraryTab(
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when {
                 state.games.isEmpty() && !state.isLoading -> StoreNotice(
-                    title = "No games yet",
+                    title = com.winlator.star.ui.simple.T("No games yet"),
                     body = "Nothing in this account's Steam library has synced yet. Pull a fresh sync " +
                         "with Refresh, or add a free game from the Store tab.",
                     actionLabel = "Refresh",
@@ -1084,7 +1084,7 @@ private fun LibraryCapsuleCard(
                     modifier = Modifier.fillMaxWidth().steamFocusRing(deckShape(7.dp)),
                     shape = deckShape(7.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                ) { Text("Play", style = MaterialTheme.typography.labelSmall, maxLines = 1) }
+                ) { Text(com.winlator.star.ui.simple.T("Play"), style = MaterialTheme.typography.labelSmall, maxLines = 1) }
             } else {
                 StoreActionButton(
                     action = StoreAction.Download,
@@ -1332,7 +1332,7 @@ internal fun SteamSignOutDialog(
         dismissButton = {
             Row {
                 TextButton(onClick = onChangeAccount) { Text(stringResource(R.string.steam_change_account)) }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) }
             }
         },
     )

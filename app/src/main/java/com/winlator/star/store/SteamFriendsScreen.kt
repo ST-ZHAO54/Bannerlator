@@ -134,11 +134,11 @@ internal fun dotColor(p: SteamFriendsStore.Presence): Color = when (p) {
 // appears during a SteamLite game, for friends the in-game relay hasn't confirmed yet (never Offline
 // by default — see SteamFriendsStore.agentMergePersona).
 internal val PRESENCE_ORDER = listOf(
-    SteamFriendsStore.Presence.IN_GAME to "In game",
-    SteamFriendsStore.Presence.ONLINE to "Online",
-    SteamFriendsStore.Presence.AWAY to "Away",
-    SteamFriendsStore.Presence.OFFLINE to "Offline",
-    SteamFriendsStore.Presence.UNKNOWN to "Status unknown",
+    SteamFriendsStore.Presence.IN_GAME to com.winlator.star.ui.simple.T("In game"),
+    SteamFriendsStore.Presence.ONLINE to com.winlator.star.ui.simple.T("Online"),
+    SteamFriendsStore.Presence.AWAY to com.winlator.star.ui.simple.T("Away"),
+    SteamFriendsStore.Presence.OFFLINE to com.winlator.star.ui.simple.T("Offline"),
+    SteamFriendsStore.Presence.UNKNOWN to com.winlator.star.ui.simple.T("Status unknown"),
 )
 
 // ── Friends list ────────────────────────────────────────────────────────────────
@@ -167,7 +167,7 @@ private fun FriendsTopBar(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = com.winlator.star.ui.simple.T("Back"),
                     tint = MaterialTheme.colorScheme.onBackground,
                 )
             }
@@ -175,7 +175,7 @@ private fun FriendsTopBar(
             Spacer(Modifier.width(8.dp))
         }
         Text(
-            text = "Friends",
+            text = com.winlator.star.ui.simple.T("Friends"),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 4.dp),
@@ -186,7 +186,7 @@ private fun FriendsTopBar(
             IconButton(onClick = onAdd) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = "Add friend",
+                    contentDescription = com.winlator.star.ui.simple.T("Add friend"),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -195,7 +195,7 @@ private fun FriendsTopBar(
             IconButton(onClick = onRefresh) {
                 Icon(
                     imageVector = Icons.Filled.Refresh,
-                    contentDescription = "Refresh",
+                    contentDescription = com.winlator.star.ui.simple.T("Refresh"),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -203,7 +203,7 @@ private fun FriendsTopBar(
         IconButton(onClick = onSettings) {
             Icon(
                 imageVector = Icons.Filled.Settings,
-                contentDescription = "Friends & chat settings",
+                contentDescription = com.winlator.star.ui.simple.T("Friends & chat settings"),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
@@ -349,22 +349,21 @@ internal fun FriendsOffState(onBack: () -> Unit, showBackButton: Boolean = true)
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                text = "Steam friends & chat is off",
+                text = com.winlator.star.ui.simple.T("Steam friends & chat is off"),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Turn it on to see your friends list and their presence, and to send and receive chat " +
-                    "messages. While it's off, no online status is shared.",
+                text = "开启后可查看好友列表与在线状态，并收发聊天消息。关闭期间不会共享任何在线状态。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(20.dp))
             Button(onClick = { SteamFriendsStore.setSocialEnabled(ctx, true) }) {
-                Text("Enable")
+                Text(com.winlator.star.ui.simple.T("Enable"))
             }
         }
     }
@@ -380,7 +379,7 @@ private fun EmptyChatState() {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "Select a friend to start chatting",
+            text = com.winlator.star.ui.simple.T("Select a friend to start chatting"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -395,9 +394,9 @@ private fun EmptyChatState() {
  * Online / Away / Offline section; the chips just narrow which sections have anything in them).
  */
 enum class FriendPresenceFilter(val label: String) {
-    ALL("All"),
-    ONLINE("Online"),
-    IN_GAME("In-Game"),
+    ALL(com.winlator.star.ui.simple.T("All")),
+    ONLINE(com.winlator.star.ui.simple.T("Online")),
+    IN_GAME(com.winlator.star.ui.simple.T("In-Game")),
     ;
 
     fun accepts(p: SteamFriendsStore.Presence): Boolean = when (this) {
@@ -479,7 +478,7 @@ internal fun FriendsListBody(
                 // XMB home: the compact tap-to-edit field, only "Search" in it, sized to the roster's column.
                 XmbSearchField(
                     query = filter,
-                    placeholder = "Search",
+                    placeholder = com.winlator.star.ui.simple.T("Search"),
                     onQueryChange = { filter = it },
                     onClear = { filter = "" },
                     onSearch = {},
@@ -492,7 +491,7 @@ internal fun FriendsListBody(
                     value = filter,
                     onValueChange = { filter = it },
                     singleLine = true,
-                    placeholder = { Text("Search friends") },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Search friends")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -545,8 +544,12 @@ internal fun FriendsListBody(
                     if (shownFriends.isEmpty()) {
                         item(key = "no_match") {
                             Text(
-                                text = if (q.isNotEmpty()) "No friends match “$q”."
-                                else "Nobody is ${presenceFilter.label.lowercase()} right now.",
+                                text = if (q.isNotEmpty()) com.winlator.star.ui.simple.T("No friends match “%1$s”.", q)
+                                else when (presenceFilter) {
+                                    FriendPresenceFilter.ONLINE -> "目前没有好友在线。"
+                                    FriendPresenceFilter.IN_GAME -> "目前没有好友在游戏中。"
+                                    FriendPresenceFilter.ALL -> "目前没有可显示的好友。"
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center,
@@ -621,18 +624,18 @@ private fun FriendActionsDialog(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
                 )
                 HorizontalDivider(thickness = 1.dp, color = SectionDivider)
-                MenuActionRow("Message", onClick = onMessage)
+                MenuActionRow(com.winlator.star.ui.simple.T("Message"), onClick = onMessage)
                 if (inGame) {
                     HorizontalDivider(thickness = 1.dp, color = RowDivider)
-                    MenuActionRow("Join ${friend.gameName ?: "game"}", onClick = onJoin)
+                    MenuActionRow("加入 ${friend.gameName ?: "游戏"}", onClick = onJoin)
                 }
                 HorizontalDivider(thickness = 1.dp, color = RowDivider)
-                MenuActionRow("View Steam profile", onClick = onProfile)
+                MenuActionRow(com.winlator.star.ui.simple.T("View Steam profile"), onClick = onProfile)
                 HorizontalDivider(thickness = 1.dp, color = RowDivider)
                 if (!confirmRemove) {
-                    MenuActionRow("Remove friend", tint = MaterialTheme.colorScheme.error) { confirmRemove = true }
+                    MenuActionRow(com.winlator.star.ui.simple.T("Remove friend"), tint = MaterialTheme.colorScheme.error) { confirmRemove = true }
                 } else {
-                    MenuActionRow("Tap again to confirm removal", tint = MaterialTheme.colorScheme.error, onClick = onRemove)
+                    MenuActionRow(com.winlator.star.ui.simple.T("Tap again to confirm removal"), tint = MaterialTheme.colorScheme.error, onClick = onRemove)
                 }
             }
         }
@@ -668,7 +671,7 @@ private fun RequestsHeader(count: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Friend requests — $count",
+            text = com.winlator.star.ui.simple.T("Friend requests — %1$s", count),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
@@ -700,7 +703,7 @@ private fun IncomingRequestRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Wants to add you",
+                text = com.winlator.star.ui.simple.T("Wants to add you"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -709,10 +712,10 @@ private fun IncomingRequestRow(
         }
         Spacer(Modifier.width(8.dp))
         Button(onClick = onAccept, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
-            Text("Accept")
+            Text(com.winlator.star.ui.simple.T("Accept"))
         }
         TextButton(onClick = onDecline, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)) {
-            Text("Decline")
+            Text(com.winlator.star.ui.simple.T("Decline"))
         }
     }
 }
@@ -740,7 +743,7 @@ private fun OutgoingRequestRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Pending — request sent",
+                text = com.winlator.star.ui.simple.T("Pending — request sent"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -749,7 +752,7 @@ private fun OutgoingRequestRow(
         }
         Spacer(Modifier.width(8.dp))
         TextButton(onClick = onCancel, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
-            Text("Cancel")
+            Text(com.winlator.star.ui.simple.T("Cancel"))
         }
     }
 }
@@ -788,7 +791,7 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
             val link = withContext(Dispatchers.IO) { SteamQuickInvite.create() }
             inviteLink = link
             generating = false
-            if (link == null) Toast.makeText(ctx, "Couldn't create an invite link", Toast.LENGTH_SHORT).show()
+            if (link == null) Toast.makeText(ctx, com.winlator.star.ui.simple.T("Couldn't create an invite link"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -811,7 +814,7 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
     // scroll column in portrait, two side-by-side columns in landscape). Pure layout, no logic change.
     val friendCodeSection: @Composable () -> Unit = {
         Column {
-            Text("Your Friend Code", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("Your Friend Code"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier
@@ -833,15 +836,15 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
                     onClick = {
                         myCode?.let {
                             clipboard.setText(AnnotatedString(it))
-                            Toast.makeText(ctx, "Friend code copied", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(ctx, com.winlator.star.ui.simple.T("Friend code copied"), Toast.LENGTH_SHORT).show()
                         }
                     },
                     enabled = myCode != null,
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                ) { Text("Copy") }
+                ) { Text(com.winlator.star.ui.simple.T("Copy")) }
             }
             Text(
-                "Share this so friends can add you — it's your Steam account number.",
+                com.winlator.star.ui.simple.T("Share this so friends can add you — it's your Steam account number."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp),
@@ -851,24 +854,24 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
 
     val addByCodeSection: @Composable () -> Unit = {
         Column {
-            Text("Add by Friend Code", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("Add by Friend Code"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = codeInput,
                     onValueChange = { codeInput = it },
                     singleLine = true,
-                    placeholder = { Text("Enter a Friend Code") },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Enter a Friend Code")) },
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(8.dp))
                 Button(
                     onClick = { SteamFriendsStore.addByFriendCode(codeInput); codeInput = "" },
                     enabled = codeInput.isNotBlank(),
-                ) { Text("Add") }
+                ) { Text(com.winlator.star.ui.simple.T("Add")) }
             }
             Text(
-                "Enter a friend's code to send a request. A full SteamID64 works too.",
+                com.winlator.star.ui.simple.T("Enter a friend's code to send a request. A full SteamID64 works too."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp),
@@ -878,14 +881,14 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
 
     val searchSection: @Composable () -> Unit = {
         Column {
-            Text("Search Steam by name", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("Search Steam by name"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             XmbTapToEdit(Modifier.fillMaxWidth()) { fieldModifier, _ ->
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    placeholder = { Text("Search for a player…") },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Search for a player…")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     trailingIcon = { if (searching) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) },
                     modifier = fieldModifier,
@@ -917,14 +920,14 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
                 }
             } else if (query.trim().length >= 2 && !searching) {
                 Text(
-                    "No players found.",
+                    com.winlator.star.ui.simple.T("No players found."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
             Text(
-                "Tap Add next to the right person — avatars & names help you pick the correct account.",
+                com.winlator.star.ui.simple.T("Tap Add next to the right person — avatars & names help you pick the correct account."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp),
@@ -934,12 +937,12 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
 
     val quickInviteSection: @Composable () -> Unit = {
         Column {
-            Text("Or send a Quick Invite", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(com.winlator.star.ui.simple.T("Or send a Quick Invite"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             val link = inviteLink
             if (link == null) {
                 Button(onClick = { generateInvite() }, enabled = !generating) {
-                    Text(if (generating) "Generating…" else "Generate invite link")
+                    Text(if (generating) com.winlator.star.ui.simple.T("Generating…") else com.winlator.star.ui.simple.T("Generate invite link"))
                 }
             } else {
                 Column(
@@ -961,19 +964,19 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
                         Button(
                             onClick = {
                                 clipboard.setText(AnnotatedString(link))
-                                Toast.makeText(ctx, "Invite link copied", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(ctx, com.winlator.star.ui.simple.T("Invite link copied"), Toast.LENGTH_SHORT).show()
                             },
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                        ) { Text("Copy") }
+                        ) { Text(com.winlator.star.ui.simple.T("Copy")) }
                     }
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = { generateInvite() }, enabled = !generating) {
-                        Text(if (generating) "Generating…" else "Generate new link")
+                        Text(if (generating) com.winlator.star.ui.simple.T("Generating…") else com.winlator.star.ui.simple.T("Generate new link"))
                     }
                 }
             }
             Text(
-                "A one-time link to share by message. Your friend is added instantly when they open it. Expires after 30 days.",
+                com.winlator.star.ui.simple.T("A one-time link to share by message. Your friend is added instantly when they open it. Expires after 30 days."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp),
@@ -998,7 +1001,7 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.People, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(10.dp))
-                Text("Add a friend")
+                Text(com.winlator.star.ui.simple.T("Add a friend"))
             }
         },
         // The dialog is a window of its own, so its fields take the XMB keyboard hook here.
@@ -1046,7 +1049,7 @@ private fun AddFriendDialog(onDismiss: () -> Unit) {
                 }
             }
         } },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Done")) } },
     )
 }
 
@@ -1087,17 +1090,17 @@ private fun SearchResultRow(result: SteamUserSearch.Result, state: ResultState, 
                 overflow = TextOverflow.Ellipsis,
             )
             val sub = when (state) {
-                ResultState.FRIEND -> "Already your friend"
-                ResultState.PENDING -> "Request pending"
-                ResultState.ADD -> "Steam profile"
+                ResultState.FRIEND -> com.winlator.star.ui.simple.T("Already your friend")
+                ResultState.PENDING -> com.winlator.star.ui.simple.T("Request pending")
+                ResultState.ADD -> com.winlator.star.ui.simple.T("Steam profile")
             }
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
         Spacer(Modifier.width(8.dp))
         when (state) {
-            ResultState.ADD -> Button(onClick = onAdd, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { Text("Add") }
-            ResultState.PENDING -> TextButton(onClick = {}, enabled = false) { Text("Pending") }
-            ResultState.FRIEND -> TextButton(onClick = {}, enabled = false) { Text("Friend") }
+            ResultState.ADD -> Button(onClick = onAdd, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { Text(com.winlator.star.ui.simple.T("Add")) }
+            ResultState.PENDING -> TextButton(onClick = {}, enabled = false) { Text(com.winlator.star.ui.simple.T("Pending")) }
+            ResultState.FRIEND -> TextButton(onClick = {}, enabled = false) { Text(com.winlator.star.ui.simple.T("Friend")) }
         }
     }
 }
@@ -1119,19 +1122,19 @@ private fun ConnectState() {
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "Not connected to Steam",
+            text = com.winlator.star.ui.simple.T("Not connected to Steam"),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Connect to Steam to see your friends and chat.",
+            text = com.winlator.star.ui.simple.T("Connect to Steam to see your friends and chat."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(20.dp))
         Button(onClick = { runCatching { SteamRepository.getInstance().reconnectNow() } }) {
-            Text("Connect")
+            Text(com.winlator.star.ui.simple.T("Connect"))
         }
     }
 }
@@ -1148,7 +1151,7 @@ private fun LoadingState() {
         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(16.dp))
         Text(
-            text = "Loading friends…",
+            text = com.winlator.star.ui.simple.T("Loading friends…"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -1183,7 +1186,7 @@ internal fun SectionHeader(
             )
             Icon(
                 imageVector = Icons.Filled.KeyboardArrowDown,
-                contentDescription = if (collapsed) "Expand $label" else "Collapse $label",
+                contentDescription = if (collapsed) com.winlator.star.ui.simple.T("Expand %1$s", label) else com.winlator.star.ui.simple.T("Collapse %1$s", label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .size(20.dp)
@@ -1257,7 +1260,7 @@ internal fun FriendRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (typing) "typing…" else friend.statusText,
+                text = if (typing) com.winlator.star.ui.simple.T("typing…") else friend.statusText,
                 style = MaterialTheme.typography.bodySmall,
                 color = when {
                     typing -> MaterialTheme.colorScheme.primary
@@ -1411,7 +1414,7 @@ fun ChatScreen(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = com.winlator.star.ui.simple.T("Back"),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
@@ -1429,7 +1432,7 @@ fun ChatScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = if (isTyping) "typing…" else friend.statusText,
+                    text = if (isTyping) com.winlator.star.ui.simple.T("typing…") else friend.statusText,
                     style = MaterialTheme.typography.bodySmall,
                     color = when {
                         isTyping -> MaterialTheme.colorScheme.primary
@@ -1446,7 +1449,7 @@ fun ChatScreen(
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (messages.isEmpty()) {
                 Text(
-                    text = "No messages yet. Say hello!",
+                    text = com.winlator.star.ui.simple.T("No messages yet. Say hello!"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center),
@@ -1507,13 +1510,13 @@ fun ChatScreen(
                 IconButton(
                     onClick = {
                         pickImage.launch(
-                            InAppFilePicker.buildIntent(ctx, InAppFilePicker.IMAGES, "Send an image"),
+                            InAppFilePicker.buildIntent(ctx, InAppFilePicker.IMAGES, com.winlator.star.ui.simple.T("Send an image")),
                         )
                     },
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Image,
-                        contentDescription = "Send image",
+                        contentDescription = com.winlator.star.ui.simple.T("Send image"),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -1540,16 +1543,16 @@ fun ChatScreen(
                             } else {
                                 val text = item?.coerceToText(ctx)?.toString()
                                 if (!text.isNullOrEmpty()) draft += text
-                                else Toast.makeText(ctx, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                                else Toast.makeText(ctx, com.winlator.star.ui.simple.T("Clipboard is empty"), Toast.LENGTH_SHORT).show()
                             }
                         } catch (_: Throwable) {
-                            Toast.makeText(ctx, "Couldn't paste", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(ctx, com.winlator.star.ui.simple.T("Couldn't paste"), Toast.LENGTH_SHORT).show()
                         }
                     },
                 ) {
                     Icon(
                         imageVector = Icons.Filled.ContentPaste,
-                        contentDescription = "Paste from clipboard",
+                        contentDescription = com.winlator.star.ui.simple.T("Paste from clipboard"),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -1557,7 +1560,7 @@ fun ChatScreen(
                     value = draft,
                     onValueChange = { draft = it; if (it.isNotEmpty()) SteamFriendsStore.sendTyping(friend.steamId) },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Message") },
+                    placeholder = { Text(com.winlator.star.ui.simple.T("Message")) },
                     maxLines = 4,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = {
@@ -1581,7 +1584,7 @@ fun ChatScreen(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Send,
-                        contentDescription = "Send",
+                        contentDescription = com.winlator.star.ui.simple.T("Send"),
                         tint = if (draft.isNotBlank()) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1619,7 +1622,7 @@ internal fun MessageBubble(
         Column(horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
             // Sender name heading above each bubble ("You" for our own messages).
             Text(
-                text = if (mine) (self?.displayName ?: "You") else friend.displayName,
+                text = if (mine) (self?.displayName ?: com.winlator.star.ui.simple.T("You")) else friend.displayName,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1641,7 +1644,7 @@ internal fun MessageBubble(
                 if (imageUrl != null) {
                     AsyncImage(
                         model = imageUrl,
-                        contentDescription = "Image",
+                        contentDescription = com.winlator.star.ui.simple.T("Image"),
                         modifier = Modifier
                             .widthIn(max = 240.dp)
                             .heightIn(max = 240.dp)

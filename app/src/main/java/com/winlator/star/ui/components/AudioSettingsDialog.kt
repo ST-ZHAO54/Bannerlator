@@ -88,12 +88,12 @@ data class AudioPreset(
 )
 
 val AUDIO_PRESETS = listOf(
-    AudioPreset(PRESET_AUTO, "✨", "Auto / Smart", "Recommended",
-        "Starts low-latency, grows the buffer only if it hears crackle.",
+    AudioPreset(PRESET_AUTO, "✨", com.winlator.star.ui.simple.T("Auto / Smart"), com.winlator.star.ui.simple.T("Recommended"),
+        com.winlator.star.ui.simple.T("Starts low-latency, grows the buffer only if it hears crackle."),
         AudioConfig(PRESET_AUTO, 1, true, 0, 0, 100), 0.46f,
-        "Aims for the lowest delay your device can hold without crackling.", R.string.help_audio_preset_auto),
-    AudioPreset(PRESET_LOW, "⚡", "Low latency", null,
-        "Tightest sync. May crackle under heavy load.",
+        com.winlator.star.ui.simple.T("Aims for the lowest delay your device can hold without crackling."), R.string.help_audio_preset_auto),
+    AudioPreset(PRESET_LOW, "⚡", com.winlator.star.ui.simple.T("Low latency"), null,
+        com.winlator.star.ui.simple.T("Tightest sync. May crackle under heavy load."),
         // adaptive TRUE. This rung pinned the buffer with no way to grow, so a title that
         // could not hold it crackled for the whole session with nothing to recover it -
         // the one genuinely dangerous cell in the preset matrix, and on every engine, not
@@ -103,19 +103,19 @@ val AUDIO_PRESETS = listOf(
         // which is where a deliberate choice belongs - not hidden inside a preset named
         // for its latency.
         AudioConfig(PRESET_LOW, 1, true, 0, 0, 40), 0.10f,
-        "Minimal delay; switch to Auto if heavy scenes crackle.", R.string.help_audio_preset_low),
-    AudioPreset(PRESET_BALANCED, "⚖️", "Balanced", null,
-        "Calmer buffer with an adaptive safety net.",
+        com.winlator.star.ui.simple.T("Minimal delay; switch to Auto if heavy scenes crackle."), R.string.help_audio_preset_low),
+    AudioPreset(PRESET_BALANCED, "⚖️", com.winlator.star.ui.simple.T("Balanced"), null,
+        com.winlator.star.ui.simple.T("Calmer buffer with an adaptive safety net."),
         AudioConfig(PRESET_BALANCED, 2, true, 0, 0, 100), 0.60f,
-        "Smooth all-rounder for most games.", R.string.help_audio_preset_balanced),
-    AudioPreset(PRESET_STABLE, "🛡️", "Stable (no crackle)", null,
-        "Biggest safety margin for weak devices / demanding games.",
+        com.winlator.star.ui.simple.T("Smooth all-rounder for most games."), R.string.help_audio_preset_balanced),
+    AudioPreset(PRESET_STABLE, "🛡️", com.winlator.star.ui.simple.T("Stable (no crackle)"), null,
+        com.winlator.star.ui.simple.T("Biggest safety margin for weak devices / demanding games."),
         AudioConfig(PRESET_STABLE, 0, true, 0, 0, 144), 0.90f,
-        "Maximum crackle protection; most audio delay.", R.string.help_audio_preset_stable),
-    AudioPreset(PRESET_CUSTOM, "🎛️", "Custom", "Fine-tune",
-        "Set every knob yourself.",
+        com.winlator.star.ui.simple.T("Maximum crackle protection; most audio delay."), R.string.help_audio_preset_stable),
+    AudioPreset(PRESET_CUSTOM, "🎛️", com.winlator.star.ui.simple.T("Custom"), com.winlator.star.ui.simple.T("Fine-tune"),
+        com.winlator.star.ui.simple.T("Set every knob yourself."),
         AudioConfig(PRESET_CUSTOM, 1, true, 0, 0, 100), 0.46f,
-        "Manual control of every buffer knob.", R.string.help_audio_preset_custom)
+        com.winlator.star.ui.simple.T("Manual control of every buffer knob."), R.string.help_audio_preset_custom)
 )
 
 /* ---- persistence: PER-ENGINE prefs (each engine remembers its own; no cross-engine bleed) ---- */
@@ -345,7 +345,7 @@ fun AudioSettingsDialog(
                     // header
                     Row(Modifier.fillMaxWidth().padding(16.dp, 14.dp, 16.dp, 4.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        Text("🎧 Audio settings", fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                        Text(com.winlator.star.ui.simple.T("🎧 Audio settings"), fontSize = 18.sp, fontWeight = FontWeight.Bold,
                             color = cs.onSurface, modifier = Modifier.weight(1f))
                         // Engine badge — which audio engine these settings actually hit (dropdown value in
                         // the editors; the driver chosen at launch in-game). Makes "correct settings" explicit.
@@ -359,7 +359,7 @@ fun AudioSettingsDialog(
                         }
                         TextButton(onClick = onDismiss) { Text("✕", color = cs.onSurface, fontSize = 16.sp) }
                     }
-                    Text("Balance crackle-free vs low delay  ·  $scopeLabel",
+                    Text(com.winlator.star.ui.simple.T("Balance crackle-free vs low delay  ·  %1$s", scopeLabel),
                         color = cs.onSurfaceVariant, fontSize = 12.5.sp,
                         modifier = Modifier.padding(16.dp, 0.dp, 16.dp, 10.dp))
 
@@ -369,8 +369,8 @@ fun AudioSettingsDialog(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             Column(Modifier.padding(14.dp)) {
                                 Row(Modifier.fillMaxWidth()) {
-                                    Text("◀ Lower delay", color = cs.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.weight(1f))
-                                    Text("Fewer crackles ▶", color = cs.onSurfaceVariant, fontSize = 11.sp)
+                                    Text(com.winlator.star.ui.simple.T("◀ Lower delay"), color = cs.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                                    Text(com.winlator.star.ui.simple.T("Fewer crackles ▶"), color = cs.onSurfaceVariant, fontSize = 11.sp)
                                 }
                                 Box(Modifier.fillMaxWidth().padding(top = 8.dp).height(8.dp)
                                     .background(cs.surface, RoundedCornerShape(6.dp))) {
@@ -382,7 +382,7 @@ fun AudioSettingsDialog(
                             }
                         }
 
-                        Text("PRESET", color = cs.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                        Text(com.winlator.star.ui.simple.T("PRESET"), color = cs.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(4.dp, 14.dp, 0.dp, 8.dp))
                         AUDIO_PRESETS.forEach { p ->
                             val sel = p.id == cfg.preset
@@ -407,7 +407,7 @@ fun AudioSettingsDialog(
                                             // Inside the card, but its own click target - tapping "?" explains the
                                             // preset without selecting it, which matters when you are deciding.
                                             IconButton(onClick = { helpRes = p.helpRes }, modifier = Modifier.size(30.dp)) {
-                                                Icon(Icons.Default.Help, contentDescription = "What is \"${p.name}\"?",
+                                                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1$s\"?", p.name),
                                                      tint = cs.onSurfaceVariant, modifier = Modifier.size(17.dp))
                                             }
                                         }
@@ -417,7 +417,7 @@ fun AudioSettingsDialog(
                             }
                         }
 
-                        Text(if (custom) "FINE-TUNE" else "FINE-TUNE — what this preset applies (Custom to edit)",
+                        Text(if (custom) com.winlator.star.ui.simple.T("FINE-TUNE") else com.winlator.star.ui.simple.T("FINE-TUNE — what this preset applies (Custom to edit)"),
                             color = cs.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(4.dp, 16.dp, 0.dp, 8.dp))
                         val ftAlpha = if (custom) 1f else 0.4f
@@ -431,7 +431,7 @@ fun AudioSettingsDialog(
                             modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(horizontal = 14.dp).alpha(ftAlpha)) {
                                 // Output mode
-                                FtRow("Output mode", "AAudio performance mode", cs,
+                                FtRow(com.winlator.star.ui.simple.T("Output mode"), com.winlator.star.ui.simple.T("AAudio performance mode"), cs,
                                     onHelp = { helpRes = R.string.help_audio_perf_mode }) {
                                     Row {
                                         // DirectAudio must NOT offer POWER_SAVING: on this engine its AAudio
@@ -439,8 +439,8 @@ fun AudioSettingsDialog(
                                         // proven 2026-08-14), a wasteful churn. Every DirectAudio preset already
                                         // forces LOW_LATENCY for the same reason, so drop "Power" here too.
                                         val perfOpts = if (driverId == "directaudio")
-                                            listOf("None" to 0, "Low lat." to 1)
-                                        else listOf("None" to 0, "Low lat." to 1, "Power" to 2)
+                                            listOf(com.winlator.star.ui.simple.T("None") to 0, com.winlator.star.ui.simple.T("Low lat.") to 1)
+                                        else listOf(com.winlator.star.ui.simple.T("None") to 0, com.winlator.star.ui.simple.T("Low lat.") to 1, "省电" to 2)
                                         perfOpts.forEach { (lbl, v) ->
                                             val on = shown.perfMode == v
                                             Text(lbl, color = if (on) cs.onPrimary else cs.onSurfaceVariant, fontSize = 12.sp,
@@ -451,7 +451,7 @@ fun AudioSettingsDialog(
                                         }
                                     }
                                 }
-                                FtRow("Adaptive buffer", "Auto-grow only if it hears crackle", cs,
+                                FtRow(com.winlator.star.ui.simple.T("Adaptive buffer"), com.winlator.star.ui.simple.T("Auto-grow only if it hears crackle"), cs,
                                     onHelp = { helpRes = R.string.help_audio_adaptive }) {
                                     Switch(checked = shown.adaptive, enabled = custom,
                                         onCheckedChange = { cfg = cfg.copy(adaptive = it) })
@@ -462,15 +462,15 @@ fun AudioSettingsDialog(
                                 // go below. PulseAudio keeps the guest winepulse buffer it always had.
                                 val latencyUsed = latencyUsedBy(driverId)
                                 FtRow(
-                                    if (directBuffer) "Audio buffer" else "Guest buffer",
+                                    if (directBuffer) com.winlator.star.ui.simple.T("Audio buffer") else com.winlator.star.ui.simple.T("Guest buffer"),
                                     // ALSA reaches AAudio through the app's own server, which takes its sizing
                                     // from the buffer rows below - there is no guest-side latency for this row
                                     // to set, so say that rather than leaving a live-looking slider that does
                                     // nothing.
-                                    if (!latencyUsed) "not used by ALSA — set the buffer rows below"
-                                    else (if (directBuffer) "≈${shown.latencyMsec + ANDROID_OUTPUT_MS} ms total · ${shown.latencyMsec} ms buffer"
+                                    if (!latencyUsed) com.winlator.star.ui.simple.T("not used by ALSA — set the buffer rows below")
+                                    else (if (directBuffer) com.winlator.star.ui.simple.T("≈%1$s ms total · %2$s ms buffer", shown.latencyMsec + ANDROID_OUTPUT_MS, shown.latencyMsec)
                                           else "winepulse · ${shown.latencyMsec} ms") +
-                                        if (!latencyLive) "  · next launch" else "", cs,
+                                        if (!latencyLive) com.winlator.star.ui.simple.T("  · next launch") else "", cs,
                                     onHelp = { helpRes = when {
                                         !latencyUsed -> R.string.help_audio_latency_unused
                                         directBuffer -> R.string.help_audio_direct_buffer
@@ -487,13 +487,13 @@ fun AudioSettingsDialog(
                                             onValueChange = { cfg = cfg.copy(latencyMsec = (it / 10).toInt() * 10) },
                                             modifier = Modifier.width(140.dp))
                                 }
-                                FtStepper("Initial sink buffer", "frames · 0 = auto",
-                                    if (shown.bufferFrames > 0) "${shown.bufferFrames}" else "auto", custom, cs,
+                                FtStepper(com.winlator.star.ui.simple.T("Initial sink buffer"), com.winlator.star.ui.simple.T("frames · 0 = auto"),
+                                    if (shown.bufferFrames > 0) "${shown.bufferFrames}" else com.winlator.star.ui.simple.T("auto"), custom, cs,
                                     onHelp = { helpRes = R.string.help_audio_buffer_frames }) {
                                     cfg = cfg.copy(bufferFrames = (cfg.bufferFrames + it * 256).coerceAtLeast(0))
                                 }
-                                FtStepper("Max sink buffer", "growth cap · 0 = device max",
-                                    if (shown.maxBufferFrames > 0) "${shown.maxBufferFrames}" else "device max", custom, cs,
+                                FtStepper(com.winlator.star.ui.simple.T("Max sink buffer"), com.winlator.star.ui.simple.T("growth cap · 0 = device max"),
+                                    if (shown.maxBufferFrames > 0) "${shown.maxBufferFrames}" else com.winlator.star.ui.simple.T("device max"), custom, cs,
                                     onHelp = { helpRes = R.string.help_audio_max_buffer_frames }) {
                                     cfg = cfg.copy(maxBufferFrames = (cfg.maxBufferFrames + it * 256).coerceAtLeast(0))
                                 }
@@ -524,7 +524,7 @@ private fun FtRow(name: String, hint: String, cs: ColorScheme, onHelp: (() -> Un
         // The "?" stays enabled while the row is greyed out: not being allowed to change a setting is
         // the moment you most want to know what it does.
         if (onHelp != null) IconButton(onClick = onHelp, modifier = Modifier.size(30.dp)) {
-            Icon(Icons.Default.Help, contentDescription = "What is \"$name\"?",
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1$s\"?", name),
                  tint = cs.onSurfaceVariant, modifier = Modifier.size(17.dp))
         }
         control()

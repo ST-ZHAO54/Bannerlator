@@ -68,7 +68,7 @@ internal fun DefaultBadge(arch: String) {
             .padding(horizontal = 7.dp, vertical = 2.dp)) {
         Icon(Icons.Filled.Star, null, tint = DefaultGold, modifier = Modifier.size(11.dp))
         Spacer(Modifier.width(4.dp))
-        Text("Default · ${SetAsDefault.archLabel(arch)}", style = MaterialTheme.typography.labelSmall,
+        Text(com.winlator.star.ui.simple.T("Default · %1$s", SetAsDefault.archLabel(arch)), style = MaterialTheme.typography.labelSmall,
             color = DefaultGold, fontWeight = FontWeight.Bold)
     }
 }
@@ -124,13 +124,13 @@ internal fun SetAsDefaultSheet(item: SetAsDefault.Item, onDismiss: () -> Unit, o
         DeckDialogScaled {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Set as default", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(com.winlator.star.ui.simple.T("Set as default"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(buildAnnotatedString {
-                    append("${item.title} — sets the ")
+                    append(com.winlator.star.ui.simple.T("%1$s — sets the ", item.title))
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = cs.onSurface)) { append(item.kind.setting) }
                 }, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
 
-                SheetLabel("Architecture")
+                SheetLabel(com.winlator.star.ui.simple.T("Architecture"))
                 val archs = listOf(SetAsDefault.ARM64EC, SetAsDefault.X86_64)
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     archs.forEachIndexed { index, a ->
@@ -143,19 +143,19 @@ internal fun SetAsDefaultSheet(item: SetAsDefault.Item, onDismiss: () -> Unit, o
                     }
                 }
                 if (item.archs.size < 2) {
-                    Text("${item.title} only works with ${SetAsDefault.archLabel(item.archs.first())} containers.",
+                    Text(com.winlator.star.ui.simple.T("%1$s only works with %2$s containers.", item.title, SetAsDefault.archLabel(item.archs.first())),
                         style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                 }
 
-                SheetLabel("Apply to")
-                ApplyCheck(toDefaults, enabled = !busy, title = "New container defaults",
-                    sub = "Every new $archText container starts with it.") { toDefaults = it }
-                ApplyCheck(toContainers, enabled = !busy, title = "All existing containers",
-                    sub = "${n(nC)} $archText containers switch to it now." +
-                        if (isLayer) " Uses the in-place layer update with a revert snapshot; saves are kept." else "") { toContainers = it }
-                ApplyCheck(toGames && !isLayer, enabled = !isLayer && !busy, title = "All game shortcuts",
-                    sub = if (isLayer) "Games always use their container’s layer, so there is nothing to set per game."
-                          else "${n(nG)} games in those containers get it written into their own settings.") { toGames = it }
+                SheetLabel(com.winlator.star.ui.simple.T("Apply to"))
+                ApplyCheck(toDefaults, enabled = !busy, title = com.winlator.star.ui.simple.T("New container defaults"),
+                    sub = com.winlator.star.ui.simple.T("Every new %1$s container starts with it.", archText)) { toDefaults = it }
+                ApplyCheck(toContainers, enabled = !busy, title = com.winlator.star.ui.simple.T("All existing containers"),
+                    sub = com.winlator.star.ui.simple.T("%1$s %2$s containers switch to it now.", n(nC), archText) +
+                        if (isLayer) com.winlator.star.ui.simple.T(" Uses the in-place layer update with a revert snapshot; saves are kept.") else "") { toContainers = it }
+                ApplyCheck(toGames && !isLayer, enabled = !isLayer && !busy, title = com.winlator.star.ui.simple.T("All game shortcuts"),
+                    sub = if (isLayer) com.winlator.star.ui.simple.T("Games always use their container’s layer, so there is nothing to set per game.")
+                          else com.winlator.star.ui.simple.T("%1$s games in those containers get it written into their own settings.", n(nG))) { toGames = it }
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                     if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = DefaultGold)
@@ -175,19 +175,19 @@ internal fun SetAsDefaultSheet(item: SetAsDefault.Item, onDismiss: () -> Unit, o
 
     if (confirm) {
         val lines = buildList {
-            if (toDefaults) add("New $archText containers will use it")
-            if (toContainers) add("${n(nC)} $archText containers change their ${item.kind.setting}")
-            if (toGames && !isLayer) add("${n(nG)} games get it set as their own ${item.kind.setting}")
+            if (toDefaults) add(com.winlator.star.ui.simple.T("New %1$s containers will use it", archText))
+            if (toContainers) add(com.winlator.star.ui.simple.T("%1$s %2$s containers change their %3$s", n(nC), archText, item.kind.setting))
+            if (toGames && !isLayer) add(com.winlator.star.ui.simple.T("%1$s games get it set as their own %2$s", n(nG), item.kind.setting))
         }
         OutlinedAlertDialog(
             onDismissRequest = { confirm = false },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Apply ${item.title}?", color = cs.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Apply %1$s?", item.title), color = cs.onSurface) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     lines.forEach { Text("•  $it", color = cs.onSurface, style = MaterialTheme.typography.bodyMedium) }
                     Spacer(Modifier.height(6.dp))
-                    Text("Containers or games that are running are skipped. You can undo this right after.",
+                    Text(com.winlator.star.ui.simple.T("Containers or games that are running are skipped. You can undo this right after."),
                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             },

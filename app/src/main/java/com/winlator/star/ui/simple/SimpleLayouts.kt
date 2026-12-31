@@ -206,7 +206,7 @@ private fun SimpleItemArt(item: SimpleItem, modifier: Modifier, iconSize: Dp = 4
 private fun AddGameArt(modifier: Modifier, label: Boolean = true) {
     Box(modifier = modifier.clip(SimpleShape).background(Color(0xCC12151C)).border(1.dp, SimpleLine, SimpleShape)) {
         Icon(Icons.Filled.Add, contentDescription = null, tint = SimpleInk.copy(alpha = 0.8f), modifier = Modifier.size(44.dp).align(Alignment.Center))
-        if (label) Text("Add a game", color = SimpleInk, fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.align(Alignment.BottomStart).padding(10.dp))
+        if (label) Text(com.winlator.star.ui.simple.T("Add a game"), color = SimpleInk, fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.align(Alignment.BottomStart).padding(10.dp))
     }
 }
 
@@ -301,7 +301,7 @@ internal fun SimpleShelfLayout(ctl: SimpleController, d: SimpleData) {
                         .border(1.dp, SimpleLine, SimpleShape)
                         .padding(12.dp),
                 ) {
-                    Text("Settings", color = SimpleInk, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.padding(start = 12.dp, bottom = 10.dp, top = 4.dp))
+                    Text(com.winlator.star.ui.simple.T("Settings"), color = SimpleInk, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.padding(start = 12.dp, bottom = 10.dp, top = 4.dp))
                     d.settings.forEachIndexed { i, it ->
                         SimpleRow(it.icon, it.title, it.subtitle, value = it.value, trailing = if (it.value == null) "›" else null, focused = i == ctl.focusOf(SEC_SETTINGS)) {
                             if (i == ctl.focusOf(SEC_SETTINGS)) ctl.input(SIn.A) else ctl.setFocus(SEC_SETTINGS, i)
@@ -395,7 +395,7 @@ internal fun SimpleRailLayout(ctl: SimpleController, d: SimpleData) {
                     }
                     if (railW > 140.dp) {
                         Spacer(Modifier.width(10.dp))
-                        Text("Bannerlator", color = SimpleInk, fontWeight = FontWeight.Bold, fontFamily = SoraFamily, fontSize = 15.sp, maxLines = 1)
+                        Text(com.winlator.star.ui.simple.T("Bannerlator"), color = SimpleInk, fontWeight = FontWeight.Bold, fontFamily = SoraFamily, fontSize = 15.sp, maxLines = 1)
                     }
                 }
                 SIMPLE_SECTIONS.forEachIndexed { i, name ->

@@ -85,7 +85,7 @@ fun SyncModeSelector(
                 Text("同步模式", fontSize = 14.sp, color = cs.onSurfaceVariant)
                 if (onHelp != null) {
                     IconButton(onClick = onHelp, modifier = Modifier.size(44.dp)) {
-                        Icon(Icons.Default.Help, contentDescription = "What is Sync?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is Sync?"), modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -151,27 +151,27 @@ fun SyncModeSelector(
 
 /** One-liner for the picked mode. */
 fun syncModeBlurb(mode: String, caps: SyncCaps?): String = when (mode) {
-    SyncMode.NTSYNC -> "ntsync — closest to Windows. New: try it per game."
-    SyncMode.WINESERVER -> "wineserver — slowest, most compatible. For games that misbehave."
-    else -> if (caps == null || caps.defaultMode == SyncMode.ESYNC) "esync — layer default. Fast and well tested."
-            else "esync — fast and well tested."
+    SyncMode.NTSYNC -> com.winlator.star.ui.simple.T("ntsync — closest to Windows. New: try it per game.")
+    SyncMode.WINESERVER -> com.winlator.star.ui.simple.T("wineserver — slowest, most compatible. For games that misbehave.")
+    else -> if (caps == null || caps.defaultMode == SyncMode.ESYNC) com.winlator.star.ui.simple.T("esync — layer default. Fast and well tested.")
+            else com.winlator.star.ui.simple.T("esync — fast and well tested.")
 }
 
 /** Why each greyed pill is greyed, for [layer] (the layer's display name). */
 fun syncGreyedReasons(caps: SyncCaps?, layer: String): List<String> {
-    val out = mutableListOf("Android blocks fsync")
-    if (caps != null && !caps.ntsync) out += "ntsync isn't in $layer"
-    if (caps != null && !caps.esync) out += "esync isn't in $layer"
+    val out = mutableListOf(com.winlator.star.ui.simple.T("Android blocks fsync"))
+    if (caps != null && !caps.ntsync) out += com.winlator.star.ui.simple.T("ntsync isn't in %1$s", layer)
+    if (caps != null && !caps.esync) out += com.winlator.star.ui.simple.T("esync isn't in %1$s", layer)
     return out
 }
 
 /** The container editor's helper line: the pick's one-liner plus what is greyed and why. */
 fun containerSyncHelper(mode: String, caps: SyncCaps?, layer: String): String =
-    if (caps == null) "Checking what $layer supports…"
-    else syncModeBlurb(mode, caps) + "  ·  Greyed: " + syncGreyedReasons(caps, layer).joinToString("; ") + "."
+    if (caps == null) com.winlator.star.ui.simple.T("Checking what %1$s supports…", layer)
+    else syncModeBlurb(mode, caps) + com.winlator.star.ui.simple.T("  ·  Greyed: ") + syncGreyedReasons(caps, layer).joinToString("；") + "。"
 
 /** Shown when a layer change (or load) finds the stored pick unavailable and switches to the default. */
 fun syncSwitchedBackNotice(from: String, layer: String, caps: SyncCaps): String {
     val def = caps.defaultMode
-    return "$from isn't in $layer — switched back to $def (layer default)."
+    return "$layer 不支持 $from — 已切回 $def（兼容层默认）。"
 }

@@ -60,7 +60,7 @@ fun buildPlayerSlotEditorRows(savedJson: String): List<PlayerSlotEditorRow> {
     val seen = HashSet<String>()
 
     val oscOverride = overrides[WinHandler.OSC_DESCRIPTOR] ?: SLOT_AUTO
-    rows.add(PlayerSlotEditorRow(WinHandler.OSC_DESCRIPTOR, "On-screen controls", true, true, oscOverride))
+    rows.add(PlayerSlotEditorRow(WinHandler.OSC_DESCRIPTOR, com.winlator.star.ui.simple.T("On-screen controls"), true, true, oscOverride))
     seen.add(WinHandler.OSC_DESCRIPTOR)
 
     for (controller in ExternalController.getControllers()) {
@@ -90,8 +90,7 @@ fun PlayerSlotsEditor(
 
     Column(modifier.fillMaxWidth()) {
         Text(
-            "Pin a controller (or the on-screen pad) to a player slot so the launch order is consistent. " +
-                "Applied on launch — the in-game side menu still lets you change it live.",
+            "将手柄（或屏幕虚拟手柄）固定到指定玩家槽位，以保持启动顺序一致。将在下次启动时生效，游戏内侧边栏也可实时修改。",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -99,7 +98,7 @@ fun PlayerSlotsEditor(
 
         if (rows.isEmpty()) {
             Text(
-                "No controllers detected. Connect a controller to assign it, or set a pin here to apply when it's plugged in.",
+                com.winlator.star.ui.simple.T("No controllers detected. Connect a controller to assign it, or set a pin here to apply when it's plugged in."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -123,21 +122,21 @@ fun PlayerSlotsEditor(
 private fun PlayerSlotEditorRowItem(row: PlayerSlotEditorRow, onChange: (Int) -> Unit) {
     val options = remember {
         buildList {
-            add("Auto" to SLOT_AUTO)
-            for (i in 0 until 4) add("Player ${i + 1}" to i)
-            add("Ignore" to SLOT_IGNORE)
+            add(com.winlator.star.ui.simple.T("Auto") to SLOT_AUTO)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            add(com.winlator.star.ui.simple.T("Ignore") to SLOT_IGNORE)
         }
     }
-    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: "Auto"
+    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: com.winlator.star.ui.simple.T("Auto")
 
     val status = when {
-        row.override == SLOT_IGNORE -> "Ignored"
-        row.override >= 0 -> "Pinned to Player ${row.override + 1}"
-        else -> "Auto (assigned by launch order)"
+        row.override == SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
+        row.override >= 0 -> com.winlator.star.ui.simple.T("Pinned to Player %1$s", row.override + 1)
+        else -> com.winlator.star.ui.simple.T("Auto (assigned by launch order)")
     }
     val suffix = when {
-        row.isOnScreen -> " · on-screen controls"
-        !row.connected -> " · not connected (saved pin)"
+        row.isOnScreen -> com.winlator.star.ui.simple.T(" · on-screen controls")
+        !row.connected -> com.winlator.star.ui.simple.T(" · not connected (saved pin)")
         else -> ""
     }
 
@@ -162,7 +161,7 @@ private fun PlayerSlotEditorRowItem(row: PlayerSlotEditorRow, onChange: (Int) ->
             OutlinedTextField(
                 value = selectedLabel,
                 onValueChange = {}, readOnly = true,
-                label = { Text("Slot", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                label = { Text(com.winlator.star.ui.simple.T("Slot"), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 modifier = Modifier.fillMaxWidth().menuAnchor(),
                 singleLine = true,

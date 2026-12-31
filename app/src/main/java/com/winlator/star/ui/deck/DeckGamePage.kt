@@ -137,7 +137,7 @@ internal fun DeckGamePage(
     DisposableEffect(deckActions) {
         val open: () -> Unit = { menuOpen = true }
         deckActions.options.value = open
-        deckActions.optionsLabel.value = "Game menu"
+        deckActions.optionsLabel.value = com.winlator.star.ui.simple.T("Game menu")
         onDispose { if (deckActions.options.value === open) deckActions.options.value = null }
     }
 
@@ -212,7 +212,7 @@ internal fun DeckGamePage(
                         .clickable(onClick = onBack)
                         .size(52.dp),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = ink.onSurface)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = com.winlator.star.ui.simple.T("Back"), tint = ink.onSurface)
                 }
             }
         }
@@ -226,7 +226,7 @@ internal fun DeckGamePage(
                     Icon(Icons.Filled.Storefront, contentDescription = null, tint = cs.primary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = (storeLabelOf(s) + if (LinuxShortcuts.isLinuxEntry(s)) " · Linux client" else "").uppercase(),
+                        text = (storeLabelOf(s) + if (LinuxShortcuts.isLinuxEntry(s)) com.winlator.star.ui.simple.T(" · Linux client") else "").uppercase(),
                         color = cs.primary,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 13.sp,
@@ -248,7 +248,7 @@ internal fun DeckGamePage(
                     DeckAndroidPill()
                     AndroidGames.packageOf(s)?.let { DeckPill(it) }
                 } else if (isLinux) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DeckPill("Linux runtime")
+                    DeckPill(com.winlator.star.ui.simple.T("Linux runtime"))
                     DeckPill("gamescope · Wayland")
                 } else FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // The container chip opens that container's settings.
@@ -273,26 +273,26 @@ internal fun DeckGamePage(
                     s.getExtra("launchMode", "").takeIf { it.isNotBlank() }?.let {
                         DeckPill(when (it) { "RealSteam" -> "SteamLite"; else -> it })
                     }
-                    if (onSd) DeckPill("SD card")
+                    if (onSd) DeckPill(com.winlator.star.ui.simple.T("SD card"))
                 }
                 // Stats: playtime, last played, achievements (Steam, when cached), storage.
-                val lastPlayed = lastPlayedLabel(context, stats.lastPlayed) ?: if (stats.ms > 0L) "Before tracking" else "Never"
+                val lastPlayed = lastPlayedLabel(context, stats.lastPlayed) ?: if (stats.ms > 0L) com.winlator.star.ui.simple.T("Before tracking") else com.winlator.star.ui.simple.T("Never")
                 if (!banner) FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     val tile = Modifier.widthIn(min = 150.dp, max = 240.dp)
-                    DeckStat(playtimeShort(stats.ms), "Playtime", tile)
-                    DeckStat(lastPlayed, "Last played", tile)
+                    DeckStat(playtimeShort(stats.ms), com.winlator.star.ui.simple.T("Playtime"), tile)
+                    DeckStat(lastPlayed, com.winlator.star.ui.simple.T("Last played"), tile)
                     achievements?.let { (got, total) ->
-                        DeckStat("$got / $total", "Achievements", tile, progress = got.toFloat() / total.coerceAtLeast(1))
+                        DeckStat("$got / $total", com.winlator.star.ui.simple.T("Achievements"), tile, progress = got.toFloat() / total.coerceAtLeast(1))
                     }
-                    DeckStat(if (stats.count > 0) "${stats.count}" else "—", if (stats.count == 1) "Launch" else "Launches", tile)
-                    if (!isAndroid) DeckStat(if (onSd) "SD card" else "Internal", "Storage", tile)
+                    DeckStat(if (stats.count > 0) "${stats.count}" else "—", "启动次数", tile)
+                    if (!isAndroid) DeckStat(if (onSd) com.winlator.star.ui.simple.T("SD card") else com.winlator.star.ui.simple.T("Internal"), com.winlator.star.ui.simple.T("Storage"), tile)
                 } else DeckStatStrip(
                     buildList {
-                        add(playtimeShort(stats.ms) to "Playtime")
-                        add(lastPlayed to "Last played")
-                        achievements?.let { (got, total) -> add("$got/$total" to "Achievements") }
-                        add((if (stats.count > 0) "${stats.count}" else "—") to (if (stats.count == 1) "Launch" else "Launches"))
-                        if (!isAndroid) add((if (onSd) "SD card" else "Internal") to "Storage")
+                        add(playtimeShort(stats.ms) to com.winlator.star.ui.simple.T("Playtime"))
+                        add(lastPlayed to com.winlator.star.ui.simple.T("Last played"))
+                        achievements?.let { (got, total) -> add("$got/$total" to com.winlator.star.ui.simple.T("Achievements")) }
+                        add((if (stats.count > 0) "${stats.count}" else "—") to "启动次数")
+                        if (!isAndroid) add((if (onSd) com.winlator.star.ui.simple.T("SD card") else com.winlator.star.ui.simple.T("Internal")) to com.winlator.star.ui.simple.T("Storage"))
                     },
                 )
                 Row(
@@ -301,18 +301,18 @@ internal fun DeckGamePage(
                     // Room for the focus glow, which a scroll container would otherwise clip.
                     modifier = Modifier.horizontalScroll(rememberScrollState()).padding(6.dp),
                 ) {
-                    DeckButton("Play", Icons.Filled.PlayArrow, { launcher.requestLaunch(s) }, primary = true, big = true, glyph = "A", modifier = Modifier.focusRequester(playRequester))
-                    if (!isAndroid) DeckButton("Game settings", Icons.Filled.Tune, { actions.perform(GameMenuAction.SETTINGS, s) }, big = true)
-                    DeckButton("Options", Icons.Filled.MoreHoriz, { menuOpen = true }, big = true, glyph = "X")
+                    DeckButton(com.winlator.star.ui.simple.T("Play"), Icons.Filled.PlayArrow, { launcher.requestLaunch(s) }, primary = true, big = true, glyph = "A", modifier = Modifier.focusRequester(playRequester))
+                    if (!isAndroid) DeckButton(com.winlator.star.ui.simple.T("Game settings"), Icons.Filled.Tune, { actions.perform(GameMenuAction.SETTINGS, s) }, big = true)
+                    DeckButton(com.winlator.star.ui.simple.T("Options"), Icons.Filled.MoreHoriz, { menuOpen = true }, big = true, glyph = "X")
                 }
                 remembered?.let { how ->
                     DeckCard {
                         DeckRow(
-                            title = "Starts with $how every time",
-                            subtitle = "The launch choice is remembered for this game.",
+                            title = com.winlator.star.ui.simple.T("Starts with %1$s every time", how),
+                            subtitle = com.winlator.star.ui.simple.T("The launch choice is remembered for this game."),
                             icon = Icons.Filled.RocketLaunch,
                             trailing = {
-                                DeckButton("Ask every time", Icons.AutoMirrored.Filled.Undo, {
+                                DeckButton(com.winlator.star.ui.simple.T("Ask every time"), Icons.AutoMirrored.Filled.Undo, {
                                     s.putExtra("launchModeRemembered", "0")
                                     s.saveData()
                                     remembered = null
@@ -343,9 +343,9 @@ internal fun DeckGamePage(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = when {
-                                        isLinux -> "Steam (Linux) settings"
-                                        overrides == 0 -> "Uses its container’s setup"
-                                        else -> "$overrides setting${if (overrides == 1) "" else "s"} set just for this game"
+                                        isLinux -> com.winlator.star.ui.simple.T("Steam (Linux) settings")
+                                        overrides == 0 -> com.winlator.star.ui.simple.T("Uses its container’s setup")
+                                        else -> "已为此游戏单独设置 $overrides 项"
                                     },
                                     color = ink.onSurface,
                                     fontWeight = FontWeight.Bold,
@@ -359,7 +359,7 @@ internal fun DeckGamePage(
                 }
                 if (details.hasDisplayableDetails()) {
                     Column {
-                        DeckSectionLabel("About this game")
+                        DeckSectionLabel(com.winlator.star.ui.simple.T("About this game"))
                         DeckCard {
                             val facts = listOfNotNull(
                                 details.releaseYear,
@@ -367,7 +367,7 @@ internal fun DeckGamePage(
                                 details.metacritic?.let { "Metacritic $it" },
                             ).joinToString(" · ")
                             DeckRow(
-                                title = if (facts.isNotEmpty()) facts else "Details",
+                                title = if (facts.isNotEmpty()) facts else com.winlator.star.ui.simple.T("Details"),
                                 subtitle = details.description,
                                 onClick = { actions.perform(GameMenuAction.GAME_DETAILS, s) },
                             )
@@ -402,7 +402,7 @@ internal fun DeckGamePage(
                         .verticalScroll(rememberScrollState())
                         .padding(16.dp),
                 ) {
-                    DeckSectionLabel("Game menu", Modifier.padding(start = 6.dp))
+                    DeckSectionLabel(com.winlator.star.ui.simple.T("Game menu"), Modifier.padding(start = 6.dp))
                     DeckGameMenuList(s, onPlay = { launcher.requestLaunch(s) }, onAction = { actions.perform(it, s) }, onContainer = { onOpenContainer(s.container.id) })
                 }
             }
@@ -439,7 +439,7 @@ internal fun DeckGamePage(
                 }
                 main(Modifier.fillMaxWidth().padding(horizontal = gutter))
                 Column(Modifier.padding(horizontal = gutter)) {
-                    DeckSectionLabel("Game menu")
+                    DeckSectionLabel(com.winlator.star.ui.simple.T("Game menu"))
                     DeckGameMenuList(s, onPlay = { launcher.requestLaunch(s) }, onAction = { actions.perform(it, s) }, onContainer = { onOpenContainer(s.container.id) })
                 }
             }
@@ -477,47 +477,47 @@ internal fun gameMenuGroups(s: Shortcut): List<List<Pair<String?, GameMenuEntry>
     fun e(a: GameMenuAction, hint: String, danger: Boolean = false) =
         if (gameMenuOffers(a, s)) null as String? to GameMenuEntry(menuTitle(a), hint, a, danger) else null
     return listOf(
-        listOf(ENTRY_PLAY to GameMenuEntry("Play", when {
-            isAndroid -> "Opens the app, as Android's own launcher would."
-            LinuxShortcuts.isLinuxEntry(s) -> "Starts the Steam client on the Linux runtime."
-            else -> "Same launch path from every view: launch options, Steam pre-flight, Goldberg, cloud-save sync."
+        listOf(ENTRY_PLAY to GameMenuEntry(com.winlator.star.ui.simple.T("Play"), when {
+            isAndroid -> com.winlator.star.ui.simple.T("Opens the app, as Android's own launcher would.")
+            LinuxShortcuts.isLinuxEntry(s) -> com.winlator.star.ui.simple.T("Starts the Steam client on the Linux runtime.")
+            else -> com.winlator.star.ui.simple.T("Same launch path from every view: launch options, Steam pre-flight, Goldberg, cloud-save sync.")
         }, null)),
         listOfNotNull(
-            e(GameMenuAction.SETTINGS, "Display, graphics, controls and more, for this game only."),
+            e(GameMenuAction.SETTINGS, com.winlator.star.ui.simple.T("Display, graphics, controls and more, for this game only.")),
             // Android games and the Linux Steam entry have no Wine container to open.
-            if (!isWineEntry(s)) null else ENTRY_CONTAINER to GameMenuEntry("Container settings", "Opens the container this game runs in.", null),
+            if (!isWineEntry(s)) null else ENTRY_CONTAINER to GameMenuEntry(com.winlator.star.ui.simple.T("Container settings"), com.winlator.star.ui.simple.T("Opens the container this game runs in."), null),
         ),
         listOfNotNull(
-            e(GameMenuAction.GAME_DETAILS, "Name, Steam link, genres, year, description."),
-            e(GameMenuAction.SCRAPE_COVER, "Find cover art on SteamGridDB and pick one."),
-            e(GameMenuAction.COMMUNITY_CONFIGS, "Settings other players tuned for this game on their devices."),
+            e(GameMenuAction.GAME_DETAILS, com.winlator.star.ui.simple.T("Name, Steam link, genres, year, description.")),
+            e(GameMenuAction.SCRAPE_COVER, com.winlator.star.ui.simple.T("Find cover art on SteamGridDB and pick one.")),
+            e(GameMenuAction.COMMUNITY_CONFIGS, com.winlator.star.ui.simple.T("Settings other players tuned for this game on their devices.")),
         ),
         listOfNotNull(
-            e(GameMenuAction.CLOUD_SAVES, "Steam Cloud sync for this game."),
-            e(GameMenuAction.BACKUP_SAVES, "Zip this game's saves into its backup folder."),
-            e(GameMenuAction.RESTORE_SAVES, "Pick a save backup and restore it into a container."),
-            e(GameMenuAction.VIEW_LOGS, "This game's captured logs."),
-            e(GameMenuAction.SHARE_LOGS, "Zip this game's log folder and share it."),
-            e(GameMenuAction.PROPERTIES, "Times played and total playtime."),
+            e(GameMenuAction.CLOUD_SAVES, com.winlator.star.ui.simple.T("Steam Cloud sync for this game.")),
+            e(GameMenuAction.BACKUP_SAVES, com.winlator.star.ui.simple.T("Zip this game's saves into its backup folder.")),
+            e(GameMenuAction.RESTORE_SAVES, com.winlator.star.ui.simple.T("Pick a save backup and restore it into a container.")),
+            e(GameMenuAction.VIEW_LOGS, com.winlator.star.ui.simple.T("This game's captured logs.")),
+            e(GameMenuAction.SHARE_LOGS, com.winlator.star.ui.simple.T("Zip this game's log folder and share it.")),
+            e(GameMenuAction.PROPERTIES, com.winlator.star.ui.simple.T("Times played and total playtime.")),
         ),
         listOfNotNull(
-            e(GameMenuAction.CLONE, "Copy this shortcut into another container."),
-            e(GameMenuAction.COPY_TO_DRIVE_C, "Copy the game folder onto the container's C: drive and repoint it."),
-            e(GameMenuAction.CHANGE_EXE, "Point the shortcut at a different .exe in the game's folder."),
-            e(GameMenuAction.ADD_TO_HOME, "Pin a launcher icon to Android's home screen."),
-            e(GameMenuAction.EXPORT, "Save this shortcut to your export folder."),
+            e(GameMenuAction.CLONE, com.winlator.star.ui.simple.T("Copy this shortcut into another container.")),
+            e(GameMenuAction.COPY_TO_DRIVE_C, com.winlator.star.ui.simple.T("Copy the game folder onto the container's C: drive and repoint it.")),
+            e(GameMenuAction.CHANGE_EXE, com.winlator.star.ui.simple.T("Point the shortcut at a different .exe in the game's folder.")),
+            e(GameMenuAction.ADD_TO_HOME, com.winlator.star.ui.simple.T("Pin a launcher icon to Android's home screen.")),
+            e(GameMenuAction.EXPORT, com.winlator.star.ui.simple.T("Save this shortcut to your export folder.")),
         ),
-        listOfNotNull(e(GameMenuAction.REMOVE, "Asks first. Only the shortcut goes; the game files stay.", danger = true)),
+        listOfNotNull(e(GameMenuAction.REMOVE, com.winlator.star.ui.simple.T("Asks first. Only the shortcut goes; the game files stay."), danger = true)),
     ).filter { it.isNotEmpty() }
 }
 
 private fun menuTitle(a: GameMenuAction): String = when (a) {
-    GameMenuAction.SETTINGS -> "Game settings"
-    GameMenuAction.GAME_DETAILS -> "Game details"
-    GameMenuAction.SCRAPE_COVER -> "Cover art"
-    GameMenuAction.COMMUNITY_CONFIGS -> "Community configs for this game"
-    GameMenuAction.CLOUD_SAVES -> "Cloud saves"
-    GameMenuAction.VIEW_LOGS -> "View logs"
+    GameMenuAction.SETTINGS -> com.winlator.star.ui.simple.T("Game settings")
+    GameMenuAction.GAME_DETAILS -> com.winlator.star.ui.simple.T("Game details")
+    GameMenuAction.SCRAPE_COVER -> com.winlator.star.ui.simple.T("Cover art")
+    GameMenuAction.COMMUNITY_CONFIGS -> com.winlator.star.ui.simple.T("Community configs for this game")
+    GameMenuAction.CLOUD_SAVES -> com.winlator.star.ui.simple.T("Cloud saves")
+    GameMenuAction.VIEW_LOGS -> com.winlator.star.ui.simple.T("View logs")
     else -> a.label
 }
 
@@ -547,7 +547,7 @@ internal fun DeckGameMenuList(
                     val blocked = notInstalled && (key == ENTRY_CONTAINER || entry.action in NEEDS_INSTALL)
                     DeckRow(
                         title = entry.title,
-                        subtitle = if (blocked) "Download the game first" else entry.hint,
+                        subtitle = if (blocked) com.winlator.star.ui.simple.T("Download the game first") else entry.hint,
                         danger = entry.danger,
                         modifier = (if (gi == 0 && i == 0 && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
                             .then(if (blocked) Modifier.alpha(0.45f) else Modifier),
@@ -604,7 +604,7 @@ internal fun DeckGameMenuSheet(
                         .padding(horizontal = 20.dp, vertical = 18.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Game menu", color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.weight(1f))
+                        Text(com.winlator.star.ui.simple.T("Game menu"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.weight(1f))
                         DeckInk { item, ink ->
                             Box(
                                 contentAlignment = Alignment.Center,
@@ -614,7 +614,7 @@ internal fun DeckGameMenuSheet(
                                     .clickable(onClick = onDismiss)
                                     .size(44.dp),
                             ) {
-                                Icon(Icons.Filled.Close, contentDescription = "Close", tint = ink.onSurface)
+                                Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = ink.onSurface)
                             }
                         }
                     }

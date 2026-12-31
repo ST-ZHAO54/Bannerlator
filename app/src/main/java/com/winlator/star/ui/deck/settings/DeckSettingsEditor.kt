@@ -588,7 +588,7 @@ internal fun DeckSettingsEditor(
             OutlinedAlertDialog(
                 onDismissRequest = { pendingConfirm = null },
                 confirmButton = { TextButton(onClick = { pendingConfirm = null; source.set(def, v) }) { Text(ask.confirmLabel) } },
-                dismissButton = { TextButton(onClick = { pendingConfirm = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { pendingConfirm = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
                 title = { Text(ask.title) },
                 text = { Text(ask.body) },
             )
@@ -875,7 +875,7 @@ private fun FloatingSaveButtons(saving: Boolean, create: Boolean, onDiscard: () 
                         .border(1.dp, deckLine(), CircleShape)
                         .clickable(enabled = !saving, onClick = onDiscard),
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = "Discard changes", tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Discard changes"), tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -949,7 +949,7 @@ private fun SearchButton(onClick: () -> Unit) {
                 .padding(horizontal = 14.dp, vertical = 9.dp),
         ) {
             Icon(Icons.Filled.Search, contentDescription = null, tint = cs.onSurface, modifier = Modifier.size(20.dp))
-            Text("Search", color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(com.winlator.star.ui.simple.T("Search"), color = cs.onSurface, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             DeckGlyph("Y", GlyphKind.Y)
         }
     }
@@ -1497,7 +1497,7 @@ private fun RowInfo(
                         .clip(CircleShape)
                         .clickable(onClick = onHelp),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = "What is this?", tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                    Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = com.winlator.star.ui.simple.T("What is this?"), tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
                 }
             }
             // After the "?"; takes the Right-from-the-row request only when there is no "?".
@@ -2057,7 +2057,7 @@ internal fun ChecklistDialog(control: Control.Checklist, all: List<String>, off:
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = { onDone(picked) }) { Text("OK") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(control.title, modifier = Modifier.weight(1f, fill = false))
@@ -2071,7 +2071,7 @@ internal fun ChecklistDialog(control: Control.Checklist, all: List<String>, off:
                             .clip(CircleShape)
                             .clickable { helpOpen = true },
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = "What is this?", tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                        Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = com.winlator.star.ui.simple.T("What is this?"), tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -2292,7 +2292,7 @@ private fun SearchPane(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onClose),
-                ) { Icon(Icons.Filled.Close, contentDescription = "Close search") }
+                ) { Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close search")) }
             },
             shape = deckShape(16.dp),
             colors = deckFieldColors(),
@@ -2391,7 +2391,7 @@ private fun UnsavedBar(saving: Boolean, compact: Boolean, create: Boolean = fals
         // A new container has nothing to discard: leaving the page is the way out.
         if (!create) {
             TextButton(onClick = onDiscard, enabled = !saving) {
-                Text("Discard", color = cs.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                Text(com.winlator.star.ui.simple.T("Discard"), color = cs.onSurfaceVariant, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(8.dp))
         }
@@ -2423,9 +2423,9 @@ internal fun CustomValueDialog(
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { onUse(control.normalizeCustom(text)) }, enabled = text.isNotBlank() && error == null) { Text("Use") }
+            TextButton(onClick = { onUse(control.normalizeCustom(text)) }, enabled = text.isNotBlank() && error == null) { Text(com.winlator.star.ui.simple.T("Use")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         title = { Text(def.label) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

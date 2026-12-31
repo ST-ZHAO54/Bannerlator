@@ -4,7 +4,7 @@
 Lab's text is English in the code, inside L("..."). Each English string gets a resource named
 "lab_" + its CRC-32 (8 hex digits), the same name LabLang.keyOf() computes at run time.
 
-  lab_strings.py extract          write app/src/main/res/values/strings_lab.xml from every L("...") in the code
+  lab_strings.py extract          write app/src/main/res/values/strings_lab.xml from every L("...") and T("...") in Kotlin and Java
   lab_strings.py check            the same, but only report (exit 1 when the file is out of date or a call is bad)
   lab_strings.py fill LANG FILE   write values-LANG/strings_lab.xml from FILE, a JSON object {english: translation}
   lab_strings.py missing LANG     print the English strings values-LANG/strings_lab.xml does not have yet (JSON list)
@@ -20,11 +20,11 @@ import zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "app", "src", "main", "java")
 RES = os.path.join(ROOT, "app", "src", "main", "res")
-HEADER_EN = "<!-- Lab's text in English. Written by tools/i18n/lab_strings.py from the L(\"...\") calls; do not edit by hand. -->"
+HEADER_EN = "<!-- App text in English. Written by tools/i18n/lab_strings.py from the L(\"...\") and T(\"...\") calls; do not edit by hand. -->"
 HEADER_TR = ("<!-- Lab's text in {lang}. {source} Corrections welcome: change the text, keep the name and any %1$s / %2$d. "
              "Written by tools/i18n/lab_strings.py. -->")
 
-CALL = re.compile(r'(?<![A-Za-z0-9_.])[LT]\(\s*"')
+CALL = re.compile(r'(?:(?<![A-Za-z0-9_.])[LT]|(?:LabTextKt|simple)\.T)\(\s*"')
 PLACEHOLDER = re.compile(r"%(\d+)\$[sdf]")
 
 
@@ -52,6 +52,10 @@ def read_literal(text, i):
             out.append({"n": "\n", "t": "\t", "r": "\r", "b": "\b", "\\": "\\", '"': '"', "'": "'", "$": "$"}.get(n, n))
             j += 2
             continue
+        if c == "$" and re.search(r"%\d+$", "".join(out)):
+            out.append("$")
+            j += 1
+            continue
         if c == "$" and j + 1 < len(text) and (text[j + 1] == "{" or text[j + 1].isalpha() or text[j + 1] == "_"):
             return None, j, "a $template inside L(): use %1$s and pass the value as an argument"
         out.append(c)
@@ -65,7 +69,7 @@ def scan():
     errors = []
     for base, _, files in os.walk(SRC):
         for f in files:
-            if not f.endswith(".kt"):
+            if not f.endswith((".kt", ".java")):
                 continue
             path = os.path.join(base, f)
             text = open(path, encoding="utf-8").read()

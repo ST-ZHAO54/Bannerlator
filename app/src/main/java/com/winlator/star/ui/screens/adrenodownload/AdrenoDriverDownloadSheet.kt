@@ -107,13 +107,13 @@ fun AdrenoDriverDownloadSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Download GPU drivers",
+                        text = com.winlator.star.ui.simple.T("Download GPU drivers"),
                         style = MaterialTheme.typography.titleLarge,
                         color = cs.onSurface,
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = { showManage = true }) {
-                        Icon(Icons.Filled.Tune, contentDescription = "Manage sources", tint = cs.onSurfaceVariant)
+                        Icon(Icons.Filled.Tune, contentDescription = com.winlator.star.ui.simple.T("Manage sources"), tint = cs.onSurfaceVariant)
                     }
                 }
 
@@ -236,7 +236,7 @@ fun ColumnScope.AdrenoDriverListPane(
             )
             entries.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    "No drivers found.",
+                    com.winlator.star.ui.simple.T("No drivers found."),
                     color = cs.onSurfaceVariant,
                 )
             }
@@ -273,19 +273,19 @@ fun ColumnScope.AdrenoDriverListPane(
         if (!downloading) {
             OutlinedAlertDialog(
                 onDismissRequest = { pendingEntry = null },
-                title = { Text("Download driver?") },
+                title = { Text(com.winlator.star.ui.simple.T("Download driver?")) },
                 text = {
                     Column {
                         Text(entry.displayName, style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Source: ${entry.source}",
+                            com.winlator.star.ui.simple.T("Source: %1$s", entry.source),
                             style = MaterialTheme.typography.bodySmall,
                             color = cs.onSurfaceVariant,
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "The driver will be downloaded and installed automatically.",
+                            com.winlator.star.ui.simple.T("The driver will be downloaded and installed automatically."),
                             style = MaterialTheme.typography.bodySmall,
                             color = cs.onSurfaceVariant,
                         )
@@ -295,12 +295,12 @@ fun ColumnScope.AdrenoDriverListPane(
                     TextButton(onClick = {
                         downloading = true
                         downloadProgress = 0
-                        downloadStage = "Downloading"
+                        downloadStage = com.winlator.star.ui.simple.T("Downloading")
                         scope.launch {
                             repo.downloadEntry(entry) { pct -> downloadProgress = pct }
                                 .fold(
                                     onSuccess = { file ->
-                                        downloadStage = "Installing"
+                                        downloadStage = com.winlator.star.ui.simple.T("Installing")
                                         // A "-Linux" or "-Wayland" zip goes into its own list; the toast says which.
                                         val r = withContext(Dispatchers.IO) {
                                             DriverInstaller.install(context, Uri.fromFile(file), file.name, sourceUrl = entry.downloadUrl)
@@ -319,7 +319,7 @@ fun ColumnScope.AdrenoDriverListPane(
                                         pendingEntry = null
                                         Toast.makeText(
                                             context,
-                                            "Download failed: ${t.message ?: "unknown error"}",
+                                            "下载失败：${t.message ?: "未知错误"}",
                                             Toast.LENGTH_LONG,
                                         ).show()
                                     },
@@ -343,7 +343,7 @@ fun ColumnScope.AdrenoDriverListPane(
                             color = cs.onSurfaceVariant,
                         )
                         Spacer(Modifier.height(12.dp))
-                        if (downloadStage == "Downloading") {
+                        if (downloadStage == com.winlator.star.ui.simple.T("Downloading")) {
                             LinearProgressIndicator(
                                 progress = downloadProgress / 100f,
                                 modifier = Modifier.fillMaxWidth(),
@@ -423,7 +423,7 @@ private fun EntryRow(
             )
             Icon(
                 imageVector = Icons.Filled.CloudDownload,
-                contentDescription = "Download",
+                contentDescription = com.winlator.star.ui.simple.T("Download"),
                 tint = cs.primary,
                 modifier = Modifier.size(22.dp),
             )
@@ -457,14 +457,14 @@ private fun EntryRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (installed) {
-                    Text("Installed", style = MaterialTheme.typography.labelSmall, color = installedBlue)
+                    Text(com.winlator.star.ui.simple.T("Installed"), style = MaterialTheme.typography.labelSmall, color = installedBlue)
                 }
             }
             if (installed) {
-                Icon(Icons.Filled.CheckCircle, contentDescription = "Installed", tint = installedBlue,
+                Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"), tint = installedBlue,
                     modifier = Modifier.size(20.dp))
             } else {
-                Icon(Icons.Filled.CloudDownload, contentDescription = "Download", tint = cs.primary,
+                Icon(Icons.Filled.CloudDownload, contentDescription = com.winlator.star.ui.simple.T("Download"), tint = cs.primary,
                     modifier = Modifier.size(22.dp))
             }
         }
@@ -482,7 +482,7 @@ private fun CenteredLoading() {
             CircularProgressIndicator()
             Spacer(Modifier.height(8.dp))
             Text(
-                "Loading drivers…",
+                com.winlator.star.ui.simple.T("Loading drivers…"),
                 color = cs.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -506,7 +506,7 @@ private fun CenteredError(message: String, onRetry: () -> Unit) {
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Could not load drivers",
+                com.winlator.star.ui.simple.T("Could not load drivers"),
                 color = cs.onSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -548,10 +548,10 @@ private fun ManageSourcesDialog(
 
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Manage driver sources") },
+        title = { Text(com.winlator.star.ui.simple.T("Manage driver sources")) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text("Built-in sources", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+                Text(com.winlator.star.ui.simple.T("Built-in sources"), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 DriverSources.builtIns().forEach { src ->
                     Row(
@@ -570,7 +570,7 @@ private fun ManageSourcesDialog(
                     Spacer(Modifier.height(12.dp))
                     Divider(color = cs.outline.copy(alpha = 0.3f))
                     Spacer(Modifier.height(8.dp))
-                    Text("Custom sources", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("Custom sources"), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
                     Spacer(Modifier.height(4.dp))
                     custom.forEach { src ->
                         Row(
@@ -582,7 +582,7 @@ private fun ManageSourcesDialog(
                                 Text(feedSummary(src), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                             }
                             IconButton(onClick = { mutate { store.removeCustom(src.name) } }) {
-                                Icon(Icons.Filled.Delete, contentDescription = "Remove", tint = cs.error)
+                                Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove"), tint = cs.error)
                             }
                         }
                     }
@@ -591,26 +591,26 @@ private fun ManageSourcesDialog(
                 Spacer(Modifier.height(12.dp))
                 Divider(color = cs.outline.copy(alpha = 0.3f))
                 Spacer(Modifier.height(8.dp))
-                Text("Add source", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+                Text(com.winlator.star.ui.simple.T("Add source"), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = newName,
                     onValueChange = { newName = it },
-                    label = { Text("Name") },
+                    label = { Text(com.winlator.star.ui.simple.T("Name")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SourceChip("JSON URL", selected = !isGithub, onClick = { isGithub = false })
-                    SourceChip("GitHub repo", selected = isGithub, onClick = { isGithub = true })
+                    SourceChip(com.winlator.star.ui.simple.T("GitHub repo"), selected = isGithub, onClick = { isGithub = true })
                 }
                 Spacer(Modifier.height(8.dp))
                 if (!isGithub) {
                     OutlinedTextField(
                         value = newUrl,
                         onValueChange = { newUrl = it },
-                        label = { Text("JSON URL") },
+                        label = { Text(com.winlator.star.ui.simple.T("JSON URL")) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -618,7 +618,7 @@ private fun ManageSourcesDialog(
                     OutlinedTextField(
                         value = newOwner,
                         onValueChange = { newOwner = it },
-                        label = { Text("Owner (or github.com/owner/repo)") },
+                        label = { Text(com.winlator.star.ui.simple.T("Owner (or github.com/owner/repo)")) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -626,7 +626,7 @@ private fun ManageSourcesDialog(
                     OutlinedTextField(
                         value = newRepo,
                         onValueChange = { newRepo = it },
-                        label = { Text("Repo") },
+                        label = { Text(com.winlator.star.ui.simple.T("Repo")) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -636,9 +636,9 @@ private fun ManageSourcesDialog(
                     val name = newName.trim()
                     when {
                         name.isEmpty() ->
-                            Toast.makeText(context, "Enter a name", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("Enter a name"), Toast.LENGTH_SHORT).show()
                         !isGithub && newUrl.isBlank() ->
-                            Toast.makeText(context, "Enter a JSON URL", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("Enter a JSON URL"), Toast.LENGTH_SHORT).show()
                         !isGithub -> {
                             mutate { store.addCustom(name, DriverFeed.Json(newUrl.trim())) }
                             newName = ""; newUrl = ""; newOwner = ""; newRepo = ""
@@ -646,7 +646,7 @@ private fun ManageSourcesDialog(
                         else -> {
                             val gh = DriverSourceStore.parseGithubRepo(newOwner, newRepo)
                             if (gh == null) {
-                                Toast.makeText(context, "Enter owner and repo", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, com.winlator.star.ui.simple.T("Enter owner and repo"), Toast.LENGTH_SHORT).show()
                             } else {
                                 mutate { store.addCustom(name, DriverFeed.GithubReleases(gh.first, gh.second)) }
                                 newName = ""; newUrl = ""; newOwner = ""; newRepo = ""
@@ -656,7 +656,7 @@ private fun ManageSourcesDialog(
                 }) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Add source")
+                    Text(com.winlator.star.ui.simple.T("Add source"))
                 }
             }
         },

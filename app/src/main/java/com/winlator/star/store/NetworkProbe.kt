@@ -64,10 +64,10 @@ object NetworkProbe {
 
         /** The pre-flight / Settings verdict line. */
         fun verdict(): String = when (nat) {
-            Nat.OPEN_CONE -> "Open NAT — online play should work" + (maskedIp?.let { " (IP $it)" } ?: "")
-            Nat.SYMMETRIC -> "Strict NAT (symmetric) — some games' online modes won't connect"
-            Nat.UDP_BLOCKED -> "UDP blocked — online play unlikely on this network"
-            Nat.UNKNOWN -> "Couldn't check"
+            Nat.OPEN_CONE -> com.winlator.star.ui.simple.T("Open NAT — online play should work") + (maskedIp?.let { "（IP $it）" } ?: "")
+            Nat.SYMMETRIC -> com.winlator.star.ui.simple.T("Strict NAT (symmetric) — some games' online modes won't connect")
+            Nat.UDP_BLOCKED -> com.winlator.star.ui.simple.T("UDP blocked — online play unlikely on this network")
+            Nat.UNKNOWN -> com.winlator.star.ui.simple.T("Couldn't check")
         }
 
         /** Strict / blocked = worth the user's attention (amber in the UI). */

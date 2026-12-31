@@ -421,9 +421,9 @@ internal fun DeckComponentsDialogs(state: DeckComponentsState) {
         OutlinedAlertDialog(
             onDismissRequest = { state.confirmExec = null },
             confirmButton = {
-                TextButton(onClick = { state.confirmExec = null; state.runExecInstall(c) }) { Text("Continue") }
+                TextButton(onClick = { state.confirmExec = null; state.runExecInstall(c) }) { Text(com.winlator.star.ui.simple.T("Continue")) }
             },
-            dismissButton = { TextButton(onClick = { state.confirmExec = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { state.confirmExec = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
             title = { Text("Run the $name installer") },
             text = {
                 Text(
@@ -483,7 +483,7 @@ private fun ComponentRowContent(state: DeckComponentsState, c: Component, note: 
                 isInstalling -> CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.5.dp)
                 // Installed: the check, and what A does on it.
                 isInstalled -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Icon(Icons.Filled.CheckCircle, contentDescription = "Installed", tint = cs.primary, modifier = Modifier.size(24.dp))
+                    Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"), tint = cs.primary, modifier = Modifier.size(24.dp))
                     StatePill("Remove", accent = false, dim = busy, icon = Icons.Filled.Delete)
                 }
                 reason != null -> StatePill("N/A", accent = false, dim = false)
@@ -571,13 +571,13 @@ private fun ComponentSearch(state: DeckComponentsState) {
                 value = state.query,
                 onValueChange = { state.query = it },
                 singleLine = true,
-                placeholder = { Text("Search components") },
+                placeholder = { Text(com.winlator.star.ui.simple.T("Search components")) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = if (state.query.isEmpty()) null else ({
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier.size(40.dp).clip(CircleShape).clickable { state.query = "" },
-                    ) { Icon(Icons.Filled.Close, contentDescription = "Clear search") }
+                    ) { Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Clear search")) }
                 }),
                 shape = deckShape(16.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -588,7 +588,7 @@ private fun ComponentSearch(state: DeckComponentsState) {
         Spacer(Modifier.width(12.dp))
         DeckGlyph("Y", GlyphKind.Y)
         Spacer(Modifier.width(6.dp))
-        Text("Search", color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
+        Text(com.winlator.star.ui.simple.T("Search"), color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
     }
 }
 

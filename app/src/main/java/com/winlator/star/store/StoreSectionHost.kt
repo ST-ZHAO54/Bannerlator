@@ -330,7 +330,7 @@ internal fun StoreLegend(modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        listOf("A" to "Open", "B" to "Back").forEach { (k, v) ->
+        listOf("A" to com.winlator.star.ui.simple.T("Open"), "B" to com.winlator.star.ui.simple.T("Back")).forEach { (k, v) ->
             Text(k, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = cs.onBackground,
                 modifier = Modifier.padding(start = 14.dp).border(1.dp, cs.onSurfaceVariant, androidx.compose.foundation.shape.CircleShape).padding(horizontal = 6.dp))
             Text(v, fontSize = 11.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 5.dp))

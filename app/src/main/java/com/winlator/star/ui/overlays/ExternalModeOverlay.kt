@@ -64,14 +64,14 @@ fun ExternalModeOverlay(state: XServerDialogState) {
                 .padding(horizontal = 28.dp, vertical = 22.dp)
         ) {
             Text(
-                "📺  Playing on external display",
+                com.winlator.star.ui.simple.T("📺  Playing on external display"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
             Text(
-                "Open the menu → TV tab for display options",
+                com.winlator.star.ui.simple.T("Open the menu → TV tab for display options"),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,

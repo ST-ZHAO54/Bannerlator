@@ -185,8 +185,8 @@ fun ContainerDetailScreen(
             viewModel.selectedTab = tabTitles.indexOf("DRIVES")
             Toast.makeText(
                 context,
-                "Two drives share " + duplicates.sorted().joinToString(", ") { "$it:" } +
-                    " — give each drive its own letter",
+                com.winlator.star.ui.simple.T("Two drives share ") + duplicates.sorted().joinToString(", ") { "$it:" } +
+                    com.winlator.star.ui.simple.T(" — give each drive its own letter"),
                 Toast.LENGTH_LONG,
             ).show()
         } else if (!viewModel.isSaving) viewModel.confirm(
@@ -233,7 +233,7 @@ fun ContainerDetailScreen(
                 else
                     MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Default.Check, contentDescription = "Confirm")
+                Icon(Icons.Default.Check, contentDescription = com.winlator.star.ui.simple.T("Confirm"))
             }
         }
     ) { padding ->
@@ -246,12 +246,12 @@ fun ContainerDetailScreen(
 
         val activeTab = tabTitles.getOrNull(viewModel.selectedTab) ?: "GENERAL"
         val screenTitle = when {
-            viewModel.defaultsMode -> "New Container Defaults"
-            containerId <= 0 -> "New Container"
-            else -> "Edit Container"
+            viewModel.defaultsMode -> com.winlator.star.ui.simple.T("New Container Defaults")
+            containerId <= 0 -> com.winlator.star.ui.simple.T("New Container")
+            else -> com.winlator.star.ui.simple.T("Edit Container")
         }
         val railLinks = buildList {
-            add(RailLink("What is all this?", Icons.Filled.Help) { glossaryQuery = "" })
+            add(RailLink(com.winlator.star.ui.simple.T("What is all this?"), Icons.Filled.Help) { glossaryQuery = "" })
             if (viewModel.defaultsMode) {
                 add(RailLink(stringResource(R.string.reset_to_app_defaults), Icons.Filled.Restore) { viewModel.resetDefaults() })
             }
@@ -336,7 +336,7 @@ fun ContainerDetailScreen(
                         RailSection(
                             header = null,
                             items = tabTitles.mapIndexed { index, tab ->
-                                RailItem(tab, tabIcon(tab), index == viewModel.selectedTab) { viewModel.selectedTab = index }
+                                RailItem(tabDisplayLabel(tab), tabIcon(tab), index == viewModel.selectedTab) { viewModel.selectedTab = index }
                             },
                         )
                     ),
@@ -348,7 +348,7 @@ fun ContainerDetailScreen(
                     // content (mockup: "ctxhdr") — the user never loses their place.
                     if (railCollapsed) {
                         Text(
-                            activeTab,
+                            tabDisplayLabel(activeTab),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -535,11 +535,24 @@ private fun tabIcon(title: String): ImageVector = when (title) {
     else -> Icons.Filled.Settings
 }
 
+/** Localized display label for each container-settings tab (internal keys remain in tabTitles). */
+private fun tabDisplayLabel(title: String): String = when (title) {
+    "GENERAL" -> com.winlator.star.ui.simple.T("ENV")
+    "ENVIRONMENT" -> "环境变量"
+    "DRIVES" -> "驱动器"
+    "WIN COMPONENTS" -> "Windows 组件"
+    "ADVANCED" -> "高级"
+    else -> title
+}
+
 /** Abbreviates the two long tab titles so the portrait top bar stays tidy (mirrors the rail's
  *  collapsed labels). */
 private fun topTabLabel(title: String): String = when (title) {
-    "ENVIRONMENT" -> "ENV"
-    "WIN COMPONENTS" -> "WIN COMP"
+    "GENERAL" -> "常规"
+    "ENVIRONMENT" -> com.winlator.star.ui.simple.T("WIN COMP")
+    "DRIVES" -> "驱动器"
+    "WIN COMPONENTS" -> "组件"
+    "ADVANCED" -> "高级"
     else -> title
 }
 
@@ -645,7 +658,7 @@ private fun TopCell(
 
 /** Short label for the top-bar action buttons — only Help + Restore ever appear there. */
 private fun topActionLabel(icon: ImageVector): String =
-    if (icon == Icons.Filled.Restore) "RESET" else "HELP"
+    if (icon == Icons.Filled.Restore) com.winlator.star.ui.simple.T("RESET") else com.winlator.star.ui.simple.T("HELP")
 
 @Composable
 internal fun VulkanSettingsDialog(
@@ -697,7 +710,7 @@ internal fun VulkanSettingsDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.renderer_native), Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_renderer_native }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                     Switch(checked = nativeRender, onCheckedChange = { nativeRender = it })
                 }
@@ -722,7 +735,7 @@ internal fun VulkanSettingsDialog(
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(onClick = { helpRes = R.string.help_renderer_native_backend }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -746,7 +759,7 @@ internal fun VulkanSettingsDialog(
                         modifier = (if (nativeRender) Modifier.alpha(0.5f) else Modifier).weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.renderer_present_mode_help_content }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 // FG temporarily forces Mailbox; caption the field so FIFO-while-FG-selected isn't confusing.
@@ -772,16 +785,20 @@ internal fun VulkanSettingsDialog(
                     } catch (e: Exception) { arrayListOf<String>() }
                     (listOf("system") + installed).distinct()
                 }
+                val rendererDriverLabels = remember(rendererDriverOptions) {
+                    rendererDriverOptions.map { if (it == "system") "系统默认" else it }
+                }
+                val selectedDriverIdx = rendererDriverOptions.indexOf(driverId).coerceAtLeast(0)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(
                         label = stringResource(R.string.renderer_driver_id),
-                        options = rendererDriverOptions,
-                        selectedOption = if (rendererDriverOptions.contains(driverId)) driverId else "system",
-                        onSelect = { driverId = it },
+                        options = rendererDriverLabels,
+                        selectedOption = rendererDriverLabels[selectedDriverIdx],
+                        onSelect = { driverId = rendererDriverOptions[rendererDriverLabels.indexOf(it).coerceAtLeast(0)] },
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_renderer_driver }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
 
@@ -807,7 +824,7 @@ internal fun VulkanSettingsDialog(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_renderer_colors }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 // NOTE: "Correct SurfaceFlinger colours" (sfCompatMode) is NOT shown here — this
@@ -886,7 +903,7 @@ private fun TopLevelFields(
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = { helpRes = R.string.help_screen_size }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
         }
         if (viewModel.selectedScreenSize.equals("custom", ignoreCase = true)) {
@@ -940,7 +957,7 @@ private fun TopLevelFields(
                 )
                 ContentInstallGear(onDownloadFile = onShowWineDownloadSheet)
                 IconButton(onClick = { helpRes = R.string.help_wine_version }) {
-                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                 }
             }
             // Sync (esync / ntsync / fsync / wineserver) — belongs to the layer, so it sits right under
@@ -995,19 +1012,17 @@ private fun TopLevelFields(
             )
             if (viewModel.isWaylandBackend) {
                 Text(
-                    "Wayland (experimental): games render through the embedded compositor " +
-                        "(winewayland). Needs " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
-                        ". Games render on the Turnip bundled with that Proton — the " +
-                        "graphics-driver picker only affects the compositor. DX wrapper " +
-                        "(DXVK/VKD3D) settings apply as on X++. The Renderer options below " +
-                        "don't apply and are disabled.",
+                    com.winlator.star.ui.simple.T("Wayland (experimental): games render through the embedded compositor ") +
+                        com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
+                        com.winlator.star.ui.simple.T(". Games render on the Turnip bundled with that Proton — the ") +
+                        com.winlator.star.ui.simple.T("don't apply and are disabled."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else if (!waylandCapable) {
                 Text(
-                    "Wayland needs " + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
-                        ". The selected layer does not include winewayland and its Wayland Turnip.",
+                    com.winlator.star.ui.simple.T("Wayland needs ") + com.winlator.star.core.WineWaylandSupport.LAYER_HINT +
+                        com.winlator.star.ui.simple.T(". The selected layer does not include winewayland and its Wayland Turnip."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1069,7 +1084,7 @@ private fun TopLevelFields(
                 )
             }
             IconButton(onClick = { helpRes = R.string.help_graphics_driver }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
             // Wrappers are X11 game-driver shims and driver configuration is X11 tuning (its only
             // live field, the Turnip version, is the Compositor driver dropdown), so both entry
@@ -1092,7 +1107,7 @@ private fun TopLevelFields(
             // that is no longer available — then with a way to get one.
             when {
                 viewModel.compositorDriverSearching -> Text(
-                    "Looking for an installed Turnip that can import the game's frames…",
+                    com.winlator.star.ui.simple.T("Looking for an installed Turnip that can import the game's frames…"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1104,9 +1119,9 @@ private fun TopLevelFields(
                 compositorDriverUnusable(compositorVersion, compositorChoices, compositorChoicesLoaded) -> {
                     Text(
                         if (viewModel.compositorDriverNoneUsable)
-                            """No installed driver can import the game's frames, so this runs on "System" and shows a black screen. Wayland needs a Turnip driver here."""
+                            ""com.winlator.star.ui.simple.T("No installed driver can import the game's frames, so this runs on ")Systemcom.winlator.star.ui.simple.T(" and shows a black screen. Wayland needs a Turnip driver here.")""
                         else
-                            """Wayland needs a Turnip driver here. "System" or a missing driver cannot import the game's frames and shows a black screen.""",
+                            ""com.winlator.star.ui.simple.T("Wayland needs a Turnip driver here. ")Systemcom.winlator.star.ui.simple.T(" or a missing driver cannot import the game's frames and shows a black screen.")"",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
@@ -1118,9 +1133,9 @@ private fun TopLevelFields(
                 }
                 viewModel.compositorDriverAutoPicked == compositorVersion -> Text(
                     if (viewModel.compositorDriverPickedFromDefaults)
-                        "Picked for you: the driver in your New Container Defaults."
+                        com.winlator.star.ui.simple.T("Picked for you: the driver in your New Container Defaults.")
                     else
-                        "Picked for you: the newest installed Turnip that can import the game's frames.",
+                        com.winlator.star.ui.simple.T("Picked for you: the newest installed Turnip that can import the game's frames."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1147,12 +1162,10 @@ private fun TopLevelFields(
             }
             Text(
                 when {
-                    blobPicked -> "Qualcomm's own driver cannot put Wayland frames on screen, so the screen uses a " +
-                        "bundled Turnip automatically" + (if (adapterChoice) " and the game renders on the bundled " +
-                        "Wayland Turnip (the adapter needs a Turnip driver here)." else ".")
-                    adapterActive -> "Used for the game (through the Wayland adapter) and for putting its frames on screen."
-                    else -> "Used by the Wayland compositor to put frames on screen; the game renders on the " +
-                        "Wayland game driver under Advanced."
+                    blobPicked -> com.winlator.star.ui.simple.T("Qualcomm's own driver cannot put Wayland frames on screen, so the screen uses a ") +
+                        (if (adapterChoice) "，游戏则通过内置 Wayland Turnip 渲染（适配器此处需要 Turnip 驱动）。" else "。")
+                    adapterActive -> com.winlator.star.ui.simple.T("Used for the game (through the Wayland adapter) and for putting its frames on screen.")
+                    else -> "仅用于 Wayland 合成器画面呈递；游戏渲染使用下方高级选项中的 Wayland 游戏驱动。"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1179,12 +1192,12 @@ private fun TopLevelFields(
                 val advancedOpen = advancedToggled ?: !adapterChoice
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "Wayland game driver: " + com.winlator.star.core.WaylandGameDriver.optionLabel(context, shown, waylandAutoPick),
+                        com.winlator.star.ui.simple.T("Wayland game driver: ") + com.winlator.star.core.WaylandGameDriver.optionLabel(context, shown, waylandAutoPick),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { showWaylandDriverSettings = true }) {
-                        Icon(Icons.Default.Settings, contentDescription = "Wayland adapter settings")
+                        Icon(Icons.Default.Settings, contentDescription = com.winlator.star.ui.simple.T("Wayland adapter settings"))
                     }
                 }
                 TextButton(onClick = { advancedToggled = !advancedOpen }, modifier = Modifier.fillMaxWidth()) {
@@ -1214,7 +1227,7 @@ private fun TopLevelFields(
                 }
                 val spoof = com.winlator.star.core.GpuSpoof.gpuNameOf(viewModel.graphicsDriverConfig)
                 if (com.winlator.star.core.GpuSpoof.isSpoofing(spoof)) Text(
-                    "GPU name spoof: $spoof (the gear)",
+                    com.winlator.star.ui.simple.T("GPU name spoof: %1$s (the gear)", spoof),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1422,8 +1435,8 @@ private fun TopLevelFields(
                 title = { Text("确定关闭启动时打开文件管理器？") },
                 text = {
                     Text(
-                        "Older Wine versions can close straight away when the container starts without a game " +
-                        "and the file manager is off. Turn it back on if a container closes at start."
+                        com.winlator.star.ui.simple.T("Older Wine versions can close straight away when the container starts without a game ") +
+                        com.winlator.star.ui.simple.T("and the file manager is off. Turn it back on if a container closes at start.")
                     )
                 },
                 confirmButton = {
@@ -1465,11 +1478,11 @@ private fun TopLevelFields(
             val audioId = StringUtils.parseIdentifier(viewModel.selectedAudioDriver)
             if (audioId == "pulseaudio" || audioId == "alsa" || audioId == "directaudio") {
                 IconButton(onClick = { showAudioSettings = true }) {
-                    Icon(Icons.Default.Settings, contentDescription = "Audio settings", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Settings, contentDescription = com.winlator.star.ui.simple.T("Audio settings"), modifier = Modifier.size(18.dp))
                 }
             }
             IconButton(onClick = { helpRes = R.string.help_audio_driver }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
         }
         if (!directAudioSupported && directAudioEntry != null) {
@@ -1483,7 +1496,7 @@ private fun TopLevelFields(
         if (showAudioSettings) {
             AudioSettingsDialog(
                 initial = audioConfigFromEnv(viewModel.envVarsStr, StringUtils.parseIdentifier(viewModel.selectedAudioDriver)),
-                scopeLabel = "this container",
+                scopeLabel = com.winlator.star.ui.simple.T("this container"),
                 latencyLive = true,
                 driverLabel = when (StringUtils.parseIdentifier(viewModel.selectedAudioDriver)) {
                     "alsa" -> "ALSA"; "pulseaudio" -> "PulseAudio"; "directaudio" -> "DirectAudio"
@@ -1515,7 +1528,7 @@ private fun TopLevelFields(
                     viewModel.envVarsStr = com.winlator.star.core.DirectAudioSupport.withMicEnabled(viewModel.envVarsStr, true)
                 } else {
                     viewModel.envVarsStr = com.winlator.star.core.DirectAudioSupport.withMicEnabled(viewModel.envVarsStr, false)
-                    Toast.makeText(micCtx, "Microphone permission denied — mic stays off.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(micCtx, com.winlator.star.ui.simple.T("Microphone permission denied — mic stays off."), Toast.LENGTH_SHORT).show()
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1538,12 +1551,12 @@ private fun TopLevelFields(
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "Microphone",
+                        com.winlator.star.ui.simple.T("Microphone"),
                         color = if (micDriverActive) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        if (micDriverActive) "Let games use the mic (DirectAudio captures input)"
-                        else "Available on the DirectAudio driver",
+                        if (micDriverActive) com.winlator.star.ui.simple.T("Let games use the mic (DirectAudio captures input)")
+                        else com.winlator.star.ui.simple.T("Available on the DirectAudio driver"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.5.sp
                     )
@@ -1581,7 +1594,7 @@ private fun TopLevelFields(
             )
             if (!box64ECInstalled) {
                 Text(
-                    "Install a Box64EC component (Advanced tab) to switch 64-bit games off FEXCore",
+                    com.winlator.star.ui.simple.T("Install a Box64EC component (Advanced tab) to switch 64-bit games off FEXCore"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.5.sp
                 )
@@ -1696,7 +1709,7 @@ private fun TopLevelFields(
                 modifier = (if (!fgVulkan) Modifier.alpha(0.5f) else Modifier).weight(1f)
             )
             IconButton(onClick = { helpRes = R.string.help_frame_generation }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
         }
         if (!fgVulkan) {
@@ -1859,7 +1872,7 @@ private fun TopLevelFields(
                 Text(stringResource(R.string.lsfg_vk11_compat), modifier = Modifier.weight(1f))
             }
             Text(
-                text = if (fgWayland) "Not used on Wayland: frame generation runs in the compositor on your Turnip driver, which does not need this compatibility mode." else stringResource(R.string.lsfg_vk11_compat_hint),
+                text = if (fgWayland) com.winlator.star.ui.simple.T("Not used on Wayland: frame generation runs in the compositor on your Turnip driver, which does not need this compatibility mode.") else stringResource(R.string.lsfg_vk11_compat_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 52.dp, top = 2.dp, bottom = 4.dp)
@@ -1877,7 +1890,7 @@ private fun TopLevelFields(
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.fps_limiter), modifier = Modifier.weight(1f))
             IconButton(onClick = { helpRes = R.string.help_fps_limiter }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
         }
         if (viewModel.fpsLimiterEnabled) {
@@ -2043,19 +2056,21 @@ private fun WineConfigTab(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
 
         // Desktop section
-        SectionBox(title = "Desktop") {
+        SectionBox(title = com.winlator.star.ui.simple.T("Desktop")) {
+            val themeOptions = listOf("浅色", "深色")
             LabeledDropdown(
                 label = stringResource(R.string.theme),
-                options = listOf("Light", "Dark"),
-                selectedOption = listOf("Light", "Dark").getOrElse(viewModel.desktopThemeIndex) { "Light" },
-                onSelect = { opt -> viewModel.desktopThemeIndex = listOf("Light", "Dark").indexOf(opt).coerceAtLeast(0) }
+                options = themeOptions,
+                selectedOption = themeOptions.getOrElse(viewModel.desktopThemeIndex) { themeOptions[0] },
+                onSelect = { opt -> viewModel.desktopThemeIndex = themeOptions.indexOf(opt).coerceAtLeast(0) }
             )
             Spacer(Modifier.height(8.dp))
+            val bgTypeOptions = listOf("图片", "纯色")
             LabeledDropdown(
                 label = stringResource(R.string.background),
-                options = listOf("Image", "Solid Color"),
-                selectedOption = listOf("Image", "Solid Color").getOrElse(viewModel.desktopBgTypeIndex) { "Image" },
-                onSelect = { opt -> viewModel.desktopBgTypeIndex = listOf("Image", "Solid Color").indexOf(opt).coerceAtLeast(0) }
+                options = bgTypeOptions,
+                selectedOption = bgTypeOptions.getOrElse(viewModel.desktopBgTypeIndex) { bgTypeOptions[0] },
+                onSelect = { opt -> viewModel.desktopBgTypeIndex = bgTypeOptions.indexOf(opt).coerceAtLeast(0) }
             )
             // Color picker (visible when Solid Color selected)
             if (viewModel.desktopBgTypeIndex == WineThemeManager.BackgroundType.COLOR.ordinal) {
@@ -2082,7 +2097,7 @@ private fun WineConfigTab(
             if (viewModel.desktopBgTypeIndex == WineThemeManager.BackgroundType.IMAGE.ordinal) {
                 val context = LocalContext.current
                 val ioScope = rememberCoroutineScope()
-                val scopeOptions = listOf("All containers", "This container")
+                val scopeOptions = listOf(com.winlator.star.ui.simple.T("All containers"), "仅此容器")
                 val currentScope = WineThemeManager.BackgroundScope.values()
                     .getOrElse(viewModel.desktopWallpaperScopeIndex) { WineThemeManager.BackgroundScope.GLOBAL }
                 // File depends on the selected scope; getNextContainerId() is O(1) so recomputing
@@ -2152,13 +2167,13 @@ private fun WineConfigTab(
                     }
                     Box {
                         OutlinedButton(onClick = { showWallpaperMenu = true }) {
-                            Text(if (preview != null) "Change" else "Browse")
+                            Text(if (preview != null) "更换" else com.winlator.star.ui.simple.T("Browse"))
                         }
                         DropdownMenu(expanded = showWallpaperMenu, onDismissRequest = { showWallpaperMenu = false }) {
                             DropdownMenuItem(text = { Text("浏览文件") }, onClick = {
                                 showWallpaperMenu = false
                                 pickWallpaperInAppLauncher.launch(
-                                    InAppFilePicker.buildIntent(context, InAppFilePicker.IMAGES, "Select wallpaper")
+                                    InAppFilePicker.buildIntent(context, InAppFilePicker.IMAGES, com.winlator.star.ui.simple.T("Select wallpaper"))
                                 )
                             })
                             DropdownMenuItem(text = { Text("通过系统选择…") }, onClick = {
@@ -2187,12 +2202,12 @@ private fun WineConfigTab(
         // System section — "Run as administrator" (default ON) toggles UAC in the prefix. Backed by
         // EnableLUA in .wine/system.reg (source of truth): the VM reads it on load and writes it on
         // save/create (mirrors the DirectInput mouse-warp registry idiom above).
-        SectionBox(title = "System") {
+        SectionBox(title = com.winlator.star.ui.simple.T("System")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("以管理员身份运行")
                     Text(
-                        "Disables UAC so everything runs elevated (helps installers/tools that require admin)",
+                        com.winlator.star.ui.simple.T("Disables UAC so everything runs elevated (helps installers/tools that require admin)"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -2224,9 +2239,9 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // Components installer (only for an existing container with a Wine prefix).
         if (viewModel.container != null) {
-            SectionBox(title = "Components") {
+            SectionBox(title = com.winlator.star.ui.simple.T("Components")) {
                 Text(
-                    "Install Wine dependencies — mono, gecko, .NET, VC++ runtimes, DirectX libraries, fonts and more.",
+                    com.winlator.star.ui.simple.T("Install Wine dependencies — mono, gecko, .NET, VC++ runtimes, DirectX libraries, fonts and more."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -2239,7 +2254,7 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
             }
         }
         if (directxItems.isNotEmpty()) {
-            SectionBox(title = "DirectX") {
+            SectionBox(title = com.winlator.star.ui.simple.T("DirectX")) {
                 directxItems.forEach { comp ->
                     WinComponentRow(comp) { idx ->
                         val i = viewModel.winComponents.indexOfFirst { it.key == comp.key }
@@ -2249,7 +2264,7 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
             }
         }
         if (generalItems.isNotEmpty()) {
-            SectionBox(title = "General") {
+            SectionBox(title = com.winlator.star.ui.simple.T("General")) {
                 generalItems.forEach { comp ->
                     WinComponentRow(comp) { idx ->
                         val i = viewModel.winComponents.indexOfFirst { it.key == comp.key }
@@ -2259,9 +2274,9 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
             }
         }
         if (codecItems.isNotEmpty()) {
-            SectionBox(title = "Codecs") {
+            SectionBox(title = com.winlator.star.ui.simple.T("Codecs")) {
                 Text(
-                    "Builtin decoder: which backend Wine's Media Foundation plays cutscenes with — GStreamer (default) or FFmpeg (winedmo; arm64ec layers only — on x86_64 it falls back to GStreamer). Software decoding keeps video frames off the GPU; try it for black video with sound.",
+                    com.winlator.star.ui.simple.T("Builtin decoder: which backend Wine's Media Foundation plays cutscenes with — GStreamer (default) or FFmpeg (winedmo; arm64ec layers only — on x86_64 it falls back to GStreamer). Software decoding keeps video frames off the GPU; try it for black video with sound."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -2286,7 +2301,7 @@ private fun WinComponentsTab(viewModel: ContainerDetailViewModel) {
 @Composable
 private fun WinComponentRow(
     comp: WinComponentEntry,
-    options: List<String> = listOf("Builtin (Wine)", "Native (Windows)"),
+    options: List<String> = listOf(com.winlator.star.ui.simple.T("Builtin (Wine)"), com.winlator.star.ui.simple.T("Native (Windows)")),
     onSelect: (Int) -> Unit,
 ) {
     LabeledDropdown(
@@ -2351,7 +2366,7 @@ private fun DrivesTab(viewModel: ContainerDetailViewModel) {
                     dirPickerLauncher.launch(
                         InAppFilePicker.buildDirIntent(
                             context,
-                            title = "Select folder for drive ${drive.letter}:",
+                            title = com.winlator.star.ui.simple.T("Select folder for drive %1$s:", drive.letter),
                             initialDir = drive.path.takeIf { it.isNotBlank() && File(it).isDirectory },
                         )
                     )
@@ -2361,7 +2376,7 @@ private fun DrivesTab(viewModel: ContainerDetailViewModel) {
         }
         if (duplicateLetters.isNotEmpty()) {
             Text(
-                "Each drive needs its own letter. Duplicated: " +
+                com.winlator.star.ui.simple.T("Each drive needs its own letter. Duplicated: ") +
                     duplicateLetters.sorted().joinToString(", ") { "$it:" },
                 color = MaterialTheme.colorScheme.error,
                 fontSize = 12.sp,
@@ -2484,7 +2499,7 @@ private fun AdvancedTab(
                 }
                 if (viewModel.box64ECVersionEntries.isEmpty()) {
                     Text(
-                        "No Box64EC installed. Import a Box64EC .wcp with the gear button.",
+                        com.winlator.star.ui.simple.T("No Box64EC installed. Import a Box64EC .wcp with the gear button."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.5.sp
                     )
@@ -2497,7 +2512,7 @@ private fun AdvancedTab(
         SectionBox(title = emulatorLabel) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 LabeledDropdown(
-                    label = "$emulatorLabel Version",
+                    label = com.winlator.star.ui.simple.T("%1$s Version", emulatorLabel),
                     options = viewModel.box64VersionEntries,
                     selectedOption = viewModel.selectedBox64Version,
                     onSelect = { viewModel.selectedBox64Version = it },
@@ -2508,7 +2523,7 @@ private fun AdvancedTab(
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LabeledDropdown(
-                    label = "$emulatorLabel Preset",
+                    label = com.winlator.star.ui.simple.T("%1$s Preset", emulatorLabel),
                     options = viewModel.box64PresetEntries,
                     selectedOption = viewModel.box64PresetEntries.getOrElse(viewModel.selectedBox64PresetIndex) { "" },
                     onSelect = { opt -> viewModel.selectedBox64PresetIndex = viewModel.box64PresetEntries.indexOf(opt).coerceAtLeast(0) },
@@ -2540,7 +2555,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_fexcore_version }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                     ContentInstallGear(onDownloadFile = onShowFexCoreDownloadSheet)
                 }
@@ -2554,7 +2569,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_fexcore_preset }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                     if (fexPresetCustomised) PresetCustomBadge()
                 }
@@ -2587,7 +2602,7 @@ private fun AdvancedTab(
                         )
                     }
                     IconButton(onClick = { helpRes = R.string.help_force_ssbs }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -2617,7 +2632,7 @@ private fun AdvancedTab(
             }
             // Stick updates (core.StickPacing): Auto (frame-matched, up to N/s) / Fixed N/s / Unpaced.
             val pacing = StickPacing.parse(viewModel.stickPacing) ?: StickPacing.DEFAULT
-            val pacingLabels = listOf("Auto", "Fixed", "Unpaced")
+            val pacingLabels = listOf(com.winlator.star.ui.simple.T("Auto"), com.winlator.star.ui.simple.T("Fixed"), com.winlator.star.ui.simple.T("Unpaced"))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LabeledDropdown(
                     label = stringResource(R.string.stick_pacing_label),
@@ -2727,20 +2742,20 @@ private fun AdvancedTab(
         // Player Slots section — manual controller->player-slot pins that the launch pre-assignment
         // applies. Same JSON schema and editor the in-game "Players" drawer tab uses, but here it's a
         // saved default (applied on next launch), not a live reassignment.
-        SectionBox(title = "Player Slots") {
+        SectionBox(title = com.winlator.star.ui.simple.T("Player Slots")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Pin controllers to players; assign two to one player to share control.",
+                    com.winlator.star.ui.simple.T("Pin controllers to players; assign two to one player to share control."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = { helpRes = R.string.help_player_slots }) {
-                    Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                 }
             }
             // On-screen priority: what happens to the on-screen pad when a physical pad connects mid-game.
-            val onScreenModeLabels = listOf("Keep on-screen player", "Yield Player 1 to pad", "Share the player")
+            val onScreenModeLabels = listOf(com.winlator.star.ui.simple.T("Keep on-screen player"), com.winlator.star.ui.simple.T("Yield Player 1 to pad"), com.winlator.star.ui.simple.T("Share the player"))
             LabeledDropdown(
                 label = "虚拟按键优先级",
                 options = onScreenModeLabels,
@@ -2806,7 +2821,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_gyro_mode }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -2831,7 +2846,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_gyro_target }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 val gyroActivatorLabels = listOf(
@@ -2853,7 +2868,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_gyro_activator }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 // Hold vs Toggle for that button. Pointless with "Always On" (no button to latch), so
@@ -2876,7 +2891,7 @@ private fun AdvancedTab(
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(onClick = { helpRes = R.string.help_gyro_activation_mode }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -2888,7 +2903,7 @@ private fun AdvancedTab(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_gyro_sensitivity }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Slider(
@@ -2943,7 +2958,7 @@ private fun AdvancedTab(
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = { helpRes = R.string.help_startup_selection }) {
-                Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
             }
         }
 
@@ -3029,7 +3044,7 @@ private fun XRTab(viewModel: ContainerDetailViewModel) {
         )
 
         // Controller button mappings
-        SectionBox(title = "Controller Mapping") {
+        SectionBox(title = com.winlator.star.ui.simple.T("Controller Mapping")) {
             viewModel.xrMappingLabels.forEachIndexed { i, label ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Text(label, modifier = Modifier.weight(1f))
@@ -3061,10 +3076,10 @@ internal fun StartupServicesToggleList(
     enabled: Set<String>,
     onToggle: (rawName: String, on: Boolean) -> Unit
 ) {
-    SectionBox(title = "Custom Services") {
+    SectionBox(title = com.winlator.star.ui.simple.T("Custom Services")) {
         Text(
-            "Custom starts with every service off — turn on only what you need. " +
-                "Disabling Wine Bus/HID can break controllers.",
+            com.winlator.star.ui.simple.T("Custom starts with every service off — turn on only what you need. ") +
+                com.winlator.star.ui.simple.T("Disabling Wine Bus/HID can break controllers."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -3256,11 +3271,10 @@ internal fun withGraphicsDriverKeys(config: String, values: Map<String, String>)
 internal val WAYLAND_PRESENT_MODES = listOf("mailbox", "fifo")
 
 internal const val WAYLAND_DRIVER_SETTINGS_HELP =
-    "How the Wayland adapter puts the game's frames on screen. The report says what your graphics driver " +
-        "can do; the profile picks sensible switches from it (Auto) or forces a known set. The GPU name, " +
-        "memory and UBWC-hint settings at the bottom are the X11 driver configuration's, so they follow the " +
-        "game across backends (an NVIDIA name can make a game try NVAPI, DLSS or Reflex; go back to Device " +
-        "if a game misbehaves)."
+    com.winlator.star.ui.simple.T("How the Wayland adapter puts the game's frames on screen. The report says what your graphics driver ") +
+        com.winlator.star.ui.simple.T("can do; the profile picks sensible switches from it (Auto) or forces a known set. The GPU name, ") +
+        com.winlator.star.ui.simple.T("memory and UBWC-hint settings at the bottom are the X11 driver configuration's, so they follow the ") +
+        com.winlator.star.ui.simple.T("if a game misbehaves).")
 
 /**
  * The Wayland adapter settings (the gear next to "Wayland game driver"), container default and per-game
@@ -3332,7 +3346,7 @@ internal fun WaylandDriverSettingsDialog(
         probeNote = null
         if (driverId.isEmpty() || driverId == "System") {
             probe = null
-            probeNote = "No Turnip graphics driver is set, so there is nothing to check."
+            probeNote = com.winlator.star.ui.simple.T("No Turnip graphics driver is set, so there is nothing to check.")
             return@LaunchedEffect
         }
         val cached = withContext(Dispatchers.IO) {
@@ -3350,7 +3364,7 @@ internal fun WaylandDriverSettingsDialog(
             }
         }
         probing = false
-        if (probe == null) probeNote = "The driver could not be checked."
+        if (probe == null) probeNote = com.winlator.star.ui.simple.T("The driver could not be checked.")
     }
 
     // What the launch will apply for this draft (the dialog's one-line summary).
@@ -3407,8 +3421,8 @@ internal fun WaylandDriverSettingsDialog(
                 // ── Profile ────────────────────────────────────────────────────────────────────
                 Text("方案", style = MaterialTheme.typography.titleSmall)
                 if (perGame) WaylandProfileRow(
-                    label = "Inherit the container's (${containerProfile ?: "Auto"})",
-                    help = "Use whatever the container is set to.",
+                    label = "继承容器设置（${containerProfile ?: "自动"}）",
+                    help = com.winlator.star.ui.simple.T("Use whatever the container is set to."),
                     selected = profile.isEmpty(), onSelect = { setKey(profileKey, "") }
                 )
                 for (p in com.winlator.star.core.WaylandAdapterSettings.PROFILES) {
@@ -3425,12 +3439,12 @@ internal fun WaylandDriverSettingsDialog(
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Applied at launch: " + effective.summary(storedPresent),
+                    com.winlator.star.ui.simple.T("Applied at launch: ") + effective.summary(storedPresent),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    "Env vars you type under Env vars always win over these; the switches below win over the profile.",
+                    com.winlator.star.ui.simple.T("Env vars you type under Env vars always win over these; the switches below win over the profile."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -3444,77 +3458,73 @@ internal fun WaylandDriverSettingsDialog(
                     Text("高级：单项开关", modifier = Modifier.weight(1f))
                 }
                 if (advancedOpen) {
-                    val defaultWord = if (perGame) "Inherit" else "Default"
+                    val defaultWord = if (perGame) com.winlator.star.ui.simple.T("Inherit") else com.winlator.star.ui.simple.T("Default")
                     WaylandTriStateRow(
                         label = stringResource(R.string.graphics_driver_present_modes),
-                        help = "mailbox = newest frame, lowest latency; fifo = vsync, even pacing. Default follows the " +
-                            "profile, else the stored $storedPresent. Immediate needs tearing, which Wayland does not offer.",
+                        help = com.winlator.star.ui.simple.T("mailbox = newest frame, lowest latency; fifo = vsync, even pacing. Default follows the ") +
+                            com.winlator.star.ui.simple.T("profile, else the stored %1$s. Immediate needs tearing, which Wayland does not offer.", storedPresent),
                         options = listOf("" to defaultWord, "mailbox" to "mailbox", "fifo" to "fifo"),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_PRESENT] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_PRESENT, it) }
                     )
                     WaylandTriStateRow(
                         label = "Wayland 引擎",
-                        help = "Rust (default): the Rust compositor and adapter pair. Classic: the older C compositor and adapter.",
+                        help = com.winlator.star.ui.simple.T("Rust (default): the Rust compositor and adapter pair. Classic: the older C compositor and adapter."),
                         options = listOf("" to defaultWord, "classic" to "Classic", "rust" to "Rust"),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_ENGINE] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ENGINE, it) }
                     )
                     WaylandTriStateRow(
                         label = "异步拷贝",
-                        help = "The compositor keeps frames in flight instead of waiting for each screen blit. Turn off if " +
-                            "frames arrive out of order or a game stutters only on Wayland.",
+                        help = "合成器异步流转渲染帧而非逐帧等待屏幕复制。若仅在 Wayland 下出现画面乱序或卡顿，请尝试关闭。",
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_ASYNC_COPY] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ASYNC_COPY, it) }
                     )
                     WaylandTriStateRow(
                         label = "零拷贝直出",
-                        help = "The game's own buffer goes on screen without a copy (lowest latency, less heat). Needs " +
-                            "sync-file fences in the driver (see the report). Turn off if you see tearing or stale frames.",
+                        help = com.winlator.star.ui.simple.T("The game's own buffer goes on screen without a copy (lowest latency, less heat). Needs ") +
+                            com.winlator.star.ui.simple.T("sync-file fences in the driver (see the report). Turn off if you see tearing or stale frames."),
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_ZERO_COPY] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_ZERO_COPY, it) }
                     )
                     WaylandTriStateRow(
                         label = "客户端渲染栅栏",
-                        help = "With zero-copy, the game's driver tells the compositor when a frame is finished. Turn off " +
-                            "only to compare; off can show half-drawn frames.",
+                        help = "零拷贝模式下，由游戏驱动通知合成器帧已渲染完成。仅用于排查对比，关闭可能出现半帧撕裂。",
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_CLIENT_FENCE] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_CLIENT_FENCE, it) }
                     )
                     WaylandTriStateRow(
                         label = "UBWC / 压缩缓冲区",
-                        help = "Frames travel as compressed GPU buffers (less bandwidth). Turn off if the picture shows " +
-                            "garbled blocks or stripes.",
+                        help = "以压缩 GPU 缓冲区传输画面以降低带宽占用。若画面出现花块或条纹，请关闭。",
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_UBWC] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_UBWC, it) }
                     )
                     WaylandTriStateRow(
                         label = "DRM 格式修饰符",
-                        help = "Lets the game's driver and the compositor agree on buffer layouts. Off makes the game use " +
-                            "plain linear buffers (BANNER_WSI_NO_MODIFIERS=1); try it for a black screen or corrupt frames.",
+                        help = com.winlator.star.ui.simple.T("Lets the game's driver and the compositor agree on buffer layouts. Off makes the game use ") +
+                            com.winlator.star.ui.simple.T("plain linear buffers (BANNER_WSI_NO_MODIFIERS=1); try it for a black screen or corrupt frames."),
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_MODIFIERS] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_MODIFIERS, it) }
                     )
                     WaylandTriStateRow(
                         label = "KGSL 时序垫片",
-                        help = "Works around a Turnip bug where asking \"is the GPU done?\" waits for the whole frame " +
-                            "(the report's timing bug). Default lets the adapter detect it; On forces it, Off disables it.",
+                        help = com.winlator.star.ui.simple.T("Works around a Turnip bug where asking \"is the GPU done?\" waits for the whole frame ") +
+                            com.winlator.star.ui.simple.T("(the report's timing bug). Default lets the adapter detect it; On forces it, Off disables it."),
                         options = triState(defaultWord),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_KGSL_SHIM] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_KGSL_SHIM, it) }
                     )
                     WaylandTriStateRow(
-                        label = "Subgroups",
-                        help = "Auto tells the game what subgroup operations your Mesa driver supports (DOOM Eternal and " +
-                            "other games that need them start). Off hides them, as older adapters did; try it if a game " +
-                            "shows glitches or crashes that it did not before.",
-                        options = if (perGame) listOf("" to defaultWord, "auto" to "Auto", "0" to "Off")
-                                  else listOf("" to "Auto", "0" to "Off"),
+                        label = com.winlator.star.ui.simple.T("Subgroups"),
+                        help = com.winlator.star.ui.simple.T("Auto tells the game what subgroup operations your Mesa driver supports (DOOM Eternal and ") +
+                            com.winlator.star.ui.simple.T("shows glitches or crashes that it did not before."),
+                        options = if (perGame) listOf("" to defaultWord, "auto" to "自动", "0" to com.winlator.star.ui.simple.T("Off"))
+                                  else listOf("" to "自动", "0" to com.winlator.star.ui.simple.T("Off")),
                         value = adapter[com.winlator.star.core.WaylandAdapterSettings.KEY_SUBGROUPS] ?: "",
                         onChange = { setKey(com.winlator.star.core.WaylandAdapterSettings.KEY_SUBGROUPS, it) }
                     )
@@ -3524,12 +3534,12 @@ internal fun WaylandDriverSettingsDialog(
                 // ── Per-game driver settings (unchanged) ───────────────────────────────────────
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(
-                        stringResource(R.string.gpu_name) + " (spoof)",
+                        stringResource(R.string.gpu_name) + com.winlator.star.ui.simple.T(" (spoof)"),
                         if (gpuName in gpuNames) gpuNames else gpuNames + gpuName,
                         gpuName, { gpuName = it }, modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_gpu_name }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 vendorWarning?.let {
@@ -3542,11 +3552,11 @@ internal fun WaylandDriverSettingsDialog(
                         memoryEntry, { memoryEntry = it }, modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { helpRes = R.string.help_max_device_memory }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text(
-                    "What DirectX games are told the GPU's memory is (DXVK's dxgi.maxDeviceMemory).",
+                    com.winlator.star.ui.simple.T("What DirectX games are told the GPU's memory is (DXVK's dxgi.maxDeviceMemory)."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -3555,12 +3565,12 @@ internal fun WaylandDriverSettingsDialog(
                     Checkbox(checked = fdDevFeatures, onCheckedChange = { fdDevFeatures = it })
                     Text("OneUI / HyperOS 修复（UBWC 标志提示）", modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_oneui_hyperos_fix }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text(
-                    "Gives the game's Turnip FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1, for Samsung and Xiaomi " +
-                        "phones whose games show corrupt textures; leave off otherwise.",
+                    com.winlator.star.ui.simple.T("Gives the game's Turnip FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1, for Samsung and Xiaomi ") +
+                        com.winlator.star.ui.simple.T("phones whose games show corrupt textures; leave off otherwise."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -3589,7 +3599,7 @@ internal fun WaylandDriverSettingsDialog(
 
 /** Default/Inherit · On · Off, the value triple core.WaylandAdapterSettings stores ("" / "1" / "0"). */
 private fun triState(defaultWord: String): List<Pair<String, String>> =
-    listOf("" to defaultWord, "1" to "On", "0" to "Off")
+    listOf("" to defaultWord, "1" to "开启", "0" to com.winlator.star.ui.simple.T("Off"))
 
 /** One radio row of the profile picker. */
 @Composable
@@ -3656,25 +3666,25 @@ internal fun WaylandAdapterReportBlock(
         }
         note != null -> Text(note, style = MaterialTheme.typography.bodySmall, color = dim)
         report == null -> Text("尚未检查。", style = MaterialTheme.typography.bodySmall, color = dim)
-        !report.ok -> line("Could not check", report.error ?: "unknown error", bad = true)
+        !report.ok -> line(com.winlator.star.ui.simple.T("Could not check"), report.error ?: com.winlator.star.ui.simple.T("unknown error"), bad = true)
         else -> {
             Text(report.driverLine(), style = MaterialTheme.typography.bodySmall)
-            line("Timing bug", when (report.kgslZeroTimeoutBug) {
-                true -> "yes — the timing shim will be used"
-                false -> "no"
-                null -> "not measured"
+            line(com.winlator.star.ui.simple.T("Timing bug"), when (report.kgslZeroTimeoutBug) {
+                true -> com.winlator.star.ui.simple.T("yes — the timing shim will be used")
+                false -> "无"
+                null -> com.winlator.star.ui.simple.T("not measured")
             })
-            line("Fences (sync file)", if (report.syncFdFence) "yes" else "no", bad = !report.syncFdFence)
-            line("Zero-copy safe", (if (report.zeroCopySafe()) "yes" else "no") + " — " + report.zeroCopyReason(),
+            line(com.winlator.star.ui.simple.T("Fences (sync file)"), if (report.syncFdFence) com.winlator.star.ui.simple.T("yes") else "不支持", bad = !report.syncFdFence)
+            line(com.winlator.star.ui.simple.T("Zero-copy safe"), (if (report.zeroCopySafe()) "是" else "否") + " — " + report.zeroCopyReason(),
                 bad = !report.zeroCopySafe())
-            line("Compressed buffers (modifiers)", if (report.drmModifiers) "yes" else "no")
-            line("High GPU priority", when (report.highPriorityAccepted) {
-                true -> "accepted"
-                false -> "refused" + (if (report.highPriorityRefusal.isNotEmpty()) " (${report.highPriorityRefusal})" else "")
-                null -> "not offered by the driver"
+            line(com.winlator.star.ui.simple.T("Compressed buffers (modifiers)"), if (report.drmModifiers) com.winlator.star.ui.simple.T("yes") else "不支持")
+            line(com.winlator.star.ui.simple.T("High GPU priority"), when (report.highPriorityAccepted) {
+                true -> com.winlator.star.ui.simple.T("accepted")
+                false -> com.winlator.star.ui.simple.T("refused") + (if (report.highPriorityRefusal.isNotEmpty()) "（${report.highPriorityRefusal}）" else "")
+                null -> com.winlator.star.ui.simple.T("not offered by the driver")
             })
             Text(
-                "Checked in ${report.probeMs} ms" + (if (report.fromCache) " (saved result)" else ""),
+                "检测耗时 ${report.probeMs} ms" + (if (report.fromCache) com.winlator.star.ui.simple.T(" (saved result)") else ""),
                 style = MaterialTheme.typography.bodySmall, color = dim
             )
         }
@@ -3702,13 +3712,13 @@ internal fun UnrealHdrDx11Notes(gpuName: String, wayland: Boolean) {
     }
     when (val b = bundled) {
         null -> Text(
-            "This build carries no dxvk-nvapi: DirectX 11 mode installs nothing and only the DirectX 12 fix applies.",
+            com.winlator.star.ui.simple.T("This build carries no dxvk-nvapi: DirectX 11 mode installs nothing and only the DirectX 12 fix applies."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error
         )
         "" -> {}
         else -> Text(
-            "Bundled: dxvk-nvapi $b.",
+            com.winlator.star.ui.simple.T("Bundled: dxvk-nvapi %1$s.", b),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -3777,7 +3787,7 @@ internal fun systemChoice(): List<String> = listOf("System")
  */
 internal fun compositorDriverLabel(version: String, choices: List<String>, choicesLoaded: Boolean): String = when {
     version.isEmpty() || version == "System" -> "System"
-    choicesLoaded && version !in choices -> "$version (not available)"
+    choicesLoaded && version !in choices -> com.winlator.star.ui.simple.T("%1$s (not available)", version)
     else -> version
 }
 
@@ -3795,8 +3805,8 @@ internal fun compositorDriverMaliSystem(version: String, choices: List<String>):
     version == "System" && "System" in choices && com.winlator.star.core.MaliPanvk.isMaliGpu()
 
 internal const val MALI_SYSTEM_DRIVER_NOTE =
-    "\"System\" uses your phone's own Mali Vulkan driver. Experimental on Wayland: it may show a black " +
-        "screen. Try it with the Mali (PanVK) switches in the driver gear; if it stays black, pick a PanVK driver or use X11."
+    com.winlator.star.ui.simple.T("\"System\" uses your phone's own Mali Vulkan driver. Experimental on Wayland: it may show a black ") +
+        com.winlator.star.ui.simple.T("screen. Try it with the Mali (PanVK) switches in the driver gear; if it stays black, pick a PanVK driver or use X11.")
 
 
 /**
@@ -4187,7 +4197,7 @@ internal fun GraphicsDriverConfigDialog(
             ) {
                 if (waylandCompositorNote) {
                     Text(
-                        "Only the Turnip version here applies on Wayland; the other options configure the X11 game driver.",
+                        com.winlator.star.ui.simple.T("Only the Turnip version here applies on Wayland; the other options configure the X11 game driver."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -4196,14 +4206,14 @@ internal fun GraphicsDriverConfigDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_vulkan_version), vulkanVersions, vulkanVersion, { vulkanVersion = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_vulkan_version }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_version), driverVersions, version, { version = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_graphics_driver_version }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -4211,13 +4221,13 @@ internal fun GraphicsDriverConfigDialog(
                     Checkbox(checked = showAllDrivers, onCheckedChange = { showAllDrivers = it })
                     Text(stringResource(R.string.graphics_driver_show_incompatible), modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_show_incompatible_drivers }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 if (isCustomDriver) {
                     Text(
-                        text = "Custom Qualcomm (Adreno) driver — its extensions load when a game starts, so none are listed here. That's expected, not an error: the driver is applied in-game, where your HUD will show it's active.",
+                        text = com.winlator.star.ui.simple.T("Custom Qualcomm (Adreno) driver — its extensions load when a game starts, so none are listed here. That's expected, not an error: the driver is applied in-game, where your HUD will show it's active."),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 4.dp, end = 4.dp)
@@ -4232,7 +4242,7 @@ internal fun GraphicsDriverConfigDialog(
                             Text(stringResource(R.string.graphics_driver_available_extensions) + " ($enabled/${allExtensions.size})")
                         }
                         IconButton(onClick = { helpRes = R.string.help_available_extensions }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -4240,28 +4250,28 @@ internal fun GraphicsDriverConfigDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.gpu_name), gpuNames, gpuName, { gpuName = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_gpu_name }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_max_device_memory), deviceMemoryEntries, selectedMemoryEntry, { selectedMemoryEntry = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_max_device_memory }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_present_modes), presentModeEntries, presentMode, { presentMode = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_wrapper_present_modes }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_resource_type), resourceTypeEntries, resourceType, { resourceType = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_resource_type }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -4269,8 +4279,8 @@ internal fun GraphicsDriverConfigDialog(
                 // anything on Mali/non-Qualcomm GPUs — Adreno has native BCn. Surface the real chip so
                 // Adreno users understand why these options are inert for them (a real point of confusion).
                 Text(
-                    (if (gpuModel.isNotEmpty()) "GPU: $gpuModel — " else "") +
-                        "BCn/compat layers apply to Mali and other non-Qualcomm GPUs",
+                    (if (gpuModel.isNotEmpty()) "GPU：$gpuModel — " else "") +
+                        com.winlator.star.ui.simple.T("BCn/compat layers apply to Mali and other non-Qualcomm GPUs"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -4278,21 +4288,21 @@ internal fun GraphicsDriverConfigDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_bcn_emulation), bcnEmulationEntries, bcnEmulation, { bcnEmulation = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_bcn_emulation }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_bcn_emulation_type), bcnTypeEntries, bcnEmulationType, { bcnEmulationType = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_bcn_emulation_type }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LabeledDropdown(stringResource(R.string.graphics_driver_bcn_emulation_cache), bcnCacheEntries, bcnEmulationCache, { bcnEmulationCache = it }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_bcn_emulation_cache }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -4305,12 +4315,12 @@ internal fun GraphicsDriverConfigDialog(
                         Checkbox(checked = bcnEmulationAstc, onCheckedChange = { bcnEmulationAstc = it })
                         Text(stringResource(R.string.graphics_driver_bcn_emulation_astc), modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_bcn_transcode_astc }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     if (isQualcomm) {
                         Text(
-                            "No effect on Adreno (native BCn)",
+                            com.winlator.star.ui.simple.T("No effect on Adreno (native BCn)"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4327,12 +4337,12 @@ internal fun GraphicsDriverConfigDialog(
                         Checkbox(checked = bcnTranscodeAstc, onCheckedChange = { bcnTranscodeAstc = it })
                         Text(stringResource(R.string.bcn_layer_transcode_astc), modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_bcn_transcode_astc }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     if (isQualcomm) {
                         Text(
-                            "No effect on Adreno (native BCn)",
+                            com.winlator.star.ui.simple.T("No effect on Adreno (native BCn)"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4346,7 +4356,7 @@ internal fun GraphicsDriverConfigDialog(
                         Checkbox(checked = bcnLayerFast, onCheckedChange = { bcnLayerFast = it })
                         Text(stringResource(R.string.bcn_layer_fast), modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_bcn_layer_fast }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -4354,21 +4364,21 @@ internal fun GraphicsDriverConfigDialog(
                     Checkbox(checked = syncFrame, onCheckedChange = { syncFrame = it })
                     Text(stringResource(R.string.graphics_driver_sync_frame), modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_sync_every_frame }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = disablePresentWait, onCheckedChange = { disablePresentWait = it })
                     Text(stringResource(R.string.graphics_driver_disable_present_wait), modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_disable_present_wait }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = fdDevFeatures, onCheckedChange = { fdDevFeatures = it })
                     Text("OneUI / HyperOS 修复", modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_oneui_hyperos_fix }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
 
@@ -4380,21 +4390,20 @@ internal fun GraphicsDriverConfigDialog(
                     style = MaterialTheme.typography.titleSmall
                 )
                 Spacer(Modifier.height(4.dp))
-                val gmemLabels = listOf("Auto (Adreno 710/720/722)", "Force On", "Force Off")
+                val gmemLabels = listOf(com.winlator.star.ui.simple.T("Auto (Adreno 710/720/722)"), com.winlator.star.ui.simple.T("Force On"), com.winlator.star.ui.simple.T("Force Off"))
                 val gmemValues = listOf("auto", "on", "off")
                 val gmemSel = gmemLabels[gmemValues.indexOf(turnipGmem).coerceAtLeast(0)]
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    LabeledDropdown("GMEM (tiled rendering)", gmemLabels, gmemSel, { picked ->
+                    LabeledDropdown(com.winlator.star.ui.simple.T("GMEM (tiled rendering)"), gmemLabels, gmemSel, { picked ->
                         turnipGmem = gmemValues[gmemLabels.indexOf(picked).coerceAtLeast(0)]
                     }, modifier = Modifier.weight(1f))
                     IconButton(onClick = { helpRes = R.string.help_turnip_gmem }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text(
-                    "Auto forces GMEM tiled rendering (TU_DEBUG=gmem) only on Adreno 710/720/722; " +
-                        "Force On applies it on any GPU; Force Off never applies it. Leave on Auto unless a " +
-                        "game misbehaves.",
+                    com.winlator.star.ui.simple.T("Auto forces GMEM tiled rendering (TU_DEBUG=gmem) only on Adreno 710/720/722; ") +
+                        com.winlator.star.ui.simple.T("game misbehaves."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -4408,7 +4417,7 @@ internal fun GraphicsDriverConfigDialog(
                         .clickable { turnipSectionExpanded = !turnipSectionExpanded }
                 ) {
                     Text(
-                        (if (turnipSectionExpanded) "▾  " else "▸  ") + "Advanced Turnip (TU_DEBUG)",
+                        (if (turnipSectionExpanded) "▾  " else "▸  ") + com.winlator.star.ui.simple.T("Advanced Turnip (TU_DEBUG)"),
                         style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier.weight(1f)
                     )
@@ -4416,8 +4425,8 @@ internal fun GraphicsDriverConfigDialog(
                 if (turnipSectionExpanded) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Expert-only Turnip debug tokens. Off by default — enable only if you know what " +
-                            "they do. These are unioned with the GMEM setting above into TU_DEBUG.",
+                        com.winlator.star.ui.simple.T("Expert-only Turnip debug tokens. Off by default — enable only if you know what ") +
+                            com.winlator.star.ui.simple.T("they do. These are unioned with the GMEM setting above into TU_DEBUG."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -4426,14 +4435,14 @@ internal fun GraphicsDriverConfigDialog(
                         Checkbox(checked = turnipForceCb, onCheckedChange = { turnipForceCb = it })
                         Text("forcecb — 强制并发分块", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_concurrent_binning }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = turnipNoCb, onCheckedChange = { turnipNoCb = it })
                         Text("nocb — 禁用并发分块", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_concurrent_binning }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     // sysmem is the direct opposite of gmem and Turnip lets it defeat gmem, so when
@@ -4447,18 +4456,18 @@ internal fun GraphicsDriverConfigDialog(
                             enabled = !sysmemBlockedByGmem
                         )
                         Text(
-                            "sysmem — force sysmem (bypass GMEM)",
+                            com.winlator.star.ui.simple.T("sysmem — force sysmem (bypass GMEM)"),
                             modifier = Modifier.weight(1f),
                             color = if (sysmemBlockedByGmem) MaterialTheme.colorScheme.onSurfaceVariant
                                     else Color.Unspecified
                         )
                         IconButton(onClick = { helpRes = R.string.help_turnip_sysmem }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     if (sysmemBlockedByGmem) {
                         Text(
-                            "Disabled — Turnip GMEM = Force On overrides sysmem.",
+                            com.winlator.star.ui.simple.T("Disabled — Turnip GMEM = Force On overrides sysmem."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4467,11 +4476,11 @@ internal fun GraphicsDriverConfigDialog(
                         Checkbox(checked = turnipDeckEmu, onCheckedChange = { turnipDeckEmu = it })
                         Text("deck_emu — 伪装为 Steam Deck", modifier = Modifier.weight(1f))
                         IconButton(onClick = { helpRes = R.string.help_turnip_deck_emu }) {
-                            Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                         }
                     }
                     Text(
-                        "deck_emu requires a Banners-Turnip driver (ignored on stock Turnip).",
+                        com.winlator.star.ui.simple.T("deck_emu requires a Banners-Turnip driver (ignored on stock Turnip)."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -4504,7 +4513,7 @@ internal fun GraphicsDriverConfigDialog(
                         if (isQualcomm) {
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                "No effect on Adreno (native BCn) — these apply to Mali/non-Qualcomm GPUs",
+                                com.winlator.star.ui.simple.T("No effect on Adreno (native BCn) — these apply to Mali/non-Qualcomm GPUs"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -4588,19 +4597,19 @@ internal fun GraphicsDriverConfigDialog(
                 if (isImported) {
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Detected settings (advanced) — from scanning this wrapper",
+                        com.winlator.star.ui.simple.T("Detected settings (advanced) — from scanning this wrapper"),
                         style = MaterialTheme.typography.titleSmall
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "Values are passed to the wrapper as-is; unknown ones are safe to leave blank.",
+                        com.winlator.star.ui.simple.T("Values are passed to the wrapper as-is; unknown ones are safe to leave blank."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(8.dp))
                     if (detectedKeys.isEmpty()) {
                         Text(
-                            "No extra settings detected.",
+                            com.winlator.star.ui.simple.T("No extra settings detected."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4800,7 +4809,7 @@ internal fun DxvkConfigDialog(
     var isProcessing by remember { mutableStateOf(false) }
 
     // Virtual "Browse…" entry in the custom-source dropdown; launches the file picker.
-    val BROWSE_CONFIG_MARKER = "Browse for file…"
+    val BROWSE_CONFIG_MARKER = com.winlator.star.ui.simple.T("Browse for file…")
 
     val allDxvkVersions = remember { mutableStateOf(listOf<String>()) }
     val vkd3dVersions   = remember { mutableStateOf(listOf<String>()) }
@@ -5040,7 +5049,7 @@ internal fun DxvkConfigDialog(
         scope.launch {
             val ok = withContext(Dispatchers.IO) { vegasRestoreBackup(target, backup) }
             if (ok) { stockEdited = true; toggleVersion++ }
-            else Toast.makeText(activity, "Failed to restore backup", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(activity, com.winlator.star.ui.simple.T("Failed to restore backup"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -5052,7 +5061,7 @@ internal fun DxvkConfigDialog(
         scope.launch {
             val ok = withContext(Dispatchers.IO) { vegasManualBackup(target) }
             if (ok) toggleVersion++
-            else Toast.makeText(activity, "Failed to create backup", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(activity, com.winlator.star.ui.simple.T("Failed to create backup"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -5141,7 +5150,7 @@ internal fun DxvkConfigDialog(
                 // wrote NOW, not on OK. Dismissing the sheet must never orphan toggles.
                 onLivePointerChanged(vegasWrittenPath(target, isStockPath, hadSidecar, effectiveSidecar))
             }
-            else Toast.makeText(activity, "Failed to update config file", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(activity, com.winlator.star.ui.simple.T("Failed to update config file"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -5214,7 +5223,7 @@ internal fun DxvkConfigDialog(
                 isProcessing = true
                 installContentFromUri(activity, uri) { success ->
                     if (success) {
-                        Toast.makeText(activity, "VEGAS version installed", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity, com.winlator.star.ui.simple.T("VEGAS version installed"), Toast.LENGTH_SHORT).show()
                         scope.launch {
                             withContext(Dispatchers.IO) {
                                 val newVersions = reloadVegasVersions(context, isVegas, isArm64EC)
@@ -5246,10 +5255,10 @@ internal fun DxvkConfigDialog(
                 )
                 Spacer(Modifier.height(8.dp))
                 if (isVegas) {
-                    SectionLabel("VEGAS VERSION")
+                    SectionLabel(com.winlator.star.ui.simple.T("VEGAS VERSION"))
                     if (filteredDxvk.isEmpty()) {
                         Text(
-                            "no VEGAS build installed — download one via the sheet",
+                            com.winlator.star.ui.simple.T("no VEGAS build installed — download one via the sheet"),
                             color = MaterialTheme.colorScheme.outline,
                             style = MaterialTheme.typography.bodySmall
                         )
@@ -5274,17 +5283,17 @@ internal fun DxvkConfigDialog(
                                                     if (selectedDxvk !in newVersions) {
                                                         selectedDxvk = newVersions.firstOrNull() ?: selectedDxvk
                                                     }
-                                                    Toast.makeText(activity, "VEGAS version deleted", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(activity, com.winlator.star.ui.simple.T("VEGAS version deleted"), Toast.LENGTH_SHORT).show()
                                                 }
                                             } else {
                                                 withContext(Dispatchers.Main) {
-                                                    Toast.makeText(activity, "No installed VEGAS version to delete", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(activity, com.winlator.star.ui.simple.T("No installed VEGAS version to delete"), Toast.LENGTH_SHORT).show()
         }
     }
 }
                                     } catch (e: Exception) {
                                         withContext(Dispatchers.Main) {
-                                            Toast.makeText(activity, "ERROR: Failed to delete — ${e.message}", Toast.LENGTH_LONG).show()
+                                            Toast.makeText(activity, com.winlator.star.ui.simple.T("ERROR: Failed to delete — %1$s", e.message), Toast.LENGTH_LONG).show()
                                         }
                                     } finally {
                                         withContext(Dispatchers.Main) { isProcessing = false }
@@ -5294,14 +5303,14 @@ internal fun DxvkConfigDialog(
                             enabled = !isProcessing,
                             modifier = Modifier.size(40.dp)
                         ) {
-                            Icon(Icons.Default.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
+                            Icon(Icons.Default.Delete, contentDescription = com.winlator.star.ui.simple.T("Delete"), tint = MaterialTheme.colorScheme.error)
                         }
                         IconButton(
-                            onClick = { pickVegasLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, "Select VEGAS package")) },
+                            onClick = { pickVegasLauncher.launch(InAppFilePicker.buildIntent(context, InAppFilePicker.WCP, com.winlator.star.ui.simple.T("Select VEGAS package"))) },
                             enabled = !isProcessing,
                             modifier = Modifier.size(40.dp)
                         ) {
-                            Icon(Icons.Default.FolderOpen, contentDescription = "Install from file", tint = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.Default.FolderOpen, contentDescription = com.winlator.star.ui.simple.T("Install from file"), tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                     if (isProcessing) {
@@ -5314,11 +5323,11 @@ internal fun DxvkConfigDialog(
                     if (notesCache?.first == verKey || VegasTierPresets.BUNDLED_NOTES[verKey] != null) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             TextButton(onClick = { openReleaseNotes() }) {
-                                Text("What's new in $selectedDxvk", style = MaterialTheme.typography.bodySmall)
+                                Text("$selectedDxvk 更新说明", style = MaterialTheme.typography.bodySmall)
                             }
                             val live = notesCache?.first == verKey
                             Text(
-                                if (live) "● live" else "◐ bundled",
+                                if (live) com.winlator.star.ui.simple.T("● live") else com.winlator.star.ui.simple.T("◐ bundled"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (live) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -5364,33 +5373,33 @@ internal fun DxvkConfigDialog(
                 }
                 LabeledDropdown(stringResource(R.string.frame_rate), framerateEntries, selectedFramerate, { selectedFramerate = it })
                 Spacer(Modifier.height(8.dp))
-                SectionLabel("TEXTURE FILTERING")
+                SectionLabel(com.winlator.star.ui.simple.T("TEXTURE FILTERING"))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    LabeledDropdown("Anisotropic filtering", anisotropyLabels, selectedAnisotropy, { selectedAnisotropy = it },
+                    LabeledDropdown(com.winlator.star.ui.simple.T("Anisotropic filtering"), anisotropyLabels, selectedAnisotropy, { selectedAnisotropy = it },
                         modifier = Modifier.weight(1f))
                     IconButton(onClick = { textureHelpRes = R.string.help_anisotropic_filtering }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    LabeledDropdown("Texture sharpness", lodBiasLabels, selectedLodBias, { selectedLodBias = it },
+                    LabeledDropdown(com.winlator.star.ui.simple.T("Texture sharpness"), lodBiasLabels, selectedLodBias, { selectedLodBias = it },
                         modifier = Modifier.weight(1f))
                     IconButton(onClick = { textureHelpRes = R.string.help_texture_sharpness }) {
-                        Icon(Icons.Default.Help, contentDescription = "What is this?", modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text(
-                    "DirectX 9-11 games only. Applies the next time the game starts.",
+                    com.winlator.star.ui.simple.T("DirectX 9-11 games only. Applies the next time the game starts."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Spacer(Modifier.height(8.dp))
-                SectionLabel("API FEATURE LEVEL")
+                SectionLabel(com.winlator.star.ui.simple.T("API FEATURE LEVEL"))
                 LabeledDropdown("", featureLevelEntries, selectedFeatureLevel, { selectedFeatureLevel = it })
                 Spacer(Modifier.height(8.dp))
-                LabeledDropdown("DDraw Wrapper", ddraEntries, selectedDdra, { selectedDdra = it })
+                LabeledDropdown(com.winlator.star.ui.simple.T("DDraw Wrapper"), ddraEntries, selectedDdra, { selectedDdra = it })
                 // D7VK is a catalog-backed component: when it's the chosen DDraw wrapper, offer a
                 // version dropdown ("Bundled (default)" + any downloaded profiles) and a cloud button
                 // to fetch more — mirroring the DXVK/VKD3D version UI above.
@@ -5398,7 +5407,7 @@ internal fun DxvkConfigDialog(
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         LabeledDropdown(
-                            "D7VK Version", d7vkVersions.value, selectedD7vk, { selectedD7vk = it },
+                            com.winlator.star.ui.simple.T("D7VK Version"), d7vkVersions.value, selectedD7vk, { selectedD7vk = it },
                             modifier = Modifier.weight(1f)
                         )
                         ContentInstallGear(onDownloadFile = onDownloadD7vk)
@@ -5410,7 +5419,7 @@ internal fun DxvkConfigDialog(
                 // file-based source only (defaults has no file, so Apply is gated).
                 if (isVegas) {
                     Spacer(Modifier.height(8.dp))
-                    SectionLabel("PERFORMANCE TIER")
+                    SectionLabel(com.winlator.star.ui.simple.T("PERFORMANCE TIER"))
                     Surface(
                         shape = MaterialTheme.shapes.small,
                         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
@@ -5425,9 +5434,9 @@ internal fun DxvkConfigDialog(
                             val tierForPreview = staged
                             Text(
                                 when {
-                                    gpuModel == null -> "GPU model unreadable — tier is manual"
-                                    detectedTier != null -> "$gpuModel · auto Tier $detectedTier"
-                                    else -> "GPU: $gpuModel — no tier suggestion"
+                                    gpuModel == null -> com.winlator.star.ui.simple.T("GPU model unreadable — tier is manual")
+                                    detectedTier != null -> com.winlator.star.ui.simple.T("%1$s · auto Tier %2$s", gpuModel, detectedTier)
+                                    else -> com.winlator.star.ui.simple.T("GPU: %1$s — no tier suggestion", gpuModel)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -5437,7 +5446,7 @@ internal fun DxvkConfigDialog(
                                 FilterChip(
                                     selected = effectiveTier == null,
                                     onClick = { tierChoice = null },
-                                    label = { Text("Auto${if (detectedTier != null) " · T$detectedTier" else ""}") }
+                                    label = { Text("自动${if (detectedTier != null) " · T$detectedTier" else ""}") }
                                 )
                                 VegasTierPresets.TIERS.forEach { t ->
                                     FilterChip(
@@ -5451,12 +5460,12 @@ internal fun DxvkConfigDialog(
                             if (tierForPreview != null && p != null) {
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    "Draw threshold ${p.drawThreshold} (D3D9 ${p.drawThresholdD3D9}) · HAAE pacing ${p.haaePacing}ms · governor cap ${p.governorCap} · shader zero-init ${p.shaderZeroInit} · frame-gen ${p.frameGen}",
+                                    com.winlator.star.ui.simple.T("Draw threshold %1$s (D3D9 %2$s) · HAAE pacing %3$sms · governor cap %4$s · shader zero-init %5$s · frame-gen %6$s", p.drawThreshold, p.drawThresholdD3D9, p.haaePacing, p.governorCap, p.shaderZeroInit, p.frameGen),
                                     style = MaterialTheme.typography.bodySmall
                                 )
                                 Spacer(Modifier.height(2.dp))
                                 Text(
-                                    "will write: vegas.forceTier = $tierForPreview",
+                                    com.winlator.star.ui.simple.T("will write: vegas.forceTier = %1$s", tierForPreview),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -5468,7 +5477,7 @@ internal fun DxvkConfigDialog(
                                     if (useDefaults) {
                                         Spacer(Modifier.width(8.dp))
                                         Text(
-                                            "pick a config source first — defaults has no file to write to",
+                                            com.winlator.star.ui.simple.T("pick a config source first — defaults has no file to write to"),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.weight(1f)
@@ -5480,8 +5489,8 @@ internal fun DxvkConfigDialog(
                                 if (applied != null) {
                                     Spacer(Modifier.height(4.dp))
                                     Text(
-                                        if (applied == 0) "Applied — auto (vegas.forceTier = 0)"
-                                        else "Applied — vegas.forceTier = $applied",
+                                        if (applied == 0) com.winlator.star.ui.simple.T("Applied — auto (vegas.forceTier = 0)")
+                                        else com.winlator.star.ui.simple.T("Applied — vegas.forceTier = %1$s", applied),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -5493,7 +5502,7 @@ internal fun DxvkConfigDialog(
                                         if (useDefaults) {
                                             Spacer(Modifier.width(8.dp))
                                             Text(
-                                                "pick a config source first",
+                                                com.winlator.star.ui.simple.T("pick a config source first"),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.weight(1f)
@@ -5518,7 +5527,7 @@ internal fun DxvkConfigDialog(
                                 Text("实验性 — Mali 驱动", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                                 Spacer(Modifier.height(2.dp))
                                 Text(
-                                    "Pair the Mali 'Wrapper + compat + bcn' driver with the relaxed DXVK list (all DXVK versions) in the container's driver settings.",
+                                    com.winlator.star.ui.simple.T("Pair the Mali 'Wrapper + compat + bcn' driver with the relaxed DXVK list (all DXVK versions) in the container's driver settings."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -5528,13 +5537,13 @@ internal fun DxvkConfigDialog(
                 }
                 if (isVegas) {
                     Spacer(Modifier.height(8.dp))
-                    SectionLabel("CONFIG")
+                    SectionLabel(com.winlator.star.ui.simple.T("CONFIG"))
                     // Guidance for the three config audiences (new / customizer / file-savvy).
                     Text(
-                        "New to configs? Grab a Stock config via ⬇, then pick it below. " +
-                        "Want it your way? Edit anything in a stock config — changes auto-save as your own copy, the original stays untouched. " +
-                        "Prefer managing files yourself? \"Custom config file\" points at any .conf (the built-in way of doing DXVK_CONFIG_FILE). " +
-                        "Heads-up: builds SILENTLY IGNORE keys they don't recognise — if an added key does nothing, it's either not supported by that build or has a typo.",
+                        com.winlator.star.ui.simple.T("New to configs? Grab a Stock config via ⬇, then pick it below. ") +
+                        com.winlator.star.ui.simple.T("Want it your way? Edit anything in a stock config — changes auto-save as your own copy, the original stays untouched. ") +
+                        com.winlator.star.ui.simple.T("Prefer managing files yourself? \"Custom config file\" points at any .conf (the built-in way of doing DXVK_CONFIG_FILE). ") +
+                        com.winlator.star.ui.simple.T("Heads-up: builds SILENTLY IGNORE keys they don't recognise — if an added key does nothing, it's either not supported by that build or has a typo."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -5552,7 +5561,7 @@ internal fun DxvkConfigDialog(
                         Spacer(Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             LabeledDropdown(
-                                "Stock config (per version)",
+                                com.winlator.star.ui.simple.T("Stock config (per version)"),
                                 stockSources.value.map { it.displayLabel() },
                                 selectedStock ?: "",
                                 { s -> selectedStock = s; selectedCustom = null; useDefaults = false },
@@ -5564,7 +5573,7 @@ internal fun DxvkConfigDialog(
                                 IconButton(onClick = onOpenConfigDownload) {
                                     Icon(
                                         Icons.Filled.Download,
-                                        contentDescription = "Download stock configs",
+                                        contentDescription = com.winlator.star.ui.simple.T("Download stock configs"),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
@@ -5572,7 +5581,7 @@ internal fun DxvkConfigDialog(
                         }
                         if (stockSources.value.isEmpty()) {
                             Text(
-                                "no installed VEGAS package ships a config — install one via the sheet",
+                                com.winlator.star.ui.simple.T("no installed VEGAS package ships a config — install one via the sheet"),
                                 color = MaterialTheme.colorScheme.outline,
                                 style = MaterialTheme.typography.bodySmall
                             )
@@ -5584,9 +5593,9 @@ internal fun DxvkConfigDialog(
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 if (sidecarExists)
-                                    "Your edits live in your own copy — the stock version stays pristine."
+                                    com.winlator.star.ui.simple.T("Your edits live in your own copy — the stock version stays pristine.")
                                 else
-                                    "Read-only until the first edit — changes create your own copy.",
+                                    com.winlator.star.ui.simple.T("Read-only until the first edit — changes create your own copy."),
                                 color = if (sidecarExists) MaterialTheme.colorScheme.primary
                                     else MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodySmall
@@ -5594,13 +5603,13 @@ internal fun DxvkConfigDialog(
                         }
                         Spacer(Modifier.height(4.dp))
                         LabeledDropdown(
-                            "Custom config file",
+                            com.winlator.star.ui.simple.T("Custom config file"),
                             customEntries.value + BROWSE_CONFIG_MARKER,
                             selectedCustom ?: "",
                             { c ->
                                 if (c == BROWSE_CONFIG_MARKER) {
                                     pickCustomConfigLauncher.launch(
-                                        InAppFilePicker.buildIntent(context, emptyArray(), "Select config file")
+                                        InAppFilePicker.buildIntent(context, emptyArray(), com.winlator.star.ui.simple.T("Select config file"))
                                     )
                                 } else {
                                     selectedCustom = c; selectedStock = null; useDefaults = false
@@ -5618,7 +5627,7 @@ internal fun DxvkConfigDialog(
                         }
                         if (configSourceMissing) {
                             Spacer(Modifier.height(4.dp))
-                            Text("not found: $livePath", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            Text(com.winlator.star.ui.simple.T("not found: %1$s", livePath), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                             // #5 ghost → one-tap remove from dropdown
                             if (selectedCustom != null) {
                                 TextButton(onClick = {
@@ -5636,9 +5645,9 @@ internal fun DxvkConfigDialog(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     if (backupsList.isEmpty())
-                                        "No backups yet — the first edit keeps a copy of the current file."
+                                        com.winlator.star.ui.simple.T("No backups yet — the first edit keeps a copy of the current file.")
                                     else
-                                        "Backups: ${backupsList.size} — restore a previously saved state",
+                                        com.winlator.star.ui.simple.T("Backups: %1$s — restore a previously saved state", backupsList.size),
                                     style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.weight(1f)
                                 )
@@ -5669,7 +5678,7 @@ internal fun DxvkConfigDialog(
                                     k?.isForkKey(row.key) == true && !k.isGated(row.key, selectedDxvk)
                                 }
                                 Text(
-                                    "Fork features only: $shownCount of ${configRows.size} keys shown",
+                                    com.winlator.star.ui.simple.T("Fork features only: %1$s of %2$s keys shown", shownCount, configRows.size),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -5757,7 +5766,7 @@ internal fun DxvkConfigDialog(
                                     ) {
                                         Icon(
                                             Icons.Filled.Delete,
-                                            contentDescription = "Delete key ${row.key}",
+                                            contentDescription = com.winlator.star.ui.simple.T("Delete key %1$s", row.key),
                                             tint = MaterialTheme.colorScheme.error
                                         )
                                     }
@@ -5765,7 +5774,7 @@ internal fun DxvkConfigDialog(
                                 // #10 typo inline suggestion (only for NOWHERE bucket, distance ≤2)
                                 typoFor(row.key)?.let { sug ->
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 48.dp)) {
-                                        Text("Typo? Did you mean $sug", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
+                                        Text(com.winlator.star.ui.simple.T("Typo? Did you mean %1$s", sug), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
                                         TextButton(onClick = {
                                             // Fix: write correct key with same value, then delete typo key
                                             applyValue(sug, row.value)
@@ -5820,7 +5829,7 @@ internal fun DxvkConfigDialog(
                                             }
                                         }
                                     }
-                                    Text("missing — will be added as ${row.key} = ${row.value}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(com.winlator.star.ui.simple.T("missing — will be added as %1$s = %2$s", row.key, row.value), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
@@ -5828,21 +5837,21 @@ internal fun DxvkConfigDialog(
                     // Knowledge footer: provenance + state of the data layer
                     Spacer(Modifier.height(6.dp))
                     val footerText = if (vegasKnowledge != null)
-                        "knowledge: fork ${vegasKnowledge.forkBuild()} · ${vegasKnowledge.generated()}"
+                        com.winlator.star.ui.simple.T("knowledge: fork %1$s · %2$s", vegasKnowledge.forkBuild(), vegasKnowledge.generated())
                     else
-                        "knowledge data unavailable — showing keys unclassified"
+                        com.winlator.star.ui.simple.T("knowledge data unavailable — showing keys unclassified")
                     Text(footerText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val catalogFooter = when {
-                        vegasCatalog == null -> "catalog unavailable — classifier off, rows marked unverified"
-                        selectedCustom != null -> "catalog: newest ${vegasCatalog.newestTag()} · ${vegasCatalog.generatedAt()} — classifier applies to stock configs"
-                        activeStockTag == null -> "catalog: newest ${vegasCatalog.newestTag()} · ${vegasCatalog.generatedAt()} — no stock source selected"
-                        catalogBehind -> "catalog behind build — key classes unverified (newest known: ${vegasCatalog.newestTag()})"
-                        else -> "catalog: covered · newest ${vegasCatalog.newestTag()} · ${vegasCatalog.generatedAt()}"
+                        vegasCatalog == null -> com.winlator.star.ui.simple.T("catalog unavailable — classifier off, rows marked unverified")
+                        selectedCustom != null -> com.winlator.star.ui.simple.T("catalog: newest %1$s · %2$s — classifier applies to stock configs", vegasCatalog.newestTag(), vegasCatalog.generatedAt())
+                        activeStockTag == null -> com.winlator.star.ui.simple.T("catalog: newest %1$s · %2$s — no stock source selected", vegasCatalog.newestTag(), vegasCatalog.generatedAt())
+                        catalogBehind -> com.winlator.star.ui.simple.T("catalog behind build — key classes unverified (newest known: %1$s)", vegasCatalog.newestTag())
+                        else -> com.winlator.star.ui.simple.T("catalog: covered · newest %1$s · %2$s", vegasCatalog.newestTag(), vegasCatalog.generatedAt())
                     }
                     Text(catalogFooter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { showKeyDocSheet = true }) {
-                            Icon(Icons.Filled.Book, contentDescription = "Config key reference", tint = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.Filled.Book, contentDescription = com.winlator.star.ui.simple.T("Config key reference"), tint = MaterialTheme.colorScheme.primary)
                         }
                         TextButton(onClick = { showCatalogDialog = true }) { Text("检查目录", style = MaterialTheme.typography.bodySmall) }
                     }
@@ -5852,17 +5861,17 @@ internal fun DxvkConfigDialog(
                             title = { Text("VEGAS 键目录") },
                             text = {
                                 Column {
-                                    Text("generated ${vegasCatalog?.generatedAt() ?: "n/a"} · upstream ${vegasCatalog?.upstreamSource() ?: "n/a"} (${vegasCatalog?.upstreamFetchedAt() ?: "n/a"})")
+                                    Text("生成时间 ${vegasCatalog?.generatedAt() ?: "无"} · 上游 ${vegasCatalog?.upstreamSource() ?: "无"}（${vegasCatalog?.upstreamFetchedAt() ?: "无"}）")
                                     Spacer(Modifier.height(4.dp))
                                     vegasCatalog?.knownTags()?.forEach { t ->
                                         val st = vegasCatalog.stateOf(t)
                                         Text("$t — ${st?.name?.lowercase()?.replace('_', '-') ?: "?"}")
                                     }
                                     Spacer(Modifier.height(4.dp))
-                                    Text("Updated at build time (assistant-side maintenance).\nCheck for new builds")
+                                    Text(com.winlator.star.ui.simple.T("Updated at build time (assistant-side maintenance).\nCheck for new builds"))
                                     Spacer(Modifier.height(6.dp))
                                     TextButton(onClick = { runLiveCheck() }, enabled = !liveChecking) {
-                                        Text(if (liveChecking) "Checking…" else "Check for new builds", style = MaterialTheme.typography.bodySmall)
+                                        Text(if (liveChecking) "正在检查…" else com.winlator.star.ui.simple.T("Check for new builds"), style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
                             },
@@ -5889,22 +5898,22 @@ internal fun DxvkConfigDialog(
                                         Spacer(Modifier.height(4.dp))
                                         Text("内置目录未更改；未知版本的键保持未验证状态。")
                                     } else {
-                                        Text("Catalog newest: ${r.catalogNewestTag ?: "?"} (${r.catalogNewestAt.ifEmpty { "?" }}).")
+                                        Text("目录最新版本：${r.catalogNewestTag ?: "?"}（${r.catalogNewestAt.ifEmpty { "?" }}）。")
                                         Spacer(Modifier.height(4.dp))
                                         if (r.newerCount == 0) {
                                             Text("未发现新版本。")
                                         } else {
-                                            Text("${r.newerCount} newer release(s) found" +
-                                                    (if (r.newBuildCount > 0) " — $r.newBuildCount stable" else " (all prerelease)") + ":")
+                                            Text(com.winlator.star.ui.simple.T("%1$s newer release(s) found", r.newerCount) +
+                                                    (if (r.newBuildCount > 0) "（含 ${r.newBuildCount} 个稳定版）" else com.winlator.star.ui.simple.T(" (all prerelease)")) + "：")
                                             r.newerTags.forEach { t -> Text("· $t", style = MaterialTheme.typography.bodySmall) }
                                         }
                                         Spacer(Modifier.height(4.dp))
                                         Text(
-                                            if (r.installedFoundLive) "Your installed build is still listed upstream."
-                                            else "Your installed build is not in the current release list."
+                                            if (r.installedFoundLive) com.winlator.star.ui.simple.T("Your installed build is still listed upstream.")
+                                            else com.winlator.star.ui.simple.T("Your installed build is not in the current release list.")
                                         )
                                         Spacer(Modifier.height(4.dp))
-                                        Text("This check only reports — no writes, no catalog change. Download and classification still use the existing flows; the catalog asset updates at build time.")
+                                        Text(com.winlator.star.ui.simple.T("This check only reports — no writes, no catalog change. Download and classification still use the existing flows; the catalog asset updates at build time."))
                                     }
                                 }
                             },
@@ -5915,8 +5924,8 @@ internal fun DxvkConfigDialog(
                     // "Use defaults" (no file to be edited).
                     if (stockEdited && !useDefaults) {
                         Text(
-                            if (sidecarExists) "Edited · yours now — saved to your own copy"
-                            else "Edited · saved to the live config file",
+                            if (sidecarExists) com.winlator.star.ui.simple.T("Edited · yours now — saved to your own copy")
+                            else com.winlator.star.ui.simple.T("Edited · saved to the live config file"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -5929,18 +5938,18 @@ internal fun DxvkConfigDialog(
                             ?: VegasTierPresets.BUNDLED_NOTES[verKey]
                         AlertDialog(
                             onDismissRequest = { showNotes = false },
-                            title = { Text("What's new — $verKey") },
+                            title = { Text(com.winlator.star.ui.simple.T("What's new — %1$s", verKey)) },
                             text = {
                                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                                     if (notes.isNullOrEmpty()) {
-                                        Text(if (notesLoading) "Fetching notes…" else "No release notes for this version.")
+                                        Text(if (notesLoading) com.winlator.star.ui.simple.T("Fetching notes…") else com.winlator.star.ui.simple.T("No release notes for this version."))
                                     } else {
                                         notes.forEach { n -> Text("· $n", style = MaterialTheme.typography.bodySmall) }
                                     }
                                     Spacer(Modifier.height(6.dp))
                                     Text(
-                                        if (notesSource == "live") "Fetched from the vegas-releases feed."
-                                        else if (notesSource == "bundled") "Bundled with the app (offline)."
+                                        if (notesSource == "live") com.winlator.star.ui.simple.T("Fetched from the vegas-releases feed.")
+                                        else if (notesSource == "bundled") com.winlator.star.ui.simple.T("Bundled with the app (offline).")
                                         else "",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -5981,7 +5990,7 @@ internal fun DxvkConfigDialog(
                                             }) {
                                                 Icon(
                                                     Icons.Filled.Delete,
-                                                    contentDescription = "Delete backup",
+                                                    contentDescription = com.winlator.star.ui.simple.T("Delete backup"),
                                                     tint = MaterialTheme.colorScheme.error
                                                 )
                                             }
@@ -5997,7 +6006,7 @@ internal fun DxvkConfigDialog(
                             onDismissRequest = { restoreTarget = null },
                             title = { Text("确定恢复此备份？") },
                             text = {
-                                Text("The live config file will be replaced by '${backup.name}'. The current state is backed up first — nothing is lost.")
+                                Text(com.winlator.star.ui.simple.T("The live config file will be replaced by '%1$s'. The current state is backed up first — nothing is lost.", backup.name))
                             },
                             confirmButton = {
                                 DeckDialogBars()
@@ -6025,7 +6034,7 @@ internal fun DxvkConfigDialog(
                             text = {
                                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                                     Text(
-                                        "Values used in stock configs — pick one, reset to stock, or type your own.",
+                                        com.winlator.star.ui.simple.T("Values used in stock configs — pick one, reset to stock, or type your own."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -6044,7 +6053,7 @@ internal fun DxvkConfigDialog(
                                             onClick = { applyValue(row.key, baseline.value); customValueDraft = baseline.value },
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
-                                            Text("Reset to stock (${baseline.value})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                            Text(com.winlator.star.ui.simple.T("Reset to stock (%1$s)", baseline.value), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                                         }
                                     }
                                     Spacer(Modifier.height(4.dp))
@@ -6089,13 +6098,13 @@ internal fun DxvkConfigDialog(
                                     ) {
                                         Column(modifier = Modifier.padding(20.dp)) {
                                             Text(
-                                                "Remove key?",
+                                                com.winlator.star.ui.simple.T("Remove key?"),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Spacer(Modifier.height(8.dp))
                                             Text(
-                                                "Are you sure you want '$delKey' removed? You can get it back via Backup → Restore or Add key.",
+                                                com.winlator.star.ui.simple.T("Are you sure you want '%1$s' removed? You can get it back via Backup → Restore or Add key.", delKey),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -6108,7 +6117,7 @@ internal fun DxvkConfigDialog(
                                                     onClick = {
                                                         applyDeleteKey(delKey)
                                                         pendingDeleteKey = null
-                                                        Toast.makeText(activity, "Removed $delKey — Restore to undo", Toast.LENGTH_SHORT).show()
+                                                        Toast.makeText(activity, com.winlator.star.ui.simple.T("Removed %1$s — Restore to undo", delKey), Toast.LENGTH_SHORT).show()
                                                     },
                                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                                                 ) {
@@ -6208,8 +6217,8 @@ internal fun WineD3DConfigDialog(
     val context = LocalContext.current
     val config = remember(initialConfig) { WineD3DConfigDialog.parseConfig(initialConfig) }
 
-    val csmtOptions   = remember { listOf("Enabled", "Disabled") }
-    val ssmOptions    = remember { listOf("Enabled", "Disabled") }
+    val csmtOptions   = remember { listOf(com.winlator.star.ui.simple.T("Enabled"), com.winlator.star.ui.simple.T("Disabled")) }
+    val ssmOptions    = remember { listOf(com.winlator.star.ui.simple.T("Enabled"), com.winlator.star.ui.simple.T("Disabled")) }
     val ormOptions    = remember { listOf("fbo", "backbuffer") }
     val rendOptions   = remember { listOf("gl", "vulkan", "gdi") }
     val ddraEntries   = remember { context.resources.getStringArray(R.array.ddrawrapper_entries).toList() }
@@ -6223,14 +6232,14 @@ internal fun WineD3DConfigDialog(
         }
     }
 
-    var csmt      by remember { mutableStateOf(if (config.get("csmt") == "3") "Enabled" else "Disabled") }
+    var csmt      by remember { mutableStateOf(if (config.get("csmt") == "3") com.winlator.star.ui.simple.T("Enabled") else com.winlator.star.ui.simple.T("Disabled")) }
     var gpuName   by remember { mutableStateOf(config.get("gpuName")) }
     var ddra      by remember { mutableStateOf(ddraEntries.firstOrNull { StringUtils.parseIdentifier(it) == config.get("ddrawrapper") } ?: ddraEntries.first()) }
     var videoMem  by remember {
         val stored = config.get("videoMemorySize")
         mutableStateOf(videoMemEntries.firstOrNull { StringUtils.parseNumber(it) == stored } ?: videoMemEntries.first())
     }
-    var ssm       by remember { mutableStateOf(if (config.get("strict_shader_math") == "1") "Enabled" else "Disabled") }
+    var ssm       by remember { mutableStateOf(if (config.get("strict_shader_math") == "1") com.winlator.star.ui.simple.T("Enabled") else com.winlator.star.ui.simple.T("Disabled")) }
     var orm       by remember { mutableStateOf(config.get("OffscreenRenderingMode").ifEmpty { "fbo" }) }
     var renderer  by remember { mutableStateOf(config.get("renderer").ifEmpty { "gl" }) }
 
@@ -6243,22 +6252,22 @@ internal fun WineD3DConfigDialog(
                 Spacer(Modifier.height(8.dp))
                 LabeledDropdown(stringResource(R.string.gpu_name), gpuNames, gpuName, { gpuName = it })
                 Spacer(Modifier.height(8.dp))
-                LabeledDropdown("DDraw Wrapper", ddraEntries, ddra, { ddra = it })
+                LabeledDropdown(com.winlator.star.ui.simple.T("DDraw Wrapper"), ddraEntries, ddra, { ddra = it })
                 Spacer(Modifier.height(8.dp))
                 LabeledDropdown(stringResource(R.string.graphics_driver_max_device_memory), videoMemEntries, videoMem, { videoMem = it })
                 Spacer(Modifier.height(8.dp))
-                LabeledDropdown("Strict Shader Math", ssmOptions, ssm, { ssm = it })
+                LabeledDropdown(com.winlator.star.ui.simple.T("Strict Shader Math"), ssmOptions, ssm, { ssm = it })
                 Spacer(Modifier.height(8.dp))
-                LabeledDropdown("Offscreen Rendering Mode", ormOptions, orm, { orm = it })
+                LabeledDropdown(com.winlator.star.ui.simple.T("Offscreen Rendering Mode"), ormOptions, orm, { orm = it })
                 Spacer(Modifier.height(8.dp))
-                LabeledDropdown("Renderer", rendOptions, renderer, { renderer = it })
+                LabeledDropdown(com.winlator.star.ui.simple.T("Renderer"), rendOptions, renderer, { renderer = it })
             }
         },
         confirmButton = {
             TextButton(onClick = {
                 val cfg = WineD3DConfigDialog.parseConfig(initialConfig)
-                cfg.put("csmt", if (csmt == "Enabled") "3" else "0")
-                cfg.put("strict_shader_math", if (ssm == "Enabled") "1" else "0")
+                cfg.put("csmt", if (csmt == com.winlator.star.ui.simple.T("Enabled")) "3" else "0")
+                cfg.put("strict_shader_math", if (ssm == com.winlator.star.ui.simple.T("Enabled")) "1" else "0")
                 cfg.put("OffscreenRenderingMode", orm)
                 cfg.put("gpuName", gpuName)
                 cfg.put("ddrawrapper", StringUtils.parseIdentifier(ddra))
@@ -6440,30 +6449,30 @@ internal fun FpsCounterConfigDialog(
                 }
                 Spacer(Modifier.height(12.dp))
                 HudThreeStop(
-                    "HUD style",
-                    listOf("Classic", "GameHub", "GameNative", "Fusion"),
+                    com.winlator.star.ui.simple.T("HUD style"),
+                    listOf(com.winlator.star.ui.simple.T("Classic"), "GameHub", "GameNative", "Fusion"),
                     styles.indexOf(hudStyle).coerceAtLeast(0)
                 ) { hudStyle = styles[it] }
                 Text(
                     when (hudStyle) {
-                        "gamehub" -> "Rich overlay: skins, colored fields, live FPS graph."
-                        "gamenative" -> "GameNative-style overlay: compact pill or stacked list with live graphs."
-                        "fusion" -> "Fusion overlay: one color-coded look in 5 sizes (Full/Tiles/Pill/Minimal/Mega) with percentile lows, VRAM + a Mega everything-view."
-                        else -> "Classic Bannerlator overlay."
+                        "gamehub" -> com.winlator.star.ui.simple.T("Rich overlay: skins, colored fields, live FPS graph.")
+                        "gamenative" -> com.winlator.star.ui.simple.T("GameNative-style overlay: compact pill or stacked list with live graphs.")
+                        "fusion" -> com.winlator.star.ui.simple.T("Fusion overlay: one color-coded look in 5 sizes (Full/Tiles/Pill/Minimal/Mega) with percentile lows, VRAM + a Mega everything-view.")
+                        else -> com.winlator.star.ui.simple.T("Classic Bannerlator overlay.")
                     },
                     style = MaterialTheme.typography.bodySmall
                 )
                 if (fusion) {
                     Spacer(Modifier.height(8.dp))
                     HudThreeStop(
-                        "Size",
-                        listOf("Full", "Tiles", "Pill", "Minimal", "Mega", "Bar"),
+                        com.winlator.star.ui.simple.T("Size"),
+                        listOf(com.winlator.star.ui.simple.T("Full"), com.winlator.star.ui.simple.T("Tiles"), com.winlator.star.ui.simple.T("Pill"), com.winlator.star.ui.simple.T("Minimal"), com.winlator.star.ui.simple.T("Mega"), "横条"),
                         fusionSizes.indexOf(fusionSize).coerceAtLeast(0)
                     ) { fusionSize = fusionSizes[it] }
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Tip: tap the HUD in-game to switch vertical/horizontal layout.",
+                    com.winlator.star.ui.simple.T("Tip: tap the HUD in-game to switch vertical/horizontal layout."),
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(12.dp))
@@ -6481,79 +6490,79 @@ internal fun FpsCounterConfigDialog(
                 fun show(label: String, styleOk: Boolean): Boolean = if (fusion) label in fusionChips else styleOk
                 val metricChips = buildList<Triple<String, Boolean, () -> Unit>> {
                     if (show("FPS", true)) add(Triple("FPS", showFPS) { showFPS = !showFPS })
-                    if (show("FPS graph", rich)) add(Triple("FPS graph", showGraph) { showGraph = !showGraph })
+                    if (show("FPS graph", rich)) add(Triple(com.winlator.star.ui.simple.T("FPS graph"), showGraph) { showGraph = !showGraph })
                     if (show("CPU", true)) add(Triple("CPU", showCPU) { showCPU = !showCPU })
-                    if (!fusion && gameNative) add(Triple("CPU graph", showCpuGraph) { showCpuGraph = !showCpuGraph })
+                    if (!fusion && gameNative) add(Triple(com.winlator.star.ui.simple.T("CPU graph"), showCpuGraph) { showCpuGraph = !showCpuGraph })
                     if (show("GPU", true)) add(Triple("GPU", showGPU) { showGPU = !showGPU })
-                    if (!fusion && gameNative) add(Triple("GPU graph", showGpuGraph) { showGpuGraph = !showGpuGraph })
-                    if (show("VRAM", false)) add(Triple("VRAM", showVram) { showVram = !showVram })
-                    if (show("RAM", true)) add(Triple("RAM", showRAM) { showRAM = !showRAM })
-                    if (show("Power", true)) add(Triple("Power", showPower) { showPower = !showPower })
-                    if (show("Temp", true)) add(Triple("Temp", showTemp) { showTemp = !showTemp })
-                    if (show("GPU temp", gameNative)) add(Triple("GPU temp", showGpuTemp) { showGpuTemp = !showGpuTemp })
-                    if (show("Battery", gameNative)) add(Triple("Battery", showBattery) { showBattery = !showBattery })
-                    if (!fusion && gameNative) add(Triple("Runtime", showRuntime) { showRuntime = !showRuntime })
-                    if (show("0.01% low", false)) add(Triple("0.01% low", showLow001) { showLow001 = !showLow001 })
-                    if (show("FPS .1", false)) add(Triple("FPS .1", fpsDecimal) { fpsDecimal = !fpsDecimal })
+                    if (!fusion && gameNative) add(Triple(com.winlator.star.ui.simple.T("GPU graph"), showGpuGraph) { showGpuGraph = !showGpuGraph })
+                    if (show("VRAM", false)) add(Triple(com.winlator.star.ui.simple.T("VRAM"), showVram) { showVram = !showVram })
+                    if (show("RAM", true)) add(Triple(com.winlator.star.ui.simple.T("RAM"), showRAM) { showRAM = !showRAM })
+                    if (show("Power", true)) add(Triple(com.winlator.star.ui.simple.T("Power"), showPower) { showPower = !showPower })
+                    if (show("Temp", true)) add(Triple(com.winlator.star.ui.simple.T("Temp"), showTemp) { showTemp = !showTemp })
+                    if (show("GPU temp", gameNative)) add(Triple(com.winlator.star.ui.simple.T("GPU temp"), showGpuTemp) { showGpuTemp = !showGpuTemp })
+                    if (show("Battery", gameNative)) add(Triple(com.winlator.star.ui.simple.T("Battery"), showBattery) { showBattery = !showBattery })
+                    if (!fusion && gameNative) add(Triple("运行时", showRuntime) { showRuntime = !showRuntime })
+                    if (show("0.01% low", false)) add(Triple(com.winlator.star.ui.simple.T("0.01% low"), showLow001) { showLow001 = !showLow001 })
+                    if (show("FPS .1", false)) add(Triple(com.winlator.star.ui.simple.T("FPS .1"), fpsDecimal) { fpsDecimal = !fpsDecimal })
                     // Fusion Mega-only metrics
-                    if (show("Per-core", false)) add(Triple("Per-core", showPerCore) { showPerCore = !showPerCore })
-                    if (show("Swap", false)) add(Triple("Swap", showSwap) { showSwap = !showSwap })
-                    if (show("Network", false)) add(Triple("Network", showNet) { showNet = !showNet })
-                    if (show("Resolution", false)) add(Triple("Resolution", showResolution) { showResolution = !showResolution })
+                    if (show("Per-core", false)) add(Triple(com.winlator.star.ui.simple.T("Per-core"), showPerCore) { showPerCore = !showPerCore })
+                    if (show("Swap", false)) add(Triple(com.winlator.star.ui.simple.T("Swap"), showSwap) { showSwap = !showSwap })
+                    if (show("Network", false)) add(Triple(com.winlator.star.ui.simple.T("Network"), showNet) { showNet = !showNet })
+                    if (show("Resolution", false)) add(Triple(com.winlator.star.ui.simple.T("Resolution"), showResolution) { showResolution = !showResolution })
                     if (show("Proton", false)) add(Triple("Proton", showProton) { showProton = !showProton })
-                    if (show("Wrapper", false)) add(Triple("Wrapper", showWrapper) { showWrapper = !showWrapper })
-                    if (show("DX ver", false)) add(Triple("DX ver", showDxVer) { showDxVer = !showDxVer })
-                    if (show("Session", false)) add(Triple("Session", showSession) { showSession = !showSession })
+                    if (show("Wrapper", false)) add(Triple(com.winlator.star.ui.simple.T("Wrapper"), showWrapper) { showWrapper = !showWrapper })
+                    if (show("DX ver", false)) add(Triple(com.winlator.star.ui.simple.T("DX ver"), showDxVer) { showDxVer = !showDxVer })
+                    if (show("Session", false)) add(Triple(com.winlator.star.ui.simple.T("Session"), showSession) { showSession = !showSession })
                     // Clock: gamenative's own chip, and every Fusion size (subtle corner readout)
-                    if (show("Clock", gameNative)) add(Triple("Clock", showClock) { showClock = !showClock })
-                    if (show("Engine", true)) add(Triple("Engine", showEngine) { showEngine = !showEngine })
-                    if (show("GPU model", rich)) add(Triple("GPU model", showGpuModel) { showGpuModel = !showGpuModel })
-                    if (!fusion && gameHub) add(Triple("Dual battery", dualBattery) { dualBattery = !dualBattery })
+                    if (show("Clock", gameNative)) add(Triple(com.winlator.star.ui.simple.T("Clock"), showClock) { showClock = !showClock })
+                    if (show("Engine", true)) add(Triple(com.winlator.star.ui.simple.T("Engine"), showEngine) { showEngine = !showEngine })
+                    if (show("GPU model", rich)) add(Triple(com.winlator.star.ui.simple.T("GPU model"), showGpuModel) { showGpuModel = !showGpuModel })
+                    if (!fusion && gameHub) add(Triple(com.winlator.star.ui.simple.T("Dual battery"), dualBattery) { dualBattery = !dualBattery })
                     // Global appearance control, shown for every style/size.
-                    add(Triple("Lock in place", hudLocked) { hudLocked = !hudLocked })
+                    add(Triple(com.winlator.star.ui.simple.T("Lock in place"), hudLocked) { hudLocked = !hudLocked })
                 }
                 ModeChipGrid(metricChips, perRow = 3)
 
                 // ── Temperature display ── only meaningful when a temperature is on screen.
                 if (showTemp || ((gameNative || fusion) && (showGpuTemp || showBattery))) {
                     Spacer(Modifier.height(12.dp))
-                    HudThreeStop("Temp unit", listOf("\u00B0C", "\u00B0F"), if (tempUnitF) 1 else 0) {
+                    HudThreeStop(com.winlator.star.ui.simple.T("Temp unit"), listOf("\u00B0C", "\u00B0F"), if (tempUnitF) 1 else 0) {
                         tempUnitF = it == 1
                     }
                     Spacer(Modifier.height(4.dp))
                     // Danger bands as one 3-way rather than two toggles: "bands off but auto on"
                     // isn't a distinct state worth exposing.
                     val bandMode = if (!tempBands) 0 else if (tempAuto) 1 else 2
-                    HudThreeStop("Danger colors", listOf("Off", "Auto", "Manual"), bandMode) {
+                    HudThreeStop("高温警示配色", listOf("关闭", com.winlator.star.ui.simple.T("Auto"), com.winlator.star.ui.simple.T("Manual")), bandMode) {
                         tempBands = it != 0
                         tempAuto = it != 2
                     }
                     Text(
                         when (bandMode) {
-                            0 -> "Temperatures use their normal color."
-                            1 -> "Thresholds read from your device's own thermal trip points, falling back to safe defaults."
-                            else -> "Set the red point per sensor; amber sits just below it."
+                            0 -> com.winlator.star.ui.simple.T("Temperatures use their normal color.")
+                            1 -> com.winlator.star.ui.simple.T("Thresholds read from your device's own thermal trip points, falling back to safe defaults.")
+                            else -> com.winlator.star.ui.simple.T("Set the red point per sensor; amber sits just below it.")
                         },
                         style = MaterialTheme.typography.bodySmall
                     )
                     if (bandMode == 2) {
                         // Red point only; amber is derived. Always \u00B0C — thresholds never convert.
                         Spacer(Modifier.height(4.dp))
-                        Text("CPU red at: $tempRedCpu\u00B0C", style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("CPU red at: %1$s\u00B0C", tempRedCpu), style = MaterialTheme.typography.bodySmall)
                         Slider(
                             value = tempRedCpu.toFloat(),
                             onValueChange = { tempRedCpu = it.toInt() },
                             valueRange = 50f..110f, steps = 59
                         )
                         if ((gameNative || fusion) && showGpuTemp) {
-                            Text("GPU red at: $tempRedGpu\u00B0C", style = MaterialTheme.typography.bodySmall)
+                            Text(com.winlator.star.ui.simple.T("GPU red at: %1$s\u00B0C", tempRedGpu), style = MaterialTheme.typography.bodySmall)
                             Slider(
                                 value = tempRedGpu.toFloat(),
                                 onValueChange = { tempRedGpu = it.toInt() },
                                 valueRange = 50f..110f, steps = 59
                             )
                         }
-                        Text("Battery red at: $tempRedBat\u00B0C", style = MaterialTheme.typography.bodySmall)
+                        Text(com.winlator.star.ui.simple.T("Battery red at: %1$s\u00B0C", tempRedBat), style = MaterialTheme.typography.bodySmall)
                         Slider(
                             value = tempRedBat.toFloat(),
                             onValueChange = { tempRedBat = it.toInt() },
@@ -6563,7 +6572,7 @@ internal fun FpsCounterConfigDialog(
                 }
 
                 Spacer(Modifier.height(12.dp))
-                Text("HUD Scale: $hudScale%", style = MaterialTheme.typography.bodySmall)
+                Text(com.winlator.star.ui.simple.T("HUD Scale: %1$s%", hudScale), style = MaterialTheme.typography.bodySmall)
                 Slider(
                     value = hudScale.toFloat(),
                     onValueChange = { hudScale = it.toInt().coerceAtLeast(50) },
@@ -6572,7 +6581,7 @@ internal fun FpsCounterConfigDialog(
 
                 if (rich) {
                     Spacer(Modifier.height(4.dp))
-                    Text("HUD Opacity: $hudOpacity%", style = MaterialTheme.typography.bodySmall)
+                    Text(com.winlator.star.ui.simple.T("HUD Opacity: %1$s%", hudOpacity), style = MaterialTheme.typography.bodySmall)
                     Slider(
                         value = hudOpacity.toFloat(),
                         onValueChange = { hudOpacity = it.toInt() },
@@ -6580,20 +6589,20 @@ internal fun FpsCounterConfigDialog(
                     )
                     Spacer(Modifier.height(8.dp))
                     if (gameHub) {
-                        HudThreeStop("HUD skin", listOf("Classic", "Neon", "Mono"), skins.indexOf(skin)) { skin = skins[it] }
+                        HudThreeStop(com.winlator.star.ui.simple.T("HUD skin"), listOf(com.winlator.star.ui.simple.T("Classic"), com.winlator.star.ui.simple.T("Neon"), com.winlator.star.ui.simple.T("Mono")), skins.indexOf(skin)) { skin = skins[it] }
                     }
-                    HudThreeStop("HUD color", listOf("Soft", "Mid", "Vivid"), colors.indexOf(color)) { color = colors[it] }
+                    HudThreeStop(com.winlator.star.ui.simple.T("HUD color"), listOf(com.winlator.star.ui.simple.T("Soft"), com.winlator.star.ui.simple.T("Mid"), com.winlator.star.ui.simple.T("Vivid")), colors.indexOf(color)) { color = colors[it] }
                     Spacer(Modifier.height(8.dp))
-                    Text("HUD outline: $outlineValue", style = MaterialTheme.typography.bodySmall)
+                    Text(com.winlator.star.ui.simple.T("HUD outline: %1$s", outlineValue), style = MaterialTheme.typography.bodySmall)
                     Slider(
                         value = outlineValue.toFloat(),
                         onValueChange = { outlineValue = it.toInt() },
                         valueRange = 0f..100f, steps = 99
                     )
-                    HudThreeStop("Outline color", listOf("Gray", "Accent"), if (outlineAccent) 1 else 0) { outlineAccent = it == 1 }
+                    HudThreeStop(com.winlator.star.ui.simple.T("Outline color"), listOf(com.winlator.star.ui.simple.T("Gray"), com.winlator.star.ui.simple.T("Accent")), if (outlineAccent) 1 else 0) { outlineAccent = it == 1 }
                 } else {
                     Spacer(Modifier.height(4.dp))
-                    Text("HUD Transparency: $hudTransparency", style = MaterialTheme.typography.bodySmall)
+                    Text(com.winlator.star.ui.simple.T("HUD Transparency: %1$s", hudTransparency), style = MaterialTheme.typography.bodySmall)
                     Slider(
                         value = hudTransparency.toFloat(),
                         onValueChange = { hudTransparency = it.toInt() },
@@ -6613,7 +6622,7 @@ internal fun FpsCounterConfigDialog(
                     Text("导出 HUD 诊断")
                 }
                 Text(
-                    "Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder.",
+                    com.winlator.star.ui.simple.T("Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder."),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -6700,17 +6709,17 @@ internal fun installContentFromUri(activity: Activity, uri: Uri, onResult: (Bool
                 var phase = 0
                 override fun onFailed(reason: ContentsManager.InstallFailedReason, e: Exception?) {
                     val message = when (reason) {
-                        ContentsManager.InstallFailedReason.ERROR_NOSPACE -> "Not enough storage space"
-                        ContentsManager.InstallFailedReason.ERROR_BADTAR -> "Corrupted archive file"
-                        ContentsManager.InstallFailedReason.ERROR_NOPROFILE -> "No valid profile found in package"
-                        ContentsManager.InstallFailedReason.ERROR_BADPROFILE -> "Invalid profile in package"
-                        ContentsManager.InstallFailedReason.ERROR_MISSINGFILES -> "Missing required files in package"
-                        ContentsManager.InstallFailedReason.ERROR_EXIST -> "This version is already installed"
-                        ContentsManager.InstallFailedReason.ERROR_UNTRUSTPROFILE -> "Untrusted profile, installation blocked"
-                        ContentsManager.InstallFailedReason.ERROR_UNKNOWN -> "Unknown installation error"
+                        ContentsManager.InstallFailedReason.ERROR_NOSPACE -> com.winlator.star.ui.simple.T("Not enough storage space")
+                        ContentsManager.InstallFailedReason.ERROR_BADTAR -> com.winlator.star.ui.simple.T("Corrupted archive file")
+                        ContentsManager.InstallFailedReason.ERROR_NOPROFILE -> com.winlator.star.ui.simple.T("No valid profile found in package")
+                        ContentsManager.InstallFailedReason.ERROR_BADPROFILE -> com.winlator.star.ui.simple.T("Invalid profile in package")
+                        ContentsManager.InstallFailedReason.ERROR_MISSINGFILES -> com.winlator.star.ui.simple.T("Missing required files in package")
+                        ContentsManager.InstallFailedReason.ERROR_EXIST -> com.winlator.star.ui.simple.T("This version is already installed")
+                        ContentsManager.InstallFailedReason.ERROR_UNTRUSTPROFILE -> com.winlator.star.ui.simple.T("Untrusted profile, installation blocked")
+                        ContentsManager.InstallFailedReason.ERROR_UNKNOWN -> com.winlator.star.ui.simple.T("Unknown installation error")
                     }
                     activity.runOnUiThread {
-                        Toast.makeText(activity, "ERROR: $message", Toast.LENGTH_LONG).show()
+                        Toast.makeText(activity, com.winlator.star.ui.simple.T("ERROR: %1$s", message), Toast.LENGTH_LONG).show()
                         onResult(false)
                     }
                 }
@@ -6725,7 +6734,7 @@ internal fun installContentFromUri(activity: Activity, uri: Uri, onResult: (Bool
                         }
                     } catch (e: Exception) {
                         activity.runOnUiThread {
-                            Toast.makeText(activity, "ERROR: Installation error — ${e.message}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(activity, com.winlator.star.ui.simple.T("ERROR: Installation error — %1$s", e.message), Toast.LENGTH_LONG).show()
                             onResult(false)
                         }
                     }
@@ -6733,7 +6742,7 @@ internal fun installContentFromUri(activity: Activity, uri: Uri, onResult: (Bool
             })
         } catch (e: Exception) {
             activity.runOnUiThread {
-                Toast.makeText(activity, "ERROR: Installation error — ${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, com.winlator.star.ui.simple.T("ERROR: Installation error — %1$s", e.message), Toast.LENGTH_LONG).show()
                 onResult(false)
             }
         }
@@ -6748,7 +6757,7 @@ private fun ContentInstallGear(
     IconButton(onClick = onDownloadFile, modifier = Modifier.size(40.dp)) {
         Icon(
             Icons.Default.CloudDownload,
-            contentDescription = "Download / install",
+            contentDescription = com.winlator.star.ui.simple.T("Download / install"),
             tint = MaterialTheme.colorScheme.primary,
         )
     }
@@ -6820,7 +6829,7 @@ internal fun StockConfigDownloadSheet(
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Text("默认配置", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Tap a version to fetch its config. Builds without a shipped config show none.",
+                    com.winlator.star.ui.simple.T("Tap a version to fetch its config. Builds without a shipped config show none."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -6833,7 +6842,7 @@ internal fun StockConfigDownloadSheet(
             } else if (rows.isEmpty()) {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Text(
-                        "Couldn't reach the releases feed — check connection and retry. (GitHub limit 60/h)",
+                        com.winlator.star.ui.simple.T("Couldn't reach the releases feed — check connection and retry. (GitHub limit 60/h)"),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -6859,12 +6868,12 @@ internal fun StockConfigDownloadSheet(
                                             is VegasStockConfigFetcher.ParkResult.Ok -> {
                                                 activity?.let {
                                                     Toast.makeText(it,
-                                                        "Parked as ${res.parkedAs}.conf — now select \"${res.parkedAs}\" under Stock config",
+                                                        com.winlator.star.ui.simple.T("Parked as %1$s.conf — now select \"%2$s\" under Stock config", res.parkedAs, res.parkedAs),
                                                         Toast.LENGTH_LONG).show()
                                                 }
                                             }
                                             is VegasStockConfigFetcher.ParkResult.Fail ->
-                                                activity?.let { Toast.makeText(it, "Failed: ${res.reason}", Toast.LENGTH_LONG).show() }
+                                                activity?.let { Toast.makeText(it, com.winlator.star.ui.simple.T("Failed: %1$s", res.reason), Toast.LENGTH_LONG).show() }
                                         }
                                     }
                                 }
@@ -6879,10 +6888,10 @@ internal fun StockConfigDownloadSheet(
                             )
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(rel.tag.ifEmpty { "(untagged)" }, style = MaterialTheme.typography.bodyMedium)
+                                Text(rel.tag.ifEmpty { com.winlator.star.ui.simple.T("(untagged)") }, style = MaterialTheme.typography.bodyMedium)
                                 Text(
                                     buildString {
-                                        append(rel.confName ?: "no config asset")
+                                        append(rel.confName ?: com.winlator.star.ui.simple.T("no config asset"))
                                         if (rel.date.isNotEmpty()) append("  ·  ${rel.date}")
                                     },
                                     style = MaterialTheme.typography.bodySmall,
@@ -6901,179 +6910,179 @@ internal fun StockConfigDownloadSheet(
 // ─── VEGAS key definitions glossary ─────────────────────────────────────────────
 internal val KEY_DEFINITIONS: Map<String, String> = mapOf(
     // --- environment / DXVK core ---
-    "DXVK_CONFIG_FILE" to "Native DXVK config-file path. Set automatically when a custom .conf is selected.",
-    "DXVK_FILTER_DEVICE_NAME" to "Substring filter to force or avoid a GPU by name.",
-    "DXVK_LOG_LEVEL" to "Sets DXVK log verbosity (none/info/warn/error).",
-    "GPU" to "Legacy environment hint; verify before use.",
+    "DXVK_CONFIG_FILE" to com.winlator.star.ui.simple.T("Native DXVK config-file path. Set automatically when a custom .conf is selected."),
+    "DXVK_FILTER_DEVICE_NAME" to com.winlator.star.ui.simple.T("Substring filter to force or avoid a GPU by name."),
+    "DXVK_LOG_LEVEL" to com.winlator.star.ui.simple.T("Sets DXVK log verbosity (none/info/warn/error)."),
+    "GPU" to com.winlator.star.ui.simple.T("Legacy environment hint; verify before use."),
     // --- dxvk.* core ---
-    "dxvk.enableAsync" to "Enables async shader compilation (legacy; superseded by GPL).",
-    "dxvk.gplAsyncCache" to "Caches pipeline state for fast GPU link (GPL async).",
-    "dxvk.enableStarProfile" to "Enables the Star Engine tuning profile.",
-    "dxvk.hud" to "Configures the DXVK on-screen HUD (e.g. 'devinfo,fps').",
-    "dxvk.numCompilerThreads" to "Number of threads used for shader compilation.",
-    "dxvk.tearFree" to "Enables tear-free presentation.",
-    "dxvk.latencySleep" to "Inserts a sleep to reduce input latency (experimental).",
-    "dxvk.maxFrameLatency" to "Caps the number of frames queued for presentation.",
-    "dxvk.enableDebugUtils" to "Enables Vulkan debug-utils instrumentation.",
-    "dxvk.numAsyncThreads" to "Legacy async compile thread count.",
-    "dxvk.shrinkNvidiaHvvHeap" to "Reduces NV host-visible heap usage.",
-    "dxvk.useRawSsbo" to "Uses raw SSBO bindings (compat workaround).",
+    "dxvk.enableAsync" to com.winlator.star.ui.simple.T("Enables async shader compilation (legacy; superseded by GPL)."),
+    "dxvk.gplAsyncCache" to com.winlator.star.ui.simple.T("Caches pipeline state for fast GPU link (GPL async)."),
+    "dxvk.enableStarProfile" to com.winlator.star.ui.simple.T("Enables the Star Engine tuning profile."),
+    "dxvk.hud" to com.winlator.star.ui.simple.T("Configures the DXVK on-screen HUD (e.g. 'devinfo,fps')."),
+    "dxvk.numCompilerThreads" to com.winlator.star.ui.simple.T("Number of threads used for shader compilation."),
+    "dxvk.tearFree" to com.winlator.star.ui.simple.T("Enables tear-free presentation."),
+    "dxvk.latencySleep" to com.winlator.star.ui.simple.T("Inserts a sleep to reduce input latency (experimental)."),
+    "dxvk.maxFrameLatency" to com.winlator.star.ui.simple.T("Caps the number of frames queued for presentation."),
+    "dxvk.enableDebugUtils" to com.winlator.star.ui.simple.T("Enables Vulkan debug-utils instrumentation."),
+    "dxvk.numAsyncThreads" to com.winlator.star.ui.simple.T("Legacy async compile thread count."),
+    "dxvk.shrinkNvidiaHvvHeap" to com.winlator.star.ui.simple.T("Reduces NV host-visible heap usage."),
+    "dxvk.useRawSsbo" to com.winlator.star.ui.simple.T("Uses raw SSBO bindings (compat workaround)."),
     // --- dxvk.vegas.* (Sarek) / vegas.* (Star) — best-effort ---
-    "dxvk.vegas.enable" to "Master switch for VEGAS / DXVK-VEGAS extensions.", // ⚠ best-effort
-    "dxvk.vegas.gpuMask" to "Restricts rendering to a subset of GPUs (mask).", // ⚠ best-effort
-    "dxvk.vegas.tbdr" to "Enables TBDR (tile-based) optimizations for Adreno.", // ⚠ best-effort
-    "dxvk.vegas.threshold" to "Sets internal VEGAS quality / skip thresholds.", // ⚠ best-effort
-    "dxvk.vegas.vramSwap" to "Controls VEGAS VRAM swap-to-storage behavior.", // ⚠ best-effort
-    "vegas.enableUpscaler" to "Enables the VEGAS upscaler.",
-    "vegas.forceTier" to "Selects a fixed VEGAS performance tier.", // ⚠ best-effort
-    "vegas.profileDraws" to "Enables VEGAS draw-call profiling.", // ⚠ best-effort
-    "vegas.telemetry" to "Enables VEGAS telemetry collection.", // ⚠ best-effort
-    "VEGAS_GAME_CONFIG" to "Selects a per-game VEGAS config profile.", // ⚠ best-effort
-    "VEGAS_THRESHOLDS" to "VEGAS internal tuning thresholds.", // ⚠ best-effort
+    "dxvk.vegas.enable" to com.winlator.star.ui.simple.T("Master switch for VEGAS / DXVK-VEGAS extensions."), // ⚠ best-effort
+    "dxvk.vegas.gpuMask" to com.winlator.star.ui.simple.T("Restricts rendering to a subset of GPUs (mask)."), // ⚠ best-effort
+    "dxvk.vegas.tbdr" to com.winlator.star.ui.simple.T("Enables TBDR (tile-based) optimizations for Adreno."), // ⚠ best-effort
+    "dxvk.vegas.threshold" to com.winlator.star.ui.simple.T("Sets internal VEGAS quality / skip thresholds."), // ⚠ best-effort
+    "dxvk.vegas.vramSwap" to com.winlator.star.ui.simple.T("Controls VEGAS VRAM swap-to-storage behavior."), // ⚠ best-effort
+    "vegas.enableUpscaler" to com.winlator.star.ui.simple.T("Enables the VEGAS upscaler."),
+    "vegas.forceTier" to com.winlator.star.ui.simple.T("Selects a fixed VEGAS performance tier."), // ⚠ best-effort
+    "vegas.profileDraws" to com.winlator.star.ui.simple.T("Enables VEGAS draw-call profiling."), // ⚠ best-effort
+    "vegas.telemetry" to com.winlator.star.ui.simple.T("Enables VEGAS telemetry collection."), // ⚠ best-effort
+    "VEGAS_GAME_CONFIG" to com.winlator.star.ui.simple.T("Selects a per-game VEGAS config profile."), // ⚠ best-effort
+    "VEGAS_THRESHOLDS" to com.winlator.star.ui.simple.T("VEGAS internal tuning thresholds."), // ⚠ best-effort
     // --- d3d11.* ---
-    "d3d11.samplerAnisotropy" to "Caps the max anisotropy for samplers.",
-    "d3d11.maxFeatureLevel" to "Caps the reported D3D feature level.",
-    "d3d11.maxTessFactor" to "Caps the tessellation factor.",
-    "d3d11.ignoreGraphicsBarriers" to "Relaxes barrier insertion (compat).",
-    "d3d11.invariantPosition" to "Forces invariant position math (strict).",
-    "d3d11.enableDepthPrePass" to "Enables a depth pre-pass.",
-    "d3d11.disableMsaa" to "Disables MSAA.",
-    "d3d11.maxImplicitDiscardSize" to "Threshold for implicit resource discards.",
-    "d3d11.relaxedBarriers" to "Relaxes resource barriers (compat).",
-    "d3d11.cachedDynamicResources" to "Caches dynamic resource uploads.",
-    "d3d11.constantBufferRangeCheck" to "Validates CB range access.",
-    "d3d11.dcSingleUseMode" to "Uses single-use deferred contexts.",
-    "d3d11.maxDynamicImageBufferSize" to "Caps dynamic image buffer size.",
-    "d3d11.zeroWorkgroupMemory" to "Zeroes workgroup memory (compat).",
+    "d3d11.samplerAnisotropy" to com.winlator.star.ui.simple.T("Caps the max anisotropy for samplers."),
+    "d3d11.maxFeatureLevel" to com.winlator.star.ui.simple.T("Caps the reported D3D feature level."),
+    "d3d11.maxTessFactor" to com.winlator.star.ui.simple.T("Caps the tessellation factor."),
+    "d3d11.ignoreGraphicsBarriers" to com.winlator.star.ui.simple.T("Relaxes barrier insertion (compat)."),
+    "d3d11.invariantPosition" to com.winlator.star.ui.simple.T("Forces invariant position math (strict)."),
+    "d3d11.enableDepthPrePass" to com.winlator.star.ui.simple.T("Enables a depth pre-pass."),
+    "d3d11.disableMsaa" to com.winlator.star.ui.simple.T("Disables MSAA."),
+    "d3d11.maxImplicitDiscardSize" to com.winlator.star.ui.simple.T("Threshold for implicit resource discards."),
+    "d3d11.relaxedBarriers" to com.winlator.star.ui.simple.T("Relaxes resource barriers (compat)."),
+    "d3d11.cachedDynamicResources" to com.winlator.star.ui.simple.T("Caches dynamic resource uploads."),
+    "d3d11.constantBufferRangeCheck" to com.winlator.star.ui.simple.T("Validates CB range access."),
+    "d3d11.dcSingleUseMode" to com.winlator.star.ui.simple.T("Uses single-use deferred contexts."),
+    "d3d11.maxDynamicImageBufferSize" to com.winlator.star.ui.simple.T("Caps dynamic image buffer size."),
+    "d3d11.zeroWorkgroupMemory" to com.winlator.star.ui.simple.T("Zeroes workgroup memory (compat)."),
     // --- d3d9.* ---
-    "d3d9.samplerAnisotropy" to "Caps anisotropy (D3D9).",
-    "d3d9.maxFrameRate" to "Caps presentation rate (D3D9).",
-    "d3d9.maxFrameLatency" to "Caps queued frames (D3D9).",
-    "d3d9.disableMsaa" to "Disables MSAA (D3D9).",
-    "d3d9.tearFree" to "Tear-free presentation (D3D9).",
-    "d3d9.invariantPosition" to "Invariant position (D3D9).",
-    "d3d9.forceAspectRatio" to "Forces a fixed aspect ratio.",
-    "d3d9.shaderModel" to "Caps the D3D9 shader model.",
-    "d3d9.enableDepthPrePass" to "Depth pre-pass (D3D9).",
-    "d3d9.enableDialogMode" to "Dialog-mode tweaks.",
-    "d3d9.evictManagedOnUnlock" to "Evicts managed textures on unlock.",
-    "d3d9.deferSurfaceCreation" to "Defers swapchain surface creation.",
-    "d3d9.customDeviceId" to "Spoofs the GPU device id.",
-    "d3d9.customVendorId" to "Spoof the GPU vendor id.",
-    "d3d9.customDeviceDesc" to "Spoofs the GPU description string.",
-    "d3d9.supportD32" to "Enables D3D9 D32 depth format support.",
-    "d3d9.supportDFFormats" to "Enables D3D9 float formats support.",
-    "d3d9.supportVCache" to "Enables D3D9 vertex-cache support.",
-    "d3d9.supportX4R4G4B4" to "Enables D3D9 X4R4G4B4 format support.",
-    "d3d9.seamlessCubes" to "Fixes cube-map seam sampling.",
-    "d3d9.strictConstantCopies" to "Stricter constant-buffer copies (compat).",
-    "d3d9.strictPow" to "Stricter pow() math (compat).",
-    "d3d9.floatEmulation" to "Controls float emulation mode.",
-    "d3d9.lenientClear" to "Lenient clear behavior.",
-    "d3d9.longMad" to "Uses long MAD (compat).",
-    "d3d9.memoryTrackTest" to "Memory-tracking test hook.",
-    "d3d9.noExplicitFrontBuffer" to "Avoids an explicit front buffer.",
-    "d3d9.numBackBuffers" to "Sets back-buffer count.",
-    "d3d9.presentInterval" to "Sets presentation interval.",
-    "d3d9.allowDiscard" to "Allows discard usage flags.",
-    "d3d9.allowDoNotWait" to "Allows do-not-wait usage flags.",
-    "d3d9.alphaTestWiggleRoom" to "Alpha-test tolerance (compat).",
-    "d3d9.cachedDynamicBuffers" to "Caches dynamic vertex/index buffers.",
-    "d3d9.forceSwapchainMSAA" to "Forces MSAA on the swapchain.",
-    "d3d9.maxAvailableMemory" to "Caps reported available memory.",
-    "d3d9.enumerateByDisplays" to "Enumerates adapters by display.",
-    "d3d9.dpiAware" to "Marks the app DPI-aware.",
+    "d3d9.samplerAnisotropy" to com.winlator.star.ui.simple.T("Caps anisotropy (D3D9)."),
+    "d3d9.maxFrameRate" to com.winlator.star.ui.simple.T("Caps presentation rate (D3D9)."),
+    "d3d9.maxFrameLatency" to com.winlator.star.ui.simple.T("Caps queued frames (D3D9)."),
+    "d3d9.disableMsaa" to com.winlator.star.ui.simple.T("Disables MSAA (D3D9)."),
+    "d3d9.tearFree" to com.winlator.star.ui.simple.T("Tear-free presentation (D3D9)."),
+    "d3d9.invariantPosition" to com.winlator.star.ui.simple.T("Invariant position (D3D9)."),
+    "d3d9.forceAspectRatio" to com.winlator.star.ui.simple.T("Forces a fixed aspect ratio."),
+    "d3d9.shaderModel" to com.winlator.star.ui.simple.T("Caps the D3D9 shader model."),
+    "d3d9.enableDepthPrePass" to com.winlator.star.ui.simple.T("Depth pre-pass (D3D9)."),
+    "d3d9.enableDialogMode" to com.winlator.star.ui.simple.T("Dialog-mode tweaks."),
+    "d3d9.evictManagedOnUnlock" to com.winlator.star.ui.simple.T("Evicts managed textures on unlock."),
+    "d3d9.deferSurfaceCreation" to com.winlator.star.ui.simple.T("Defers swapchain surface creation."),
+    "d3d9.customDeviceId" to com.winlator.star.ui.simple.T("Spoofs the GPU device id."),
+    "d3d9.customVendorId" to com.winlator.star.ui.simple.T("Spoof the GPU vendor id."),
+    "d3d9.customDeviceDesc" to com.winlator.star.ui.simple.T("Spoofs the GPU description string."),
+    "d3d9.supportD32" to com.winlator.star.ui.simple.T("Enables D3D9 D32 depth format support."),
+    "d3d9.supportDFFormats" to com.winlator.star.ui.simple.T("Enables D3D9 float formats support."),
+    "d3d9.supportVCache" to com.winlator.star.ui.simple.T("Enables D3D9 vertex-cache support."),
+    "d3d9.supportX4R4G4B4" to com.winlator.star.ui.simple.T("Enables D3D9 X4R4G4B4 format support."),
+    "d3d9.seamlessCubes" to com.winlator.star.ui.simple.T("Fixes cube-map seam sampling."),
+    "d3d9.strictConstantCopies" to com.winlator.star.ui.simple.T("Stricter constant-buffer copies (compat)."),
+    "d3d9.strictPow" to com.winlator.star.ui.simple.T("Stricter pow() math (compat)."),
+    "d3d9.floatEmulation" to com.winlator.star.ui.simple.T("Controls float emulation mode."),
+    "d3d9.lenientClear" to com.winlator.star.ui.simple.T("Lenient clear behavior."),
+    "d3d9.longMad" to com.winlator.star.ui.simple.T("Uses long MAD (compat)."),
+    "d3d9.memoryTrackTest" to com.winlator.star.ui.simple.T("Memory-tracking test hook."),
+    "d3d9.noExplicitFrontBuffer" to com.winlator.star.ui.simple.T("Avoids an explicit front buffer."),
+    "d3d9.numBackBuffers" to com.winlator.star.ui.simple.T("Sets back-buffer count."),
+    "d3d9.presentInterval" to com.winlator.star.ui.simple.T("Sets presentation interval."),
+    "d3d9.allowDiscard" to com.winlator.star.ui.simple.T("Allows discard usage flags."),
+    "d3d9.allowDoNotWait" to com.winlator.star.ui.simple.T("Allows do-not-wait usage flags."),
+    "d3d9.alphaTestWiggleRoom" to com.winlator.star.ui.simple.T("Alpha-test tolerance (compat)."),
+    "d3d9.cachedDynamicBuffers" to com.winlator.star.ui.simple.T("Caches dynamic vertex/index buffers."),
+    "d3d9.forceSwapchainMSAA" to com.winlator.star.ui.simple.T("Forces MSAA on the swapchain."),
+    "d3d9.maxAvailableMemory" to com.winlator.star.ui.simple.T("Caps reported available memory."),
+    "d3d9.enumerateByDisplays" to com.winlator.star.ui.simple.T("Enumerates adapters by display."),
+    "d3d9.dpiAware" to com.winlator.star.ui.simple.T("Marks the app DPI-aware."),
     // --- d3d8.* ---
-    "d3d8.batching" to "D3D8-era batching tweak (compat).", // ⚠ best-effort
-    "d3d8.drefScaling" to "D3D8 depth-reference scaling (compat).", // ⚠ best-effort
-    "d3d8.forceLegacyDiscard" to "Forces legacy discard behavior.", // ⚠ best-effort
-    "d3d8.forceVsDecl" to "Forces a specific vertex declaration.", // ⚠ best-effort
-    "d3d8.placeP8InScratch" to "Places P8 textures in scratch (compat).", // ⚠ best-effort
-    "d3d8.shadowPerspectiveDivide" to "Shadow perspective-divide fix (compat).", // ⚠ best-effort
+    "d3d8.batching" to com.winlator.star.ui.simple.T("D3D8-era batching tweak (compat)."), // ⚠ best-effort
+    "d3d8.drefScaling" to com.winlator.star.ui.simple.T("D3D8 depth-reference scaling (compat)."), // ⚠ best-effort
+    "d3d8.forceLegacyDiscard" to com.winlator.star.ui.simple.T("Forces legacy discard behavior."), // ⚠ best-effort
+    "d3d8.forceVsDecl" to com.winlator.star.ui.simple.T("Forces a specific vertex declaration."), // ⚠ best-effort
+    "d3d8.placeP8InScratch" to com.winlator.star.ui.simple.T("Places P8 textures in scratch (compat)."), // ⚠ best-effort
+    "d3d8.shadowPerspectiveDivide" to com.winlator.star.ui.simple.T("Shadow perspective-divide fix (compat)."), // ⚠ best-effort
     // --- dxgi.* ---
-    "dxgi.maxFrameRate" to "Caps presentation frame rate.",
-    "dxgi.maxFrameLatency" to "Caps queued frames.",
-    "dxgi.maxDeviceMemory" to "Caps reported GPU memory.",
-    "dxgi.maxSharedMemory" to "Caps reported shared memory.",
-    "dxgi.syncInterval" to "Sets vsync interval (0 = disabled).",
-    "dxgi.tearFree" to "Tear-free presentation.",
-    "dxgi.numBackBuffers" to "Sets back-buffer count.",
-    "dxgi.customDeviceId" to "Spoofs the GPU device id.",
-    "dxgi.customVendorId" to "Spoof the GPU vendor id.",
-    "dxgi.customDeviceDesc" to "Spoofs the GPU description string.",
-    "dxgi.deferSurfaceCreation" to "Defers surface creation.",
-    "dxgi.emulateUMA" to "Emulates a UMA memory model.",
-    "dxgi.enableDummyCompositionSwapchain" to "Creates a dummy composition swapchain.",
-    "dxgi.hideAmdGpu" to "Hides the AMD GPU from the app.",
-    "dxgi.hideIntelGpu" to "Hides the Intel GPU from the app.",
-    "dxgi.hideNvidiaGpu" to "Hides the Nvidia GPU from the app.",
-    "dxgi.enableHDR" to "Enables HDR output when supported by the display.",
-    "dxgi.enableUe4Workarounds" to "Enables workarounds for Unreal Engine 4 rendering quirks.",
-    "dxgi.forceRefreshRate" to "Forces a specific display refresh rate (Hz). 0 = auto.",
-    "dxgi.hideNvkGpu" to "Hides the NVK (open-source NVIDIA) GPU from the app.",
+    "dxgi.maxFrameRate" to com.winlator.star.ui.simple.T("Caps presentation frame rate."),
+    "dxgi.maxFrameLatency" to com.winlator.star.ui.simple.T("Caps queued frames."),
+    "dxgi.maxDeviceMemory" to com.winlator.star.ui.simple.T("Caps reported GPU memory."),
+    "dxgi.maxSharedMemory" to com.winlator.star.ui.simple.T("Caps reported shared memory."),
+    "dxgi.syncInterval" to com.winlator.star.ui.simple.T("Sets vsync interval (0 = disabled)."),
+    "dxgi.tearFree" to com.winlator.star.ui.simple.T("Tear-free presentation."),
+    "dxgi.numBackBuffers" to com.winlator.star.ui.simple.T("Sets back-buffer count."),
+    "dxgi.customDeviceId" to com.winlator.star.ui.simple.T("Spoofs the GPU device id."),
+    "dxgi.customVendorId" to com.winlator.star.ui.simple.T("Spoof the GPU vendor id."),
+    "dxgi.customDeviceDesc" to com.winlator.star.ui.simple.T("Spoofs the GPU description string."),
+    "dxgi.deferSurfaceCreation" to com.winlator.star.ui.simple.T("Defers surface creation."),
+    "dxgi.emulateUMA" to com.winlator.star.ui.simple.T("Emulates a UMA memory model."),
+    "dxgi.enableDummyCompositionSwapchain" to com.winlator.star.ui.simple.T("Creates a dummy composition swapchain."),
+    "dxgi.hideAmdGpu" to com.winlator.star.ui.simple.T("Hides the AMD GPU from the app."),
+    "dxgi.hideIntelGpu" to com.winlator.star.ui.simple.T("Hides the Intel GPU from the app."),
+    "dxgi.hideNvidiaGpu" to com.winlator.star.ui.simple.T("Hides the Nvidia GPU from the app."),
+    "dxgi.enableHDR" to com.winlator.star.ui.simple.T("Enables HDR output when supported by the display."),
+    "dxgi.enableUe4Workarounds" to com.winlator.star.ui.simple.T("Enables workarounds for Unreal Engine 4 rendering quirks."),
+    "dxgi.forceRefreshRate" to com.winlator.star.ui.simple.T("Forces a specific display refresh rate (Hz). 0 = auto."),
+    "dxgi.hideNvkGpu" to com.winlator.star.ui.simple.T("Hides the NVK (open-source NVIDIA) GPU from the app."),
     // --- dxvk.* extended ---
-    "dxvk.allowFse" to "Allows fullscreen exclusive mode transitions.",
-    "dxvk.deviceFilter" to "Substring filter to restrict Vulkan device selection by name.",
-    "dxvk.disableNvLowLatency2" to "Disables the VK_NV_low_latency2 extension.",
-    "dxvk.enableDescriptorBuffer" to "Enables VK_EXT_descriptor_buffer for faster descriptor access.",
-    "dxvk.enableDescriptorHeap" to "Enables pooled descriptor heap allocation.",
-    "dxvk.enableGraphicsPipelineLibrary" to "Enables VK_EXT_graphics_pipeline_library for faster pipeline creation.",
-    "dxvk.enableImplicitResolves" to "Enables implicit MSAA/resolve transitions.",
-    "dxvk.enableMemoryDefrag" to "Enables automatic Vulkan memory defragmentation.",
-    "dxvk.enableNvRawAccessChains" to "Enables VK_NV_raw_access_chains for raw buffer access.",
-    "dxvk.enableUnifiedImageLayouts" to "Uses unified image layout tracking.",
-    "dxvk.hideIntegratedGraphics" to "Hides integrated GPUs from the app (discrete only).",
-    "dxvk.latencyTolerance" to "Latency tolerance in microseconds for sleep decisions.",
-    "dxvk.lowerSinCos" to "Uses lower-precision sin/cos for performance.",
-    "dxvk.maxFrameRate" to "Caps presentation frame rate at the DXVK layer.",
-    "dxvk.maxMemoryBudget" to "Overrides the Vulkan memory budget in MB.",
-    "dxvk.tilerMode" to "Controls TBDR tiler behavior (Adreno-specific).",
-    "dxvk.trackPipelineLifetime" to "Tracks pipeline object lifecycle for cache management.",
-    "dxvk.zeroMappedMemory" to "Zeroes memory on allocation (debug / leak detection).",
+    "dxvk.allowFse" to com.winlator.star.ui.simple.T("Allows fullscreen exclusive mode transitions."),
+    "dxvk.deviceFilter" to com.winlator.star.ui.simple.T("Substring filter to restrict Vulkan device selection by name."),
+    "dxvk.disableNvLowLatency2" to com.winlator.star.ui.simple.T("Disables the VK_NV_low_latency2 extension."),
+    "dxvk.enableDescriptorBuffer" to com.winlator.star.ui.simple.T("Enables VK_EXT_descriptor_buffer for faster descriptor access."),
+    "dxvk.enableDescriptorHeap" to com.winlator.star.ui.simple.T("Enables pooled descriptor heap allocation."),
+    "dxvk.enableGraphicsPipelineLibrary" to com.winlator.star.ui.simple.T("Enables VK_EXT_graphics_pipeline_library for faster pipeline creation."),
+    "dxvk.enableImplicitResolves" to com.winlator.star.ui.simple.T("Enables implicit MSAA/resolve transitions."),
+    "dxvk.enableMemoryDefrag" to com.winlator.star.ui.simple.T("Enables automatic Vulkan memory defragmentation."),
+    "dxvk.enableNvRawAccessChains" to com.winlator.star.ui.simple.T("Enables VK_NV_raw_access_chains for raw buffer access."),
+    "dxvk.enableUnifiedImageLayouts" to com.winlator.star.ui.simple.T("Uses unified image layout tracking."),
+    "dxvk.hideIntegratedGraphics" to com.winlator.star.ui.simple.T("Hides integrated GPUs from the app (discrete only)."),
+    "dxvk.latencyTolerance" to com.winlator.star.ui.simple.T("Latency tolerance in microseconds for sleep decisions."),
+    "dxvk.lowerSinCos" to com.winlator.star.ui.simple.T("Uses lower-precision sin/cos for performance."),
+    "dxvk.maxFrameRate" to com.winlator.star.ui.simple.T("Caps presentation frame rate at the DXVK layer."),
+    "dxvk.maxMemoryBudget" to com.winlator.star.ui.simple.T("Overrides the Vulkan memory budget in MB."),
+    "dxvk.tilerMode" to com.winlator.star.ui.simple.T("Controls TBDR tiler behavior (Adreno-specific)."),
+    "dxvk.trackPipelineLifetime" to com.winlator.star.ui.simple.T("Tracks pipeline object lifecycle for cache management."),
+    "dxvk.zeroMappedMemory" to com.winlator.star.ui.simple.T("Zeroes memory on allocation (debug / leak detection)."),
     // --- d3d11.* extended ---
-    "d3d11.clampNegativeLodBias" to "Clamps negative LOD bias to 0.",
-    "d3d11.disableDirectImageMapping" to "Disables direct image-to-host mapping.",
-    "d3d11.enableContextLock" to "Serializes D3D11 device context access (compat).",
-    "d3d11.exposeDriverCommandLists" to "Exposes driver-level command list support.",
-    "d3d11.forceComputeLdsBarriers" to "Forces barriers between compute LDS accesses.",
-    "d3d11.forceComputeUavBarriers" to "Forces barriers between compute UAV accesses.",
-    "d3d11.forceSampleRateShading" to "Forces sample-rate shading for all materials.",
-    "d3d11.relaxedGraphicsBarriers" to "Relaxes barriers on graphics pipeline resources.",
-    "d3d11.reproducibleCommandStream" to "Produces deterministic command streams (debug).",
-    "d3d11.samplerLodBias" to "Global LOD bias applied to all samplers.",
+    "d3d11.clampNegativeLodBias" to com.winlator.star.ui.simple.T("Clamps negative LOD bias to 0."),
+    "d3d11.disableDirectImageMapping" to com.winlator.star.ui.simple.T("Disables direct image-to-host mapping."),
+    "d3d11.enableContextLock" to com.winlator.star.ui.simple.T("Serializes D3D11 device context access (compat)."),
+    "d3d11.exposeDriverCommandLists" to com.winlator.star.ui.simple.T("Exposes driver-level command list support."),
+    "d3d11.forceComputeLdsBarriers" to com.winlator.star.ui.simple.T("Forces barriers between compute LDS accesses."),
+    "d3d11.forceComputeUavBarriers" to com.winlator.star.ui.simple.T("Forces barriers between compute UAV accesses."),
+    "d3d11.forceSampleRateShading" to com.winlator.star.ui.simple.T("Forces sample-rate shading for all materials."),
+    "d3d11.relaxedGraphicsBarriers" to com.winlator.star.ui.simple.T("Relaxes barriers on graphics pipeline resources."),
+    "d3d11.reproducibleCommandStream" to com.winlator.star.ui.simple.T("Produces deterministic command streams (debug)."),
+    "d3d11.samplerLodBias" to com.winlator.star.ui.simple.T("Global LOD bias applied to all samplers."),
     // --- d3d8.* extended ---
-    "d3d8.scaleDref" to "Scales depth-reference values for D3D8 compat.",
+    "d3d8.scaleDref" to com.winlator.star.ui.simple.T("Scales depth-reference values for D3D8 compat."),
     // --- d3d9.* extended ---
-    "d3d9.cachedWriteOnlyBuffers" to "Caches write-only buffer data in system memory.",
-    "d3d9.clampNegativeLodBias" to "Clamps negative LOD bias to 0 (D3D9).",
-    "d3d9.countLosableResources" to "Counts resources that can be evicted (memory tracking).",
-    "d3d9.deviceLocalConstantBuffers" to "Places constant buffers in device-local memory.",
-    "d3d9.deviceLossOnFocusLoss" to "Reports device loss when the app loses focus.",
-    "d3d9.disableA8RT" to "Disables A8 render-target format support.",
-    "d3d9.extraFrontbuffer" to "Allocates an extra front buffer for compat.",
-    "d3d9.forceRefreshRate" to "Forces a specific display refresh rate for D3D9 (Hz).",
-    "d3d9.forceSampleRateShading" to "Forces sample-rate shading for D3D9 materials.",
-    "d3d9.forceSamplerTypeSpecConstants" to "Uses spec constants to control sampler types.",
-    "d3d9.hideAmdGpu" to "Hides the AMD GPU from D3D9 enumeration.",
-    "d3d9.hideIntelGpu" to "Hides the Intel GPU from D3D9 enumeration.",
-    "d3d9.hideNvidiaGpu" to "Hides the NVIDIA GPU from D3D9 enumeration.",
-    "d3d9.hideNvkGpu" to "Hides the NVK GPU from D3D9 enumeration.",
-    "d3d9.ignoreDefaultBufferLockRange" to "Ignores the default lock range on buffers.",
-    "d3d9.modeCountCompatibility" to "Reports a compatible display mode count.",
-    "d3d9.reproducibleCommandStream" to "Produces deterministic D3D9 command streams (debug).",
-    "d3d9.samplerLodBias" to "Global LOD bias applied to D3D9 samplers.",
-    "d3d9.supportCubeDepthFormats" to "Enables depth format support on cube textures.",
-    "d3d9.textureMemory" to "Caps total D3D9 texture memory pool in MB.",
-    "d3d9.useD32forD24" to "Uses D32 format where D24 would be used.",
-    "d3d9.useFP16" to "Uses half-precision float where full precision is not required.",
+    "d3d9.cachedWriteOnlyBuffers" to com.winlator.star.ui.simple.T("Caches write-only buffer data in system memory."),
+    "d3d9.clampNegativeLodBias" to com.winlator.star.ui.simple.T("Clamps negative LOD bias to 0 (D3D9)."),
+    "d3d9.countLosableResources" to com.winlator.star.ui.simple.T("Counts resources that can be evicted (memory tracking)."),
+    "d3d9.deviceLocalConstantBuffers" to com.winlator.star.ui.simple.T("Places constant buffers in device-local memory."),
+    "d3d9.deviceLossOnFocusLoss" to com.winlator.star.ui.simple.T("Reports device loss when the app loses focus."),
+    "d3d9.disableA8RT" to com.winlator.star.ui.simple.T("Disables A8 render-target format support."),
+    "d3d9.extraFrontbuffer" to com.winlator.star.ui.simple.T("Allocates an extra front buffer for compat."),
+    "d3d9.forceRefreshRate" to com.winlator.star.ui.simple.T("Forces a specific display refresh rate for D3D9 (Hz)."),
+    "d3d9.forceSampleRateShading" to com.winlator.star.ui.simple.T("Forces sample-rate shading for D3D9 materials."),
+    "d3d9.forceSamplerTypeSpecConstants" to com.winlator.star.ui.simple.T("Uses spec constants to control sampler types."),
+    "d3d9.hideAmdGpu" to com.winlator.star.ui.simple.T("Hides the AMD GPU from D3D9 enumeration."),
+    "d3d9.hideIntelGpu" to com.winlator.star.ui.simple.T("Hides the Intel GPU from D3D9 enumeration."),
+    "d3d9.hideNvidiaGpu" to com.winlator.star.ui.simple.T("Hides the NVIDIA GPU from D3D9 enumeration."),
+    "d3d9.hideNvkGpu" to com.winlator.star.ui.simple.T("Hides the NVK GPU from D3D9 enumeration."),
+    "d3d9.ignoreDefaultBufferLockRange" to com.winlator.star.ui.simple.T("Ignores the default lock range on buffers."),
+    "d3d9.modeCountCompatibility" to com.winlator.star.ui.simple.T("Reports a compatible display mode count."),
+    "d3d9.reproducibleCommandStream" to com.winlator.star.ui.simple.T("Produces deterministic D3D9 command streams (debug)."),
+    "d3d9.samplerLodBias" to com.winlator.star.ui.simple.T("Global LOD bias applied to D3D9 samplers."),
+    "d3d9.supportCubeDepthFormats" to com.winlator.star.ui.simple.T("Enables depth format support on cube textures."),
+    "d3d9.textureMemory" to com.winlator.star.ui.simple.T("Caps total D3D9 texture memory pool in MB."),
+    "d3d9.useD32forD24" to com.winlator.star.ui.simple.T("Uses D32 format where D24 would be used."),
+    "d3d9.useFP16" to com.winlator.star.ui.simple.T("Uses half-precision float where full precision is not required."),
     // --- HUD labels (VEGAS governor internal — not user-configurable) ---
-    "cap" to "HUD: Maximum draw-batch size before forced flush (governor internal).",
-    "draw" to "HUD: Draw calls per millisecond — game rendering workload.",
-    "flush" to "HUD: Number of GPU flushes per frame (auto-tuned by governor).",
-    "key" to "HUD/Sarek: Internal key identifier (not user-configurable).",
-    "thr" to "HUD: Draw-batch threshold — triggers flush when reached.",
+    "cap" to com.winlator.star.ui.simple.T("HUD: Maximum draw-batch size before forced flush (governor internal)."),
+    "draw" to com.winlator.star.ui.simple.T("HUD: Draw calls per millisecond — game rendering workload."),
+    "flush" to com.winlator.star.ui.simple.T("HUD: Number of GPU flushes per frame (auto-tuned by governor)."),
+    "key" to com.winlator.star.ui.simple.T("HUD/Sarek: Internal key identifier (not user-configurable)."),
+    "thr" to com.winlator.star.ui.simple.T("HUD: Draw-batch threshold — triggers flush when reached."),
     // --- vegas.* extended ---
-    "vegas.enableHud" to "Enables the VEGAS governor HUD overlay.",
+    "vegas.enableHud" to com.winlator.star.ui.simple.T("Enables the VEGAS governor HUD overlay."),
 )
 
 // ─── VEGAS glossary sheet ───────────────────────────────────────────────────────
@@ -7091,10 +7100,10 @@ private fun VGlossarySheet(
     )
     val bucketLabel: (VegasKeyCatalog.Bucket) -> String = { b ->
         when (b) {
-            VegasKeyCatalog.Bucket.IN_BUILD -> "Documented by this build"
-            VegasKeyCatalog.Bucket.UPSTREAM -> "Upstream only"
-            VegasKeyCatalog.Bucket.OTHER_BUILD -> "Other build"
-            VegasKeyCatalog.Bucket.NOWHERE -> "Not in catalog"
+            VegasKeyCatalog.Bucket.IN_BUILD -> com.winlator.star.ui.simple.T("Documented by this build")
+            VegasKeyCatalog.Bucket.UPSTREAM -> com.winlator.star.ui.simple.T("Upstream only")
+            VegasKeyCatalog.Bucket.OTHER_BUILD -> com.winlator.star.ui.simple.T("Other build")
+            VegasKeyCatalog.Bucket.NOWHERE -> com.winlator.star.ui.simple.T("Not in catalog")
         }
     }
     Dialog(onDismissRequest = onDismiss) {
@@ -7124,8 +7133,8 @@ private fun VGlossarySheet(
                     Text("术语说明", style = MaterialTheme.typography.titleLarge)
                     Text(
                         buildString {
-                            append(if (installedTag != null) "Build: $installedTag" else "No build selected")
-                            append("  ·  catalog ${vegasCatalog?.generatedAt() ?: "n/a"}")
+                            append(if (installedTag != null) "版本：$installedTag" else com.winlator.star.ui.simple.T("No build selected"))
+                            append("  ·  目录 ${vegasCatalog?.generatedAt() ?: "无"}")
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -7133,7 +7142,7 @@ private fun VGlossarySheet(
                     if (vegasCatalog == null) {
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            "Catalog offline — provenance hidden, definitions still shown.",
+                            com.winlator.star.ui.simple.T("Catalog offline — provenance hidden, definitions still shown."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error
                         )

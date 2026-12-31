@@ -115,7 +115,7 @@ class StoreWebActivity : ComponentActivity() {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(onClick = { finish() }) {
-                                Icon(Icons.Filled.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onBackground)
+                                Icon(Icons.Filled.Close, contentDescription = com.winlator.star.ui.simple.T("Close"), tint = MaterialTheme.colorScheme.onBackground)
                             }
                             Text(
                                 text = title.ifBlank { url },
@@ -130,7 +130,7 @@ class StoreWebActivity : ComponentActivity() {
                             IconButton(onClick = {
                                 runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webView?.url ?: url))) }
                             }) {
-                                Icon(Icons.Filled.OpenInNew, contentDescription = "Open in browser", tint = MaterialTheme.colorScheme.primary)
+                                Icon(Icons.Filled.OpenInNew, contentDescription = com.winlator.star.ui.simple.T("Open in browser"), tint = MaterialTheme.colorScheme.primary)
                             }
                         }
                         if (progress in 1..99) {

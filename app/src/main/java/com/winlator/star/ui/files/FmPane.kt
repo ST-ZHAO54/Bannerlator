@@ -274,7 +274,7 @@ class FmPane(
                             ?.toList()
                             ?.sortedFor(sort)
                     }
-                    if (list == null) error = if (target.dir.exists()) "Can't open this folder" else "This folder is gone"
+                    if (list == null) error = if (target.dir.exists()) com.winlator.star.ui.simple.T("Can't open this folder") else com.winlator.star.ui.simple.T("This folder is gone")
                     items = list ?: emptyList()
                     childCounts.clear()
                 }
@@ -291,7 +291,7 @@ class FmPane(
                             .sortedFor(sort)
                     }.onFailure { t ->
                         items = emptyList()
-                        error = t.message ?: "Couldn't open this folder"
+                        error = t.message ?: com.winlator.star.ui.simple.T("Couldn't open this folder")
                     }
                     childCounts.clear()
                 }
@@ -315,13 +315,13 @@ class FmPane(
                             is ArchiveException.PasswordNeeded -> {
                                 passwordWrong = t.wrong
                                 passwordFor = target.archive
-                                error = if (t.wrong) "Wrong password" else "This archive is password-protected"
+                                error = if (t.wrong) com.winlator.star.ui.simple.T("Wrong password") else com.winlator.star.ui.simple.T("This archive is password-protected")
                             }
                             is ArchiveException.NotArchive -> {
-                                error = t.message ?: "7-Zip can't list this file"
+                                error = t.message ?: com.winlator.star.ui.simple.T("7-Zip can't list this file")
                                 unlistable = target.archive
                             }
-                            else -> error = t.message ?: "Couldn't open ${target.archive.name}"
+                            else -> error = t.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s", target.archive.name)
                         }
                     }
                 }

@@ -238,7 +238,7 @@ fun BigPictureScreen(navController: NavController) {
         }
         if (!GoldbergComponent.isInstalled(context)) {
             componentDownloadFor = s
-            componentDownloadLabel = "Steam Emulator (Goldberg)"
+            componentDownloadLabel = com.winlator.star.ui.simple.T("Steam Emulator (Goldberg)")
             componentDownloadProgress = 0f
             GoldbergComponent.downloadAsync(
                 context,
@@ -255,7 +255,7 @@ fun BigPictureScreen(navController: NavController) {
     fun steamLiteLaunchPastAccount(s: Shortcut) {
         if (!SteamLiteComponent.isInstalled(context)) {
             componentDownloadFor = s
-            componentDownloadLabel = "SteamLite (Real Steam / VAC)"
+            componentDownloadLabel = com.winlator.star.ui.simple.T("SteamLite (Real Steam / VAC)")
             componentDownloadProgress = 0f
             SteamLiteComponent.downloadAsync(
                 context,
@@ -284,7 +284,7 @@ fun BigPictureScreen(navController: NavController) {
     fun appSteamLaunchPastAccount(s: Shortcut) {
         if (!SteamHostComponent.isInstalled(context)) {
             componentDownloadFor = s
-            componentDownloadLabel = "Headless Steam (Valve Steam client)"
+            componentDownloadLabel = com.winlator.star.ui.simple.T("Headless Steam (Valve Steam client)")
             componentDownloadProgress = 0f
             SteamHostComponent.downloadAsync(
                 context,
@@ -328,8 +328,8 @@ fun BigPictureScreen(navController: NavController) {
     // Cancellable via steamUpdateHandle.
     fun runSteamMaintenance(s: Shortcut, verify: Boolean) {
         val appId = steamAppIdOf(s)
-        steamUpdateTitle = if (verify) "Verifying game files" else "Updating game"
-        steamUpdateLabel = if (verify) "Verifying ${s.name}…" else "Checking ${s.name} for updates…"
+        steamUpdateTitle = if (verify) com.winlator.star.ui.simple.T("Verifying game files") else com.winlator.star.ui.simple.T("Updating game")
+        steamUpdateLabel = if (verify) com.winlator.star.ui.simple.T("Verifying %1$s…", s.name) else com.winlator.star.ui.simple.T("Checking %1$s for updates…", s.name)
         steamUpdateProgress = -1f
         steamUpdateFor = s
         val progress = SteamGameUpdater.ProgressCallback { frac, label ->
@@ -352,8 +352,8 @@ fun BigPictureScreen(navController: NavController) {
     // [Update now] / [Check online] hands off to runSteamMaintenance. onResult lands on the main thread.
     fun checkForUpdatesThenOffer(s: Shortcut) {
         val appId = steamAppIdOf(s)
-        steamUpdateTitle = "Checking for updates"
-        steamUpdateLabel = "Checking ${s.name}…"
+        steamUpdateTitle = com.winlator.star.ui.simple.T("Checking for updates")
+        steamUpdateLabel = com.winlator.star.ui.simple.T("Checking %1$s…", s.name)
         steamUpdateProgress = -1f   // opens in the animated indeterminate state, never a static 0%.
         steamUpdateFor = s
         steamUpdateHandle = SteamGameUpdater.checkForUpdate(context, appId) { status ->
@@ -361,11 +361,11 @@ fun BigPictureScreen(navController: NavController) {
             steamUpdateHandle = null
             when (status.state) {
                 SteamGameUpdater.State.UP_TO_DATE -> {
-                    val b = if (status.installedBuild > 0L) " (build ${status.installedBuild})" else ""
-                    Toast.makeText(context, "${s.name} is up to date$b", Toast.LENGTH_LONG).show()
+                    val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1$s)", status.installedBuild) else ""
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1$s is up to date%2$s", s.name, b), Toast.LENGTH_LONG).show()
                 }
                 SteamGameUpdater.State.NOT_INSTALLED ->
-                    Toast.makeText(context, "${s.name} isn't installed", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1$s isn't installed", s.name), Toast.LENGTH_LONG).show()
                 SteamGameUpdater.State.UPDATE_AVAILABLE, SteamGameUpdater.State.UNKNOWN ->
                     steamUpdateOffer = s to status
             }
@@ -401,7 +401,7 @@ fun BigPictureScreen(navController: NavController) {
         communityImportTarget = target
         communityImportLauncher.launch(
             com.winlator.star.util.InAppFilePicker.buildIntent(
-                context, com.winlator.star.util.InAppFilePicker.JSON, "Select a config .json"
+                context, com.winlator.star.util.InAppFilePicker.JSON, com.winlator.star.ui.simple.T("Select a config .json")
             )
         )
     }
@@ -671,28 +671,28 @@ fun BigPictureScreen(navController: NavController) {
             ) {
                 RailButton(
                     icon = Icons.Filled.Public,
-                    label = "Community Configs",
+                    label = com.winlator.star.ui.simple.T("Community Configs"),
                     focused = zone == BpZone.RAIL && railIndex == 0,
                     onClick = { zone = BpZone.RAIL; railIndex = 0; showCommunity = true },
                 )
                 Spacer(Modifier.width(12.dp))
                 RailButton(
                     icon = Icons.Filled.Settings,
-                    label = "App Settings",
+                    label = com.winlator.star.ui.simple.T("App Settings"),
                     focused = zone == BpZone.RAIL && railIndex == 1,
                     onClick = { zone = BpZone.RAIL; railIndex = 1; navController.navigate(Screen.Settings.route) },
                 )
                 Spacer(Modifier.width(12.dp))
                 RailButton(
                     icon = Icons.Filled.Apps,
-                    label = "Tools",
+                    label = com.winlator.star.ui.simple.T("Tools"),
                     focused = zone == BpZone.RAIL && railIndex == 2,
                     onClick = { zone = BpZone.RAIL; railIndex = 2; activeSheet = BpSheet.TOOLS },
                 )
                 Spacer(Modifier.width(12.dp))
                 RailButton(
                     icon = Icons.Filled.PowerSettingsNew,
-                    label = "Power",
+                    label = com.winlator.star.ui.simple.T("Power"),
                     focused = zone == BpZone.RAIL && railIndex == 3,
                     onClick = { zone = BpZone.RAIL; railIndex = 3; activeSheet = BpSheet.POWER },
                 )
@@ -705,7 +705,7 @@ fun BigPictureScreen(navController: NavController) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text("No games yet", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text(com.winlator.star.ui.simple.T("No games yet"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = {
                         // The Deck shell adds games in place over Home; Classic adds them on the Games screen.
@@ -713,7 +713,7 @@ fun BigPictureScreen(navController: NavController) {
                             GamesScreenRequests.pending = GamesScreenRequests.Request(GameMenuAction.ADD_GAME)
                             navController.popBackStack()
                         } else navController.navigate(Screen.Games.route)
-                    }) { Text("Add games") }
+                    }) { Text(com.winlator.star.ui.simple.T("Add games")) }
                 }
             } else {
                 // Hero — fills the band between the rail and the carousel (a weighted sibling, so its
@@ -725,11 +725,11 @@ fun BigPictureScreen(navController: NavController) {
                 val spec = selected?.let { buildLaunchSpec(it, context) }
                 val chips = spec?.let {
                     listOf(
-                        "Renderer" to it.rendererLabel,
-                        "Driver" to it.driverLabel,
+                        com.winlator.star.ui.simple.T("Renderer") to it.rendererLabel,
+                        com.winlator.star.ui.simple.T("Driver") to it.driverLabel,
                         "DXVK" to it.dxvkVersion,
                         "VKD3D" to it.vkd3dVersion,
-                        "Frame Gen" to it.frameGenLabel,
+                        com.winlator.star.ui.simple.T("Frame Gen") to it.frameGenLabel,
                         "x86" to it.backendLabel,
                     ).filter { p -> p.second.isNotBlank() }
                 }.orEmpty()
@@ -763,7 +763,7 @@ fun BigPictureScreen(navController: NavController) {
                                 Spacer(Modifier.height(4.dp))
                                 val stats = playtimeStats(context, selected?.name ?: "")
                                 Text(
-                                    "Played ${stats.first}×  ·  ${stats.second}",
+                                    com.winlator.star.ui.simple.T("Played %1$s×  ·  %2$s", stats.first, stats.second),
                                     color = Color.White.copy(alpha = 0.85f),
                                     fontSize = 13.sp,
                                 )
@@ -798,7 +798,7 @@ fun BigPictureScreen(navController: NavController) {
                                 ) {
                                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Play", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                                    Text(com.winlator.star.ui.simple.T("Play"), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                                 }
                                 Spacer(Modifier.width(12.dp))
                                 OutlinedButton(
@@ -814,7 +814,7 @@ fun BigPictureScreen(navController: NavController) {
                                 ) {
                                     Icon(Icons.Filled.Tune, contentDescription = null, tint = Color.White)
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Game options", color = Color.White)
+                                    Text(com.winlator.star.ui.simple.T("Game options"), color = Color.White)
                                 }
                             }
                         }
@@ -981,12 +981,12 @@ fun BigPictureScreen(navController: NavController) {
     communityApplyResult?.let { res ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { communityApplyResult = null },
-            title = { Text(if (res.ok) "Config applied" else "Couldn't apply") },
+            title = { Text(if (res.ok) com.winlator.star.ui.simple.T("Config applied") else com.winlator.star.ui.simple.T("Couldn't apply")) },
             text = {
                 Column {
                     Text(res.message, color = Color.White.copy(alpha = 0.85f))
                     if (res.ok) Text(
-                        "Applied to \"${selected?.name.orEmpty()}\".",
+                        com.winlator.star.ui.simple.T("Applied to \"%1$s\".", selected?.name.orEmpty()),
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                     )
@@ -996,8 +996,10 @@ fun BigPictureScreen(navController: NavController) {
                     res.missingComponents.forEach { mc ->
                         Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
+                            val wanted = mc.wanted.ifBlank { mc.label }
+                            val detail = if (mc.wanted.isBlank()) "" else " ($wanted)"
                             Text(
-                                "Needs ${mc.label}${mc.wanted.ifBlank { "" }.let { if (it.isBlank()) "" else " ($it)" }}",
+                                com.winlator.star.ui.simple.T("Needs %1$s%2$s", mc.label, detail),
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
                             androidx.compose.material3.TextButton(onClick = { bpInstallFor = mc }) { Text("安装") }
@@ -1007,7 +1009,7 @@ fun BigPictureScreen(navController: NavController) {
                         Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                "Needs GPU driver ${md.wanted}",
+                                com.winlator.star.ui.simple.T("Needs GPU driver %1$s", md.wanted),
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
                             androidx.compose.material3.TextButton(onClick = { bpDriverFor = md }) { Text("安装") }
@@ -1148,7 +1150,7 @@ fun BigPictureScreen(navController: NavController) {
         OutlinedAlertDialog(
             onDismissRequest = { /* keep up until the download finishes */ },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Downloading $componentDownloadLabel", color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Downloading %1$s", componentDownloadLabel), color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Column {
                     LinearProgressIndicator(
@@ -1159,7 +1161,7 @@ fun BigPictureScreen(navController: NavController) {
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "${(componentDownloadProgress.coerceIn(0f, 1f) * 100).toInt()}% — the game launches when this finishes.",
+                        com.winlator.star.ui.simple.T("%1$s% — the game launches when this finishes.", (componentDownloadProgress.coerceIn(0f, 1f) * 100).toInt()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1219,19 +1221,19 @@ fun BigPictureScreen(navController: NavController) {
         val available = status.state == SteamGameUpdater.State.UPDATE_AVAILABLE
         val title = if (available) {
             if (status.installedBuild > 0L && status.liveBuild > 0L)
-                "Update available — build ${status.installedBuild} → ${status.liveBuild}"
-            else "Update available for ${s.name}"
+                com.winlator.star.ui.simple.T("Update available — build %1$s → %2$s", status.installedBuild, status.liveBuild)
+            else com.winlator.star.ui.simple.T("Update available for %1$s", s.name)
         } else {
-            "Couldn't check ${s.name} from cached data — check online?"
+            com.winlator.star.ui.simple.T("Couldn't check %1$s from cached data — check online?", s.name)
         }
         BpSheetScaffold(
             title = title,
             rows = listOf(
-                BpRow(Icons.Filled.Download, if (available) "Update now" else "Check online") {
+                BpRow(Icons.Filled.Download, if (available) com.winlator.star.ui.simple.T("Update now") else com.winlator.star.ui.simple.T("Check online")) {
                     steamUpdateOffer = null
                     runSteamMaintenance(s, verify = false)
                 },
-                BpRow(Icons.Filled.Close, if (available) "Later" else "Cancel") {
+                BpRow(Icons.Filled.Close, if (available) com.winlator.star.ui.simple.T("Later") else com.winlator.star.ui.simple.T("Cancel")) {
                     steamUpdateOffer = null
                 },
             ),
@@ -1347,22 +1349,22 @@ private fun GameOptionsSheet(
     val rows = buildList {
         // An Android game has no Wine settings, container or community configs — only its cover.
         if (!com.winlator.star.androidgames.AndroidGames.isAndroidEntry(shortcut)) {
-            add(BpRow(Icons.Filled.Edit, "Edit shortcut", onEditShortcut))
+            add(BpRow(Icons.Filled.Edit, com.winlator.star.ui.simple.T("Edit shortcut"), onEditShortcut))
             // The Linux Steam entry has no Wine container or community configs: its own editor only.
             if (!com.winlator.star.linux.LinuxShortcuts.isLinuxEntry(shortcut)) {
-                add(BpRow(Icons.Filled.Tune, "Container settings", onContainerSettings))
-                add(BpRow(Icons.Filled.Public, "Community configs", onCommunityConfigs))
+                add(BpRow(Icons.Filled.Tune, com.winlator.star.ui.simple.T("Container settings"), onContainerSettings))
+                add(BpRow(Icons.Filled.Public, com.winlator.star.ui.simple.T("Community configs"), onCommunityConfigs))
             }
         }
-        add(BpRow(Icons.Filled.Image, "Change cover art") {
+        add(BpRow(Icons.Filled.Image, com.winlator.star.ui.simple.T("Change cover art")) {
             coverPicker.launch(
                 com.winlator.star.util.InAppFilePicker.buildIntent(
-                    context, com.winlator.star.util.InAppFilePicker.IMAGES, "Select cover art"
+                    context, com.winlator.star.util.InAppFilePicker.IMAGES, com.winlator.star.ui.simple.T("Select cover art")
                 )
             )
         })
         if (!shortcut.customCoverArtPath.isNullOrEmpty()) {
-            add(BpRow(Icons.Filled.Delete, "Remove cover art") { onRemoveCover(); onDismiss() })
+            add(BpRow(Icons.Filled.Delete, com.winlator.star.ui.simple.T("Remove cover art")) { onRemoveCover(); onDismiss() })
         }
     }
     BpSheetScaffold(title = shortcut.name, rows = rows, onDismiss = onDismiss)
@@ -1376,11 +1378,11 @@ private fun ToolsSheet(
     onDownloads: () -> Unit,
 ) {
     BpSheetScaffold(
-        title = "Tools",
+        title = com.winlator.star.ui.simple.T("Tools"),
         rows = listOf(
-            BpRow(Icons.Filled.FolderOpen, "File Manager", onFileManager),
-            BpRow(Icons.Filled.Layers, "Manage Wrappers", onWrappers),
-            BpRow(Icons.Filled.Download, "Downloads", onDownloads),
+            BpRow(Icons.Filled.FolderOpen, com.winlator.star.ui.simple.T("File Manager"), onFileManager),
+            BpRow(Icons.Filled.Layers, com.winlator.star.ui.simple.T("Manage Wrappers"), onWrappers),
+            BpRow(Icons.Filled.Download, com.winlator.star.ui.simple.T("Downloads"), onDownloads),
         ),
         onDismiss = onDismiss,
     )
@@ -1394,11 +1396,11 @@ private fun PowerSheet(
     onQuit: () -> Unit,
 ) {
     BpSheetScaffold(
-        title = "Power",
+        title = com.winlator.star.ui.simple.T("Power"),
         rows = listOf(
-            BpRow(Icons.Filled.ExitToApp, "Exit Big Picture", onExit),
-            BpRow(Icons.Filled.PowerSettingsNew, "Turn off Big Picture mode", onTurnOff),
-            BpRow(Icons.Filled.Close, "Quit", onQuit),
+            BpRow(Icons.Filled.ExitToApp, com.winlator.star.ui.simple.T("Exit Big Picture"), onExit),
+            BpRow(Icons.Filled.PowerSettingsNew, com.winlator.star.ui.simple.T("Turn off Big Picture mode"), onTurnOff),
+            BpRow(Icons.Filled.Close, com.winlator.star.ui.simple.T("Quit"), onQuit),
         ),
         onDismiss = onDismiss,
     )
@@ -1519,12 +1521,12 @@ private fun GameCommunitySheet(
                             type = "application/json"
                             putExtra(Intent.EXTRA_STREAM, uri)
                             putExtra(Intent.EXTRA_SUBJECT, res.game)
-                            putExtra(Intent.EXTRA_TEXT, "Bannerlator config for ${res.game}")
+                            putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1$s", res.game))
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        context.startActivity(Intent.createChooser(send, "Share config"))
+                        context.startActivity(Intent.createChooser(send, com.winlator.star.ui.simple.T("Share config")))
                     } catch (e: Exception) {
-                        Toast.makeText(context, "Couldn't share the config.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't share the config."), Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -1618,7 +1620,7 @@ private fun GameCommunitySheet(
                         }
                     },
             ) {
-                SheetTitle("Community configs")
+                SheetTitle(com.winlator.star.ui.simple.T("Community configs"))
                 Text(
                     shortcut.name,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1649,11 +1651,11 @@ private fun GameCommunitySheet(
                         if (uploading) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(6.dp))
-                            Text(if (uploadStarted) "Uploading…" else "Preparing…")
+                            Text(if (uploadStarted) com.winlator.star.ui.simple.T("Uploading…") else "正在准备…")
                         } else {
                             Icon(Icons.Filled.CloudUpload, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Upload to community")
+                            Text(com.winlator.star.ui.simple.T("Upload to community"))
                         }
                     }
                 }
@@ -1666,7 +1668,7 @@ private fun GameCommunitySheet(
                             if (q.trim().length >= 2) vm.searchCommunityGames(q) { searchResults = it }
                             else searchResults = emptyList()
                         },
-                        label = { Text("Search all games") },
+                        label = { Text(com.winlator.star.ui.simple.T("Search all games")) },
                         leadingIcon = { Icon(Icons.Filled.Search, null) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -1686,7 +1688,7 @@ private fun GameCommunitySheet(
                     // Search results (touch-select) replace the match list while a query is active.
                     searching -> {
                         if (searchResults.isEmpty()) {
-                            Text("No games match \"$search\".", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(com.winlator.star.ui.simple.T("No games match \"%1$s\".", search), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         } else {
                             searchResults.forEach { cg ->
                                 CommunityCard(onClick = {
@@ -1709,8 +1711,8 @@ private fun GameCommunitySheet(
                             }
                         }
                     }
-                    matchLoading -> Text("Matching \"${shortcut.name}\"…", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    game == null -> Text("No auto-match for \"${shortcut.name}\" — search above to pick one.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    matchLoading -> Text(com.winlator.star.ui.simple.T("Matching \"%1$s\"…", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    game == null -> Text(com.winlator.star.ui.simple.T("No auto-match for \"%1$s\" — search above to pick one.", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> {
                         // Genuine tie (e.g. "Dragon Age" → Inquisition vs Veilguard): offer the alternatives
                         // so the user picks the right game instead of silently trusting the top candidate.
@@ -1719,7 +1721,7 @@ private fun GameCommunitySheet(
                         val tieOptions = match?.alternatives.orEmpty()
                         if (tieOptions.size > 1) {
                             Text(
-                                "Which game is this?",
+                                com.winlator.star.ui.simple.T("Which game is this?"),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
@@ -1755,18 +1757,18 @@ private fun GameCommunitySheet(
                             CommunityStoreBadge(isSteam = game.isSteam)
                         }
                         Text(CanonicalGame.countsLine(game, match?.userGpu), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
-                        Text("Your device: ${deviceHeaderLabel(DeviceIdentity.deviceModel(), match?.userHardwareLabel)}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Text(com.winlator.star.ui.simple.T("Your device: %1$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), match?.userHardwareLabel)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         Spacer(Modifier.height(6.dp))
                         FilterChip(
                             selected = matchesMine,
                             onClick = { matchesMine = !matchesMine },
-                            label = { Text("Matches my device") },
+                            label = { Text(com.winlator.star.ui.simple.T("Matches my device")) },
                             enabled = hwEnabled,
                         )
                         Spacer(Modifier.height(8.dp))
                         if (cards.isEmpty()) {
                             Text(
-                                if (matchesMine) "No uploaded configs match your device." else "No configs listed.",
+                                if (matchesMine) com.winlator.star.ui.simple.T("No uploaded configs match your device.") else com.winlator.star.ui.simple.T("No configs listed."),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         } else {
@@ -1780,7 +1782,7 @@ private fun GameCommunitySheet(
                                         CommunityCard(onClick = { onApply(c.pick) }) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    device.model.ifBlank { "Unknown device" },
+                                                    device.model.ifBlank { com.winlator.star.ui.simple.T("Unknown device") },
                                                     color = if (c.isMatch) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis,
@@ -1815,9 +1817,9 @@ private fun GameCommunitySheet(
         }
         androidx.compose.material3.AlertDialog(
             onDismissRequest = dismissReplace,
-            title = { Text("Replace your shared config?") },
-            text = { Text("You've already shared a config for \"${existing.game}\". Replace it with this one?") },
-            confirmButton = { DeckDialogBars(); TextButton(onClick = { replacePrompt = null; proceed() }) { Text("Replace") } },
+            title = { Text(com.winlator.star.ui.simple.T("Replace your shared config?")) },
+            text = { Text(com.winlator.star.ui.simple.T("You've already shared a config for \"%1$s\". Replace it with this one?", existing.game)) },
+            confirmButton = { DeckDialogBars(); TextButton(onClick = { replacePrompt = null; proceed() }) { Text(com.winlator.star.ui.simple.T("Replace")) } },
             dismissButton = { TextButton(onClick = dismissReplace) { Text("取消") } },
         )
     }
@@ -1931,7 +1933,7 @@ private fun playtimeStats(context: Context, name: String): Pair<Int, String> {
     val minutes = (totalMs / (1000 * 60)) % 60
     val hours   = (totalMs / (1000 * 60 * 60)) % 24
     val days    = (totalMs / (1000 * 60 * 60 * 24))
-    return playCount to String.format("%dd %02dh %02dm %02ds", days, hours, minutes, seconds)
+    return playCount to String.format("%d天 %02d时 %02d分 %02d秒", days, hours, minutes, seconds)
 }
 
 // Resolve a cover: existing custom art first, then a SteamGridDB grid (persisted as the custom cover).

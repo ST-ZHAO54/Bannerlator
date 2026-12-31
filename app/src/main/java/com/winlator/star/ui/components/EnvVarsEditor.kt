@@ -510,7 +510,7 @@ internal fun EnvVarsEditor(
         // Hidden while the raw text editor is open: there the user is authoring the
         // whole string by hand, and a helper that rewrites it under them would fight
         // the cursor.
-        if (!rawMode) SectionBox(title = "Compatibility") {
+        if (!rawMode) SectionBox(title = com.winlator.star.ui.simple.T("Compatibility")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(
                     // Master = select-all/none over whatever is in scope. "On" only when every
@@ -529,10 +529,8 @@ internal fun EnvVarsEditor(
                 Column(Modifier.weight(1f)) {
                     Text("优先使用游戏目录 DLL")
                     Text(
-                        "Loads the game's own copies of " + DllOverrides.PREFER_GAME_FOLDER.joinToString(", ") +
-                            " instead of Wine's. Needed by many wrappers and mod loaders. Graphics DLLs are " +
-                            "never included — DXVK/VKD3D own those. A Microsoft xinput DLL in a game folder " +
-                            "does not work under Wine (it needs a Windows-only driver); leave it off.",
+                        com.winlator.star.ui.simple.T("Loads the game's own copies of ") + DllOverrides.PREFER_GAME_FOLDER.joinToString(", ") +
+                            com.winlator.star.ui.simple.T("does not work under Wine (it needs a Windows-only driver); leave it off."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -540,7 +538,7 @@ internal fun EnvVarsEditor(
                     // match every other toggle in the app; this line keeps it honest at a glance.
                     if (anyPreferred && !allPreferred) {
                         Text(
-                            "Some game-folder DLLs on — see below.",
+                            com.winlator.star.ui.simple.T("Some game-folder DLLs on — see below."),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -550,7 +548,7 @@ internal fun EnvVarsEditor(
                     IconButton(onClick = { showPreferDllsHelp = true }) {
                         Icon(
                             Icons.Outlined.HelpOutline,
-                            contentDescription = "About Prefer game-folder DLLs",
+                            contentDescription = com.winlator.star.ui.simple.T("About Prefer game-folder DLLs"),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -569,7 +567,7 @@ internal fun EnvVarsEditor(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Detected in the game folder — toggle each individually:",
+                        com.winlator.star.ui.simple.T("Detected in the game folder — toggle each individually:"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
@@ -623,8 +621,8 @@ internal fun EnvVarsEditor(
                     supportingText = if (malformed.isEmpty()) null else {
                         {
                             Text(
-                                "Ignored — needs NAME=VALUE: " + malformed.joinToString(", ") +
-                                    ". Values can't contain spaces.",
+                                com.winlator.star.ui.simple.T("Ignored — needs NAME=VALUE: ") + malformed.joinToString(", ") +
+                                    com.winlator.star.ui.simple.T(". Values can't contain spaces."),
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -633,7 +631,7 @@ internal fun EnvVarsEditor(
                 )
             } else if (rows.isEmpty()) {
                 Text(
-                    "No environment variables set",
+                    com.winlator.star.ui.simple.T("No environment variables set"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 12.dp)
@@ -659,7 +657,7 @@ internal fun EnvVarsEditor(
                 Text("添加变量")
             }
             TextButton(onClick = { rawMode = !rawMode }) {
-                Text(if (rawMode) "Done" else "Edit as text")
+                Text(if (rawMode) com.winlator.star.ui.simple.T("Done") else com.winlator.star.ui.simple.T("Edit as text"))
             }
         }
     }
@@ -763,13 +761,13 @@ private fun EnvVarRow(
             IconButton(onClick = { showHelp = true }) {
                 Icon(
                     Icons.Outlined.HelpOutline,
-                    contentDescription = "About ${row.name}",
+                    contentDescription = com.winlator.star.ui.simple.T("About %1$s", row.name),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         IconButton(onClick = onRemove) {
-            Icon(Icons.Default.Delete, contentDescription = "Remove ${row.name}")
+            Icon(Icons.Default.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove %1$s", row.name))
         }
     }
     if (showHelp && help != null) HelpTextDialog(help) { showHelp = false }
@@ -808,7 +806,7 @@ private fun EnvValueField(
     val supporting: (@Composable () -> Unit)? = if (!spaceDropped) null else {
         @Composable {
             Text(
-                "Spaces aren't allowed here — variables are separated by spaces.",
+                com.winlator.star.ui.simple.T("Spaces aren't allowed here — variables are separated by spaces."),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -816,7 +814,7 @@ private fun EnvValueField(
     val arrow: (@Composable () -> Unit)? = if (presets.isEmpty()) null else {
         @Composable {
             IconButton(onClick = { expanded = true }) {
-                Icon(Icons.Default.ArrowDropDown, contentDescription = "Presets for $name")
+                Icon(Icons.Default.ArrowDropDown, contentDescription = com.winlator.star.ui.simple.T("Presets for %1$s", name))
             }
         }
     }
@@ -903,7 +901,7 @@ private fun MultiSelectGroup(
                 )
                 Icon(
                     if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) "Collapse $name" else "Expand $name",
+                    contentDescription = if (expanded) "收起 $name" else com.winlator.star.ui.simple.T("Expand %1$s", name),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
@@ -934,7 +932,7 @@ private fun MultiSelectGroup(
             }
         } else if (selected.isEmpty()) {
             Text(
-                "None selected",
+                com.winlator.star.ui.simple.T("None selected"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 4.dp)
@@ -1001,15 +999,15 @@ private fun AddEnvVarPicker(
     // Live "will it save?" feedback under the boxes. null = nothing to say. Pair = (message, isError).
     val previewMsg: Pair<String, Boolean>? = when {
         rawName.isEmpty() && valueQuery.isBlank() -> null
-        name.isEmpty() -> "Won't be saved — enter a variable name" to true
-        alreadyExists -> "\"$name\" is already in the list" to true
-        value.isEmpty() -> "Saves as  $name=  (empty value)" to false
-        else -> "Saves as  $name = $value" to false
+        name.isEmpty() -> com.winlator.star.ui.simple.T("Won't be saved — enter a variable name") to true
+        alreadyExists -> com.winlator.star.ui.simple.T("\"%1$s\" is already in the list", name) to true
+        value.isEmpty() -> com.winlator.star.ui.simple.T("Saves as  %1$s=  (empty value)", name) to false
+        else -> com.winlator.star.ui.simple.T("Saves as  %1$s = %2$s", name, value) to false
     }
     // If the user typed "=" in the Name box we still split it correctly (name before, value after) —
     // reassure them rather than error: we roll with it AND teach the two-box way.
     val splitNote = if (eqIdx >= 0 && name.isNotEmpty())
-        "No \"=\" needed — the Value box handles that. Split it for you." else null
+        com.winlator.star.ui.simple.T("No \"=\" needed — the Value box handles that. Split it for you.") else null
     // What the Add actions hand back — onAdd re-splits on the first '=' (so an empty value is fine).
     fun combined(varName: String) = if (value.isEmpty()) varName else "$varName=$value"
 
@@ -1060,7 +1058,11 @@ private fun AddEnvVarPicker(
                 ) {
                     if (showAddTyped) {
                         TextButton(onClick = { onAdd(combined(name)) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("Add  $name${if (value.isNotEmpty()) " = $value" else ""}",
+                            Text(if (value.isNotEmpty()) {
+                                com.winlator.star.ui.simple.T("Add  %1$s, name) = %2$s", name, value)
+                            } else {
+                                com.winlator.star.ui.simple.T("Add")
+                            },
                                 modifier = Modifier.weight(1f))
                         }
                         if (candidates.isNotEmpty()) MenuItemDivider()
@@ -1082,7 +1084,7 @@ private fun AddEnvVarPicker(
                                 IconButton(onClick = { pickerHelp = candidateHelp }) {
                                     Icon(
                                         Icons.Outlined.HelpOutline,
-                                        contentDescription = "About $known",
+                                        contentDescription = com.winlator.star.ui.simple.T("About %1$s", known),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
@@ -1091,7 +1093,7 @@ private fun AddEnvVarPicker(
                     }
                     if (candidates.isEmpty() && !showAddTyped) {
                         Text(
-                            "No matches",
+                            com.winlator.star.ui.simple.T("No matches"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(12.dp)

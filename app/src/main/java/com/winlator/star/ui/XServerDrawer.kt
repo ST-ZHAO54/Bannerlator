@@ -374,7 +374,7 @@ private fun AudioContent(state: XServerDrawerState) {
     val driverId = state.audioDriverId
     var cfg by remember { mutableStateOf(com.winlator.star.ui.components.loadAudioConfig(ctx, driverId)) }
     Text(
-        "Audio",
+        com.winlator.star.ui.simple.T("Audio"),
         fontSize = 18.sp,
         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface
@@ -382,22 +382,22 @@ private fun AudioContent(state: XServerDrawerState) {
     Spacer(Modifier.height(2.dp))
     val engine = state.audioDriverLabel
     Text(
-        if (engine.isNotBlank()) "Engine: $engine  ·  preset: ${cfg.preset}" else "Current preset: ${cfg.preset}",
+        if (engine.isNotBlank()) com.winlator.star.ui.simple.T("Engine: %1$s  ·  preset: %2$s", engine, cfg.preset) else com.winlator.star.ui.simple.T("Current preset: %1$s", cfg.preset),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 12.sp
     )
     Spacer(Modifier.height(12.dp))
-    AccentButton("Presets & fine-tuning", Modifier.fillMaxWidth()) { show = true }
+    AccentButton(com.winlator.star.ui.simple.T("Presets & fine-tuning"), Modifier.fillMaxWidth()) { show = true }
     Text(
-        "Balance crackle vs delay. Applies live; guest buffer needs a relaunch.",
+        com.winlator.star.ui.simple.T("Balance crackle vs delay. Applies live; guest buffer needs a relaunch."),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(top = 4.dp)
     )
     Spacer(Modifier.height(12.dp))
-    AccentButton("Reset audio", Modifier.fillMaxWidth()) { state.onResetAudio?.run() }
+    AccentButton(com.winlator.star.ui.simple.T("Reset audio"), Modifier.fillMaxWidth()) { state.onResetAudio?.run() }
     Text(
-        "Fixes lost sound after switching apps.",
+        com.winlator.star.ui.simple.T("Fixes lost sound after switching apps."),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(top = 4.dp)
@@ -405,7 +405,7 @@ private fun AudioContent(state: XServerDrawerState) {
     if (show) {
         com.winlator.star.ui.components.AudioSettingsDialog(
             initial = cfg,
-            scopeLabel = "live · this session",
+            scopeLabel = com.winlator.star.ui.simple.T("live · this session"),
             latencyLive = false,
             driverLabel = engine,
             driverId = driverId,
@@ -432,28 +432,25 @@ internal fun TvContent(state: XServerDrawerState) {
     val hdr by state.tvHdr.collectAsState()
 
     // ───────────── Wireless cast (screen mirroring — no app on the TV) ─────────────
-    SectionHeader("Cast to a TV (wireless)")
+    SectionHeader(com.winlator.star.ui.simple.T("Cast to a TV (wireless)"))
     Text(
-        text = "⚠ EXPERIMENTAL · VIDEO ONLY — wireless streaming is new: the picture runs a few seconds " +
-            "behind, there's no TV sound yet (game audio stays on this device), and it may take a moment " +
-            "to start or need a second try.",
+        text = "⚠ 实验性 · 仅视频 — 无线串流尚在初期：画面延迟几秒，暂不支持电视音频（声音仍保留在本机），启动可能需要稍等或重试。",
         color = MaterialTheme.colorScheme.error,
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = 6.dp)
     )
     Text(
-        text = "Stream the game's picture to a Google TV / Chromecast on your Wi-Fi — pick one in the app, " +
-            "nothing to install on the TV. Tap the “?” inside for how it works and the trade-offs.",
+        text = "将游戏画面串流至同一 Wi-Fi 下的 Google TV / Chromecast，在应用内选择即可，电视端无需安装软件。点击内部“?”了解原理和限制。",
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(bottom = 8.dp)
     )
-    AccentButton("Cast to a TV", Modifier.fillMaxWidth()) {
+    AccentButton(com.winlator.star.ui.simple.T("Cast to a TV"), Modifier.fillMaxWidth()) {
         state.onOpenCastPicker?.run()
     }
     Text(
-        text = "For the lowest lag, a wired USB-C→HDMI cable is still best.",
+        text = com.winlator.star.ui.simple.T("For the lowest lag, a wired USB-C→HDMI cable is still best."),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(top = 4.dp)
@@ -462,10 +459,10 @@ internal fun TvContent(state: XServerDrawerState) {
     // ───────────── Wired / external display (only when one is actually connected) ─────────────
     if (tvConnected) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
-        SectionHeader("TV / External Display")
+        SectionHeader(com.winlator.star.ui.simple.T("TV / External Display"))
 
         Text(
-            text = if (displayName.isNotBlank()) "Connected: $displayName" else "External display connected",
+            text = if (displayName.isNotBlank()) "已连接：$displayName" else com.winlator.star.ui.simple.T("External display connected"),
             color = MaterialTheme.colorScheme.onSurface,
             fontSize = 13.sp,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -475,7 +472,7 @@ internal fun TvContent(state: XServerDrawerState) {
         if (modes.isNotEmpty()) {
             val labels = modes.map { it.label }
             val selectedIdx = modes.indexOfFirst { it.id == currentModeId }.let { if (it >= 0) it else 0 }
-            ReshadeDropdown("Display mode (resolution & refresh)", labels, selectedIdx) { i ->
+            ReshadeDropdown(com.winlator.star.ui.simple.T("Display mode (resolution & refresh)"), labels, selectedIdx) { i ->
                 val id = modes[i].id
                 state.setTvCurrentModeId(id)
                 state.onTvModeChange?.accept(id)
@@ -485,18 +482,18 @@ internal fun TvContent(state: XServerDrawerState) {
 
         if (hdr.isNotBlank()) {
             Text(
-                text = "HDR supported by display: $hdr",
+                text = com.winlator.star.ui.simple.T("HDR supported by display: %1$s", hdr),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
 
-        ToggleRow("Play on TV", playOnTv) {
+        ToggleRow(com.winlator.star.ui.simple.T("Play on TV"), playOnTv) {
             state.setTvPlayOnTv(it)
             state.onTvPlayOnTvChange?.accept(it)
         }
-        ToggleRow("Auto-switch on connect", autoSwap, enabled = playOnTv) {
+        ToggleRow(com.winlator.star.ui.simple.T("Auto-switch on connect"), autoSwap, enabled = playOnTv) {
             state.setTvAutoSwap(it)
             state.onTvAutoSwapChange?.accept(it)
         }
@@ -504,11 +501,11 @@ internal fun TvContent(state: XServerDrawerState) {
         Spacer(Modifier.height(12.dp))
 
         if (onExternal) {
-            AccentButton("Bring game back to handheld", Modifier.fillMaxWidth()) {
+            AccentButton(com.winlator.star.ui.simple.T("Bring game back to handheld"), Modifier.fillMaxWidth()) {
                 state.onBringBackFromTv?.run()
             }
         } else {
-            AccentButton("Move game to TV", Modifier.fillMaxWidth()) {
+            AccentButton(com.winlator.star.ui.simple.T("Move game to TV"), Modifier.fillMaxWidth()) {
                 state.onMoveToTv?.run()
             }
         }
@@ -517,11 +514,11 @@ internal fun TvContent(state: XServerDrawerState) {
     Spacer(Modifier.height(12.dp))
 
     // Rebuild the audio route — sound can drop after backgrounding or an HDMI route change.
-    AccentButton("Reset audio", Modifier.fillMaxWidth()) {
+    AccentButton(com.winlator.star.ui.simple.T("Reset audio"), Modifier.fillMaxWidth()) {
         state.onResetAudio?.run()
     }
     Text(
-        text = "Fixes lost sound after switching apps.",
+        text = com.winlator.star.ui.simple.T("Fixes lost sound after switching apps."),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(top = 4.dp)
@@ -532,7 +529,7 @@ internal fun TvContent(state: XServerDrawerState) {
 
     // ───────────── Picture ─────────────
     HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
-    SectionHeader("Picture")
+    SectionHeader(com.winlator.star.ui.simple.T("Picture"))
 
     // Aspect on TV — reuses the same fullscreen-mode cycle as the handheld (OFF / FIT / STRETCH).
     val fullscreenMode by state.fullscreenMode.collectAsState()
@@ -547,7 +544,7 @@ internal fun TvContent(state: XServerDrawerState) {
     Spacer(Modifier.height(8.dp))
     val overscan by state.tvOverscan.collectAsState()
     var overscanVal by remember(overscan) { mutableIntStateOf(overscan) }
-    IntSlider("Overscan / safe area", overscanVal, 0..8,
+    IntSlider(com.winlator.star.ui.simple.T("Overscan / safe area"), overscanVal, 0..8,
         onValueChange = { overscanVal = it },
         onValueChangeFinished = {
             state.setTvOverscan(overscanVal)
@@ -564,7 +561,7 @@ internal fun TvContent(state: XServerDrawerState) {
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
             modifier = Modifier.padding(top = 4.dp))
     } else {
-        ScalingModeHeader("Scaling filter", MaterialTheme.colorScheme.onSurface,
+        ScalingModeHeader(com.winlator.star.ui.simple.T("Scaling filter"), MaterialTheme.colorScheme.onSurface,
             Modifier.padding(top = 4.dp, bottom = 6.dp))
         val initGlUpscalerMode by XServerDialogState.glUpscalerMode.collectAsState()
         var glUpscalerMode by remember(initGlUpscalerMode) { mutableIntStateOf(initGlUpscalerMode) }
@@ -581,7 +578,7 @@ internal fun TvContent(state: XServerDrawerState) {
     if (rendererIsVulkan) {
         PresentModeSection(state)
     } else {
-        SectionHeader("Latency")
+        SectionHeader(com.winlator.star.ui.simple.T("Latency"))
         Text("延迟模式（垂直同步 / 低延迟）仅在 Vulkan 渲染器下可用。",
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
             modifier = Modifier.padding(bottom = 6.dp))
@@ -591,10 +588,10 @@ internal fun TvContent(state: XServerDrawerState) {
     Spacer(Modifier.height(6.dp))
     val fpsLimiterEnabled by state.fpsLimiterEnabled.collectAsState()
     val fpsLimit by state.fpsLimit.collectAsState()
-    val capOptions = listOf("Off", "30 FPS", "60 FPS", "90 FPS", "120 FPS")
+    val capOptions = listOf(com.winlator.star.ui.simple.T("Off"), "30 FPS", "60 FPS", "90 FPS", "120 FPS")
     val capValues = listOf(0, 30, 60, 90, 120)
     val capIdx = if (!fpsLimiterEnabled) 0 else capValues.indexOf(fpsLimit).let { if (it >= 0) it else 0 }
-    ReshadeDropdown("Frame cap", capOptions, capIdx) { i ->
+    ReshadeDropdown(com.winlator.star.ui.simple.T("Frame cap"), capOptions, capIdx) { i ->
         val v = capValues[i]
         state.setFpsLimiterEnabled(v > 0)
         if (v > 0) state.setFpsLimit(v)
@@ -612,10 +609,10 @@ internal fun TvContent(state: XServerDrawerState) {
 
     // ───────────── Audio & power ─────────────
     HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
-    SectionHeader("Audio & power")
+    SectionHeader(com.winlator.star.ui.simple.T("Audio & power"))
 
     val audioOut by state.tvAudioOut.collectAsState()
-    ReshadeDropdown("Audio output", listOf("Follow system", "TV / HDMI", "Handheld"), audioOut) { i ->
+    ReshadeDropdown(com.winlator.star.ui.simple.T("Audio output"), listOf(com.winlator.star.ui.simple.T("Follow system"), com.winlator.star.ui.simple.T("TV / HDMI"), com.winlator.star.ui.simple.T("Handheld")), audioOut) { i ->
         state.setTvAudioOut(i)
         state.onTvAudioOutChange?.accept(i)
     }
@@ -624,7 +621,7 @@ internal fun TvContent(state: XServerDrawerState) {
         modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
 
     val dimHandheld by state.tvDimHandheld.collectAsState()
-    ToggleRow("Dim handheld while on TV", dimHandheld) {
+    ToggleRow(com.winlator.star.ui.simple.T("Dim handheld while on TV"), dimHandheld) {
         state.setTvDimHandheld(it)
         state.onTvDimHandheldChange?.accept(it)
     }
@@ -634,10 +631,10 @@ internal fun TvContent(state: XServerDrawerState) {
 
     // ───────────── Advanced ─────────────
     HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 12.dp))
-    SectionHeader("Advanced")
+    SectionHeader(com.winlator.star.ui.simple.T("Advanced"))
 
     val renderRes by state.tvRenderRes.collectAsState()
-    ReshadeDropdown("TV render resolution", listOf("Match TV", "Match handheld", "1080p", "1440p"), renderRes) { i ->
+    ReshadeDropdown(com.winlator.star.ui.simple.T("TV render resolution"), listOf(com.winlator.star.ui.simple.T("Match TV"), com.winlator.star.ui.simple.T("Match handheld"), "1080p", "1440p"), renderRes) { i ->
         state.setTvRenderRes(i)
         state.onTvRenderResChange?.accept(i)
     }
@@ -650,11 +647,10 @@ internal fun TvContent(state: XServerDrawerState) {
     val disabledColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
     Text("串流", style = MaterialTheme.typography.titleSmall.copy(
         fontSize = 15.sp, fontWeight = FontWeight.Bold), color = disabledColor)
-    Text("Wireless streaming to a TV without a cable (bitrate, codec, transport) is coming in a " +
-        "future update. Wired HDMI / DeX casting works today via the controls above.",
+    Text("无线串流到电视（码率、编码器、传输协议）将在后续版本推出。目前可通过上方选项使用有线 HDMI / DeX 投屏。",
         color = disabledColor, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
-    listOf("Bitrate", "Codec (H.264 / HEVC)", "Transport (WebRTC / DLNA)", "Stream resolution & FPS").forEach {
-        Text("• $it — requires WiFi streaming", color = disabledColor, fontSize = 11.sp,
+    listOf(com.winlator.star.ui.simple.T("Bitrate"), com.winlator.star.ui.simple.T("Codec (H.264 / HEVC)"), com.winlator.star.ui.simple.T("Transport (WebRTC / DLNA)"), com.winlator.star.ui.simple.T("Stream resolution & FPS")).forEach {
+        Text(com.winlator.star.ui.simple.T("• %1$s — requires WiFi streaming", it), color = disabledColor, fontSize = 11.sp,
             modifier = Modifier.padding(top = 4.dp))
     }
 
@@ -941,7 +937,7 @@ private fun GraphicsContent(state: XServerDrawerState) {
 
     // Title on the left, runtime-backend diagnostic chip pinned top-right.
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
-        Box(Modifier.weight(1f)) { SectionHeader("Graphics") }
+        Box(Modifier.weight(1f)) { SectionHeader(com.winlator.star.ui.simple.T("Graphics")) }
         RuntimeBackendChip(state)
     }
 
@@ -1142,7 +1138,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             if (ScreenEffectLooks.LOOKS.getOrNull(selectedLook ?: -1)?.scalingMode != null) selectedLook = null
         }
 
-        ScalingModeHeader("Scaling mode", glHeaderColor)
+        ScalingModeHeader(com.winlator.star.ui.simple.T("Scaling mode"), glHeaderColor)
         if (waylandFxBlocked) WaylandNotYetNote()
         Spacer(Modifier.height(2.dp))
         UpscalerModeButtons(glUpscalerMode, glEnabled) {
@@ -1158,7 +1154,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             Spacer(Modifier.height(4.dp))
             // Continuous for SGSR/FSR/NIS/SGSR HQ (3/4/5/7/8); snapped to 5 stops {0,25,50,75,100} for
             // Sharpen mode (6), where stop 0 = OFF (no CAS pass).
-            IntSlider("Sharpness", glUpscaleSharpness, 0..100,
+            IntSlider(com.winlator.star.ui.simple.T("Sharpness"), glUpscaleSharpness, 0..100,
                 onValueChange = { glUpscaleSharpness = it },
                 onValueChangeFinished = {
                     XServerDialogState.onGlUpscaleSharpnessApply?.invoke(glUpscaleSharpness)
@@ -1169,7 +1165,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 6.dp))
 
-        ToggleRow("Sharpen (CAS)", sgsrEnabled, glEnabled) {
+        ToggleRow(com.winlator.star.ui.simple.T("Sharpen (CAS)"), sgsrEnabled, glEnabled) {
             sgsrEnabled = it
             XServerDialogState.setSgsrEnabled(it)
             lookTouched()
@@ -1180,7 +1176,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             // Standalone CAS sharpen: always snapped to 5 stops {0,25,50,75,100}, stop 0 = OFF.
             // (A Look may park it between stops — the effect is continuous; the snap only bites
             // when the user drags it.)
-            IntSlider("Sharpness", sgsrSharpness, 0..100,
+            IntSlider(com.winlator.star.ui.simple.T("Sharpness"), sgsrSharpness, 0..100,
                 onValueChange = { sgsrSharpness = it; lookTouched() },
                 onValueChangeFinished = {
                     XServerDialogState.setSgsrSharpness(sgsrSharpness)
@@ -1204,27 +1200,27 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             onPick = { applyGlLook(it) }
         )
 
-        LabeledSlider("Brightness", localBrightness, -100f..100f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Brightness"), localBrightness, -100f..100f,
             { localBrightness = it; lookTouched(); applySe() },
             onValueChangeFinished = { XServerDialogState.setSeBrightness(localBrightness) },
             enabled = glEnabled)
-        LabeledSlider("Contrast", localContrast, -100f..100f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Contrast"), localContrast, -100f..100f,
             { localContrast = it; lookTouched(); applySe() },
             onValueChangeFinished = { XServerDialogState.setSeContrast(localContrast) },
             enabled = glEnabled)
-        LabeledSlider("Gamma", localGamma, 0.5f..3.0f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Gamma"), localGamma, 0.5f..3.0f,
             { localGamma = it; lookTouched(); applySe() },
             onValueChangeFinished = { XServerDialogState.setSeGamma(localGamma) },
             enabled = glEnabled, format = { "%.2f".format(it) })
         // Saturation: 0..200 percent, 100 = neutral (grey at 0, 2x at 200).
-        LabeledSlider("Saturation", localSaturation, 0f..200f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Saturation"), localSaturation, 0f..200f,
             { localSaturation = it; lookTouched(); applySe() },
             onValueChangeFinished = { XServerDialogState.setSeSaturation(localSaturation) },
             enabled = glEnabled)
 
         SeShaderToggle("FXAA", localFxaa, glEnabled) { localFxaa = it; XServerDialogState.setSeFxaa(it); lookTouched(); applySe() }
         SeShaderToggle("CRT", localCrt, glEnabled) { localCrt = it; XServerDialogState.setSeCrt(it); lookTouched(); applySe() }
-        SeShaderToggle("Toon", localToon, glEnabled) { localToon = it; XServerDialogState.setSeToon(it); lookTouched(); applySe() }
+        SeShaderToggle(com.winlator.star.ui.simple.T("Toon"), localToon, glEnabled) { localToon = it; XServerDialogState.setSeToon(it); lookTouched(); applySe() }
         SeShaderToggle("NTSC", localNtsc, glEnabled) { localNtsc = it; XServerDialogState.setSeNtsc(it); lookTouched(); applySe() }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 6.dp))
@@ -1329,7 +1325,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             if (ScreenEffectLooks.LOOKS.getOrNull(selectedLook ?: -1)?.scalingMode != null) selectedLook = null
         }
 
-        ScalingModeHeader("Scaling mode", vkHeaderColor)
+        ScalingModeHeader(com.winlator.star.ui.simple.T("Scaling mode"), vkHeaderColor)
         if (waylandFxBlocked) WaylandNotYetNote()
         Spacer(Modifier.height(2.dp))
         UpscalerModeButtons(upscalerMode, vkEnabled) {
@@ -1345,7 +1341,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             val initUpscaleSharpness by XServerDialogState.upscaleSharpness.collectAsState()
             var upscaleSharpness by remember(initUpscaleSharpness) { mutableIntStateOf(initUpscaleSharpness) }
             Spacer(Modifier.height(4.dp))
-            IntSlider("Sharpness", upscaleSharpness, 0..100, { upscaleSharpness = it }, {
+            IntSlider(com.winlator.star.ui.simple.T("Sharpness"), upscaleSharpness, 0..100, { upscaleSharpness = it }, {
                 XServerDialogState.onUpscaleSharpnessApply?.invoke(upscaleSharpness)
             }, enabled = vkEnabled)
         }
@@ -1360,7 +1356,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
         }
         if (casEnabled) {
             Spacer(Modifier.height(4.dp))
-            IntSlider("CAS Sharpness", casSharpness, 0..100, { casSharpness = it; lookTouched() }, {
+            IntSlider(com.winlator.star.ui.simple.T("CAS Sharpness"), casSharpness, 0..100, { casSharpness = it; lookTouched() }, {
                 XServerDialogState.setCasSharpness(casSharpness)
                 XServerDialogState.onCasApply?.invoke(casEnabled, casSharpness)
             }, enabled = vkEnabled)
@@ -1384,20 +1380,20 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
             onPick = { applyVkLook(it) }
         )
 
-        LabeledSlider("Brightness", vkBrightness, -100f..100f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Brightness"), vkBrightness, -100f..100f,
             { vkBrightness = it; lookTouched(); applyVkSe() },
             onValueChangeFinished = { XServerDialogState.setVkBrightness(vkBrightness) },
             enabled = vkEnabled)
-        LabeledSlider("Contrast", vkContrast, -100f..100f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Contrast"), vkContrast, -100f..100f,
             { vkContrast = it; lookTouched(); applyVkSe() },
             onValueChangeFinished = { XServerDialogState.setVkContrast(vkContrast) },
             enabled = vkEnabled)
-        LabeledSlider("Gamma", vkGamma, 0.5f..3.0f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Gamma"), vkGamma, 0.5f..3.0f,
             { vkGamma = it; lookTouched(); applyVkSe() },
             onValueChangeFinished = { XServerDialogState.setVkGamma(vkGamma) },
             enabled = vkEnabled, format = { "%.2f".format(it) })
         // Saturation: 0..200 percent, 100 = neutral (grey at 0, 2x at 200).
-        LabeledSlider("Saturation", vkSaturation, 0f..200f,
+        LabeledSlider(com.winlator.star.ui.simple.T("Saturation"), vkSaturation, 0f..200f,
             { vkSaturation = it; lookTouched(); applyVkSe() },
             onValueChangeFinished = { XServerDialogState.setVkSaturation(vkSaturation) },
             enabled = vkEnabled)
@@ -1407,7 +1403,7 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
         ToggleChipGrid(
             listOf(
                 ToggleChipItem("FXAA", vkFxaa, vkEnabled) { vkFxaa = it; XServerDialogState.setVkFxaa(it); lookTouched(); applyVkSe() },
-                ToggleChipItem("Toon", vkToon, vkEnabled) { vkToon = it; XServerDialogState.setVkToon(it); lookTouched(); applyVkSe() },
+                ToggleChipItem(com.winlator.star.ui.simple.T("Toon"), vkToon, vkEnabled) { vkToon = it; XServerDialogState.setVkToon(it); lookTouched(); applyVkSe() },
                 ToggleChipItem("CRT", vkCrt, vkEnabled) { vkCrt = it; XServerDialogState.setVkCrt(it); lookTouched(); applyVkSe() },
                 ToggleChipItem("NTSC", vkNtsc, vkEnabled) { vkNtsc = it; XServerDialogState.setVkNtsc(it); lookTouched(); applyVkSe() },
             ),
@@ -1435,11 +1431,11 @@ internal fun GraphicsEffectsSection(state: XServerDrawerState) {
     if (nativeRenderingSupported) {
         // Wayland: X11 direct scanout never runs (the X renderer is idle behind the compositor), so
         // the row is greyed and points at Zero-copy presentation, which is the Wayland equivalent.
-        ToggleRow("Native Rendering", nativeRenderingEnabled, enabled = !isWaylandSession) {
+        ToggleRow(com.winlator.star.ui.simple.T("Native Rendering"), nativeRenderingEnabled, enabled = !isWaylandSession) {
             state.onNativeRenderingToggle?.run()
         }
         if (isWaylandSession) {
-            HelperText("X11 direct scanout is not used on Wayland; Zero-copy presentation below is the Wayland equivalent.")
+            HelperText(com.winlator.star.ui.simple.T("X11 direct scanout is not used on Wayland; Zero-copy presentation below is the Wayland equivalent."))
         }
     }
 
@@ -1465,10 +1461,10 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
         state.onLinuxOption?.accept(key, v)
     }
 
-    SectionHeader("Steam client")
+    SectionHeader(com.winlator.star.ui.simple.T("Steam client"))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        AccentButton("Steam menu", Modifier.weight(1f)) { state.onLinuxSteamGuide?.run() }
-        AccentButton("Quick Access", Modifier.weight(1f)) { state.onLinuxSteamQam?.run() }
+        AccentButton(com.winlator.star.ui.simple.T("Steam menu"), Modifier.weight(1f)) { state.onLinuxSteamGuide?.run() }
+        AccentButton(com.winlator.star.ui.simple.T("Quick Access"), Modifier.weight(1f)) { state.onLinuxSteamQam?.run() }
     }
     HelperText("在玩家 1 手柄上模拟按下 Steam 键或打开快捷菜单。")
 
@@ -1476,7 +1472,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
     val touch by state.linuxTouch.collectAsState()
     Text("触控", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        listOf("" to "App setting", "1" to "Touchscreen", "0" to "Touchpad").forEach { (value, label) ->
+        listOf("" to com.winlator.star.ui.simple.T("App setting"), "1" to com.winlator.star.ui.simple.T("Touchscreen"), "0" to com.winlator.star.ui.simple.T("Touchpad")).forEach { (value, label) ->
             val selected = touch == value
             Box(
                 contentAlignment = Alignment.Center,
@@ -1495,47 +1491,45 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
             }
         }
     }
-    HelperText("Touchscreen: fingers reach Steam as real touches (Big Picture scrolls under one). Touchpad: a drag moves the pointer, a tap clicks. App setting follows the Touchscreen switch every container uses. In Touchpad, Touch: Direct (Controls > Mouse) puts the pointer under the finger instead. Applies now.")
+    HelperText(com.winlator.star.ui.simple.T("Touchscreen: fingers reach Steam as real touches (Big Picture scrolls under one). Touchpad: a drag moves the pointer, a tap clicks. App setting follows the Touchscreen switch every container uses. In Touchpad, Touch: Direct (Controls > Mouse) puts the pointer under the finger instead. Applies now."))
 
     Spacer(Modifier.height(6.dp))
-    ToggleRow("On-screen Steam and Quick Access buttons", on(LinuxTuning.EXTRA_STEAM_BUTTONS)) {
+    ToggleRow(com.winlator.star.ui.simple.T("On-screen Steam and Quick Access buttons"), on(LinuxTuning.EXTRA_STEAM_BUTTONS)) {
         flip(LinuxTuning.EXTRA_STEAM_BUTTONS, it)
     }
-    ToggleRow("Double Back opens Quick Access", on(LinuxTuning.EXTRA_DOUBLE_BACK_QAM)) {
+    ToggleRow(com.winlator.star.ui.simple.T("Double Back opens Quick Access"), on(LinuxTuning.EXTRA_DOUBLE_BACK_QAM)) {
         flip(LinuxTuning.EXTRA_DOUBLE_BACK_QAM, it)
     }
     HelperText("按一次返回键仍会打开此抽屉，两项设置立即生效。")
 
     Spacer(Modifier.height(6.dp))
-    ToggleRow("Stretch games to fill the screen", on(LinuxTuning.EXTRA_FILL_SCREEN)) {
+    ToggleRow(com.winlator.star.ui.simple.T("Stretch games to fill the screen"), on(LinuxTuning.EXTRA_FILL_SCREEN)) {
         flip(LinuxTuning.EXTRA_FILL_SCREEN, it)
     }
-    HelperText("Keeps a game that shrinks its window (FlatOut after Resume game) filling the screen. Applies now.")
-    ToggleRow("Quake-engine games windowed", on(LinuxTuning.EXTRA_IDTECH3)) {
+    HelperText(com.winlator.star.ui.simple.T("Keeps a game that shrinks its window (FlatOut after Resume game) filling the screen. Applies now."))
+    ToggleRow(com.winlator.star.ui.simple.T("Quake-engine games windowed"), on(LinuxTuning.EXTRA_IDTECH3)) {
         flip(LinuxTuning.EXTRA_IDTECH3, it)
     }
-    HelperText("Quake III, Team Arena, Return to Castle Wolfenstein and Jedi Academy run windowed at the session's size, " +
-        "the one way they start here. Applies at the next game start.")
-    ToggleRow("Offline mode", on(LinuxTuning.EXTRA_OFFLINE)) {
+    HelperText("使 Quake III、Team Arena、重返德军总部和绝地学院以会话尺寸窗口化运行（确保可正常启动）。下次启动游戏生效。")
+    ToggleRow(com.winlator.star.ui.simple.T("Offline mode"), on(LinuxTuning.EXTRA_OFFLINE)) {
         flip(LinuxTuning.EXTRA_OFFLINE, it)
     }
-    HelperText("Steam starts without signing in to Valve; installed games still launch. Needs one online sign-in on this device first. " +
-        "The client reads it only as it starts, so it applies at the next session.")
+    HelperText("启动 Steam 时不登录 Valve 服务器，已安装游戏仍可启动（需先在本机在线登录一次）。仅在客户端启动时读取，下次会话生效。")
 
     Spacer(Modifier.height(6.dp))
     Text("故障排查", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-    ToggleRow("Xalia off (PROTON_USE_XALIA=0)", on(LinuxTuning.EXTRA_NO_XALIA)) {
+    ToggleRow(com.winlator.star.ui.simple.T("Xalia off (PROTON_USE_XALIA=0)"), on(LinuxTuning.EXTRA_NO_XALIA)) {
         flip(LinuxTuning.EXTRA_NO_XALIA, it)
     }
-    HelperText("On by default: xalia costs every game CPU time under FEX. Turn off only for a game that needs its gamepad navigation. Applies at the next game start.")
-    ToggleRow("proot without seccomp", on(LinuxTuning.EXTRA_PROOT_NO_SECCOMP)) {
+    HelperText(com.winlator.star.ui.simple.T("On by default: xalia costs every game CPU time under FEX. Turn off only for a game that needs its gamepad navigation. Applies at the next game start."))
+    ToggleRow(com.winlator.star.ui.simple.T("proot without seccomp"), on(LinuxTuning.EXTRA_PROOT_NO_SECCOMP)) {
         flip(LinuxTuning.EXTRA_PROOT_NO_SECCOMP, it)
     }
     HelperText("速度较慢，仅用于 seccomp 异常的设备，下次会话生效。")
     Text("Turnip 系统内存渲染", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(top = 4.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        listOf("" to "Automatic", "1" to "On", "0" to "Off").forEach { (value, label) ->
+        listOf("" to com.winlator.star.ui.simple.T("Automatic"), "1" to "开", "0" to com.winlator.star.ui.simple.T("Off")).forEach { (value, label) ->
             val selected = sysmem == value
             Box(
                 contentAlignment = Alignment.Center,
@@ -1554,7 +1548,7 @@ internal fun LinuxSteamSection(state: XServerDrawerState) {
             }
         }
     }
-    HelperText("Automatic turns it on for the imported A710/A720/A722 Linux drivers. Applies at the next session.")
+    HelperText(com.winlator.star.ui.simple.T("Automatic turns it on for the imported A710/A720/A722 Linux drivers. Applies at the next session."))
 
     HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 6.dp))
 }
@@ -1575,7 +1569,7 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
     LaunchedEffect(Unit) { state.onLinuxComponentsRefresh?.run() }
 
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-        Box(Modifier.weight(1f)) { SectionHeader("Components") }
+        Box(Modifier.weight(1f)) { SectionHeader(com.winlator.star.ui.simple.T("Components")) }
         TextButton(onClick = { state.onLinuxComponentsRefresh?.run() }) { Text("刷新", fontSize = 12.sp) }
     }
     val s = snap
@@ -1609,9 +1603,9 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
     HelperText(
         listOfNotNull(
             p.version,
-            "a game is running on it".takeIf { view.inUseByGame },
+            com.winlator.star.ui.simple.T("a game is running on it").takeIf { view.inUseByGame },
             view.reappliedAt.takeIf { it > 0 }?.let {
-                "re-applied at launch " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it * 1000))
+                com.winlator.star.ui.simple.T("re-applied at launch ") + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it * 1000))
             },
         ).joinToString(" · ")
     )
@@ -1623,7 +1617,7 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
         // where two share a version, so no label is offered twice).
         val versions = stored.groupingBy { it.version }.eachCount()
         val options = view.originals.filter { it.comp == comp }
-            .map { ("orig:" + it.protonVersion) to (if (it.protonVersion == build) "Original" else "Original · ${it.protonVersion}") } +
+            .map { ("orig:" + it.protonVersion) to (if (it.protonVersion == build) com.winlator.star.ui.simple.T("Original") else "原版 · ${it.protonVersion}") } +
             stored.map { it.file to (if ((versions[it.version] ?: 0) > 1) it.file.removeSuffix(".wcp") else it.version) }
         if (options.isEmpty()) continue
         val current = st.activeFile ?: "orig:$build"
@@ -1635,14 +1629,14 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
             if (value != current || st.queued != null) state.onLinuxComponentSwap?.swap(p.id, comp, value)
         }
         // The box already shows the choice: only say more when there is more to say.
-        val detail = st.queued?.let { "Next: $it · after the game closes" } ?: st.inUse.takeIf { it != shown }
+        val detail = st.queued?.let { com.winlator.star.ui.simple.T("Next: %1$s · after the game closes", it) } ?: st.inUse.takeIf { it != shown }
         if (detail != null) HelperText(detail)
     }
     HelperText(
-        if (view.inUseByGame) "A game is running on this Proton: a change waits until it closes."
-        else "Changes apply the next time a game starts."
+        if (view.inUseByGame) com.winlator.star.ui.simple.T("A game is running on this Proton: a change waits until it closes.")
+        else com.winlator.star.ui.simple.T("Changes apply the next time a game starts.")
     )
-    HelperText("Downloads, importing and deleting are on the Components tab of the Steam (Linux) entry's settings.")
+    HelperText(com.winlator.star.ui.simple.T("Downloads, importing and deleting are on the Components tab of the Steam (Linux) entry's settings."))
 }
 
 // ───── Wayland: HDR output (live, HDR sessions only) ─────
@@ -1667,25 +1661,22 @@ private fun WaylandHdrOutputRow(state: XServerDrawerState) {
     var checked by remember(output) { mutableStateOf(output) }
 
     Spacer(Modifier.height(6.dp))
-    ToggleRow("HDR output", checked) {
+    ToggleRow(com.winlator.star.ui.simple.T("HDR output"), checked) {
         checked = it
         state.setWaylandHdrOutput(it)
         state.onWaylandHdrOutputToggle?.accept(it)
     }
-    HelperText("开：HDR 游戏在当前屏幕显示真 HDR。关：色调映射到 SDR。" +
-        "Applies immediately, for this session only; the game's own HDR setting is left alone.")
+    HelperText("开：HDR 游戏在当前屏幕显示真 HDR。关：色调映射到 SDR。立即生效且仅限当前会话，不影响游戏内 HDR 设置。")
     HelperText(
         when {
-            checked && onScreen    -> "On: HDR frames on screen now."
-            checked && noHeadroom  -> "On, but the screen gives HDR no headroom right now: brightness at maximum, " +
-                                      "or the screen is being recorded (Android turns HDR headroom off while recording)."
-            checked && toneMapped  -> "On, but shown tone-mapped: frame generation on a screen with no HDR swapchain."
-            checked && !screenCapable -> "On, but this screen has no HDR10: Android tone-maps the picture for it. " +
-                                      "The game keeps the HDR it was offered until it closes."
-            checked                -> "On: no HDR frames right now (is HDR on in the game's settings?)."
-            onScreen || noHeadroom -> "Off, but these frames cannot be tone-mapped here: they stay HDR."
-            toneMapped             -> "Off: HDR frames shown tone-mapped to SDR."
-            else                   -> "Off: no HDR frames right now."
+            checked && onScreen    -> com.winlator.star.ui.simple.T("On: HDR frames on screen now.")
+            checked && noHeadroom  -> "开，但当前屏幕无 HDR 余量：亮度已拉满或正在录屏（Android 录屏时会关闭 HDR 余量）。"
+            checked && toneMapped  -> com.winlator.star.ui.simple.T("On, but shown tone-mapped: frame generation on a screen with no HDR swapchain.")
+            checked && !screenCapable -> "开，但此屏幕不支持 HDR10：Android 已自动色调映射。游戏退出前将保持已协商的 HDR 状态。"
+            checked                -> com.winlator.star.ui.simple.T("On: no HDR frames right now (is HDR on in the game's settings?).")
+            onScreen || noHeadroom -> com.winlator.star.ui.simple.T("Off, but these frames cannot be tone-mapped here: they stay HDR.")
+            toneMapped             -> com.winlator.star.ui.simple.T("Off: HDR frames shown tone-mapped to SDR.")
+            else                   -> com.winlator.star.ui.simple.T("Off: no HDR frames right now.")
         }
     )
 }
@@ -1706,18 +1697,16 @@ private fun WaylandGlSafeModeRow(state: XServerDrawerState) {
     var checked by remember(safeMode) { mutableStateOf(safeMode) }
 
     Spacer(Modifier.height(6.dp))
-    ToggleRow("OpenGL safe mode", checked) {
+    ToggleRow(com.winlator.star.ui.simple.T("OpenGL safe mode"), checked) {
         checked = it
         state.setWaylandGlSafeMode(it)
         state.onWaylandGlSafeModeToggle?.accept(it)
     }
     HelperText(
         if (checked)
-            "On: stops native OpenGL games disappearing with no error. Costs a little OpenGL speed; " +
-            "DirectX games are unaffected. Saved for this game - takes effect the next time it starts."
+            com.winlator.star.ui.simple.T("DirectX games are unaffected. Saved for this game - takes effect the next time it starts.")
         else
-            "Off: OpenGL games keep Mesa's extra draw thread (slightly faster), but a fault on it can " +
-            "close the game with no error message. Saved for this game - takes effect the next time it starts."
+            com.winlator.star.ui.simple.T("close the game with no error message. Saved for this game - takes effect the next time it starts.")
     )
 }
 
@@ -1739,12 +1728,12 @@ private fun WaylandZeroCopyRow(state: XServerDrawerState, effectsAvailable: Bool
     var checked by remember(requested) { mutableStateOf(requested) }
 
     Spacer(Modifier.height(6.dp))
-    ToggleRow("Zero-copy presentation", checked) {
+    ToggleRow(com.winlator.star.ui.simple.T("Zero-copy presentation"), checked) {
         checked = it
         state.setWaylandZeroCopyRequested(it)
         state.onWaylandZeroCopyToggle?.accept(it)
     }
-    HelperText("Fullscreen games are shown on their own display layer with no compositor copy. Applies immediately, and is kept as this game's default.")
+    HelperText(com.winlator.star.ui.simple.T("Fullscreen games are shown on their own display layer with no compositor copy. Applies immediately, and is kept as this game's default."))
 
     // Polled whichever way the switch is set: the line has to be able to say "switching off" too.
     LaunchedEffect(Unit) {
@@ -1758,12 +1747,12 @@ private fun WaylandZeroCopyRow(state: XServerDrawerState, effectsAvailable: Bool
     val effectsOn = effectsAvailable && waylandCompositorEffectsOn()
     HelperText(
         when {
-            checked && effectsOn  -> "On: screen effects are drawn into the game's display layer, so it keeps hardware composition."
-            checked && !live      -> "Switching on… the game is rebuilding its swapchain on display buffers."
-            checked && frames > 0 -> "On: $frames zero-copy frames in the last 10 s"
-            checked               -> "On: frames are going straight to the display layer."
-            live                  -> "Switching off… the game's last display-layer frames are still on screen."
-            else                  -> "Off: the compositor copies each frame into its own swapchain."
+            checked && effectsOn  -> com.winlator.star.ui.simple.T("On: screen effects are drawn into the game's display layer, so it keeps hardware composition.")
+            checked && !live      -> com.winlator.star.ui.simple.T("Switching on… the game is rebuilding its swapchain on display buffers.")
+            checked && frames > 0 -> com.winlator.star.ui.simple.T("On: %1$s zero-copy frames in the last 10 s", frames)
+            checked               -> com.winlator.star.ui.simple.T("On: frames are going straight to the display layer.")
+            live                  -> com.winlator.star.ui.simple.T("Switching off… the game's last display-layer frames are still on screen.")
+            else                  -> com.winlator.star.ui.simple.T("Off: the compositor copies each frame into its own swapchain.")
         }
     )
 }
@@ -1913,7 +1902,7 @@ private fun fgEngineChoiceName(engine: String): String = when (engine) {
     "lsfg-native" -> "LSFG Native"
     "bionic"      -> "Win-FG Native"
     "wfg"         -> "WFG"
-    else          -> "Off"
+    else          -> com.winlator.star.ui.simple.T("Off")
 }
 
 // ───── Runtime-backend diagnostic chip (Graphics tab header) ─────
@@ -1999,7 +1988,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         "lsfg-native" -> "LSFG Native"
         "bionic"      -> if (winFgNative) "Win-FG Native" else "win-fg"
         "wfg"         -> "WFG"
-        else          -> "Off"
+        else          -> com.winlator.star.ui.simple.T("Off")
     }
     // Green dot = engine actually multiplying frames right now. Frame gen starts at multiplier 0
     // (Off) every launch even when the container has an engine selected, so gate on initFgMult too
@@ -2082,7 +2071,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
             )
             if (fgUnavailableDetail.isNotEmpty()) {
                 Text(
-                    "Driver check: $fgUnavailableDetail",
+                    com.winlator.star.ui.simple.T("Driver check: %1$s", fgUnavailableDetail),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     fontSize = 10.sp,
                     modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
@@ -2124,7 +2113,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
             Column {
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    "Model",
+                    com.winlator.star.ui.simple.T("Model"),
                     color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
@@ -2153,12 +2142,12 @@ internal fun FrameGenSection(state: XServerDrawerState) {
             Column {
                 Spacer(Modifier.height(8.dp))
                 LabeledSlider(
-                    "Flow Scale", fgFlow, 0.2f..1.0f,
+                    com.winlator.star.ui.simple.T("Flow Scale"), fgFlow, 0.2f..1.0f,
                     { fgFlow = it }, { applyFg() },
                     format = { "%.2f".format(it) }
                 )
                 Text(
-                    "Higher flow scale = smoother motion estimate, more GPU cost.",
+                    com.winlator.star.ui.simple.T("Higher flow scale = smoother motion estimate, more GPU cost."),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     fontSize = 11.sp,
                     modifier = Modifier.padding(start = 4.dp, top = 2.dp)
@@ -2171,7 +2160,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         if (engine == "lsfg-native" && lsfgModelSupported && !waylandFgBlocked) {
             Spacer(Modifier.height(10.dp))
             Text(
-                "LSFG model",
+                com.winlator.star.ui.simple.T("LSFG model"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
@@ -2187,12 +2176,12 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         if (engine == "lsfg-native" && lsfgModelSupported && lsfgModel != "3.1" && !waylandFgBlocked) {
             Spacer(Modifier.height(10.dp))
             Text(
-                "Motion detail",
+                com.winlator.star.ui.simple.T("Motion detail"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
             )
-            FgChoiceButtons(listOf("1" to "Low", "2" to "Medium", "3" to "High"), lsfg4MotionDetail) { d ->
+            FgChoiceButtons(listOf("1" to com.winlator.star.ui.simple.T("Low"), "2" to "中", "3" to com.winlator.star.ui.simple.T("High")), lsfg4MotionDetail) { d ->
                 state.setLsfg4MotionDetail(d)
                 applyFg()
             }
@@ -2206,14 +2195,14 @@ internal fun FrameGenSection(state: XServerDrawerState) {
             val panelHeight by state.fgPanelHeight.collectAsState()
             Spacer(Modifier.height(10.dp))
             Text(
-                "Experimental",
+                com.winlator.star.ui.simple.T("Experimental"),
                 color = accent,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
             )
             Text(
-                "Capture resolution",
+                com.winlator.star.ui.simple.T("Capture resolution"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
@@ -2223,8 +2212,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
                 applyFg()
             }
             Text(
-                "Height the frame-gen chain runs at (width follows the screen). Lower = far " +
-                    "cheaper on the GPU, softer picture. Panel = full resolution.",
+                "帧生成管线的运行高度（宽度随屏幕比例变化）。越低则 GPU 开销越小、画面越柔和；“面板”表示完整分辨率。",
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 fontSize = 11.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 2.dp)
@@ -2237,13 +2225,13 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         if (engine == "lsfg" && !waylandFgBlocked) {
             var lsfgPerf by remember(initLsfgPerf) { mutableStateOf(initLsfgPerf) }
             Spacer(Modifier.height(8.dp))
-            ToggleRow("Performance mode", lsfgPerf) {
+            ToggleRow(com.winlator.star.ui.simple.T("Performance mode"), lsfgPerf) {
                 lsfgPerf = it
                 state.setLsfgPerformanceMode(it)
                 applyFg()
             }
             Text(
-                "Lower quality for higher FPS — helps on low-end devices.",
+                com.winlator.star.ui.simple.T("Lower quality for higher FPS — helps on low-end devices."),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 fontSize = 11.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 2.dp)
@@ -2253,7 +2241,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
         WaylandNotYetNote()
     } else if (!canSwitchEngine) {
         Text(
-            "Enable Frame Generation in this container's settings to tune it here.",
+            com.winlator.star.ui.simple.T("Enable Frame Generation in this container's settings to tune it here."),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
             fontSize = 11.sp,
             modifier = Modifier.padding(start = 4.dp, top = 2.dp)
@@ -2323,8 +2311,7 @@ private fun FgFitAdvice(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            "Screen set to ${screen.hz} Hz, the closest speed above $cap × $mult = $made. " +
-                "A few refreshes repeat a picture. For a perfect fit:",
+            "屏幕已设为 ${screen.hz} Hz（最接近且高于 $cap × $mult = $made 的刷新率），少量刷新会重复画面。完美匹配建议：",
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             fontSize = 11.sp
         )
@@ -2332,10 +2319,10 @@ private fun FgFitAdvice(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            FgFixButton("Set Max FPS to ${pick.first} → ${pick.second} Hz", accent) { onSetCap(pick.first) }
+            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1$s → %2$s Hz", pick.first, pick.second), accent) { onSetCap(pick.first) }
             if (lower != null && higher != null) {
                 Text(
-                    "or ${higher.first} → ${higher.second} Hz if the game holds it",
+                    com.winlator.star.ui.simple.T("or %1$s → %2$s Hz if the game holds it", higher.first, higher.second),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )
@@ -2361,16 +2348,14 @@ private fun FgOverLimitWarning(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            "⚠ $cap × $mult = ${cap * mult}: more than your ${screen.hz} Hz screen can show. " +
-                "The extra frames pile up, so expect stutter and laggy controls.",
+            "⚠ $cap × $mult = ${cap * mult}：超过屏幕 ${screen.hz} Hz 上限。多余帧会堆积，可能导致卡顿与操作延迟。",
             color = error,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold
         )
         if (screen.held) {
             Text(
-                "Your device is keeping the screen at ${screen.hz} Hz (Bannerlator asked for ${screen.asked} Hz). " +
-                    "Battery saver or your device's own refresh-rate setting may be holding it.",
+                "设备将屏幕限制在 ${screen.hz} Hz（Bannerlator 请求了 ${screen.asked} Hz）。可能受省电模式或系统刷新率设置限制。",
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 fontSize = 11.sp
             )
@@ -2379,10 +2364,10 @@ private fun FgOverLimitWarning(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            FgFixButton("Set Max FPS to $fixCap", error) { onSetCap(fixCap) }
+            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1$s", fixCap), error) { onSetCap(fixCap) }
             if (fitMult != null) {
                 Text(
-                    "or pick ${fitMult}×",
+                    com.winlator.star.ui.simple.T("or pick %1$s×", fitMult),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )
@@ -2394,7 +2379,7 @@ private fun FgOverLimitWarning(
 // LSFG Native model buttons; stored values "auto" / "4" / "3.1" (same look as FgModelButtons).
 @Composable
 private fun FgLsfgModelButtons(selected: String, onSelect: (String) -> Unit) {
-    FgChoiceButtons(listOf("auto" to "Auto", "4" to "LSFG 4", "3.1" to "LSFG 3.1"), selected, onSelect)
+    FgChoiceButtons(listOf("auto" to com.winlator.star.ui.simple.T("Auto"), "4" to "LSFG 4", "3.1" to "LSFG 3.1"), selected, onSelect)
 }
 
 // Segmented row of (stored value, label) choices; selected = filled accent (same look as FgModelButtons).
@@ -2441,7 +2426,7 @@ private fun FgModelButtons(selected: Int, onSelect: (Int) -> Unit) {
     // win-fg's two optical-flow models: 3 = single-direction flow, 4 = block-grid
     // bidirectional flow with occlusion gating (softer at occlusion edges). Legacy
     // stored values 0-2 map to the standard flow (model 3), matching the layer's clamp.
-    val options = listOf(3 to "Optical flow", 4 to "Bidirectional")
+    val options = listOf(3 to com.winlator.star.ui.simple.T("Optical flow"), 4 to com.winlator.star.ui.simple.T("Bidirectional"))
     val sel = if (selected < 3) 3 else selected
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -2496,7 +2481,7 @@ private fun FgCaptureChips(selected: String, panelHeight: Int, onSelect: (String
             .distinct()
             .sorted()
     }
-    val options = listOf(Container.FG_CAPTURE_PANEL to "Panel", Container.FG_CAPTURE_GAME to "Game") +
+    val options = listOf(Container.FG_CAPTURE_PANEL to com.winlator.star.ui.simple.T("Panel"), Container.FG_CAPTURE_GAME to com.winlator.star.ui.simple.T("Game")) +
         heights.map { it.toString() to "${it}p" }
     val selectedHeight = Container.fgCaptureHeightFor(selected)
     Row(
@@ -2539,9 +2524,9 @@ private fun FgMultiplierButtons(selected: Int, engine: String, enabled: Boolean 
     // win-fg is a simple Off / On toggle for now (On = 2×); selecting On reveals the
     // model + flow-scale controls (gated on multiplier > 0). lsfg-vk keeps 2×/3×/4×.
     val options = if (engine == "bionic")
-        listOf(0 to "Off", 2 to "On")
+        listOf(0 to com.winlator.star.ui.simple.T("Off"), 2 to "开")
     else
-        listOf(0 to "Off", 2 to "2×", 3 to "3×", 4 to "4×")
+        listOf(0 to com.winlator.star.ui.simple.T("Off"), 2 to "2×", 3 to "3×", 4 to "4×")
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -2606,7 +2591,7 @@ internal fun ReshadeSection() {
 
     if (!supported || seed.isEmpty()) {
         Text(
-            "No ReShade effects selected. Add one or more in this game's settings (or the container's) to switch and tune them here.",
+            com.winlator.star.ui.simple.T("No ReShade effects selected. Add one or more in this game's settings (or the container's) to switch and tune them here."),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
             fontSize = 11.sp,
             modifier = Modifier.padding(start = 4.dp, top = 6.dp)
@@ -2668,14 +2653,14 @@ internal fun ReshadeSection() {
 
     ToggleRow("ReShade", master, true) { master = it; apply() }
 
-    ToggleRow("Live preview", livePreview, true) {
+    ToggleRow(com.winlator.star.ui.simple.T("Live preview"), livePreview, true) {
         livePreview = it
         XServerDialogState.setReshadeLivePreview(it)
         XServerDialogState.onReshadeLivePreviewChange?.invoke(it)
     }
     Text(
-        if (livePreview) "Changes apply live; the game keeps running."
-        else "Game freezes while tuning; each change pulses briefly to preview, then re-freezes.",
+        if (livePreview) com.winlator.star.ui.simple.T("Changes apply live; the game keeps running.")
+        else com.winlator.star.ui.simple.T("Game freezes while tuning; each change pulses briefly to preview, then re-freezes."),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
         fontSize = 10.sp, modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 2.dp)
     )
@@ -2732,7 +2717,7 @@ internal fun ReshadeSection() {
                 }
                 if (item.params.isEmpty()) {
                     Text(
-                        "No tunable parameters.",
+                        com.winlator.star.ui.simple.T("No tunable parameters."),
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                         fontSize = 11.sp, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                     )
@@ -2753,7 +2738,7 @@ private fun ReshadeModeSelector(mode: String, onChange: (String) -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        listOf(ReshadeLoadout.MODE_SOLO to "Solo", ReshadeLoadout.MODE_STACK to "Stack").forEach { (value, label) ->
+        listOf(ReshadeLoadout.MODE_SOLO to com.winlator.star.ui.simple.T("Solo"), ReshadeLoadout.MODE_STACK to com.winlator.star.ui.simple.T("Stack")).forEach { (value, label) ->
             val selected = mode == value
             Box(
                 modifier = Modifier
@@ -2775,8 +2760,8 @@ private fun ReshadeModeSelector(mode: String, onChange: (String) -> Unit) {
         }
     }
     Text(
-        if (mode == ReshadeLoadout.MODE_SOLO) "One effect at a time (A/B compare)."
-        else "Layer any subset of effects.",
+        if (mode == ReshadeLoadout.MODE_SOLO) com.winlator.star.ui.simple.T("One effect at a time (A/B compare).")
+        else com.winlator.star.ui.simple.T("Layer any subset of effects."),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
         fontSize = 10.sp, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)
     )
@@ -2935,12 +2920,12 @@ private fun ReshadeColorControl(
         }
         if (expanded) {
             GradientSlider(
-                "Hue", hue, 0f..360f,
+                com.winlator.star.ui.simple.T("Hue"), hue, 0f..360f,
                 Brush.horizontalGradient((0..12).map { Color(android.graphics.Color.HSVToColor(floatArrayOf(it * 30f, 1f, 1f))) }),
                 { hue = it; emit() }
             )
             GradientSlider(
-                "Saturation", sat, 0f..1f,
+                com.winlator.star.ui.simple.T("Saturation"), sat, 0f..1f,
                 Brush.horizontalGradient(listOf(
                     Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 0f, valv))),
                     Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 1f, valv)))
@@ -2948,13 +2933,13 @@ private fun ReshadeColorControl(
                 { sat = it; emit() }
             )
             GradientSlider(
-                "Brightness", valv, 0f..1f,
+                com.winlator.star.ui.simple.T("Brightness"), valv, 0f..1f,
                 Brush.horizontalGradient(listOf(Color.Black, Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, 1f))))),
                 { valv = it; emit() }
             )
             if (components >= 4) {
                 GradientSlider(
-                    "Alpha", alpha, 0f..1f,
+                    com.winlator.star.ui.simple.T("Alpha"), alpha, 0f..1f,
                     Brush.horizontalGradient(listOf(Color.Black, Color(rgbInt()))),
                     { alpha = it; emit() }
                 )
@@ -3031,7 +3016,7 @@ private fun DebandControls(enabled: Boolean = true, onUserChange: () -> Unit = {
     val initDebandStrength by XServerDialogState.debandStrength.collectAsState()
     var debandEnabled  by remember(initDebandEnabled)  { mutableStateOf(initDebandEnabled) }
     var debandStrength by remember(initDebandStrength) { mutableIntStateOf(initDebandStrength) }
-    ToggleRow("Debanding", debandEnabled, enabled) {
+    ToggleRow(com.winlator.star.ui.simple.T("Debanding"), debandEnabled, enabled) {
         debandEnabled = it
         XServerDialogState.setDebandEnabled(it)
         onUserChange()
@@ -3039,7 +3024,7 @@ private fun DebandControls(enabled: Boolean = true, onUserChange: () -> Unit = {
     }
     if (debandEnabled) {
         Spacer(Modifier.height(4.dp))
-        IntSlider("Dither strength", debandStrength, 0..200,
+        IntSlider(com.winlator.star.ui.simple.T("Dither strength"), debandStrength, 0..200,
             onValueChange = { debandStrength = it },
             onValueChangeFinished = {
                 XServerDialogState.setDebandStrength(debandStrength)
@@ -3066,7 +3051,7 @@ private fun LooksRow(selected: Int?, enabled: Boolean, onPick: (Int) -> Unit) {
     } + if (selected == null) listOf(ToggleChipItem(ScreenEffectLooks.CUSTOM_LABEL, true, enabled) { }) else emptyList<ToggleChipItem>()
 
     Text(
-        "Looks",
+        com.winlator.star.ui.simple.T("Looks"),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         modifier = Modifier.padding(bottom = 4.dp)
@@ -3076,7 +3061,7 @@ private fun LooksRow(selected: Int?, enabled: Boolean, onPick: (Int) -> Unit) {
         val look = looks[selected]
         if (look.desc.isEmpty()) look.name else "${look.name} — ${look.desc}"
     } else {
-        "Adjusted — everything below is yours. Tap a look to go back."
+        com.winlator.star.ui.simple.T("Adjusted — everything below is yours. Tap a look to go back.")
     }
     Text(
         note,
@@ -3193,7 +3178,7 @@ private fun ScalingModeHeader(title: String, color: Color, modifier: Modifier = 
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
         Text(title, color = color, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         IconButton(onClick = { showHelp = true }, modifier = Modifier.size(28.dp)) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?", tint = color, modifier = Modifier.size(16.dp))
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"), tint = color, modifier = Modifier.size(16.dp))
         }
     }
     if (showHelp) HelpDialog(R.string.help_scaling_mode) { showHelp = false }
@@ -3204,9 +3189,9 @@ private fun UpscalerModeButtons(selected: Int, enabled: Boolean, onSelect: (Int)
     val accent = MaterialTheme.colorScheme.primary
     val accentDim = LocalAccentDim.current
     val options = listOf(
-        0 to "None", 1 to "Linear", 2 to "Nearest",
+        0 to com.winlator.star.ui.simple.T("None"), 1 to com.winlator.star.ui.simple.T("Linear"), 2 to com.winlator.star.ui.simple.T("Nearest"),
         3 to "SGSR", 8 to "SGSR HQ", 4 to "FSR",
-        5 to "FSR (Fit)", 6 to "Sharpen", 7 to "NIS"
+        5 to com.winlator.star.ui.simple.T("FSR (Fit)"), 6 to com.winlator.star.ui.simple.T("Sharpen"), 7 to "NIS"
     )
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         options.chunked(3).forEach { row ->
@@ -3259,7 +3244,7 @@ private fun RumbleMotorsHeader() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         IconButton(onClick = { showHelp = true }, modifier = Modifier.size(28.dp)) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?",
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
         }
     }
@@ -3274,7 +3259,7 @@ private fun RumbleMotorsHeader() {
 private fun VibrationModeButtons(selected: Int, enabled: Boolean = true, onSelect: (Int) -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     val accentDim = LocalAccentDim.current
-    val options = listOf(0 to "Off", 1 to "Controller", 2 to "Device", 3 to "Both")
+    val options = listOf(0 to com.winlator.star.ui.simple.T("Off"), 1 to com.winlator.star.ui.simple.T("Controller"), 2 to com.winlator.star.ui.simple.T("Device"), 3 to com.winlator.star.ui.simple.T("Both"))
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -3448,7 +3433,7 @@ private fun RefreshRateSlider(rates: List<Int>, selected: Int, enabled: Boolean,
     val showAuto = !enabled && autoRate > 0
     val rightText = when {
         showAuto -> "$autoRate Hz"
-        stops[idx] == 0 -> "Off"
+        stops[idx] == 0 -> com.winlator.star.ui.simple.T("Off")
         else -> "${stops[idx]} Hz"
     }
     Column(modifier = Modifier.padding(vertical = 4.dp)) {
@@ -3484,7 +3469,7 @@ private fun RefreshRateSlider(rates: List<Int>, selected: Int, enabled: Boolean,
         ) {
             stops.forEach { s ->
                 Text(
-                    if (s == 0) "Off" else "$s",
+                    if (s == 0) com.winlator.star.ui.simple.T("Off") else "$s",
                     fontSize = 10.sp,
                     color = if (enabled) MaterialTheme.colorScheme.onSurface else dim
                 )
@@ -3745,11 +3730,11 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
     fun apply() { state.onFpsConfigApply?.invoke(buildConfig()) }
 
     // ═══ Master toggle: hides every HUD group below when off (matches the approved prototype). ═══
-    ToggleRow("Show HUD", hudEnabled) { hudEnabled = it; apply() }
+    ToggleRow(com.winlator.star.ui.simple.T("Show HUD"), hudEnabled) { hudEnabled = it; apply() }
 
     // ── Performance group: always shown. The limiter + refresh live here regardless of the HUD. ──
-    if (!embedded) HudGroupLabel("Performance")
-    if (!embedded) CollapsibleSection("Frame rate & refresh", lead = "always on", initiallyExpanded = true) {
+    if (!embedded) HudGroupLabel(com.winlator.star.ui.simple.T("Performance"))
+    if (!embedded) CollapsibleSection(com.winlator.star.ui.simple.T("Frame rate & refresh"), lead = com.winlator.star.ui.simple.T("always on"), initiallyExpanded = true) {
         Text("帧率限制", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.height(4.dp))
         val nativeFgLocks by state.nativeFgLocks.collectAsState()
@@ -3760,17 +3745,17 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         // nativeFgLocks covers both compositor engines; name the one actually running.
         val nativeFgName = when (fgEngine) { "lsfg-native" -> "LSFG Native"; "wfg" -> "WFG"; else -> "Win-FG Native" }
         // Locked ON while native frame gen generates - see XServerDrawerState.nativeFgLocks.
-        ToggleRow("Limit FPS", limiterOn, enabled = !nativeFgLocks) { limiterOn = it; applyLimiter() }
+        ToggleRow(com.winlator.star.ui.simple.T("Limit FPS"), limiterOn, enabled = !nativeFgLocks) { limiterOn = it; applyLimiter() }
         if (nativeFgLocks) {
             Text(
-                "Locked on while $nativeFgName is generating",
+                com.winlator.star.ui.simple.T("Locked on while %1$s is generating", nativeFgName),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 fontSize = 10.sp
             )
         }
         if (limiterOn) {
             LabeledSlider(
-                "Max FPS", limitVal.toFloat(), 10f..200f,
+                com.winlator.star.ui.simple.T("Max FPS"), limitVal.toFloat(), 10f..200f,
                 { limitVal = it.roundToInt() }, { applyLimiter() },
                 format = { "${it.roundToInt()}" }
             )
@@ -3791,12 +3776,12 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
             Text(
                 when {
                     nativeFgLocks ->
-                        "Caps the game's real frames. $nativeFgName adds its own on top, so you'll see up to " +
-                            "$limitVal × $fgMult = ${limitVal * fgMult}."
+                        com.winlator.star.ui.simple.T("Caps the game's real frames. %1$s adds its own on top, so you'll see up to ", nativeFgName) +
+                            "$limitVal × $fgMult = ${limitVal * fgMult}。"
                     lsfgVkMultiplying ->
-                        "Not applied while lsfg-vk is multiplying: it paces frames itself."
+                        com.winlator.star.ui.simple.T("Not applied while lsfg-vk is multiplying: it paces frames itself.")
                     else ->
-                        "Caps the game's frame rate. With LSFG Native or Win-FG Native on, you'll see Max FPS × the multiplier."
+                        com.winlator.star.ui.simple.T("Caps the game's frame rate. With LSFG Native or Win-FG Native on, you'll see Max FPS × the multiplier.")
                 },
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 fontSize = 11.sp,
@@ -3822,7 +3807,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         val nativeFgLocksVrr by state.nativeFgLocks.collectAsState()
         val fgAutoTurnedOn by state.fgAutoTurnedOn.collectAsState()
         val fgAutoPerGame by state.fgAutoPerGame.collectAsState()
-        ToggleRow("Auto (match FPS)", matchRefreshOn && vrrSupported, enabled = vrrSupported) {
+        ToggleRow(com.winlator.star.ui.simple.T("Auto (match FPS)"), matchRefreshOn && vrrSupported, enabled = vrrSupported) {
             matchRefreshOn = it
             state.setMatchRefreshRate(it)
             state.onMatchRefreshChange?.run()
@@ -3838,24 +3823,24 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         Text(
             when {
                 !vrrSupported ->
-                    "Unavailable — this display has a single refresh rate, so there's nothing to match."
+                    com.winlator.star.ui.simple.T("Unavailable — this display has a single refresh rate, so there's nothing to match.")
                 matchRefreshOn && nativeFgLocksVrr && fgAutoTurnedOn ->
-                    "Auto was turned on for frame generation — the display follows Max FPS × multiplier. " +
-                        (if (fgAutoPerGame) "Turn it off if you prefer; this game will remember."
-                         else "Turn it off if you prefer (for this session).")
+                    com.winlator.star.ui.simple.T("Auto was turned on for frame generation — the display follows Max FPS × multiplier. ") +
+                        (if (fgAutoPerGame) com.winlator.star.ui.simple.T("Turn it off if you prefer; this game will remember.")
+                         else com.winlator.star.ui.simple.T("Turn it off if you prefer (for this session)."))
                 matchRefreshOn && nativeFgLocksVrr ->
-                    "Auto is on — with frame generation running, the display follows Max FPS × multiplier."
+                    com.winlator.star.ui.simple.T("Auto is on — with frame generation running, the display follows Max FPS × multiplier.")
                 nativeFgLocksVrr ->
-                    (if (fgAutoPerGame) "Auto is off for this game while frame generation runs. "
-                     else "Auto is off while frame generation runs. ") +
-                        "Turn it on to fit the screen to Max FPS × multiplier." +
-                        (if (manualRefreshRate > 0) " Display locked to ${manualRefreshRate} Hz." else "")
+                    (if (fgAutoPerGame) com.winlator.star.ui.simple.T("Auto is off for this game while frame generation runs. ")
+                     else com.winlator.star.ui.simple.T("Auto is off while frame generation runs. ")) +
+                        com.winlator.star.ui.simple.T("Turn it on to fit the screen to Max FPS × multiplier.") +
+                        (if (manualRefreshRate > 0) com.winlator.star.ui.simple.T(" Display locked to %1$s Hz.", manualRefreshRate) else "")
                 matchRefreshOn ->
-                    "Auto is on — the display follows your FPS."
+                    com.winlator.star.ui.simple.T("Auto is on — the display follows your FPS.")
                 manualRefreshRate > 0 ->
-                    "Display locked to ${manualRefreshRate} Hz."
+                    com.winlator.star.ui.simple.T("Display locked to %1$s Hz.", manualRefreshRate)
                 else ->
-                    "Pick a rate to lock the display, or turn Auto on to follow your FPS."
+                    com.winlator.star.ui.simple.T("Pick a rate to lock the display, or turn Auto on to follow your FPS.")
             },
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
             fontSize = 11.sp,
@@ -3867,20 +3852,20 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
     if (hudEnabled) {
         HudGroupLabel("HUD")
 
-        CollapsibleSection("Style & Size") {
-            HudChipRow("HUD style", listOf("Classic", "GameHub", "GameNative", "Fusion"), styles.indexOf(hudStyle).coerceAtLeast(0)) { hudStyle = styles[it]; apply() }
+        CollapsibleSection(com.winlator.star.ui.simple.T("Style & Size")) {
+            HudChipRow(com.winlator.star.ui.simple.T("HUD style"), listOf(com.winlator.star.ui.simple.T("Classic"), "GameHub", "GameNative", "Fusion"), styles.indexOf(hudStyle).coerceAtLeast(0)) { hudStyle = styles[it]; apply() }
             Text(
                 when (hudStyle) {
-                    "gamehub" -> "Rich overlay: skins, colored fields, live FPS graph. Style change applies on next launch."
-                    "gamenative" -> "GameNative-style overlay: compact pill or stacked list with live graphs. Style change applies on next launch."
-                    "fusion" -> "Fusion overlay: one color-coded look in 5 sizes with percentile lows, VRAM + a Mega everything-view. Tap the HUD to cycle size."
-                    else -> "Classic Bannerlator overlay."
+                    "gamehub" -> com.winlator.star.ui.simple.T("Rich overlay: skins, colored fields, live FPS graph. Style change applies on next launch.")
+                    "gamenative" -> com.winlator.star.ui.simple.T("GameNative-style overlay: compact pill or stacked list with live graphs. Style change applies on next launch.")
+                    "fusion" -> com.winlator.star.ui.simple.T("Fusion overlay: one color-coded look in 5 sizes with percentile lows, VRAM + a Mega everything-view. Tap the HUD to cycle size.")
+                    else -> com.winlator.star.ui.simple.T("Classic Bannerlator overlay.")
                 },
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), fontSize = 11.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 4.dp)
             )
             if (fusion) {
-                HudChipRow("Size", listOf("Full", "Tiles", "Pill", "Minimal", "Mega", "Bar"), fusionSizes.indexOf(fusionSize).coerceAtLeast(0)) { fusionSize = fusionSizes[it]; apply() }
+                HudChipRow(com.winlator.star.ui.simple.T("Size"), listOf(com.winlator.star.ui.simple.T("Full"), com.winlator.star.ui.simple.T("Tiles"), com.winlator.star.ui.simple.T("Pill"), com.winlator.star.ui.simple.T("Minimal"), "Mega", com.winlator.star.ui.simple.T("Bar")), fusionSizes.indexOf(fusionSize).coerceAtLeast(0)) { fusionSize = fusionSizes[it]; apply() }
             }
         }
 
@@ -3892,75 +3877,75 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         fun show(label: String, styleOk: Boolean): Boolean = if (fusion) label in fusionChips else styleOk
         val metricChips = buildList<Triple<String, Boolean, () -> Unit>> {
             if (show("FPS", true)) add(Triple("FPS", showFPS) { showFPS = !showFPS; apply() })
-            if (show("FPS graph", rich)) add(Triple("FPS graph", showGraph) { showGraph = !showGraph; apply() })
+            if (show("FPS graph", rich)) add(Triple(com.winlator.star.ui.simple.T("FPS graph"), showGraph) { showGraph = !showGraph; apply() })
             if (show("CPU", true)) add(Triple("CPU", showCPU) { showCPU = !showCPU; apply() })
-            if (!fusion && gameNative) add(Triple("CPU graph", showCpuGraph) { showCpuGraph = !showCpuGraph; apply() })
+            if (!fusion && gameNative) add(Triple(com.winlator.star.ui.simple.T("CPU graph"), showCpuGraph) { showCpuGraph = !showCpuGraph; apply() })
             if (show("GPU", true)) add(Triple("GPU", showGPU) { showGPU = !showGPU; apply() })
-            if (!fusion && gameNative) add(Triple("GPU graph", showGpuGraph) { showGpuGraph = !showGpuGraph; apply() })
+            if (!fusion && gameNative) add(Triple(com.winlator.star.ui.simple.T("GPU graph"), showGpuGraph) { showGpuGraph = !showGpuGraph; apply() })
             if (show("VRAM", false)) add(Triple("VRAM", showVram) { showVram = !showVram; apply() })
             if (show("RAM", true)) add(Triple("RAM", showRAM) { showRAM = !showRAM; apply() })
-            if (show("Power", true)) add(Triple("Power", showPower) { showPower = !showPower; apply() })
-            if (show("Temp", true)) add(Triple("Temp", showTemp) { showTemp = !showTemp; apply() })
-            if (show("GPU temp", gameNative)) add(Triple("GPU temp", showGpuTemp) { showGpuTemp = !showGpuTemp; apply() })
-            if (show("Battery", gameNative)) add(Triple("Battery", showBattery) { showBattery = !showBattery; apply() })
-            if (!fusion && gameNative) add(Triple("Runtime", showRuntime) { showRuntime = !showRuntime; apply() })
-            if (show("0.01% low", false)) add(Triple("0.01% low", showLow001) { showLow001 = !showLow001; apply() })
-            if (show("FPS .1", false)) add(Triple("FPS .1", fpsDecimal) { fpsDecimal = !fpsDecimal; apply() })
+            if (show("Power", true)) add(Triple(com.winlator.star.ui.simple.T("Power"), showPower) { showPower = !showPower; apply() })
+            if (show("Temp", true)) add(Triple(com.winlator.star.ui.simple.T("Temp"), showTemp) { showTemp = !showTemp; apply() })
+            if (show("GPU temp", gameNative)) add(Triple(com.winlator.star.ui.simple.T("GPU temp"), showGpuTemp) { showGpuTemp = !showGpuTemp; apply() })
+            if (show("Battery", gameNative)) add(Triple(com.winlator.star.ui.simple.T("Battery"), showBattery) { showBattery = !showBattery; apply() })
+            if (!fusion && gameNative) add(Triple(com.winlator.star.ui.simple.T("Runtime"), showRuntime) { showRuntime = !showRuntime; apply() })
+            if (show("0.01% low", false)) add(Triple(com.winlator.star.ui.simple.T("0.01% low"), showLow001) { showLow001 = !showLow001; apply() })
+            if (show("FPS .1", false)) add(Triple(com.winlator.star.ui.simple.T("FPS .1"), fpsDecimal) { fpsDecimal = !fpsDecimal; apply() })
             // Fusion Mega-only metrics
-            if (show("Per-core", false)) add(Triple("Per-core", showPerCore) { showPerCore = !showPerCore; apply() })
+            if (show("Per-core", false)) add(Triple(com.winlator.star.ui.simple.T("Per-core"), showPerCore) { showPerCore = !showPerCore; apply() })
             if (show("Swap", false)) add(Triple("Swap", showSwap) { showSwap = !showSwap; apply() })
-            if (show("Network", false)) add(Triple("Network", showNet) { showNet = !showNet; apply() })
-            if (show("Resolution", false)) add(Triple("Resolution", showResolution) { showResolution = !showResolution; apply() })
+            if (show("Network", false)) add(Triple(com.winlator.star.ui.simple.T("Network"), showNet) { showNet = !showNet; apply() })
+            if (show("Resolution", false)) add(Triple(com.winlator.star.ui.simple.T("Resolution"), showResolution) { showResolution = !showResolution; apply() })
             if (show("Proton", false)) add(Triple("Proton", showProton) { showProton = !showProton; apply() })
-            if (show("Wrapper", false)) add(Triple("Wrapper", showWrapper) { showWrapper = !showWrapper; apply() })
-            if (show("DX ver", false)) add(Triple("DX ver", showDxVer) { showDxVer = !showDxVer; apply() })
-            if (show("Session", false)) add(Triple("Session", showSession) { showSession = !showSession; apply() })
+            if (show("Wrapper", false)) add(Triple(com.winlator.star.ui.simple.T("Wrapper"), showWrapper) { showWrapper = !showWrapper; apply() })
+            if (show("DX ver", false)) add(Triple(com.winlator.star.ui.simple.T("DX ver"), showDxVer) { showDxVer = !showDxVer; apply() })
+            if (show("Session", false)) add(Triple(com.winlator.star.ui.simple.T("Session"), showSession) { showSession = !showSession; apply() })
             // Clock: gamenative's own chip, and every Fusion size (subtle corner readout)
-            if (show("Clock", gameNative)) add(Triple("Clock", showClock) { showClock = !showClock; apply() })
-            if (show("Engine", true)) add(Triple("Engine", showEngine) { showEngine = !showEngine; apply() })
-            if (show("GPU model", rich)) add(Triple("GPU model", showGpuModel) { showGpuModel = !showGpuModel; apply() })
-            if (!fusion && gameHub) add(Triple("Dual battery", dualBattery) { dualBattery = !dualBattery; apply() })
+            if (show("Clock", gameNative)) add(Triple(com.winlator.star.ui.simple.T("Clock"), showClock) { showClock = !showClock; apply() })
+            if (show("Engine", true)) add(Triple(com.winlator.star.ui.simple.T("Engine"), showEngine) { showEngine = !showEngine; apply() })
+            if (show("GPU model", rich)) add(Triple(com.winlator.star.ui.simple.T("GPU model"), showGpuModel) { showGpuModel = !showGpuModel; apply() })
+            if (!fusion && gameHub) add(Triple(com.winlator.star.ui.simple.T("Dual battery"), dualBattery) { dualBattery = !dualBattery; apply() })
             // Global appearance control, shown for every style/size.
-            add(Triple("Lock in place", hudLocked) { hudLocked = !hudLocked; apply() })
+            add(Triple(com.winlator.star.ui.simple.T("Lock in place"), hudLocked) { hudLocked = !hudLocked; apply() })
         }
 
-        CollapsibleSection("Metrics", lead = "${metricChips.count { it.second }} on") {
+        CollapsibleSection(com.winlator.star.ui.simple.T("Metrics"), lead = "已开启 ${metricChips.count { it.second }} 项") {
             ModeChipGrid(metricChips, perRow = 3)
         }
 
-        CollapsibleSection("Appearance") {
-            LabeledSlider("HUD Scale", scaleValue, 50f..150f, { scaleValue = it }, { apply() }, format = { "${it.toInt()}%" })
-            if (rich) LabeledSlider("HUD Opacity", opacityValue, 0f..100f, { opacityValue = it }, { apply() }, format = { "${it.toInt()}%" })
-            else LabeledSlider("HUD Transparency", transValue, 0f..50f, { transValue = it }, { apply() }, format = { "${it.toInt()}" })
+        CollapsibleSection(com.winlator.star.ui.simple.T("Appearance")) {
+            LabeledSlider(com.winlator.star.ui.simple.T("HUD Scale"), scaleValue, 50f..150f, { scaleValue = it }, { apply() }, format = { "${it.toInt()}%" })
+            if (rich) LabeledSlider(com.winlator.star.ui.simple.T("HUD Opacity"), opacityValue, 0f..100f, { opacityValue = it }, { apply() }, format = { "${it.toInt()}%" })
+            else LabeledSlider(com.winlator.star.ui.simple.T("HUD Transparency"), transValue, 0f..50f, { transValue = it }, { apply() }, format = { "${it.toInt()}" })
             if (gameHub) {
-                HudChipRow("HUD skin", listOf("Classic", "Neon", "Mono"), skins.indexOf(skin)) { skin = skins[it]; apply() }
-                HudChipRow("HUD color", listOf("Soft", "Mid", "Vivid"), colors.indexOf(color)) { color = colors[it]; apply() }
-                LabeledSlider("HUD outline", outlineValue, 0f..100f, { outlineValue = it }, { apply() }, format = { "${it.toInt()}" })
-                HudChipRow("Outline color", listOf("Gray", "Accent"), if (outlineAccent) 1 else 0) { outlineAccent = it == 1; apply() }
+                HudChipRow(com.winlator.star.ui.simple.T("HUD skin"), listOf(com.winlator.star.ui.simple.T("Classic"), com.winlator.star.ui.simple.T("Neon"), com.winlator.star.ui.simple.T("Mono")), skins.indexOf(skin)) { skin = skins[it]; apply() }
+                HudChipRow(com.winlator.star.ui.simple.T("HUD color"), listOf(com.winlator.star.ui.simple.T("Soft"), com.winlator.star.ui.simple.T("Mid"), com.winlator.star.ui.simple.T("Vivid")), colors.indexOf(color)) { color = colors[it]; apply() }
+                LabeledSlider(com.winlator.star.ui.simple.T("HUD outline"), outlineValue, 0f..100f, { outlineValue = it }, { apply() }, format = { "${it.toInt()}" })
+                HudChipRow(com.winlator.star.ui.simple.T("Outline color"), listOf(com.winlator.star.ui.simple.T("Gray"), com.winlator.star.ui.simple.T("Accent")), if (outlineAccent) 1 else 0) { outlineAccent = it == 1; apply() }
             } else if (gameNative || fusion) {
-                HudChipRow("HUD color", listOf("Soft", "Mid", "Vivid"), colors.indexOf(color)) { color = colors[it]; apply() }
-                LabeledSlider("HUD outline", outlineValue, 0f..100f, { outlineValue = it }, { apply() }, format = { "${it.toInt()}" })
-                HudChipRow("Outline color", listOf("Gray", "Accent"), if (outlineAccent) 1 else 0) { outlineAccent = it == 1; apply() }
+                HudChipRow(com.winlator.star.ui.simple.T("HUD color"), listOf(com.winlator.star.ui.simple.T("Soft"), com.winlator.star.ui.simple.T("Mid"), com.winlator.star.ui.simple.T("Vivid")), colors.indexOf(color)) { color = colors[it]; apply() }
+                LabeledSlider(com.winlator.star.ui.simple.T("HUD outline"), outlineValue, 0f..100f, { outlineValue = it }, { apply() }, format = { "${it.toInt()}" })
+                HudChipRow(com.winlator.star.ui.simple.T("Outline color"), listOf(com.winlator.star.ui.simple.T("Gray"), com.winlator.star.ui.simple.T("Accent")), if (outlineAccent) 1 else 0) { outlineAccent = it == 1; apply() }
             }
         }
 
         // ── Temperature display ── only worth a section when a temperature is actually on screen.
         if (showTemp || ((gameNative || fusion) && (showGpuTemp || showBattery))) {
-            CollapsibleSection("Alerts & Temp") {
-                HudChipRow("Temp unit", listOf("°C", "°F"), if (tempUnitF) 1 else 0) {
+            CollapsibleSection(com.winlator.star.ui.simple.T("Alerts & Temp")) {
+                HudChipRow(com.winlator.star.ui.simple.T("Temp unit"), listOf("°C", "°F"), if (tempUnitF) 1 else 0) {
                     tempUnitF = it == 1; apply()
                 }
                 val bandMode = if (!tempBands) 0 else if (tempAuto) 1 else 2
-                HudChipRow("Danger colors", listOf("Off", "Auto", "Manual"), bandMode) {
+                HudChipRow(com.winlator.star.ui.simple.T("Danger colors"), listOf(com.winlator.star.ui.simple.T("Off"), com.winlator.star.ui.simple.T("Auto"), com.winlator.star.ui.simple.T("Manual")), bandMode) {
                     tempBands = it != 0
                     tempAuto = it != 2
                     apply()
                 }
                 Text(
                     when (bandMode) {
-                        0 -> "Temperatures use their normal color."
-                        1 -> "Thresholds read from your device's own thermal trip points, falling back to safe defaults."
-                        else -> "Set the red point per sensor; amber sits just below it."
+                        0 -> com.winlator.star.ui.simple.T("Temperatures use their normal color.")
+                        1 -> com.winlator.star.ui.simple.T("Thresholds read from your device's own thermal trip points, falling back to safe defaults.")
+                        else -> com.winlator.star.ui.simple.T("Set the red point per sensor; amber sits just below it.")
                     },
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), fontSize = 11.sp,
                     modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 4.dp)
@@ -3968,15 +3953,15 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
                 if (bandMode == 2) {
                     // Only the red point is exposed; amber is derived. Nobody knows their preferred amber
                     // in the abstract, and three sliders beat six. Values are always °C.
-                    LabeledSlider("CPU red at", tempRedCpu, 50f..110f, { tempRedCpu = it }, { apply() }, format = { "${it.toInt()}°C" })
+                    LabeledSlider(com.winlator.star.ui.simple.T("CPU red at"), tempRedCpu, 50f..110f, { tempRedCpu = it }, { apply() }, format = { "${it.toInt()}°C" })
                     if ((gameNative || fusion) && showGpuTemp)
-                        LabeledSlider("GPU red at", tempRedGpu, 50f..110f, { tempRedGpu = it }, { apply() }, format = { "${it.toInt()}°C" })
-                    LabeledSlider("Battery red at", tempRedBat, 35f..60f, { tempRedBat = it }, { apply() }, format = { "${it.toInt()}°C" })
+                        LabeledSlider(com.winlator.star.ui.simple.T("GPU red at"), tempRedGpu, 50f..110f, { tempRedGpu = it }, { apply() }, format = { "${it.toInt()}°C" })
+                    LabeledSlider(com.winlator.star.ui.simple.T("Battery red at"), tempRedBat, 35f..60f, { tempRedBat = it }, { apply() }, format = { "${it.toInt()}°C" })
                 }
             }
         }
 
-        CollapsibleSection("Tools") {
+        CollapsibleSection(com.winlator.star.ui.simple.T("Tools")) {
             // General HUD action (every style): export a device sensor report silently to Downloads, so
             // an owner can report which sysfs nodes their SoC actually exposes for any metric showing "—".
             val diagContext = LocalContext.current
@@ -3984,7 +3969,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
                 Text("导出 HUD 诊断")
             }
             Text(
-                "Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder.",
+                com.winlator.star.ui.simple.T("Saves a sensor report (CPU/GPU/temp/VRAM…) straight to your Downloads folder."),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), fontSize = 11.sp,
                 modifier = Modifier.padding(start = 4.dp, top = 2.dp)
             )
@@ -4176,7 +4161,7 @@ internal fun ControlsContent(
     val controlsFollowTheme by state.controlsFollowTheme.collectAsState()
     val initControlsAccent by state.controlsAccentColor.collectAsState()
 
-    SectionHeader("Controls")
+    SectionHeader(com.winlator.star.ui.simple.T("Controls"))
 
     // Four unrelated feature areas live under this tab, so they're segmented rather than stacked —
     // exactly one renders at a time. ModeChipGrid is already the drawer's segmented-control language
@@ -4185,8 +4170,8 @@ internal fun ControlsContent(
     // "Pad" (live controller settings) exists only where LiveControllerSession runs: a Wine session.
     val padSupported = XServerDialogState.pad.collectAsState().value.supported
     val subTabs = listOf(
-        0 to "Touch", 1 to "Mouse", 2 to "Vibration", 3 to "Gyro", 4 to "Players", 5 to stringResource(R.string.swipe_tab),
-        6 to "Pad",
+        0 to com.winlator.star.ui.simple.T("Touch"), 1 to com.winlator.star.ui.simple.T("Mouse"), 2 to com.winlator.star.ui.simple.T("Vibration"), 3 to com.winlator.star.ui.simple.T("Gyro"), 4 to com.winlator.star.ui.simple.T("Players"), 5 to stringResource(R.string.swipe_tab),
+        6 to com.winlator.star.ui.simple.T("Pad"),
     ).filter { (i, _) -> (pointerAndTouch || i !in setOf(0, 1, 5)) && (playerSlots || i != 4) && (padSupported || i != 6) }
     // A sub-tab this session doesn't offer falls back to the first one it does.
     LaunchedEffect(subTab, subTabs.size) {
@@ -4204,7 +4189,7 @@ internal fun ControlsContent(
     var showTouchscreen by remember(initTouchscreen) { mutableStateOf(initTouchscreen) }
     var timeoutEnabled by remember(initTimeout) { mutableStateOf(initTimeout) }
     var hapticsEnabled by remember(initHaptics) { mutableStateOf(initHaptics) }
-    val allItems = listOf("-- Disabled --") + profiles
+    val allItems = listOf(com.winlator.star.ui.simple.T("-- Disabled --")) + profiles
     var dropdownExpanded by remember { mutableStateOf(false) }
 
     when (if (subTabs.any { it.first == subTab }) subTab else subTabs.first().first) {
@@ -4216,7 +4201,7 @@ internal fun ControlsContent(
             val anchorFocus0 = remember { androidx.compose.ui.focus.FocusRequester() }
             ExposedDropdownMenuBox(expanded = dropdownExpanded, onExpandedChange = { dropdownExpanded = it }) {
                 OutlinedTextField(
-                    value = allItems.getOrElse(selectedIdx) { "-- Disabled --" },
+                    value = allItems.getOrElse(selectedIdx) { com.winlator.star.ui.simple.T("-- Disabled --") },
                     onValueChange = {}, readOnly = true,
                     label = { Text("方案", color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
@@ -4241,15 +4226,15 @@ internal fun ControlsContent(
             // packed as chips rather than full-width switch rows to keep the sub-tab short.
             ToggleChipGrid(
                 listOf(
-                    ToggleChipItem("Touch Controls", showTouchscreen) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Touch Controls"), showTouchscreen) {
                         showTouchscreen = it
                         XServerDialogState.onInputControlsConfirm?.invoke(selectedIdx, showTouchscreen, timeoutEnabled, hapticsEnabled)
                     },
-                    ToggleChipItem("Timeout", timeoutEnabled) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Timeout"), timeoutEnabled) {
                         timeoutEnabled = it
                         XServerDialogState.onInputControlsConfirm?.invoke(selectedIdx, showTouchscreen, timeoutEnabled, hapticsEnabled)
                     },
-                    ToggleChipItem("Haptics", hapticsEnabled) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Haptics"), hapticsEnabled) {
                         hapticsEnabled = it
                         XServerDialogState.onInputControlsConfirm?.invoke(selectedIdx, showTouchscreen, timeoutEnabled, hapticsEnabled)
                     },
@@ -4276,7 +4261,7 @@ internal fun ControlsContent(
             Spacer(Modifier.height(4.dp))
             ToggleChipGrid(
                 listOf(
-                    ToggleChipItem("App Theme", controlsFollowTheme) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("App Theme"), controlsFollowTheme) {
                         state.setControlsFollowTheme(it)
                         state.onControlsColorChange?.run()
                     }
@@ -4306,11 +4291,11 @@ internal fun ControlsContent(
                 enabled = selectedIdx > 0,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
-            ) { Text("Profile Settings\u2026") }
+            ) { Text(com.winlator.star.ui.simple.T("Profile Settings\u2026")) }
 
             Spacer(Modifier.height(4.dp))
 
-            AccentButton("Apply & Close") {
+            AccentButton(com.winlator.star.ui.simple.T("Apply & Close")) {
                 XServerDialogState.onInputControlsConfirm?.invoke(selectedIdx, showTouchscreen, timeoutEnabled, hapticsEnabled)
                 state.onClose?.run()
                 Unit
@@ -4327,9 +4312,9 @@ internal fun ControlsContent(
             Spacer(Modifier.height(4.dp))
             ModeChipGrid(
                 listOf(
-                    Triple<String, Boolean, () -> Unit>("Touchpad", touchMode == "touchpad") { state.onTouchMode?.accept("touchpad") },
-                    Triple<String, Boolean, () -> Unit>("Direct", touchMode == "direct") { state.onTouchMode?.accept("direct") },
-                    Triple<String, Boolean, () -> Unit>("Touchscreen", touchMode == "touchscreen") { state.onTouchMode?.accept("touchscreen") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Touchpad"), touchMode == "touchpad") { state.onTouchMode?.accept("touchpad") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Direct"), touchMode == "direct") { state.onTouchMode?.accept("direct") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Touchscreen"), touchMode == "touchscreen") { state.onTouchMode?.accept("touchscreen") },
                 ),
                 perRow = 3
             )
@@ -4338,9 +4323,9 @@ internal fun ControlsContent(
             Spacer(Modifier.height(4.dp))
             ModeChipGrid(
                 listOf(
-                    Triple<String, Boolean, () -> Unit>("Auto", aimMode == "auto") { state.onAimMode?.accept("auto") },
-                    Triple<String, Boolean, () -> Unit>("On", aimMode == "on") { state.onAimMode?.accept("on") },
-                    Triple<String, Boolean, () -> Unit>("Off", aimMode == "off") { state.onAimMode?.accept("off") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Auto"), aimMode == "auto") { state.onAimMode?.accept("auto") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Auto"), aimMode == "on") { state.onAimMode?.accept("on") },
+                    Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Off"), aimMode == "off") { state.onAimMode?.accept("off") },
                 ),
                 perRow = 3
             )
@@ -4350,10 +4335,10 @@ internal fun ControlsContent(
             // drawer keeps rendering so the chip's new on/off state is visible where you tapped it.
             ToggleChipGrid(
                 listOf(
-                    ToggleChipItem("Disable Mouse", isMouseDisabled) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Disable Mouse"), isMouseDisabled) {
                         state.onDisableMouse?.run()
                     },
-                    ToggleChipItem("Auto-hide Cursor", cursorAutoHide) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Auto-hide Cursor"), cursorAutoHide) {
                         state.setCursorAutoHide(it); state.onCursorAutoHideChange?.run()
                     },
                 ),
@@ -4363,7 +4348,7 @@ internal fun ControlsContent(
             if (cursorAutoHide) {
                 val initHideMs by state.cursorAutoHideMs.collectAsState()
                 var hideMs by remember(initHideMs) { mutableIntStateOf(initHideMs) }
-                IntSlider("Hide After (ms)", hideMs, 500..10000,
+                IntSlider(com.winlator.star.ui.simple.T("Hide After (ms)"), hideMs, 500..10000,
                     onValueChange = { hideMs = it },
                     onValueChangeFinished = {
                         state.setCursorAutoHideMs(hideMs); state.onCursorAutoHideChange?.run()
@@ -4375,7 +4360,7 @@ internal fun ControlsContent(
             if (isWaylandSession) {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Wayland: mouse deltas go to the compositor; a game that locks the pointer receives them as relative motion",
+                    com.winlator.star.ui.simple.T("Wayland: mouse deltas go to the compositor; a game that locks the pointer receives them as relative motion"),
                     color = LocalAccentDim.current,
                     fontSize = 11.sp,
                     lineHeight = 13.sp
@@ -4397,7 +4382,7 @@ internal fun ControlsContent(
             val vibrationMasterOn by XServerDialogState.vibrationMasterEnabled.collectAsState()
             ToggleChipGrid(
                 listOf(
-                    ToggleChipItem("Enabled", vibrationMasterOn) {
+                    ToggleChipItem(com.winlator.star.ui.simple.T("Enabled"), vibrationMasterOn) {
                         XServerDialogState.setVibrationMasterEnabled(it)
                         XServerDialogState.onVibrationMasterChanged?.invoke(it)
                     }
@@ -4412,7 +4397,7 @@ internal fun ControlsContent(
                 var vibrationMode by remember(initVibrationMode) { mutableIntStateOf(initVibrationMode) }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Rumble Target",
+                    com.winlator.star.ui.simple.T("Rumble Target"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -4426,7 +4411,7 @@ internal fun ControlsContent(
                 if (vibrationMode != 0) {
                     val initVibrationIntensity by XServerDialogState.vibrationIntensity.collectAsState()
                     var vibrationIntensity by remember(initVibrationIntensity) { mutableIntStateOf(initVibrationIntensity) }
-                    IntSlider("Intensity", vibrationIntensity, 0..100,
+                    IntSlider(com.winlator.star.ui.simple.T("Intensity"), vibrationIntensity, 0..100,
                         onValueChange = { vibrationIntensity = it },
                         onValueChangeFinished = {
                             XServerDialogState.setVibrationIntensity(vibrationIntensity)
@@ -4506,7 +4491,7 @@ private fun SwipeSection(state: XServerDrawerState) {
     Text(stringResource(R.string.swipe_tab), color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(4.dp))
     Text(
-        "Slide a finger onto a control to press it — chain buttons and roll the d-pad without lifting.",
+        com.winlator.star.ui.simple.T("Slide a finger onto a control to press it — chain buttons and roll the d-pad without lifting."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -4548,7 +4533,7 @@ private fun PlayersSection() {
     Text("玩家槽位", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(4.dp))
     Text(
-        "Assign each device to a player, or ignore it. Applied immediately and saved for this container.",
+        com.winlator.star.ui.simple.T("Assign each device to a player, or ignore it. Applied immediately and saved for this container."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -4564,7 +4549,7 @@ private fun PlayersSection() {
     ) { Text("物理手柄测试 / 绑定") }
     Spacer(Modifier.height(4.dp))
     Text(
-        "Test each physical controller, remap its buttons, and confirm every input registers.",
+        com.winlator.star.ui.simple.T("Test each physical controller, remap its buttons, and confirm every input registers."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -4572,7 +4557,7 @@ private fun PlayersSection() {
 
     if (rows.isEmpty()) {
         Text(
-            "No input devices detected.",
+            com.winlator.star.ui.simple.T("No input devices detected."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -4599,7 +4584,7 @@ private fun PlayersSection() {
         shape = RoundedCornerShape(10.dp),
     ) { Text("重置输入") }
     Text(
-        "Re-handshake controllers & on-screen if input stops responding.",
+        com.winlator.star.ui.simple.T("Re-handshake controllers & on-screen if input stops responding."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -4615,17 +4600,17 @@ private fun PlayerSlotRowItem(row: XServerDialogState.PlayerSlotRow) {
     // SLOT_AUTO / 0..3 / SLOT_IGNORE — the exact contract of onPlayerSlotChanged.
     val options = remember {
         buildList {
-            add("Auto" to XServerDialogState.SLOT_AUTO)
-            for (i in 0 until 4) add("Player ${i + 1}" to i)
-            add("Ignore" to XServerDialogState.SLOT_IGNORE)
+            add(com.winlator.star.ui.simple.T("Auto") to XServerDialogState.SLOT_AUTO)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            add(com.winlator.star.ui.simple.T("Ignore") to XServerDialogState.SLOT_IGNORE)
         }
     }
-    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: "Auto"
+    val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: com.winlator.star.ui.simple.T("Auto")
 
     val subtitle = when {
-        row.currentSlot >= 0 -> "Currently Player ${row.currentSlot + 1}"
-        row.override == XServerDialogState.SLOT_IGNORE -> "Ignored"
-        else -> "Unassigned"
+        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1$s", row.currentSlot + 1)
+        row.override == XServerDialogState.SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
+        else -> com.winlator.star.ui.simple.T("Unassigned")
     }
 
     var expanded by remember(row.descriptor, row.override) { mutableStateOf(false) }
@@ -4640,7 +4625,7 @@ private fun PlayerSlotRowItem(row: XServerDialogState.PlayerSlotRow) {
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            subtitle + if (row.isOnScreen) " · on-screen controls" else "",
+            subtitle + if (row.isOnScreen) com.winlator.star.ui.simple.T(" · on-screen controls") else "",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -4681,7 +4666,7 @@ private fun PlayerSlotRowItem(row: XServerDialogState.PlayerSlotRow) {
 
 // How a change reaches the game: "Live" (at once), "Reconnects controller" (the pad leaves and comes
 // back with the change) or "Restart required" (the next launch).
-private enum class PadApply(val label: String) { LIVE("Live"), RECONNECT("Reconnects controller"), RESTART("Restart required") }
+private enum class PadApply(val label: String) { LIVE(com.winlator.star.ui.simple.T("Live")), RECONNECT(com.winlator.star.ui.simple.T("Reconnects controller")), RESTART(com.winlator.star.ui.simple.T("Restart required")) }
 
 @Composable
 private fun PadRowHeader(title: String, apply: PadApply, helpRes: Int) {
@@ -4700,7 +4685,7 @@ private fun PadRowHeader(title: String, apply: PadApply, helpRes: Int) {
                 .padding(horizontal = 6.dp, vertical = 2.dp)
         )
         IconButton(onClick = { showHelp = true }, modifier = Modifier.size(28.dp)) {
-            Icon(Icons.Default.Help, contentDescription = "What is this?",
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is this?"),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
         }
     }
@@ -4732,7 +4717,7 @@ private fun PadSection() {
     // reads once: switching to or from it applies on the next launch.
     val choices = remember { ControllerIdentity.wineChoices() }
     val identityApply = if (pad.nextLaunchOnly.contains("identity")) PadApply.RESTART else PadApply.RECONNECT
-    PadRowHeader("Controller type", identityApply, R.string.help_controller_identity)
+    PadRowHeader(com.winlator.star.ui.simple.T("Controller type"), identityApply, R.string.help_controller_identity)
     var identityExpanded by remember { mutableStateOf(false) }
     val identityLocked = pad.identityLockedReason != null
     val anchorFocus2 = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -4757,7 +4742,7 @@ private fun PadSection() {
         }
     }
     pad.identityLockedReason?.let { PadNote(it) }
-    if (pad.nextLaunchOnly.contains("identity")) PadNote("The Classic DirectInput pad switches in or out on the next launch.")
+    if (pad.nextLaunchOnly.contains("identity")) PadNote(com.winlator.star.ui.simple.T("The Classic DirectInput pad switches in or out on the next launch."))
 
     // Direct controller (core.DirectController): XInput and DirectInput together, Direct (BANNERIN) or
     // Wine's own. XInput reconnects the pad, DirectInput switches at once. DirectInput visibility is
@@ -4776,28 +4761,28 @@ private fun PadSection() {
         PadRowHeader(stringResource(R.string.direct_controller), if (live) PadApply.RECONNECT else PadApply.RESTART, R.string.help_direct_controller)
         ModeChipGrid(
             listOf(
-                Triple<String, Boolean, () -> Unit>("Direct", allDirect) { if (!allDirect) setAll(true) },
+                Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Direct"), allDirect) { if (!allDirect) setAll(true) },
                 Triple<String, Boolean, () -> Unit>("Wine", allWine) { if (!allWine) setAll(false) },
             ),
             perRow = 2
         )
-        if (!live) PadNote("Restart to apply.")
+        if (!live) PadNote(com.winlator.star.ui.simple.T("Restart to apply."))
     }
 
     // Stick updates: BANNERIN's pacing, live.
     Spacer(Modifier.height(8.dp))
-    PadRowHeader("Stick updates", PadApply.LIVE, R.string.help_stick_pacing)
+    PadRowHeader(com.winlator.star.ui.simple.T("Stick updates"), PadApply.LIVE, R.string.help_stick_pacing)
     val pacing = StickPacing.parse(pad.pacing) ?: StickPacing.DEFAULT
     val pacingLocked = pad.pacingLockedReason != null
     ModeChipGrid(
         listOf(
-            Triple<String, Boolean, () -> Unit>("Auto", pacing.mode == StickPacing.MODE_AUTO) {
+            Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Auto"), pacing.mode == StickPacing.MODE_AUTO) {
                 XServerDialogState.onPadPacing?.invoke(StickPacing(StickPacing.MODE_AUTO, StickPacing.AUTO_DEFAULT).format())
             },
-            Triple<String, Boolean, () -> Unit>("Fixed", pacing.mode == StickPacing.MODE_FIXED) {
+            Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Fixed"), pacing.mode == StickPacing.MODE_FIXED) {
                 XServerDialogState.onPadPacing?.invoke(StickPacing(StickPacing.MODE_FIXED, StickPacing.FIXED_DEFAULT).format())
             },
-            Triple<String, Boolean, () -> Unit>("Unpaced", pacing.mode == StickPacing.MODE_OFF) {
+            Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Unpaced"), pacing.mode == StickPacing.MODE_OFF) {
                 XServerDialogState.onPadPacing?.invoke(StickPacing(StickPacing.MODE_OFF, 0).format())
             },
         ),
@@ -4822,7 +4807,7 @@ private fun PadSection() {
             disabledIndices = setOfNotNull(0.takeIf { down == pacing }, 1.takeIf { up == pacing })
         )
     }
-    PadNote(if (pad.nowHz > 0) "Now: ${pad.nowHz} Hz" else "Now: no game reading the pad yet")
+    PadNote(if (pad.nowHz > 0) "当前：${pad.nowHz} Hz" else com.winlator.star.ui.simple.T("Now: no game reading the pad yet"))
     pad.pacingLockedReason?.let { PadNote(it) }
 
     // Pending bar: changes wait for the controller to reconnect (automatically shortly after the last
@@ -4837,15 +4822,15 @@ private fun PadSection() {
                 .padding(8.dp)
         ) {
             Text(
-                if (pad.reconnecting) "Reconnecting the controller…" else "The controller reconnects to apply this.",
+                if (pad.reconnecting) com.winlator.star.ui.simple.T("Reconnecting the controller…") else com.winlator.star.ui.simple.T("The controller reconnects to apply this."),
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface
             )
             if (!pad.reconnecting) {
                 Spacer(Modifier.height(6.dp))
                 ModeChipGrid(
                     listOf(
-                        Triple<String, Boolean, () -> Unit>("Reconnect now", true) { XServerDialogState.onPadReconnectNow?.run() },
-                        Triple<String, Boolean, () -> Unit>("Next launch", false) { XServerDialogState.onPadNextLaunch?.run() },
+                        Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Reconnect now"), true) { XServerDialogState.onPadReconnectNow?.run() },
+                        Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("Next launch"), false) { XServerDialogState.onPadNextLaunch?.run() },
                     ),
                     perRow = 2
                 )
@@ -4853,7 +4838,7 @@ private fun PadSection() {
         }
     }
     pad.nextLaunchOnly.filter { it != "identity" && it != "xinput" }.forEach { PadNote(it) }
-    if (pad.nextLaunchOnly.contains("xinput") && pad.xinputSwitchable) PadNote("XInput source applies on the next launch.")
+    if (pad.nextLaunchOnly.contains("xinput") && pad.xinputSwitchable) PadNote(com.winlator.star.ui.simple.T("XInput source applies on the next launch."))
 
     Spacer(Modifier.height(8.dp))
     SaveScopeFooter()
@@ -4870,17 +4855,17 @@ private fun SaveScopeFooter() {
         Spacer(Modifier.height(4.dp))
         ModeChipGrid(
             listOf(
-                Triple<String, Boolean, () -> Unit>("This game", scope.toGame) { XServerDialogState.onControllerSaveScope?.invoke(true) },
-                Triple<String, Boolean, () -> Unit>("All games in container", !scope.toGame) { XServerDialogState.onControllerSaveScope?.invoke(false) },
+                Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("This game"), scope.toGame) { XServerDialogState.onControllerSaveScope?.invoke(true) },
+                Triple<String, Boolean, () -> Unit>(com.winlator.star.ui.simple.T("All games in container"), !scope.toGame) { XServerDialogState.onControllerSaveScope?.invoke(false) },
             ),
             perRow = 2
         )
         Spacer(Modifier.height(4.dp))
     }
     PadNote(scope.lastSaved ?: when {
-        scope.gameName == null -> "Changes are saved for every game in ${scope.containerName}."
-        scope.toGame -> "Changes are saved for ${scope.gameName} only."
-        else -> "Changes are saved for every game in ${scope.containerName}."
+        scope.gameName == null -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1$s.", scope.containerName)
+        scope.toGame -> com.winlator.star.ui.simple.T("Changes are saved for %1$s only.", scope.gameName)
+        else -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1$s.", scope.containerName)
     })
 }
 
@@ -4900,7 +4885,7 @@ private fun TouchGestureSettings(state: XServerDrawerState) {
     Text("触控手势", color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
     Spacer(Modifier.height(2.dp))
     Text(
-        "Drag to box-select, hold for right click. Two-finger drag scrolls the wheel.",
+        com.winlator.star.ui.simple.T("Drag to box-select, hold for right click. Two-finger drag scrolls the wheel."),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -4908,10 +4893,10 @@ private fun TouchGestureSettings(state: XServerDrawerState) {
 
     ToggleChipGrid(
         listOf(
-            ToggleChipItem("Box Select", dragSelect) {
+            ToggleChipItem(com.winlator.star.ui.simple.T("Box Select"), dragSelect) {
                 state.setGestureDragSelect(it); state.onGestureConfigChange?.run()
             },
-            ToggleChipItem("Hold = Right", longPress) {
+            ToggleChipItem(com.winlator.star.ui.simple.T("Hold = Right"), longPress) {
                 state.setGestureLongPressRightClick(it); state.onGestureConfigChange?.run()
             },
         ),
@@ -4923,7 +4908,7 @@ private fun TouchGestureSettings(state: XServerDrawerState) {
     if (longPress) {
         val initHoldMs by state.gestureLongPressMs.collectAsState()
         var holdMs by remember(initHoldMs) { mutableIntStateOf(initHoldMs) }
-        IntSlider("Hold Delay", holdMs, 150..800,
+        IntSlider(com.winlator.star.ui.simple.T("Hold Delay"), holdMs, 150..800,
             onValueChange = { holdMs = it },
             onValueChangeFinished = {
                 state.setGestureLongPressMs(holdMs); state.onGestureConfigChange?.run()
@@ -5170,24 +5155,24 @@ private fun setGyroActivationModeLive(mode: Int, reflect: (Int) -> Unit) {
 @Composable
 private fun AdvancedContent(state: XServerDrawerState) {
     val linuxRuntimeSession by state.linuxRuntimeSession.collectAsState()
-    SectionHeader("Advanced")
+    SectionHeader(com.winlator.star.ui.simple.T("Advanced"))
 
-    AdvancedActionRow("Magnifier", R.drawable.icon_magnifier) {
+    AdvancedActionRow(com.winlator.star.ui.simple.T("Magnifier"), R.drawable.icon_magnifier) {
         state.onClose?.run(); state.onMagnifier?.run()
     }
     // Lists Wine's X11 windows; a Linux-runtime session has none.
     if (!linuxRuntimeSession) {
-        AdvancedActionRow("Active Windows", R.drawable.icon_active_windows) {
+        AdvancedActionRow(com.winlator.star.ui.simple.T("Active Windows"), R.drawable.icon_active_windows) {
             state.onClose?.run(); state.onActiveWindows?.run()
         }
     }
-    AdvancedActionRow("Debug Logs", R.drawable.icon_debug) {
+    AdvancedActionRow(com.winlator.star.ui.simple.T("Debug Logs"), R.drawable.icon_debug) {
         state.onClose?.run(); state.onLogs?.run()
     }
-    AdvancedActionRow("Picture-in-Picture", R.drawable.ic_picture_in_picture_alt) {
+    AdvancedActionRow(com.winlator.star.ui.simple.T("Picture-in-Picture"), R.drawable.ic_picture_in_picture_alt) {
         state.onClose?.run(); state.onPipMode?.run()
     }
-    AdvancedActionRow("Show Keyboard", R.drawable.icon_keyboard) {
+    AdvancedActionRow(com.winlator.star.ui.simple.T("Show Keyboard"), R.drawable.icon_keyboard) {
         state.onClose?.run(); state.onKeyboard?.run()
     }
 
@@ -5196,10 +5181,10 @@ private fun AdvancedContent(state: XServerDrawerState) {
     // ── Performance ── one entry that opens the full dashboard dialog (Form C). This REPLACES the
     // old inline toggle stack; every control still binds to the SAME XServerDrawerState flows and
     // perf/* objects — now inside PerformanceDashboardDialog — so it is a pure drop-in swap.
-    SectionHeader("Performance")
+    SectionHeader(com.winlator.star.ui.simple.T("Performance"))
     var showPerfDialog by remember { mutableStateOf(false) }
     AdvancedActionRow(
-        "Performance",
+        com.winlator.star.ui.simple.T("Performance"),
         R.drawable.ic_sidebar_performance,
         subtitle = "实时显示 CPU / GPU 频率、温度和内存（支持 Root 增强）。",
     ) { showPerfDialog = true }
@@ -5218,7 +5203,7 @@ private fun PerfOverrideLine(overridden: Boolean, onReset: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 1.dp, bottom = 6.dp)
     ) {
         Text(
-            if (overridden) "● Per-game override" else "○ Using global default",
+            if (overridden) "● 当前游戏覆盖" else com.winlator.star.ui.simple.T("○ Using global default"),
             fontSize = 10.sp,
             color = if (overridden) accent else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f)
@@ -5245,13 +5230,13 @@ private fun GpuClockLockRow(state: XServerDrawerState, overridden: Set<String>) 
     val granted = rootState == RootManager.RootState.GRANTED
     val enabled = granted || PerfGpuTurbo.isSupported
 
-    ToggleRow("Lock GPU to max clock", toggles[key] ?: false, enabled = enabled) { on ->
+    ToggleRow(com.winlator.star.ui.simple.T("Lock GPU to max clock"), toggles[key] ?: false, enabled = enabled) { on ->
         state.setRootToggle(key, on)
         state.onRootToggleChange?.accept(key, on)
     }
     if (!enabled) {
         Text(
-            "🔒 Needs an Adreno GPU, or root on other GPUs.",
+            com.winlator.star.ui.simple.T("🔒 Needs an Adreno GPU, or root on other GPUs."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
@@ -5282,13 +5267,13 @@ private fun RootPerformanceSection(state: XServerDrawerState) {
         }
     }
 
-    SectionHeader("Root Performance")
+    SectionHeader(com.winlator.star.ui.simple.T("Root Performance"))
 
     if (!granted) {
         Text(
             "🔒 " + when (rootState) {
-                RootManager.RootState.UNAVAILABLE -> "No root manager detected."
-                else -> "Grant root in App Settings → Performance to enable these."
+                RootManager.RootState.UNAVAILABLE -> com.winlator.star.ui.simple.T("No root manager detected.")
+                else -> com.winlator.star.ui.simple.T("Grant root in App Settings → Performance to enable these.")
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -5301,22 +5286,22 @@ private fun RootPerformanceSection(state: XServerDrawerState) {
         val temp = readouts["socTemp"] ?: "—"
         val fan = readouts["fanRpm"] ?: "—"
         Text(
-            "Gov $gov · GPU $gpu · SoC $temp · Fan $fan",
+            com.winlator.star.ui.simple.T("Gov %1$s · GPU %2$s · SoC %3$s · Fan %4$s", gov, gpu, temp, fan),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 6.dp)
         )
     }
 
-    RootToggleRow(PerfRootApplier.KEY_CPU_GOVERNOR, "CPU governor → performance", state, toggles, granted, harnessProven, overridden)
-    RootToggleRow(PerfRootApplier.KEY_CPU_FREQ_LOCK, "Lock CPU frequency to max", state, toggles, granted, harnessProven, overridden)
-    RootToggleRow(PerfRootApplier.KEY_CORES_ONLINE, "Keep all cores online", state, toggles, granted, harnessProven, overridden)
-    RootToggleRow(PerfRootApplier.KEY_THERMAL_DISABLE, "Disable thermal throttling", state, toggles, granted, harnessProven, overridden)
-    RootToggleRow(PerfRootApplier.KEY_FAN_MAX, "Fan to maximum", state, toggles, granted, harnessProven, overridden)
+    RootToggleRow(PerfRootApplier.KEY_CPU_GOVERNOR, com.winlator.star.ui.simple.T("CPU governor → performance"), state, toggles, granted, harnessProven, overridden)
+    RootToggleRow(PerfRootApplier.KEY_CPU_FREQ_LOCK, com.winlator.star.ui.simple.T("Lock CPU frequency to max"), state, toggles, granted, harnessProven, overridden)
+    RootToggleRow(PerfRootApplier.KEY_CORES_ONLINE, com.winlator.star.ui.simple.T("Keep all cores online"), state, toggles, granted, harnessProven, overridden)
+    RootToggleRow(PerfRootApplier.KEY_THERMAL_DISABLE, com.winlator.star.ui.simple.T("Disable thermal throttling"), state, toggles, granted, harnessProven, overridden)
+    RootToggleRow(PerfRootApplier.KEY_FAN_MAX, com.winlator.star.ui.simple.T("Fan to maximum"), state, toggles, granted, harnessProven, overridden)
 
     if (granted && !harnessProven) {
         Text(
-            "Thermal / fan locked until safety-revert is verified on this device.",
+            com.winlator.star.ui.simple.T("Thermal / fan locked until safety-revert is verified on this device."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -5326,12 +5311,12 @@ private fun RootPerformanceSection(state: XServerDrawerState) {
         Spacer(Modifier.height(6.dp))
         // TIER 1 — light, honest label. Drops file caches; the system reclaims cache automatically.
         AdvancedActionRow(
-            "Drop file caches", R.drawable.icon_task_manager,
+            com.winlator.star.ui.simple.T("Drop file caches"), R.drawable.icon_task_manager,
             subtitle = "清理文件缓存。可用内存变化通常不大，系统会自动回收。",
         ) { state.onFreeMemory?.run() }
         // TIER 2 — the real RAM free (root-only). `am kill-all` never touches the running game/system.
         AdvancedActionRow(
-            "Deep clean (free app memory)", R.drawable.icon_task_manager,
+            com.winlator.star.ui.simple.T("Deep clean (free app memory)"), R.drawable.icon_task_manager,
             subtitle = "强关后台应用释放可用内存，不会影响游戏和系统。",
         ) { state.onDeepClean?.run() }
     }
@@ -5423,7 +5408,7 @@ private fun TmContent() {
         onDispose { XServerDialogState.onTmDismissed?.run() }
     }
 
-    SectionHeader("Task Manager")
+    SectionHeader(com.winlator.star.ui.simple.T("Task Manager"))
 
     // Enriched header: live perf stat grid + per-core clocks + collapsible container config.
     TmStatGrid(header)
@@ -5432,7 +5417,7 @@ private fun TmContent() {
     Spacer(Modifier.height(8.dp))
 
     Text(
-        text = "Processes: $count",
+        text = com.winlator.star.ui.simple.T("Processes: %1$s", count),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 12.sp,
     )
@@ -5468,7 +5453,7 @@ private fun TmContent() {
                 XServerDialogState.onTmDismissed?.run()
                 XServerDialogState.onTmNewTask?.run()
             }
-        ) { Text("New Task\u2026", color = accent) }
+        ) { Text(com.winlator.star.ui.simple.T("New Task\u2026"), color = accent) }
         Spacer(Modifier.weight(1f))
         TextButton(onClick = { XServerDialogState.onTmDismissed?.run() }) { Text("清除", color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
@@ -5536,7 +5521,7 @@ private fun TmProcessRow(proc: XServerDialogState.TmProcess) {
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(Icons.Default.MoreVert, contentDescription = "Options", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Default.MoreVert, contentDescription = com.winlator.star.ui.simple.T("Options"), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             DropdownMenu(
                 expanded = menuExpanded,
@@ -5644,7 +5629,7 @@ internal fun ProcessorAffinityDialog(
         text = {
             Column {
                 Text(
-                    "Which processors are allowed to run \"${proc.name}\"?",
+                    com.winlator.star.ui.simple.T("Which processors are allowed to run \"%1$s\"?", proc.name),
                     fontSize = 12.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -5656,7 +5641,7 @@ internal fun ProcessorAffinityDialog(
                 // regardless of an arm64ec vs x86-64 container. Laid out 4-per-row so 8 cores fit in
                 // two rows without scrolling; a heightIn + scroll fallback covers the 32-core cap.
                 AffinityCheckRow(
-                    label = "<All Processors>",
+                    label = com.winlator.star.ui.simple.T("<All Processors>"),
                     checked = allChecked,
                     bold = true,
                     onToggle = { mask = if (allChecked) 0 else allMask },
@@ -5687,7 +5672,7 @@ internal fun ProcessorAffinityDialog(
                                 modifier = Modifier.size(28.dp),
                             )
                             Spacer(Modifier.height(2.dp))
-                            Text("Core $i", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(com.winlator.star.ui.simple.T("Core %1$s", i), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             coreNotes[i]?.takeIf { it.isNotEmpty() }?.let {
                                 Text(it, fontSize = 9.5.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -5789,7 +5774,7 @@ internal fun TmStatGrid(h: XServerDialogState.TmHeaderStats?) {
     val tiles = buildList {
         add(TmTile("CPU", h.cpuPct?.let { "$it%" } ?: "—", h.cpuTempC?.let { " $it°" } ?: "", accent))
         add(TmTile("GPU", h.gpuPct?.let { "$it%" } ?: "—", h.gpuTempC?.let { " $it°" } ?: "", accent))
-        add(TmTile("GPU CLK", h.gpuClockMhz?.let { "$it" } ?: "—", if (h.gpuClockMhz != null) "MHz" else "", onSurf))
+        add(TmTile(com.winlator.star.ui.simple.T("GPU CLK"), h.gpuClockMhz?.let { "$it" } ?: "—", if (h.gpuClockMhz != null) "MHz" else "", onSurf))
         add(TmTile("FPS", "${h.fps}", if (h.fpsMin > 0) " ·${h.fpsMin}min" else "", ok))
         add(TmTile("RAM", numOf(h.ramUsed), "/" + compact(h.ramTotal), onSurf))
         if (h.swap != null) {
@@ -5797,13 +5782,13 @@ internal fun TmStatGrid(h: XServerDialogState.TmHeaderStats?) {
         } else {
             add(TmTile("SWAP", "—", "", onSurf))
         }
-        add(TmTile("BAT", h.batteryPct?.let { "$it%" } ?: "—",
+        add(TmTile(com.winlator.star.ui.simple.T("BAT"), h.batteryPct?.let { "$it%" } ?: "—",
             " " + String.format("%.1f", h.batteryWatts) + "W" + (if (h.charging) " ⚡" else ""), warn))
-        add(TmTile("BAT °C", h.batteryTempC?.let { "$it°" } ?: "—", "", onSurf))
+        add(TmTile(com.winlator.star.ui.simple.T("BAT °C"), h.batteryTempC?.let { "$it°" } ?: "—", "", onSurf))
     }
 
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        TmSectionLabel("PERFORMANCE")
+        TmSectionLabel(com.winlator.star.ui.simple.T("PERFORMANCE"))
         Spacer(Modifier.height(4.dp))
         tiles.chunked(4).forEach { rowTiles ->
             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.5.dp)) {
@@ -5949,7 +5934,7 @@ private fun TmContainerPanel(info: XServerDialogState.TmContainerInfo?) {
     var expanded by remember { mutableStateOf(true) }
     Column(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
         TmSectionLabel(
-            "CONTAINER",
+            com.winlator.star.ui.simple.T("CONTAINER"),
             modifier = Modifier
                 .clip(RoundedCornerShape(6.dp))
                 .clickable { expanded = !expanded },
@@ -5977,30 +5962,30 @@ private fun TmContainerPanel(info: XServerDialogState.TmContainerInfo?) {
                 // A Linux session runs no Wine of ours and no DX wrapper of ours: a game the client
                 // launches brings Valve's Proton with its own DXVK/VKD3D, which we do not pick and
                 // cannot name from here. Say what is true and leave out what would be invented.
-                ContainerInfoRow(if (info.linuxRuntime) "Runtime" else "Wine", info.wine)
-                ContainerInfoRow("Display backend", info.displayBackend)
-                if (!info.linuxRuntime) ContainerInfoRow("DX wrapper", prettyDxWrapper(info.dxWrapper), accent)
+                ContainerInfoRow(if (info.linuxRuntime) com.winlator.star.ui.simple.T("Runtime") else "Wine", info.wine)
+                ContainerInfoRow(com.winlator.star.ui.simple.T("Display backend"), info.displayBackend)
+                if (!info.linuxRuntime) ContainerInfoRow(com.winlator.star.ui.simple.T("DX wrapper"), prettyDxWrapper(info.dxWrapper), accent)
                 // Wayland: the game presents through the embedded compositor's Vulkan backend, and the
                 // driver value is the "compositor: … · game: …" pair the activity resolved (wraps).
                 ContainerInfoRow(
-                    "Renderer",
+                    com.winlator.star.ui.simple.T("Renderer"),
                     when {
-                        info.linuxRuntime -> "Vulkan (gamescope \u2192 Wayland compositor)"
-                        wayland -> "Vulkan (Wayland compositor)"
+                        info.linuxRuntime -> com.winlator.star.ui.simple.T("Vulkan (gamescope \u2192 Wayland compositor)")
+                        wayland -> com.winlator.star.ui.simple.T("Vulkan (Wayland compositor)")
                         else -> prettyRenderer(info.renderer)
                     },
                     accent,
                 )
-                ContainerInfoRow("Graphics driver", info.graphicsDriver)
+                ContainerInfoRow(com.winlator.star.ui.simple.T("Graphics driver"), info.graphicsDriver)
                 // Wayland hands the GPU-name spoof to DXVK and leaves the Vulkan device alone, so this
                 // is the only place that can say the game is being told about a GPU that isn't here.
                 // Null (X11, or no spoof) = no row, the block exactly as it was.
-                info.gpuSpoof?.let { ContainerInfoRow("GPU name", "$it (spoofed, not the real GPU)") }
-                ContainerInfoRow("Resolution", info.resolution)
+                info.gpuSpoof?.let { ContainerInfoRow(com.winlator.star.ui.simple.T("GPU name"), "$it（伪装，非真实 GPU）") }
+                ContainerInfoRow(com.winlator.star.ui.simple.T("Resolution"), info.resolution)
                 // What the panel the game is on reports, read live. Reporting only - there is no HDR
                 // output path, so there is deliberately no toggle beside it.
                 ContainerInfoRow("HDR", info.hdr)
-                ContainerInfoRow("Device", tidyDevice(info.device))
+                ContainerInfoRow(com.winlator.star.ui.simple.T("Device"), tidyDevice(info.device))
             }
         }
     }
@@ -6052,7 +6037,7 @@ internal fun tidyDevice(raw: String): String = raw.replace(" cores", "c")
  *  the DLL it loads as and a button that shows or hides its in-game menu; an off or not-loaded one is dimmed. */
 @Composable
 private fun ModsContent(state: XServerDrawerState, mods: List<DrawerMod>) {
-    SectionHeader("Mods")
+    SectionHeader(com.winlator.star.ui.simple.T("Mods"))
     for (mod in mods) {
         ModCard(mod) {
             state.onClose?.run()
@@ -6085,8 +6070,8 @@ private fun ModCard(mod: DrawerMod, onMenu: () -> Unit) {
                 )
                 val tag = when {
                     mod.loaded -> mod.version
-                    !mod.on -> "Off"
-                    else -> "Not loaded"
+                    !mod.on -> com.winlator.star.ui.simple.T("Off")
+                    else -> com.winlator.star.ui.simple.T("Not loaded")
                 }
                 if (tag.isNotEmpty()) ModTag(tag)
             }

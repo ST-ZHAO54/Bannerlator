@@ -98,10 +98,10 @@ object SteamChatNotifier {
 
                 val avatar = avatarUrl?.let { loadAvatar(it) }
                 val sender = Person.Builder()
-                    .setName(senderName.ifBlank { "Steam friend" })
+                    .setName(senderName.ifBlank { com.winlator.star.ui.simple.T("Steam friend") })
                     .apply { avatar?.let { setIcon(IconCompat.createWithBitmap(it)) } }
                     .build()
-                val self = Person.Builder().setName("You").build()
+                val self = Person.Builder().setName(com.winlator.star.ui.simple.T("You")).build()
 
                 val style = NotificationCompat.MessagingStyle(self)
                 val snapshot = synchronized(deque) { deque.toList() }
@@ -174,7 +174,7 @@ object SteamChatNotifier {
     private fun buildSummary(context: Context, channelId: String): android.app.Notification =
         NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.stat_notify_chat)
-            .setContentTitle("Steam messages")
+            .setContentTitle(com.winlator.star.ui.simple.T("Steam messages"))
             .setGroup(GROUP_KEY)
             .setGroupSummary(true)
             .setAutoCancel(true)
@@ -190,10 +190,10 @@ object SteamChatNotifier {
             if (nm.getNotificationChannel(CHANNEL_ALERT) == null) {
                 val alert = NotificationChannel(
                     CHANNEL_ALERT,
-                    "Steam Messages",
+                    com.winlator.star.ui.simple.T("Steam Messages"),
                     NotificationManager.IMPORTANCE_HIGH,
                 ).apply {
-                    description = "Chat messages from your Steam friends (sound + heads-up)"
+                    description = com.winlator.star.ui.simple.T("Chat messages from your Steam friends (sound + heads-up)")
                     setShowBadge(true)
                 }
                 nm.createNotificationChannel(alert)
@@ -201,10 +201,10 @@ object SteamChatNotifier {
             if (nm.getNotificationChannel(CHANNEL_SILENT) == null) {
                 val silent = NotificationChannel(
                     CHANNEL_SILENT,
-                    "Steam Messages (silent)",
+                    com.winlator.star.ui.simple.T("Steam Messages (silent)"),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = "Chat messages from your Steam friends (no sound)"
+                    description = com.winlator.star.ui.simple.T("Chat messages from your Steam friends (no sound)")
                     setShowBadge(true)
                     setSound(null, null)
                     enableVibration(false)

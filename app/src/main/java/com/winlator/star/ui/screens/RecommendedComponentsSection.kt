@@ -251,7 +251,7 @@ fun RecommendedComponentsSection(
         OutlinedAlertDialog(
             onDismissRequest = { confirmExec = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text("Install ${c.name}", color = cs.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Install %1$s", c.name), color = cs.onSurface) },
             text = {
                 Text(
                     "This installs ${c.name} into this game's container (shared by every shortcut on it). " +
@@ -300,8 +300,8 @@ fun RecommendedComponentsSection(
         var gap = false
         if (recommended.isNotEmpty()) {
             RecommendedChipGroup(
-                title = "Recommended components",
-                subtitle = "What this game's store, install script or exe says it needs — tap to install into its container, or tap an installed one to remove it.",
+                title = com.winlator.star.ui.simple.T("Recommended components"),
+                subtitle = com.winlator.star.ui.simple.T("What this game's store, install script or exe says it needs — tap to install into its container, or tap an installed one to remove it."),
                 recs = recommended, catalog = catalog, installed = installed, installing = installing ?: removing,
                 cs = cs, onChipTap = ::onChipTap,
             )
@@ -310,8 +310,8 @@ fun RecommendedComponentsSection(
         if (optional.isNotEmpty()) {
             if (gap) Spacer(Modifier.height(12.dp))
             RecommendedChipGroup(
-                title = if (recommended.isEmpty()) "Optional components" else "Optional",
-                subtitle = "Ships with the game — install only if it misbehaves.",
+                title = if (recommended.isEmpty()) com.winlator.star.ui.simple.T("Optional components") else "可选",
+                subtitle = com.winlator.star.ui.simple.T("Ships with the game — install only if it misbehaves."),
                 recs = optional, catalog = catalog, installed = installed, installing = installing ?: removing,
                 cs = cs, onChipTap = ::onChipTap,
             )
@@ -321,7 +321,7 @@ fun RecommendedComponentsSection(
             if (gap) Spacer(Modifier.height(4.dp))
             TextButton(onClick = { showFolder = !showFolder }) {
                 Text(
-                    (if (showFolder) "▾ " else "▸ ") + "Also in the game's folder (${inFolder.size})",
+                    (if (showFolder) "▾ " else "▸ ") + "游戏文件夹中还包含 (${inFolder.size})",
                     style = MaterialTheme.typography.titleSmall,
                     color = cs.onSurface,
                 )
@@ -372,11 +372,11 @@ private fun RecommendedChipGroup(
                                 modifier = Modifier.size(16.dp), strokeWidth = 2.dp,
                             )
                             isInstalled -> Icon(
-                                Icons.Filled.CheckCircle, contentDescription = "Installed",
+                                Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"),
                                 modifier = Modifier.size(18.dp),
                             )
                             else -> Icon(
-                                Icons.Filled.Download, contentDescription = "Install",
+                                Icons.Filled.Download, contentDescription = com.winlator.star.ui.simple.T("Install"),
                                 modifier = Modifier.size(18.dp),
                             )
                         }

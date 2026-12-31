@@ -178,19 +178,19 @@ private fun DrawerAccountHeader(account: AccountManager.Account?, onMyAccount: (
                     maxLines = 1,
                 )
                 Text(
-                    text = "My account",
+                    text = com.winlator.star.ui.simple.T("My account"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                 )
             } else {
                 Text(
-                    text = "Sign in / My account",
+                    text = com.winlator.star.ui.simple.T("Sign in / My account"),
                     color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Text(
-                    text = "Optional — to manage your shared configs",
+                    text = com.winlator.star.ui.simple.T("Optional — to manage your shared configs"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                     maxLines = 1,
@@ -294,7 +294,7 @@ internal fun StorageWidget() {
     // dead gap at the bottom of the drawer.
     if (anyShown) Spacer(Modifier.height(8.dp))
     if (showInternal) {
-        StorageCard("Internal Storage", usedBytes, totalBytes)
+        StorageCard(com.winlator.star.ui.simple.T("Internal Storage"), usedBytes, totalBytes)
     }
     sdCards.forEachIndexed { index, (label, used, total) ->
         if (showInternal || index > 0) Spacer(Modifier.height(4.dp))
@@ -436,7 +436,7 @@ private fun NewBadge() {
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
         Text(
-            text = "NEW",
+            text = com.winlator.star.ui.simple.T("NEW"),
             color = MaterialTheme.colorScheme.onPrimary,
             fontSize = 8.5.sp,
             fontWeight = FontWeight.Bold,
@@ -497,25 +497,25 @@ private fun DrawerIconItem(label: String, icon: ImageVector, onClick: () -> Unit
 internal fun HelpSupportDialog(onDismiss: () -> Unit, onOpenUrl: (String) -> Unit) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Help & Support") },
+        title = { Text(com.winlator.star.ui.simple.T("Help & Support")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "For bug reports, feature requests, and support, visit the GitHub repository.",
+                    com.winlator.star.ui.simple.T("For bug reports, feature requests, and support, visit the GitHub repository."),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 SupportLink(
-                    label = "GitHub Repository",
+                    label = com.winlator.star.ui.simple.T("GitHub Repository"),
                     url = "https://github.com/The412Banner/Bannerlator",
                     onOpenUrl = onOpenUrl
                 )
                 SupportLink(
-                    label = "Report an Issue",
+                    label = com.winlator.star.ui.simple.T("Report an Issue"),
                     url = "https://github.com/The412Banner/Bannerlator/issues",
                     onOpenUrl = onOpenUrl
                 )
                 SupportLink(
-                    label = "Discord Community",
+                    label = com.winlator.star.ui.simple.T("Discord Community"),
                     url = "https://discord.gg/kk6GR3C2pX",
                     onOpenUrl = onOpenUrl
                 )

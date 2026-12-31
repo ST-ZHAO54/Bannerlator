@@ -289,7 +289,7 @@ private fun DownloadManagerScreen(
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                         if (entries.isEmpty()) {
                             Text(
-                                text = "No downloads or installed games yet.",
+                                text = com.winlator.star.ui.simple.T("No downloads or installed games yet."),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.align(Alignment.Center).padding(24.dp),
@@ -302,20 +302,20 @@ private fun DownloadManagerScreen(
                                 contentPadding = PaddingValues(bottom = look.cardPadV * 2),
                             ) {
                                 if (sections.downloading.isNotEmpty()) {
-                                    item(key = "hdr_downloading", span = { GridItemSpan(maxLineSpan) }) { SectionHeader("Downloading", look) }
+                                    item(key = "hdr_downloading", span = { GridItemSpan(maxLineSpan) }) { SectionHeader(com.winlator.star.ui.simple.T("Downloading"), look) }
                                     items(sections.downloading, key = { it.key }) { entry ->
                                         DownloadCard(entry, onEntryClick, onLaunch, onUninstall, onCancel, onPauseResume, onDismiss, entry.key in keepSet, look)
                                     }
                                 }
                                 if (sections.queued.isNotEmpty()) {
-                                    item(key = "hdr_queued", span = { GridItemSpan(maxLineSpan) }) { SectionHeader("Queued", look) }
+                                    item(key = "hdr_queued", span = { GridItemSpan(maxLineSpan) }) { SectionHeader(com.winlator.star.ui.simple.T("Queued"), look) }
                                     itemsIndexed(sections.queued, key = { _, e -> e.key }) { idx, entry ->
                                         QueuedCard(entry, idx + 1, idx > 0, onEntryClick, onCancel, onMoveUp, onMoveToTop, look)
                                     }
                                 }
                                 if (sections.rest.isNotEmpty()) {
                                     if (sections.hasHeaders) {
-                                        item(key = "hdr_library", span = { GridItemSpan(maxLineSpan) }) { SectionHeader("Library", look) }
+                                        item(key = "hdr_library", span = { GridItemSpan(maxLineSpan) }) { SectionHeader(com.winlator.star.ui.simple.T("Library"), look) }
                                     }
                                     items(sections.rest, key = { it.key }) { entry ->
                                         DownloadCard(entry, onEntryClick, onLaunch, onUninstall, onCancel, onPauseResume, onDismiss, entry.key in keepSet, look)
@@ -334,17 +334,17 @@ private fun DownloadManagerScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("Downloads & Library") },
+                title = { Text(com.winlator.star.ui.simple.T("Downloads & Library")) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = com.winlator.star.ui.simple.T("Back"),
                         )
                     }
                 },
                 actions = {
-                    TextButton(onClick = onClear) { Text("Clear ✓") }
+                    TextButton(onClick = onClear) { Text(com.winlator.star.ui.simple.T("Clear ✓")) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
@@ -362,7 +362,7 @@ private fun DownloadManagerScreen(
         ) {
             if (entries.isEmpty()) {
                 Text(
-                    text = "No downloads or installed games yet.",
+                    text = com.winlator.star.ui.simple.T("No downloads or installed games yet."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.Center).padding(24.dp),
@@ -374,13 +374,13 @@ private fun DownloadManagerScreen(
                     contentPadding = PaddingValues(vertical = 6.dp),
                 ) {
                     if (sections.downloading.isNotEmpty()) {
-                        item(key = "hdr_downloading") { SectionHeader("Downloading") }
+                        item(key = "hdr_downloading") { SectionHeader(com.winlator.star.ui.simple.T("Downloading")) }
                         items(sections.downloading, key = { it.key }) { entry ->
                             DownloadCard(entry, onEntryClick, onLaunch, onUninstall, onCancel, onPauseResume, onDismiss, entry.key in keepSet)
                         }
                     }
                     if (sections.queued.isNotEmpty()) {
-                        item(key = "hdr_queued") { SectionHeader("Queued") }
+                        item(key = "hdr_queued") { SectionHeader(com.winlator.star.ui.simple.T("Queued")) }
                         itemsIndexed(sections.queued, key = { _, e -> e.key }) { idx, entry ->
                             QueuedCard(
                                 entry = entry,
@@ -394,7 +394,7 @@ private fun DownloadManagerScreen(
                         }
                     }
                     if (sections.rest.isNotEmpty()) {
-                        if (sections.hasHeaders) item(key = "hdr_library") { SectionHeader("Library") }
+                        if (sections.hasHeaders) item(key = "hdr_library") { SectionHeader(com.winlator.star.ui.simple.T("Library")) }
                         items(sections.rest, key = { it.key }) { entry ->
                             DownloadCard(entry, onEntryClick, onLaunch, onUninstall, onCancel, onPauseResume, onDismiss, entry.key in keepSet)
                         }
@@ -425,13 +425,13 @@ private fun XmbDownloadsBar(onBack: () -> Unit, onClear: () -> Unit, look: DmLoo
         IconButton(onClick = onBack, modifier = Modifier.dmFocus(look, CircleShape)) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = com.winlator.star.ui.simple.T("Back"),
                 tint = MaterialTheme.colorScheme.onBackground,
             )
         }
         Spacer(Modifier.width(look.gap / 2))
         Text(
-            text = "Downloads & Library",
+            text = com.winlator.star.ui.simple.T("Downloads & Library"),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground,
@@ -439,7 +439,7 @@ private fun XmbDownloadsBar(onBack: () -> Unit, onClear: () -> Unit, look: DmLoo
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onClear, modifier = Modifier.dmFocus(look, deckShape(8.dp))) { Text("Clear ✓") }
+        TextButton(onClick = onClear, modifier = Modifier.dmFocus(look, deckShape(8.dp))) { Text(com.winlator.star.ui.simple.T("Clear ✓")) }
     }
 }
 
@@ -531,13 +531,13 @@ private fun DownloadCardBody(
                     // library folder is never updated from here.
                     if (entry.showsUpdate) {
                         Text(
-                            text = "● Installed — Update available",
+                            text = com.winlator.star.ui.simple.T("● Installed — Update available"),
                             style = MaterialTheme.typography.bodySmall,
                             color = UPDATE_AMBER,
                         )
                     } else {
                         Text(
-                            text = "● Installed",
+                            text = com.winlator.star.ui.simple.T("● Installed"),
                             style = MaterialTheme.typography.bodySmall,
                             color = INSTALLED_GREEN,
                         )
@@ -550,7 +550,7 @@ private fun DownloadCardBody(
                             shape = deckShape(8.dp),
                             modifier = Modifier.dmButton(look),
                             contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                        ) { Text("Launch", style = MaterialTheme.typography.labelSmall) }
+                        ) { Text(com.winlator.star.ui.simple.T("Launch"), style = MaterialTheme.typography.labelSmall) }
                         OutlinedButton(
                             onClick = { onUninstall(entry) },
                             shape = deckShape(8.dp),
@@ -562,7 +562,7 @@ private fun DownloadCardBody(
                         ) {
                             // A game another Steam client installed is only removed from Bannerlator: its files stay.
                             Text(
-                                if (keepFiles) stringResource(R.string.dm_remove_library_card) else "Uninstall",
+                                if (keepFiles) stringResource(R.string.dm_remove_library_card) else com.winlator.star.ui.simple.T("Uninstall"),
                                 style = MaterialTheme.typography.labelSmall,
                             )
                         }
@@ -571,7 +571,7 @@ private fun DownloadCardBody(
 
                 DownloadState.FAILED -> {
                     Text(
-                        text = entry.error?.let { "Failed: $it" } ?: "Download failed",
+                        text = entry.error?.let { "失败：$it" } ?: com.winlator.star.ui.simple.T("Download failed"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         maxLines = 3,
@@ -585,13 +585,13 @@ private fun DownloadCardBody(
                             shape = deckShape(8.dp),
                             modifier = Modifier.dmButton(look),
                             contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                        ) { Text("Dismiss", style = MaterialTheme.typography.labelSmall) }
+                        ) { Text(com.winlator.star.ui.simple.T("Dismiss"), style = MaterialTheme.typography.labelSmall) }
                     }
                 }
 
                 DownloadState.CANCELLED -> {
                     Text(
-                        text = "Cancelled",
+                        text = com.winlator.star.ui.simple.T("Cancelled"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -603,7 +603,7 @@ private fun DownloadCardBody(
                             shape = deckShape(8.dp),
                             modifier = Modifier.dmButton(look),
                             contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                        ) { Text("Dismiss", style = MaterialTheme.typography.labelSmall) }
+                        ) { Text(com.winlator.star.ui.simple.T("Dismiss"), style = MaterialTheme.typography.labelSmall) }
                     }
                 }
             }
@@ -668,8 +668,8 @@ private fun ActiveContent(
     Text(
         text = when (entry.state) {
             DownloadState.PAUSED -> pausedStatusText(pct, sizePart, entry.error)
-            DownloadState.QUEUED -> "Queued…"
-            else -> "Downloading… $pct%$sizePart$speedEta"
+            DownloadState.QUEUED -> com.winlator.star.ui.simple.T("Queued…")
+            else -> com.winlator.star.ui.simple.T("Downloading… %1$s%%2$s%3$s", pct, sizePart, speedEta)
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -685,7 +685,7 @@ private fun ActiveContent(
             ),
             modifier = Modifier.dmButton(look),
             contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-        ) { Text("✕ Cancel", style = MaterialTheme.typography.labelSmall) }
+        ) { Text(com.winlator.star.ui.simple.T("✕ Cancel"), style = MaterialTheme.typography.labelSmall) }
 
         if (entry.supportsPause) {
             Button(
@@ -703,7 +703,7 @@ private fun ActiveContent(
                 contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
             ) {
                 Text(
-                    text = if (entry.state == DownloadState.PAUSED) "Resume" else "Pause",
+                    text = if (entry.state == DownloadState.PAUSED) com.winlator.star.ui.simple.T("Resume") else com.winlator.star.ui.simple.T("Pause"),
                     style = MaterialTheme.typography.labelSmall,
                 )
             }
@@ -788,7 +788,7 @@ private fun QueuedCardBody(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Queued · #$position",
+                text = com.winlator.star.ui.simple.T("Queued · #%1$s", position),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -801,13 +801,13 @@ private fun QueuedCardBody(
                         shape = deckShape(8.dp),
                         modifier = Modifier.dmButton(look),
                         contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                    ) { Text("Start next", style = MaterialTheme.typography.labelSmall) }
+                    ) { Text(com.winlator.star.ui.simple.T("Start next"), style = MaterialTheme.typography.labelSmall) }
                     OutlinedButton(
                         onClick = { onMoveUp(entry) },
                         shape = deckShape(8.dp),
                         modifier = Modifier.dmButton(look),
                         contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                    ) { Text("↑ Up", style = MaterialTheme.typography.labelSmall) }
+                    ) { Text("↑ 上移", style = MaterialTheme.typography.labelSmall) }
                 }
                 OutlinedButton(
                     onClick = { onCancel(entry) },
@@ -817,7 +817,7 @@ private fun QueuedCardBody(
                     ),
                     modifier = Modifier.dmButton(look),
                     contentPadding = PaddingValues(horizontal = look.buttonPadH, vertical = 2.dp),
-                ) { Text("✕ Cancel", style = MaterialTheme.typography.labelSmall) }
+                ) { Text(com.winlator.star.ui.simple.T("✕ Cancel"), style = MaterialTheme.typography.labelSmall) }
             }
         }
     }

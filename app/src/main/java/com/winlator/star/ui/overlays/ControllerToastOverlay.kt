@@ -329,7 +329,7 @@ private fun DeviceRow(row: ControllerToastRow) {
                 if (row.isNew) {
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "NEW",
+                        text = com.winlator.star.ui.simple.T("NEW"),
                         color = accent,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
@@ -357,9 +357,9 @@ private fun Badge(row: ControllerToastRow) {
     }
     when (row.badge) {
         ToastBadgeType.PLAYER -> SolidBadge("P${row.slot + 1}", playerColor, BadgeText)
-        ToastBadgeType.SHARE -> OutlineBadge("P${row.slot + 1} · share", playerColor, playerColor.copy(alpha = 0.55f))
-        ToastBadgeType.IGNORED -> OutlineBadge("Ignored", TxtDim, StrokeSoft)
-        ToastBadgeType.DETECTED -> OutlineBadge("Detected", TxtDim, StrokeSoft)
+        ToastBadgeType.SHARE -> OutlineBadge(com.winlator.star.ui.simple.T("P%1$s · share", row.slot + 1), playerColor, playerColor.copy(alpha = 0.55f))
+        ToastBadgeType.IGNORED -> OutlineBadge(com.winlator.star.ui.simple.T("Ignored"), TxtDim, StrokeSoft)
+        ToastBadgeType.DETECTED -> OutlineBadge(com.winlator.star.ui.simple.T("Detected"), TxtDim, StrokeSoft)
     }
 }
 

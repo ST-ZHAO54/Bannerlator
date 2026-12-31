@@ -89,7 +89,7 @@ fun VegasDownloadSheet(
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
                     CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(16.dp))
-                    Text("Installing VEGAS\u2026", color = MaterialTheme.colorScheme.onSurface)
+                    Text(com.winlator.star.ui.simple.T("Installing VEGAS\u2026"), color = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
@@ -99,7 +99,7 @@ fun VegasDownloadSheet(
     errorMsg?.let { msg ->
         AlertDialog(
             onDismissRequest = { errorMsg = null },
-            title = { Text("Download failed", color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Download failed"), color = MaterialTheme.colorScheme.onSurface) },
             text = { Text(msg, color = MaterialTheme.colorScheme.onSurface) },
             confirmButton = { DeckDialogBars(); TextButton(onClick = { errorMsg = null }) { Text("确定") } },
             dismissButton = { TextButton(onClick = { errorMsg = null; retryKey++ }) { Text("重试") } }
@@ -109,7 +109,7 @@ fun VegasDownloadSheet(
     // Main dialog
     AlertDialog(
         onDismissRequest = { if (downloadingTag == null && !installing) onDismiss() },
-        title = { Text("VEGAS Downloads", color = MaterialTheme.colorScheme.onSurface) },
+        title = { Text(com.winlator.star.ui.simple.T("VEGAS Downloads"), color = MaterialTheme.colorScheme.onSurface) },
         text = {
             if (isLoading) {
                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -154,7 +154,7 @@ Column(modifier = Modifier.weight(1f)) {
                                     TextButton(onClick = {
                                         notesDialogTag = release.tagName
                                     }) {
-                                        Text("What's new", style = MaterialTheme.typography.bodySmall)
+                                        Text(com.winlator.star.ui.simple.T("What's new"), style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
                                 Text(
@@ -210,7 +210,7 @@ Column(modifier = Modifier.weight(1f)) {
                                         }
                                     }
                                 ) {
-                                    Icon(Icons.Filled.Download, contentDescription = "Download", tint = MaterialTheme.colorScheme.primary)
+                                    Icon(Icons.Filled.Download, contentDescription = com.winlator.star.ui.simple.T("Download"), tint = MaterialTheme.colorScheme.primary)
                                 }
                             }
                         }
