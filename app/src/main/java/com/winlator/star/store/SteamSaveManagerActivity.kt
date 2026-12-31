@@ -602,7 +602,7 @@ private fun SaveManagerScreenBody(
                             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                     ) {
                         Text(
-                            text = com.winlator.star.ui.simple.T("⚠️ %1$s games need syncing", needSync),
+                            text = com.winlator.star.ui.simple.T("⚠️ %1\$s games need syncing", needSync),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             fontWeight = FontWeight.Medium,
@@ -1344,7 +1344,7 @@ private fun CustomSaveTab(modifier: Modifier = Modifier, columns: Int = 1, onMes
                                 .padding(vertical = 8.dp),
                         ) {
                             Text(com.winlator.star.ui.simple.T("Restore latest backup"), color = MaterialTheme.colorScheme.primary)
-                            Text(com.winlator.star.ui.simple.T("Backed up %1$s", relTime(s.lastBackupMillis)), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                            Text(com.winlator.star.ui.simple.T("Backed up %1\$s", relTime(s.lastBackupMillis)), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                     Column(

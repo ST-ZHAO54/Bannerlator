@@ -382,7 +382,7 @@ private fun AudioContent(state: XServerDrawerState) {
     Spacer(Modifier.height(2.dp))
     val engine = state.audioDriverLabel
     Text(
-        if (engine.isNotBlank()) com.winlator.star.ui.simple.T("Engine: %1$s  ·  preset: %2$s", engine, cfg.preset) else com.winlator.star.ui.simple.T("Current preset: %1$s", cfg.preset),
+        if (engine.isNotBlank()) com.winlator.star.ui.simple.T("Engine: %1\$s  ·  preset: %2\$s", engine, cfg.preset) else com.winlator.star.ui.simple.T("Current preset: %1\$s", cfg.preset),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 12.sp
     )
@@ -482,7 +482,7 @@ internal fun TvContent(state: XServerDrawerState) {
 
         if (hdr.isNotBlank()) {
             Text(
-                text = com.winlator.star.ui.simple.T("HDR supported by display: %1$s", hdr),
+                text = com.winlator.star.ui.simple.T("HDR supported by display: %1\$s", hdr),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -650,7 +650,7 @@ internal fun TvContent(state: XServerDrawerState) {
     Text("无线串流到电视（码率、编码器、传输协议）将在后续版本推出。目前可通过上方选项使用有线 HDMI / DeX 投屏。",
         color = disabledColor, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
     listOf(com.winlator.star.ui.simple.T("Bitrate"), com.winlator.star.ui.simple.T("Codec (H.264 / HEVC)"), com.winlator.star.ui.simple.T("Transport (WebRTC / DLNA)"), com.winlator.star.ui.simple.T("Stream resolution & FPS")).forEach {
-        Text(com.winlator.star.ui.simple.T("• %1$s — requires WiFi streaming", it), color = disabledColor, fontSize = 11.sp,
+        Text(com.winlator.star.ui.simple.T("• %1\$s — requires WiFi streaming", it), color = disabledColor, fontSize = 11.sp,
             modifier = Modifier.padding(top = 4.dp))
     }
 
@@ -1629,7 +1629,7 @@ internal fun LinuxComponentsContent(state: XServerDrawerState) {
             if (value != current || st.queued != null) state.onLinuxComponentSwap?.swap(p.id, comp, value)
         }
         // The box already shows the choice: only say more when there is more to say.
-        val detail = st.queued?.let { com.winlator.star.ui.simple.T("Next: %1$s · after the game closes", it) } ?: st.inUse.takeIf { it != shown }
+        val detail = st.queued?.let { com.winlator.star.ui.simple.T("Next: %1\$s · after the game closes", it) } ?: st.inUse.takeIf { it != shown }
         if (detail != null) HelperText(detail)
     }
     HelperText(
@@ -1749,7 +1749,7 @@ private fun WaylandZeroCopyRow(state: XServerDrawerState, effectsAvailable: Bool
         when {
             checked && effectsOn  -> com.winlator.star.ui.simple.T("On: screen effects are drawn into the game's display layer, so it keeps hardware composition.")
             checked && !live      -> com.winlator.star.ui.simple.T("Switching on… the game is rebuilding its swapchain on display buffers.")
-            checked && frames > 0 -> com.winlator.star.ui.simple.T("On: %1$s zero-copy frames in the last 10 s", frames)
+            checked && frames > 0 -> com.winlator.star.ui.simple.T("On: %1\$s zero-copy frames in the last 10 s", frames)
             checked               -> com.winlator.star.ui.simple.T("On: frames are going straight to the display layer.")
             live                  -> com.winlator.star.ui.simple.T("Switching off… the game's last display-layer frames are still on screen.")
             else                  -> com.winlator.star.ui.simple.T("Off: the compositor copies each frame into its own swapchain.")
@@ -2071,7 +2071,7 @@ internal fun FrameGenSection(state: XServerDrawerState) {
             )
             if (fgUnavailableDetail.isNotEmpty()) {
                 Text(
-                    com.winlator.star.ui.simple.T("Driver check: %1$s", fgUnavailableDetail),
+                    com.winlator.star.ui.simple.T("Driver check: %1\$s", fgUnavailableDetail),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     fontSize = 10.sp,
                     modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
@@ -2319,10 +2319,10 @@ private fun FgFitAdvice(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1$s → %2$s Hz", pick.first, pick.second), accent) { onSetCap(pick.first) }
+            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1\$s → %2\$s Hz", pick.first, pick.second), accent) { onSetCap(pick.first) }
             if (lower != null && higher != null) {
                 Text(
-                    com.winlator.star.ui.simple.T("or %1$s → %2$s Hz if the game holds it", higher.first, higher.second),
+                    com.winlator.star.ui.simple.T("or %1\$s → %2\$s Hz if the game holds it", higher.first, higher.second),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )
@@ -2364,10 +2364,10 @@ private fun FgOverLimitWarning(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1$s", fixCap), error) { onSetCap(fixCap) }
+            FgFixButton(com.winlator.star.ui.simple.T("Set Max FPS to %1\$s", fixCap), error) { onSetCap(fixCap) }
             if (fitMult != null) {
                 Text(
-                    com.winlator.star.ui.simple.T("or pick %1$s×", fitMult),
+                    com.winlator.star.ui.simple.T("or pick %1\$s×", fitMult),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )
@@ -3748,7 +3748,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
         ToggleRow(com.winlator.star.ui.simple.T("Limit FPS"), limiterOn, enabled = !nativeFgLocks) { limiterOn = it; applyLimiter() }
         if (nativeFgLocks) {
             Text(
-                com.winlator.star.ui.simple.T("Locked on while %1$s is generating", nativeFgName),
+                com.winlator.star.ui.simple.T("Locked on while %1\$s is generating", nativeFgName),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 fontSize = 10.sp
             )
@@ -3776,7 +3776,7 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
             Text(
                 when {
                     nativeFgLocks ->
-                        com.winlator.star.ui.simple.T("Caps the game's real frames. %1$s adds its own on top, so you'll see up to ", nativeFgName) +
+                        com.winlator.star.ui.simple.T("Caps the game's real frames. %1\$s adds its own on top, so you'll see up to ", nativeFgName) +
                             "$limitVal × $fgMult = ${limitVal * fgMult}。"
                     lsfgVkMultiplying ->
                         com.winlator.star.ui.simple.T("Not applied while lsfg-vk is multiplying: it paces frames itself.")
@@ -3834,11 +3834,11 @@ internal fun HudContent(state: XServerDrawerState, embedded: Boolean = false) {
                     (if (fgAutoPerGame) com.winlator.star.ui.simple.T("Auto is off for this game while frame generation runs. ")
                      else com.winlator.star.ui.simple.T("Auto is off while frame generation runs. ")) +
                         com.winlator.star.ui.simple.T("Turn it on to fit the screen to Max FPS × multiplier.") +
-                        (if (manualRefreshRate > 0) com.winlator.star.ui.simple.T(" Display locked to %1$s Hz.", manualRefreshRate) else "")
+                        (if (manualRefreshRate > 0) com.winlator.star.ui.simple.T(" Display locked to %1\$s Hz.", manualRefreshRate) else "")
                 matchRefreshOn ->
                     com.winlator.star.ui.simple.T("Auto is on — the display follows your FPS.")
                 manualRefreshRate > 0 ->
-                    com.winlator.star.ui.simple.T("Display locked to %1$s Hz.", manualRefreshRate)
+                    com.winlator.star.ui.simple.T("Display locked to %1\$s Hz.", manualRefreshRate)
                 else ->
                     com.winlator.star.ui.simple.T("Pick a rate to lock the display, or turn Auto on to follow your FPS.")
             },
@@ -4601,14 +4601,14 @@ private fun PlayerSlotRowItem(row: XServerDialogState.PlayerSlotRow) {
     val options = remember {
         buildList {
             add(com.winlator.star.ui.simple.T("Auto") to XServerDialogState.SLOT_AUTO)
-            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1\$s", i + 1) to i)
             add(com.winlator.star.ui.simple.T("Ignore") to XServerDialogState.SLOT_IGNORE)
         }
     }
     val selectedLabel = options.firstOrNull { it.second == row.override }?.first ?: com.winlator.star.ui.simple.T("Auto")
 
     val subtitle = when {
-        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1$s", row.currentSlot + 1)
+        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1\$s", row.currentSlot + 1)
         row.override == XServerDialogState.SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
         else -> com.winlator.star.ui.simple.T("Unassigned")
     }
@@ -4863,9 +4863,9 @@ private fun SaveScopeFooter() {
         Spacer(Modifier.height(4.dp))
     }
     PadNote(scope.lastSaved ?: when {
-        scope.gameName == null -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1$s.", scope.containerName)
-        scope.toGame -> com.winlator.star.ui.simple.T("Changes are saved for %1$s only.", scope.gameName)
-        else -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1$s.", scope.containerName)
+        scope.gameName == null -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1\$s.", scope.containerName)
+        scope.toGame -> com.winlator.star.ui.simple.T("Changes are saved for %1\$s only.", scope.gameName)
+        else -> com.winlator.star.ui.simple.T("Changes are saved for every game in %1\$s.", scope.containerName)
     })
 }
 
@@ -5286,7 +5286,7 @@ private fun RootPerformanceSection(state: XServerDrawerState) {
         val temp = readouts["socTemp"] ?: "—"
         val fan = readouts["fanRpm"] ?: "—"
         Text(
-            com.winlator.star.ui.simple.T("Gov %1$s · GPU %2$s · SoC %3$s · Fan %4$s", gov, gpu, temp, fan),
+            com.winlator.star.ui.simple.T("Gov %1\$s · GPU %2\$s · SoC %3\$s · Fan %4\$s", gov, gpu, temp, fan),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 6.dp)
@@ -5417,7 +5417,7 @@ private fun TmContent() {
     Spacer(Modifier.height(8.dp))
 
     Text(
-        text = com.winlator.star.ui.simple.T("Processes: %1$s", count),
+        text = com.winlator.star.ui.simple.T("Processes: %1\$s", count),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 12.sp,
     )
@@ -5629,7 +5629,7 @@ internal fun ProcessorAffinityDialog(
         text = {
             Column {
                 Text(
-                    com.winlator.star.ui.simple.T("Which processors are allowed to run \"%1$s\"?", proc.name),
+                    com.winlator.star.ui.simple.T("Which processors are allowed to run \"%1\$s\"?", proc.name),
                     fontSize = 12.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -5672,7 +5672,7 @@ internal fun ProcessorAffinityDialog(
                                 modifier = Modifier.size(28.dp),
                             )
                             Spacer(Modifier.height(2.dp))
-                            Text(com.winlator.star.ui.simple.T("Core %1$s", i), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(com.winlator.star.ui.simple.T("Core %1\$s", i), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             coreNotes[i]?.takeIf { it.isNotEmpty() }?.let {
                                 Text(it, fontSize = 9.5.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }

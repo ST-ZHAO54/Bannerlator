@@ -1699,7 +1699,7 @@ private fun AppSteamClientBlock(
                 "Valve moved to build ${check.manifest?.version}; this app stays on $installed",
                 style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f),
             )
-            else -> Text(com.winlator.star.ui.simple.T("Valve Steam client installed (%1$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            else -> Text(com.winlator.star.ui.simple.T("Valve Steam client installed (%1\$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.width(6.dp))
         HelpDot(accent, highlighted = false, onClick = { toggleHelp(HELP_APPSTEAM_CLIENT) })
@@ -1799,7 +1799,7 @@ private fun SteamLiteClientBlock(
                 )
                 Spacer(Modifier.weight(1f))
             }
-            else -> Text(com.winlator.star.ui.simple.T("SteamLite client up to date (%1$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            else -> Text(com.winlator.star.ui.simple.T("SteamLite client up to date (%1\$s)", installed), style = lineStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.width(6.dp))
         HelpDot(accent, highlighted = false, onClick = { toggleHelp(HELP_STEAMLITE_CLIENT) })

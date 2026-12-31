@@ -135,7 +135,7 @@ private fun playtimeText(context: Context, s: Shortcut): String {
     val minutes = ms / 60_000L
     return when {
         ms <= 0L -> com.winlator.star.ui.simple.T("Not played yet")
-        minutes < 60L -> com.winlator.star.ui.simple.T("%1$s min played", minutes.coerceAtLeast(1L))
+        minutes < 60L -> com.winlator.star.ui.simple.T("%1\$s min played", minutes.coerceAtLeast(1L))
         else -> com.winlator.star.ui.simple.T("%.1f h played").format(ms / 3_600_000.0)
     }
 }
@@ -220,7 +220,7 @@ internal fun DeckStoresPage(
         }
         val storeButtons: @Composable () -> Unit = {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(4.dp)) {
-                DeckButton(com.winlator.star.ui.simple.T("Open %1$s", store.label), Icons.AutoMirrored.Filled.OpenInNew, { context.startActivity(storeIntent(context, store, tab)) })
+                DeckButton(com.winlator.star.ui.simple.T("Open %1\$s", store.label), Icons.AutoMirrored.Filled.OpenInNew, { context.startActivity(storeIntent(context, store, tab)) })
                 DeckButton(com.winlator.star.ui.simple.T("More"), Icons.Filled.MoreHoriz, { optionsOpen = true }, glyph = "X")
             }
         }
@@ -301,7 +301,7 @@ private fun StoreLibrary(
             DeckCard {
                 if (!signedIn) {
                     DeckRow(
-                        title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label),
+                        title = com.winlator.star.ui.simple.T("Sign in to %1\$s", store.label),
                         subtitle = com.winlator.star.ui.simple.T("Your library, downloads and cloud saves need a signed-in account."),
                         icon = Icons.AutoMirrored.Filled.Login,
                         onClick = onSignIn,
@@ -309,9 +309,9 @@ private fun StoreLibrary(
                     DeckRowDivider()
                 }
                 DeckRow(
-                    title = com.winlator.star.ui.simple.T("Browse your full %1$s library", store.label),
-                    subtitle = if (games.isEmpty()) com.winlator.star.ui.simple.T("Nothing from %1$s is installed yet. Install a game there and it shows up here and on Home.", store.label)
-                               else com.winlator.star.ui.simple.T("%1$s installed here. Install more from the store's own library.", games.size),
+                    title = com.winlator.star.ui.simple.T("Browse your full %1\$s library", store.label),
+                    subtitle = if (games.isEmpty()) com.winlator.star.ui.simple.T("Nothing from %1\$s is installed yet. Install a game there and it shows up here and on Home.", store.label)
+                               else com.winlator.star.ui.simple.T("%1\$s installed here. Install more from the store's own library.", games.size),
                     icon = Icons.Filled.VideoLibrary,
                     onClick = onBrowseAll,
                 )
@@ -373,7 +373,7 @@ private fun StoreGameCard(shortcut: Shortcut, subtitle: String, onClick: () -> U
 
 /** What each hand-off tab holds, in the words the store screens use. */
 private fun handOffText(store: DeckStore, tab: StoreTab): Pair<String, List<String>> = when (tab) {
-    StoreTab.STORE -> com.winlator.star.ui.simple.T("Browse the %1$s store", store.label) to listOf(
+    StoreTab.STORE -> com.winlator.star.ui.simple.T("Browse the %1\$s store", store.label) to listOf(
         com.winlator.star.ui.simple.T("Featured games, deals and search"),
         com.winlator.star.ui.simple.T("Game pages with media, requirements and price"),
         com.winlator.star.ui.simple.T("Buy or claim, then install straight into a container"),
@@ -382,7 +382,7 @@ private fun handOffText(store: DeckStore, tab: StoreTab): Pair<String, List<Stri
         com.winlator.star.ui.simple.T("Who is online and what they are playing"),
         com.winlator.star.ui.simple.T("Chat, invites and joining a friend's game"),
     )
-    StoreTab.PROFILE -> com.winlator.star.ui.simple.T("Your %1$s account", store.label) to listOf(
+    StoreTab.PROFILE -> com.winlator.star.ui.simple.T("Your %1\$s account", store.label) to listOf(
         com.winlator.star.ui.simple.T("Avatar, name and account details"),
         com.winlator.star.ui.simple.T("Store settings, cloud saves and sign-out"),
     )
@@ -420,13 +420,13 @@ private fun StoreHandOff(
             if (signedIn) {
                 DeckRow(
                     title = if (tab == StoreTab.DOWNLOADS) com.winlator.star.ui.simple.T("Open downloads") else "打开 ${store.label} ${tab.label}",
-                    subtitle = com.winlator.star.ui.simple.T("Opens the %1$s screen on this tab. Back returns here.", store.label),
+                    subtitle = com.winlator.star.ui.simple.T("Opens the %1\$s screen on this tab. Back returns here.", store.label),
                     trailing = { DeckButton(com.winlator.star.ui.simple.T("Open"), Icons.AutoMirrored.Filled.OpenInNew, onOpen, primary = true) },
                     onClick = onOpen,
                 )
             } else {
                 DeckRow(
-                    title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label),
+                    title = com.winlator.star.ui.simple.T("Sign in to %1\$s", store.label),
                     subtitle = com.winlator.star.ui.simple.T("You'll come back here once you're signed in."),
                     trailing = { DeckButton(com.winlator.star.ui.simple.T("Sign in"), Icons.AutoMirrored.Filled.Login, onSignIn, primary = true) },
                     onClick = onSignIn,
@@ -459,7 +459,7 @@ private fun StoreOptionsDialog(
                     .padding(vertical = 14.dp),
             ) {
                 Text(
-                    text = com.winlator.star.ui.simple.T("%1$s options", store.label),
+                    text = com.winlator.star.ui.simple.T("%1\$s options", store.label),
                     color = cs.onSurface,
                     fontFamily = SoraFamily,
                     fontWeight = FontWeight.Bold,
@@ -467,7 +467,7 @@ private fun StoreOptionsDialog(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                 )
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    if (!signedIn) DeckRow(title = com.winlator.star.ui.simple.T("Sign in to %1$s", store.label), icon = Icons.AutoMirrored.Filled.Login, onClick = onSignIn)
+                    if (!signedIn) DeckRow(title = com.winlator.star.ui.simple.T("Sign in to %1\$s", store.label), icon = Icons.AutoMirrored.Filled.Login, onClick = onSignIn)
                     tabsOf(store).filter { it != StoreTab.LIBRARY }.forEach { t ->
                         DeckRow(title = "打开${t.label}", icon = t.icon, onClick = { onOpenTab(t) })
                     }

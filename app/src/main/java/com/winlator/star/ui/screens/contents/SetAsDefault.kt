@@ -248,8 +248,8 @@ object SetAsDefault {
         }
 
         lastUndo = Undo(item, arch, defaultsSnap, cUndo, sUndo)
-        val parts = mutableListOf(com.winlator.star.ui.simple.T("%1$s set as default (%2$s)", item.title, archLabel(arch)))
-        if (skipped > 0) parts += com.winlator.star.ui.simple.T("%1$s running skipped", skipped)
+        val parts = mutableListOf(com.winlator.star.ui.simple.T("%1\$s set as default (%2\$s)", item.title, archLabel(arch)))
+        if (skipped > 0) parts += com.winlator.star.ui.simple.T("%1\$s running skipped", skipped)
         if (failures.isNotEmpty()) {
             parts += "${failures.size} 项失败"
             Log.w(TAG, "failures: $failures")
@@ -286,8 +286,8 @@ object SetAsDefault {
                 s.saveData()
             }.onFailure { failures += "${su.path}: ${it.message}" }
         }
-        return if (failures.isEmpty()) com.winlator.star.ui.simple.T("Undone: %1$s (%2$s)", u.item.title, archLabel(u.arch))
-        else com.winlator.star.ui.simple.T("Undone with %1$s problem(s): %2$s", failures.size, failures.first())
+        return if (failures.isEmpty()) com.winlator.star.ui.simple.T("Undone: %1\$s (%2\$s)", u.item.title, archLabel(u.arch))
+        else com.winlator.star.ui.simple.T("Undone with %1\$s problem(s): %2\$s", failures.size, failures.first())
     }
 
     private fun writeDefault(context: Context, item: Item, arch: String, dxvk: () -> List<String>) {

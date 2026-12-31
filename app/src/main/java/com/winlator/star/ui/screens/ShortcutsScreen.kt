@@ -680,7 +680,7 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
                     Toast.makeText(
                         context,
                         if (ok == targets.size) "已移除 $ok 个快捷方式。"
-                        else com.winlator.star.ui.simple.T("Removed %1$s of %2$s — the rest could not be deleted.", ok, targets.size),
+                        else com.winlator.star.ui.simple.T("Removed %1\$s of %2\$s — the rest could not be deleted.", ok, targets.size),
                         Toast.LENGTH_SHORT,
                     ).show()
                 }) { Text("移除", color = DangerRed) }
@@ -830,7 +830,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 if (resolved) {
                     if (mc.label !in resolvedMissing) resolvedMissing.add(mc.label)
                     vm.refresh()
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("Installed and applied to \"%1$s\".", target.name), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Installed and applied to \"%1\$s\".", target.name), Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(
                         context,
@@ -855,14 +855,14 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     // thread, posting its result on the main thread.
     fun runCustomBackup(shortcut: Shortcut, layout: GameSaveBackup.BackupLayout) {
         val name = shortcut.name
-        Toast.makeText(context, com.winlator.star.ui.simple.T("Backing up saves for \"%1$s\"…", name), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, com.winlator.star.ui.simple.T("Backing up saves for \"%1\$s\"…", name), Toast.LENGTH_SHORT).show()
         CustomSaveVault.manualBackup(context, shortcut.container, shortcut, layout) { r ->
             if (r.wholeContainer && r.ok) {
                 Toast.makeText(context, com.winlator.star.ui.simple.T("No per-game saves detected — backed up the whole container."), Toast.LENGTH_LONG).show()
             }
             Toast.makeText(
                 context,
-                if (r.ok) com.winlator.star.ui.simple.T("Backed up %1$s files → %2$s", r.fileCount, r.path?.substringAfterLast('/'))
+                if (r.ok) com.winlator.star.ui.simple.T("Backed up %1\$s files → %2\$s", r.fileCount, r.path?.substringAfterLast('/'))
                 else "备份失败：${r.error ?: "未知错误"}",
                 Toast.LENGTH_LONG,
             ).show()
@@ -1009,7 +1009,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             onDismiss = { restoreZipUri = null },
             onSelected = { chosen ->
                 restoreZipUri = null
-                Toast.makeText(context, com.winlator.star.ui.simple.T("Restoring saves into \"%1$s\"…", chosen.name), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.winlator.star.ui.simple.T("Restoring saves into \"%1\$s\"…", chosen.name), Toast.LENGTH_SHORT).show()
                 GameSaveBackup.restore(context, uri, chosen) { r ->
                     Toast.makeText(
                         context,
@@ -1102,12 +1102,12 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         } else {
             OutlinedAlertDialog(
                 onDismissRequest = { logsShortcut = null },
-                title = { Text(com.winlator.star.ui.simple.T("No logs for %1$s", s.name)) },
+                title = { Text(com.winlator.star.ui.simple.T("No logs for %1\$s", s.name)) },
                 text = {
                     Text(
                         if (perGameOff)
                             com.winlator.star.ui.simple.T("Per-game log folders are turned off, so everything is written to one ") +
-                            com.winlator.star.ui.simple.T("on in Settings › Logs, then play %1$s once.", s.name)
+                            com.winlator.star.ui.simple.T("on in Settings › Logs, then play %1\$s once.", s.name)
                         else
                             "尚未记录到 ${s.name} 的日志。日志仅在游戏运行时写入，请运行一次后再查看。"
                     )
@@ -1155,7 +1155,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
     if (sc != null) {
         OutlinedAlertDialog(
             onDismissRequest = { scrapeTarget = null },
-            title = { Text(com.winlator.star.ui.simple.T("Scrape cover for \"%1$s\"", sc.name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Scrape cover for \"%1\$s\"", sc.name)) },
             text = {
                 if (scrapeLoading) {
                     Text("正在搜索 SteamGridDB...", color = OnSurfaceVariant)
@@ -1314,7 +1314,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 )
                 if (communitySearch.trim().length >= 2) {
                     if (communitySearchResults.isEmpty()) {
-                        Text(com.winlator.star.ui.simple.T("No games match \"%1$s\".", communitySearch), color = OnSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("No games match \"%1\$s\".", communitySearch), color = OnSurfaceVariant)
                     } else {
                         Column(
                             modifier = Modifier
@@ -1354,7 +1354,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                     }
                 } else {
                 when {
-                    communityLoading -> Text(com.winlator.star.ui.simple.T("Matching \"%1$s\"…", s.name), color = OnSurfaceVariant)
+                    communityLoading -> Text(com.winlator.star.ui.simple.T("Matching \"%1\$s\"…", s.name), color = OnSurfaceVariant)
                     game == null -> Text("未能自动匹配“${s.name}”，请在上方搜索选择。", color = OnSurfaceVariant)
                     else -> {
                         Column(
@@ -1534,7 +1534,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                 title = { Text("确定替换你已共享的配置？") },
                 text = {
                     Text(
-                        com.winlator.star.ui.simple.T("You already shared a config for \"%1$s\". Replace it?", s.name),
+                        com.winlator.star.ui.simple.T("You already shared a config for \"%1\$s\". Replace it?", s.name),
                         color = OnSurface,
                     )
                 },
@@ -1692,7 +1692,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         OutlinedAlertDialog(
             onDismissRequest = { deleteUploadRow = null },
             title = { Text("确定删除共享配置？") },
-            text = { Text(com.winlator.star.ui.simple.T("Delete your shared config for \"%1$s\"?", row.record.game), color = OnSurface) },
+            text = { Text(com.winlator.star.ui.simple.T("Delete your shared config for \"%1\$s\"?", row.record.game), color = OnSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     deleteUploadRow = null
@@ -1827,7 +1827,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                         modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
                     ) {
                         Text(
-                            com.winlator.star.ui.simple.T("Config from %1$s for \"%2$s\".", fromLabel, pick.game.name),
+                            com.winlator.star.ui.simple.T("Config from %1\$s for \"%2\$s\".", fromLabel, pick.game.name),
                             style = MaterialTheme.typography.bodySmall,
                             color = OnSurfaceVariant,
                             modifier = Modifier.padding(bottom = 6.dp),
@@ -1855,7 +1855,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
         OutlinedAlertDialog(
             onDismissRequest = { applyMismatch = null },
             title = { Text("不同游戏") },
-            text = { Text(com.winlator.star.ui.simple.T("This config is for \"%1$s\" — apply to \"%2$s\" anyway?", pick.game.name, sc.name)) },
+            text = { Text(com.winlator.star.ui.simple.T("This config is for \"%1\$s\" — apply to \"%2\$s\" anyway?", pick.game.name, sc.name)) },
             confirmButton = {
                 TextButton(onClick = {
                     applyMismatch = null
@@ -1874,7 +1874,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
             title = { Text("分享此游戏配置") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(com.winlator.star.ui.simple.T("A config file for \"%1$s\" is ready.", res.game), color = OnSurface)
+                    Text(com.winlator.star.ui.simple.T("A config file for \"%1\$s\" is ready.", res.game), color = OnSurface)
                     Text(res.fileName, style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                 }
             },
@@ -2022,7 +2022,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                                                     resolvedMissing.add("driver:" + md.wanted)
                                                 }
                                                 vm.refresh()
-                                                Toast.makeText(context, com.winlator.star.ui.simple.T("Driver installed and applied to \"%1$s\".", target.name), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, com.winlator.star.ui.simple.T("Driver installed and applied to \"%1\$s\".", target.name), Toast.LENGTH_SHORT).show()
                                             } else {
                                                 Toast.makeText(context, com.winlator.star.ui.simple.T("Installed, but couldn't apply the driver."), Toast.LENGTH_LONG).show()
                                             }
@@ -2072,7 +2072,7 @@ internal fun ShortcutActionDialogs(actions: ShortcutActions) {
                                 resolvedMissing.add("driver:" + md.wanted)
                             }
                             vm.refresh()
-                            Toast.makeText(context, com.winlator.star.ui.simple.T("Driver applied to \"%1$s\".", target.name), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("Driver applied to \"%1\$s\".", target.name), Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
@@ -2158,7 +2158,7 @@ internal fun saveCommunityExportToDownloads(context: Context, scope: CoroutineSc
             null
         }
         withContext(Dispatchers.Main) {
-            if (ok != null) Toast.makeText(context, com.winlator.star.ui.simple.T("Saved to %1$s", ok), Toast.LENGTH_LONG).show()
+            if (ok != null) Toast.makeText(context, com.winlator.star.ui.simple.T("Saved to %1\$s", ok), Toast.LENGTH_LONG).show()
             else Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't save the config."), Toast.LENGTH_SHORT).show()
         }
     }
@@ -2359,7 +2359,7 @@ internal fun MyAccountDialog(
                     justCreated != null -> {
                         val data = justCreated!!
                         Text(
-                            com.winlator.star.ui.simple.T("Account \"%1$s\" created.", data.username),
+                            com.winlator.star.ui.simple.T("Account \"%1\$s\" created.", data.username),
                             style = MaterialTheme.typography.bodyMedium,
                             color = OnSurface,
                         )
@@ -2742,7 +2742,7 @@ private fun SmartComponentInstallRow(
             ) {
                 shortlist.closest.forEach { p ->
                     Text(
-                        com.winlator.star.ui.simple.T("Install %1$s", p.verName),
+                        com.winlator.star.ui.simple.T("Install %1\$s", p.verName),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -2768,8 +2768,8 @@ private fun SmartComponentInstallRow(
     confirmProfile?.let { p ->
         OutlinedAlertDialog(
             onDismissRequest = { confirmProfile = null },
-            title = { Text(com.winlator.star.ui.simple.T("Install %1$s?", p.verName)) },
-            text = { Text(com.winlator.star.ui.simple.T("Download and install %1$s %2$s, then apply it to this shortcut?", mc.type, p.verName)) },
+            title = { Text(com.winlator.star.ui.simple.T("Install %1\$s?", p.verName)) },
+            text = { Text(com.winlator.star.ui.simple.T("Download and install %1\$s %2\$s, then apply it to this shortcut?", mc.type, p.verName)) },
             confirmButton = { TextButton(onClick = { install(p) }) { Text("安装") } },
             dismissButton = { TextButton(onClick = { confirmProfile = null }) { Text("取消") } },
         )
@@ -2906,7 +2906,7 @@ private fun SmartDriverInstallRow(
             ) {
                 sl.exactMatches.forEach { e ->
                     Text(
-                        com.winlator.star.ui.simple.T("Install %1$s · %2$s", e.source, e.displayName),
+                        com.winlator.star.ui.simple.T("Install %1\$s · %2\$s", e.source, e.displayName),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -2917,7 +2917,7 @@ private fun SmartDriverInstallRow(
                 }
                 sl.closest.forEach { e ->
                     Text(
-                        com.winlator.star.ui.simple.T("Install %1$s · %2$s", e.source, e.displayName),
+                        com.winlator.star.ui.simple.T("Install %1\$s · %2\$s", e.source, e.displayName),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -2943,8 +2943,8 @@ private fun SmartDriverInstallRow(
     confirmEntry?.let { e ->
         OutlinedAlertDialog(
             onDismissRequest = { confirmEntry = null },
-            title = { Text(com.winlator.star.ui.simple.T("Quick install %1$s?", e.displayName)) },
-            text = { Text(com.winlator.star.ui.simple.T("Download and install this Turnip driver from %1$s, then apply it to this shortcut?", e.source)) },
+            title = { Text(com.winlator.star.ui.simple.T("Quick install %1\$s?", e.displayName)) },
+            text = { Text(com.winlator.star.ui.simple.T("Download and install this Turnip driver from %1\$s, then apply it to this shortcut?", e.source)) },
             confirmButton = { TextButton(onClick = { install(e) }) { Text("安装") } },
             dismissButton = { TextButton(onClick = { confirmEntry = null }) { Text("取消") } },
         )
@@ -3261,7 +3261,7 @@ internal fun CommunityCatalogBrowser(
                                             catalog = fresh
                                             Toast.makeText(
                                                 context,
-                                                com.winlator.star.ui.simple.T("Community index refreshed (%1$s games)", fresh.games.size),
+                                                com.winlator.star.ui.simple.T("Community index refreshed (%1\$s games)", fresh.games.size),
                                                 Toast.LENGTH_SHORT,
                                             ).show()
                                         } else {
@@ -3493,8 +3493,8 @@ internal fun deviceHeaderLabel(model: String?, hardware: String?): String {
     val hw = hardware?.takeIf { it.isNotBlank() }
     return when {
         m != null && hw != null -> "$m · $hw"
-        m != null -> com.winlator.star.ui.simple.T("%1$s · Unresolved", m)
-        hw != null -> com.winlator.star.ui.simple.T("Unresolved · %1$s", hw)
+        m != null -> com.winlator.star.ui.simple.T("%1\$s · Unresolved", m)
+        hw != null -> com.winlator.star.ui.simple.T("Unresolved · %1\$s", hw)
         else -> com.winlator.star.ui.simple.T("Unresolved")
     }
 }
@@ -3842,14 +3842,14 @@ private fun CommunityConfigDetailDialog(
                 Text(hw, style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
             }
             meta?.uploadedDate?.let {
-                Text(com.winlator.star.ui.simple.T("Uploaded %1$s", it), style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
+                Text(com.winlator.star.ui.simple.T("Uploaded %1\$s", it), style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CommunityStoreBadge(isSteam = game.isSteam)
                 if (meta != null) {
                     // Name the actual source project (meta.app_source distinguishes BannerHub vs
                     // BannerHub Lite vs a future Bannerlator upload), with the version appended if present.
-                    val label = com.winlator.star.ui.simple.T("From %1$s", communitySourceLabel(meta.appSource)) + (meta.bhVersion?.let { " $it" } ?: "")
+                    val label = com.winlator.star.ui.simple.T("From %1\$s", communitySourceLabel(meta.appSource)) + (meta.bhVersion?.let { " $it" } ?: "")
                     Surface(
                         color = SurfaceVariantColor,
                         shape = MaterialTheme.shapes.small,
@@ -3916,7 +3916,7 @@ private fun CommunityConfigDetailDialog(
                     }
                     detail.config.advisories["wineVersion"]?.let { proton ->
                         Text(
-                            com.winlator.star.ui.simple.T("• Proton (container-only): %1$s", proton),
+                            com.winlator.star.ui.simple.T("• Proton (container-only): %1\$s", proton),
                             style = MaterialTheme.typography.bodySmall,
                             color = OnSurfaceVariant,
                         )
@@ -3925,7 +3925,7 @@ private fun CommunityConfigDetailDialog(
                     // Pre-apply diff — only when a target shortcut was in context.
                     detail.preview?.let { pre ->
                         Divider(color = DividerColor)
-                        Text(com.winlator.star.ui.simple.T("Changes to \"%1$s\"", game.name), style = MaterialTheme.typography.labelLarge, color = OnSurface)
+                        Text(com.winlator.star.ui.simple.T("Changes to \"%1\$s\"", game.name), style = MaterialTheme.typography.labelLarge, color = OnSurface)
                         Text(pre.message, style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                         if (pre.changed.isNotEmpty()) {
                             Text("将变更", style = MaterialTheme.typography.labelMedium, color = OnSurface)
@@ -3938,7 +3938,7 @@ private fun CommunityConfigDetailDialog(
                         if (pre.missingDrivers.isNotEmpty()) {
                             Text("需要 GPU 驱动", style = MaterialTheme.typography.labelMedium, color = OnSurface)
                             pre.missingDrivers.forEach {
-                                val had = it.current?.let { c -> com.winlator.star.ui.simple.T(" (you have %1$s)", c) } ?: ""
+                                val had = it.current?.let { c -> com.winlator.star.ui.simple.T(" (you have %1\$s)", c) } ?: ""
                                 Text("• Turnip ${it.wanted}$had", style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                             }
                         }
@@ -4574,7 +4574,7 @@ private fun ShortcutGridItem(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = com.winlator.star.ui.simple.T("Update to %1$s", rt.available),
+                                text = com.winlator.star.ui.simple.T("Update to %1\$s", rt.available),
                                 fontSize = 10.sp,
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 maxLines = 1,
@@ -4735,7 +4735,7 @@ private fun GameDetailsSheet(
             val results = SteamStoreSearch.searchByName(query)
             withContext(Dispatchers.Main) {
                 searchResults = results
-                if (results.isEmpty()) searchError = com.winlator.star.ui.simple.T("No results found for \"%1$s\"", query)
+                if (results.isEmpty()) searchError = com.winlator.star.ui.simple.T("No results found for \"%1\$s\"", query)
                 searching = false
             }
         }
@@ -4931,7 +4931,7 @@ private fun GameDetailsSheet(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     val id = linkedAppId
                                     if (id != null) {
-                                        Text(com.winlator.star.ui.simple.T("Steam app %1$s", id), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                                        Text(com.winlator.star.ui.simple.T("Steam app %1\$s", id), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                                         Text("  ·  ", fontSize = 12.sp, color = OnSurfaceVariant)
                                         Text(
                                             com.winlator.star.ui.simple.T("Unlink"),
@@ -5202,7 +5202,7 @@ private fun OverrideDrop(
     helpRes: Int, enabled: Boolean = true, onHelp: (Int) -> Unit,
 ) {
     val allValues = listOf("") + values
-    val allLabels = listOf(com.winlator.star.ui.simple.T("Use container default (%1$s)", containerLabel)) + labels
+    val allLabels = listOf(com.winlator.star.ui.simple.T("Use container default (%1\$s)", containerLabel)) + labels
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         DpDrop(
             dp, id,
@@ -5354,7 +5354,7 @@ private fun GameModsDialog(setting: GameModsSetting, onDismiss: () -> Unit) {
                     if (mod === GameMods.SPECIAL_K && setting.on[mod.id] == true) {
                         val auto = GameMods.targetDll(mod, "", setting.imports, setting.machine)
                         TextButton(onClick = { setting.nextSkDll() }) {
-                            Text(if (setting.skDll.isEmpty()) com.winlator.star.ui.simple.T("%1$s (auto)", auto) else setting.skDll)
+                            Text(if (setting.skDll.isEmpty()) com.winlator.star.ui.simple.T("%1\$s (auto)", auto) else setting.skDll)
                         }
                     }
                 }
@@ -7559,7 +7559,7 @@ internal fun ShortcutSettingsDialogScreen(
                                 val selectedLabel = labels[values.indexOf(overrideShown).coerceAtLeast(0)]
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(
-                                        com.winlator.star.ui.simple.T("Wayland game driver: %1$s", selectedLabel),
+                                        com.winlator.star.ui.simple.T("Wayland game driver: %1\$s", selectedLabel),
                                         style = MaterialTheme.typography.bodyMedium,
                                         modifier = Modifier.weight(1f)
                                     )
@@ -9150,7 +9150,7 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
         if (busy != null) return
         busy = label
         scope.launch {
-            val message = withContext(Dispatchers.IO) { runCatching(work).getOrElse { e -> com.winlator.star.ui.simple.T("%1$s failed: %2$s", label, e.message ?: e.javaClass.simpleName) } }
+            val message = withContext(Dispatchers.IO) { runCatching(work).getOrElse { e -> com.winlator.star.ui.simple.T("%1\$s failed: %2\$s", label, e.message ?: e.javaClass.simpleName) } }
             busy = null
             toast(message)
             refresh()
@@ -9175,8 +9175,8 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                     val pkg = com.winlator.star.linux.LinuxComponents.download(context, item) { pc ->
                         scope.launch { if (downloads.containsKey(item.file)) downloads = downloads + (item.file to pc) }
                     }
-                    com.winlator.star.ui.simple.T("Stored %1$s", pkg.version)
-                }.getOrElse { e -> com.winlator.star.ui.simple.T("Download failed: %1$s", e.message ?: e.javaClass.simpleName) }
+                    com.winlator.star.ui.simple.T("Stored %1\$s", pkg.version)
+                }.getOrElse { e -> com.winlator.star.ui.simple.T("Download failed: %1\$s", e.message ?: e.javaClass.simpleName) }
             }
             downloads = downloads - item.file
             toast(message)
@@ -9286,21 +9286,21 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                         val waits = if (view.inUseByGame) com.winlator.star.ui.simple.T(" A game is running on this Proton, so it waits until the game closes.") else com.winlator.star.ui.simple.T(" It applies the next time a game starts.")
                         if (value.startsWith("orig:")) {
                             val v = value.removePrefix("orig:")
-                            confirm = Triple(com.winlator.star.ui.simple.T("Restore %1$s?", labelOf[comp]), com.winlator.star.ui.simple.T("Put the %1$s original back into %2$s?%3$s", v, p.name, waits)) {
+                            confirm = Triple(com.winlator.star.ui.simple.T("Restore %1\$s?", labelOf[comp]), com.winlator.star.ui.simple.T("Put the %1\$s original back into %2\$s?%3\$s", v, p.name, waits)) {
                                 action(com.winlator.star.ui.simple.T("Restoring")) { com.winlator.star.linux.LinuxComponents.restore(context, p.id, comp, v) }
                             }
                         } else {
-                            confirm = Triple(com.winlator.star.ui.simple.T("Swap %1$s?", labelOf[comp]), com.winlator.star.ui.simple.T("Put %1$s into %2$s? Its shipped files stay saved as an original bundle.%3$s", label, p.name, waits)) {
+                            confirm = Triple(com.winlator.star.ui.simple.T("Swap %1\$s?", labelOf[comp]), com.winlator.star.ui.simple.T("Put %1\$s into %2\$s? Its shipped files stay saved as an original bundle.%3\$s", label, p.name, waits)) {
                                 action(com.winlator.star.ui.simple.T("Swapping")) { com.winlator.star.linux.LinuxComponents.swap(context, p.id, value) }
                             }
                         }
                     }
                     if (options.isEmpty()) {
-                        Text(com.winlator.star.ui.simple.T("%1$s: nothing stored yet (%2$s)", labelOf[comp], st.detected), fontSize = 13.sp)
+                        Text(com.winlator.star.ui.simple.T("%1\$s: nothing stored yet (%2\$s)", labelOf[comp], st.detected), fontSize = 13.sp)
                         continue
                     }
                     DpDrop(
-                        dp, "cmp:$comp", label = com.winlator.star.ui.simple.T("%1$s · in use: %2$s", labelOf[comp], selectedLabel), options = labels,
+                        dp, "cmp:$comp", label = com.winlator.star.ui.simple.T("%1\$s · in use: %2\$s", labelOf[comp], selectedLabel), options = labels,
                         selected = selectedLabel, onSelect = { pick(it) }, enabled = busy == null
                     )
                     Text(
@@ -9330,8 +9330,8 @@ private fun ScLinuxComponentsTab(dp: SettingsDpad, onDpadIds: (List<String>) -> 
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.weight(1f)) {
-                            Text(com.winlator.star.ui.simple.T("%1$s · Original · %2$s", labelOf[o.comp], o.protonVersion), fontSize = 13.sp)
-                            Text(com.winlator.star.ui.simple.T("earlier build of %1$s · ", p.name) + String.format("%.1f MB", o.size / 1048576.0), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(com.winlator.star.ui.simple.T("%1\$s · Original · %2\$s", labelOf[o.comp], o.protonVersion), fontSize = 13.sp)
+                            Text(com.winlator.star.ui.simple.T("earlier build of %1\$s · ", p.name) + String.format("%.1f MB", o.size / 1048576.0), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         DpButton(dp, id, onActivate = remove) { TextButton(onClick = remove) { Text("删除") } }
                     }
@@ -9543,7 +9543,7 @@ private fun ScAdvancedTab(
         SectionBox(title = emulatorLabel) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 LabeledDropdown(
-                    label = com.winlator.star.ui.simple.T("%1$s Version", emulatorLabel),
+                    label = com.winlator.star.ui.simple.T("%1\$s Version", emulatorLabel),
                     options = box64Versions,
                     selectedOption = box64Versions.firstOrNull { it == selectedBox64Version } ?: selectedBox64Version,
                     onSelect = onBox64VersionChange,
@@ -9556,7 +9556,7 @@ private fun ScAdvancedTab(
                     contentPadding = PaddingValues(0.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Icon(Icons.Default.Settings, contentDescription = com.winlator.star.ui.simple.T("Download %1$s", emulatorLabel), tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Default.Settings, contentDescription = com.winlator.star.ui.simple.T("Download %1\$s", emulatorLabel), tint = MaterialTheme.colorScheme.primary)
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -9569,7 +9569,7 @@ private fun ScAdvancedTab(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LabeledDropdown(
-                    label = com.winlator.star.ui.simple.T("%1$s Preset", emulatorLabel),
+                    label = com.winlator.star.ui.simple.T("%1\$s Preset", emulatorLabel),
                     options = presetNames,
                     selectedOption = presetNames.getOrElse(selectedBox64PresetIndex) { "" },
                     onSelect = { opt -> onBox64PresetIndexChange(presetNames.indexOf(opt).coerceAtLeast(0)) },
@@ -9850,14 +9850,14 @@ private fun ScAdvancedTab(
                 onSelect = onSharpnessEffectChange
             )
             Spacer(Modifier.height(8.dp))
-            Text(com.winlator.star.ui.simple.T("Level: %1$s%", sharpnessLevel), style = MaterialTheme.typography.bodySmall)
+            Text(com.winlator.star.ui.simple.T("Level: %1\$s%", sharpnessLevel), style = MaterialTheme.typography.bodySmall)
             Slider(
                 value = sharpnessLevel.toFloat(),
                 onValueChange = { onSharpnessLevelChange(it.toInt()) },
                 valueRange = 0f..100f,
                 steps = 99
             )
-            Text(com.winlator.star.ui.simple.T("Denoise: %1$s%", sharpnessDenoise), style = MaterialTheme.typography.bodySmall)
+            Text(com.winlator.star.ui.simple.T("Denoise: %1\$s%", sharpnessDenoise), style = MaterialTheme.typography.bodySmall)
             Slider(
                 value = sharpnessDenoise.toFloat(),
                 onValueChange = { onSharpnessDenoiseChange(it.toInt()) },
@@ -10095,7 +10095,7 @@ internal fun launchOnExternalDisplay(activity: Activity, shortcut: Shortcut, int
         if (!callerHadNewTask) intent.removeFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         Toast.makeText(
             activity,
-            com.winlator.star.ui.simple.T("Couldn't start this game on %1$s — opening on the handheld instead.", com.winlator.star.display.ExternalDisplay.title(display)),
+            com.winlator.star.ui.simple.T("Couldn't start this game on %1\$s — opening on the handheld instead.", com.winlator.star.display.ExternalDisplay.title(display)),
             Toast.LENGTH_LONG,
         ).show()
         false
@@ -10110,7 +10110,7 @@ internal fun addToHomeScreen(context: Context, shortcut: Shortcut) {
             // An Android game's pin opens the app itself, exactly like its own launcher icon.
             val intent = if (AndroidGames.isAndroidEntry(shortcut)) {
                 AndroidGames.launchIntent(context, shortcut) ?: run {
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1$s isn't installed anymore", shortcut.name), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1\$s isn't installed anymore", shortcut.name), Toast.LENGTH_SHORT).show()
                     return
                 }
             } else MoveGameToContainer.pinIntent(context, shortcut) // shared with the move, which re-points pins
@@ -10172,7 +10172,7 @@ internal fun exportShortcut(context: Context, shortcut: Shortcut) {
 
         Toast.makeText(
             context,
-            if (fileExists) com.winlator.star.ui.simple.T("Shortcut updated at %1$s", exportFile.path) else com.winlator.star.ui.simple.T("Shortcut exported to %1$s", exportFile.path),
+            if (fileExists) com.winlator.star.ui.simple.T("Shortcut updated at %1\$s", exportFile.path) else com.winlator.star.ui.simple.T("Shortcut exported to %1\$s", exportFile.path),
             Toast.LENGTH_LONG,
         ).show()
     } catch (_: IOException) {
@@ -10498,13 +10498,13 @@ private fun MoveToContainerCoordinator(
 
     OutlinedAlertDialog(
         onDismissRequest = { if (!busy) onFinished() },
-        title = { Text(com.winlator.star.ui.simple.T("Move \"%1$s\"", target.name)) },
+        title = { Text(com.winlator.star.ui.simple.T("Move \"%1\$s\"", target.name)) },
         text = {
             Column(
                 modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(com.winlator.star.ui.simple.T("Now in \"%1$s\".", from), style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
+                Text(com.winlator.star.ui.simple.T("Now in \"%1\$s\".", from), style = MaterialTheme.typography.bodySmall, color = OnSurfaceVariant)
                 if (others.isEmpty()) {
                     Text(NO_OTHER_CONTAINER, color = OnSurfaceVariant)
                     return@Column
@@ -10522,7 +10522,7 @@ private fun MoveToContainerCoordinator(
                         }
                     }
                 }
-                MoveBringRow(keepCopy, !busy, com.winlator.star.ui.simple.T("Keep a copy in \"%1$s\"", from), null) { keepCopy = it }
+                MoveBringRow(keepCopy, !busy, com.winlator.star.ui.simple.T("Keep a copy in \"%1\$s\"", from), null) { keepCopy = it }
                 val p = plan
                 if (chosen != null) {
                     Text("一并迁移", style = MaterialTheme.typography.labelMedium, color = OnSurface)
@@ -10542,12 +10542,12 @@ private fun MoveToContainerCoordinator(
                             MoveBringRow(
                                 bringFolder && gf.problem == null, gf.problem == null && !busy,
                                 "游戏文件 (C:\\${gf.relPath.replace('/', '\\')})",
-                                gf.problem ?: if (keepCopy) com.winlator.star.ui.simple.T("%1$s, copied", size) else com.winlator.star.ui.simple.T("%1$s, moved (no copying)", size),
+                                gf.problem ?: if (keepCopy) com.winlator.star.ui.simple.T("%1\$s, copied", size) else com.winlator.star.ui.simple.T("%1\$s, moved (no copying)", size),
                             ) { bringFolder = it }
                         }
                         if (p.extras.isEmpty()) {
                             Text(
-                                com.winlator.star.ui.simple.T("Extras: nothing this game needs is missing in \"%1$s\".", chosen?.name),
+                                com.winlator.star.ui.simple.T("Extras: nothing this game needs is missing in \"%1\$s\".", chosen?.name),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = OnSurfaceVariant,
                             )
@@ -10651,7 +10651,7 @@ private fun CopyToDriveCCoordinator(
     // Step 1 short-circuits — fire a toast and bail before any dialog shows.
     LaunchedEffect(target) {
         if (info.onDriveC) {
-            Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1$s\" already runs from Drive C.", target.name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1\$s\" already runs from Drive C.", target.name), Toast.LENGTH_SHORT).show()
             onFinished()
         } else if (info.exeAndroid == null) {
             Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't locate this game's files on disk."), Toast.LENGTH_LONG).show()
@@ -10735,7 +10735,7 @@ private fun CopyToDriveCCoordinator(
         }
         val size = sourceSize ?: return // still sizing — Copy is disabled, but guard anyway
         if (!CopyGameToDriveC.hasRoomFor(context, size)) {
-            validationError = com.winlator.star.ui.simple.T("Not enough space on Drive C. Needs %1$s plus headroom, but only ", fmt(size)) +
+            validationError = com.winlator.star.ui.simple.T("Not enough space on Drive C. Needs %1\$s plus headroom, but only ", fmt(size)) +
                 "${fmt(CopyGameToDriveC.freeBytes(context))}。"
             return
         }
@@ -10746,7 +10746,7 @@ private fun CopyToDriveCCoordinator(
     when (phase) {
         CopyToCPhase.CONFIRM -> OutlinedAlertDialog(
             onDismissRequest = onFinished,
-            title = { Text(com.winlator.star.ui.simple.T("Copy \"%1$s\" to Drive C", target.name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Copy \"%1\$s\" to Drive C", target.name)) },
             text = {
                 Column(
                     modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
@@ -10767,7 +10767,7 @@ private fun CopyToDriveCCoordinator(
                         text = when {
                             validationError != null -> com.winlator.star.ui.simple.T("Size —")
                             sourceSize == null -> com.winlator.star.ui.simple.T("Calculating size…")
-                            else -> com.winlator.star.ui.simple.T("Size: %1$s", fmt(sourceSize!!))
+                            else -> com.winlator.star.ui.simple.T("Size: %1\$s", fmt(sourceSize!!))
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = OnSurfaceVariant,
@@ -10871,7 +10871,7 @@ private fun CopyToDriveCCoordinator(
 
         CopyToCPhase.DELETE_ORIGINAL -> OutlinedAlertDialog(
             onDismissRequest = {
-                Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1$s\" now runs from Drive C.", target.name), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1\$s\" now runs from Drive C.", target.name), Toast.LENGTH_SHORT).show()
                 onFinished()
             },
             title = { Text("已复制到 C 盘") },
@@ -10937,7 +10937,7 @@ private fun ChangeExecutableCoordinator(
                 Toast.LENGTH_LONG,
             ).show()
         } else {
-            Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1$s\" now launches %2$s", target.name, win), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, com.winlator.star.ui.simple.T("\"%1\$s\" now launches %2\$s", target.name, win), Toast.LENGTH_LONG).show()
         }
         onFinished()
     }
@@ -11251,7 +11251,7 @@ internal fun ScannedGameRow(
                 // Capped at two lines: a long name like AIO-Graphics-Test-64bit.exe otherwise wraps
                 // to three and makes the cards uneven.
                 candidate.uncertain -> Text(
-                    com.winlator.star.ui.simple.T("Check this one — %1$s", candidate.exe.name),
+                    com.winlator.star.ui.simple.T("Check this one — %1\$s", candidate.exe.name),
                     color = MaterialTheme.colorScheme.tertiary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

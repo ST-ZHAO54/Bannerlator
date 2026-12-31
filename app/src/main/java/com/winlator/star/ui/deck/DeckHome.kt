@@ -760,7 +760,7 @@ private fun LibraryFilterDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(com.winlator.star.ui.simple.T("Filter & sort"), color = cs.onSurface, fontFamily = SoraFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.weight(1f))
-                    Text(com.winlator.star.ui.simple.T("Showing %1$s of %2$s", shown, total), color = cs.onSurfaceVariant, fontSize = 13.5.sp)
+                    Text(com.winlator.star.ui.simple.T("Showing %1\$s of %2\$s", shown, total), color = cs.onSurfaceVariant, fontSize = 13.5.sp)
                 }
                 DeckSectionLabel(com.winlator.star.ui.simple.T("Sort by"), Modifier.padding(top = 8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

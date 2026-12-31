@@ -282,7 +282,7 @@ internal fun xmbGameDetailsMenu(xmb: XmbScope, s: Shortcut): XmbMenu {
             XmbMenu(com.winlator.star.ui.simple.T("Search Steam"), Icons.Filled.Search) {
                 when {
                     searching -> listOf(XmbRow.Info("busy", com.winlator.star.ui.simple.T("Searching Steam…"), Icons.Filled.Search))
-                    results.isEmpty() -> listOf(XmbRow.Info("none", com.winlator.star.ui.simple.T("No results found for “%1$s”", q), Icons.Filled.Search))
+                    results.isEmpty() -> listOf(XmbRow.Info("none", com.winlator.star.ui.simple.T("No results found for “%1\$s”", q), Icons.Filled.Search))
                     else -> results.mapIndexed { i, r ->
                         XmbRow.Action("r$i", r.name, Icons.Filled.Search, subtitle = "App ID: ${r.appId}") {
                             xmb.scope.launch {
@@ -358,7 +358,7 @@ internal fun xmbCloneMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMen
 private const val NO_OTHER_CONTAINER_XMB = "没有其他容器。请先在容器页面创建一个。"
 
 private fun xmbMoveGame(xmb: XmbScope, s: Shortcut, c: Container, keepCopy: Boolean) {
-    xmb.toast(if (keepCopy) com.winlator.star.ui.simple.T("Copying \"%1$s\"…", s.name) else com.winlator.star.ui.simple.T("Moving \"%1$s\"…", s.name))
+    xmb.toast(if (keepCopy) com.winlator.star.ui.simple.T("Copying \"%1\$s\"…", s.name) else com.winlator.star.ui.simple.T("Moving \"%1\$s\"…", s.name))
     xmb.scope.launch {
         val r = withContext(Dispatchers.IO) { MoveGameToContainer.run(xmb.context, s, c, keepCopy) }
         xmb.toast(MoveGameToContainer.message(r, s.name, c.name, keepCopy))
@@ -373,7 +373,7 @@ private fun xmbMoveGame(xmb: XmbScope, s: Shortcut, c: Container, keepCopy: Bool
 internal fun xmbRemoveMenu(xmb: XmbScope, s: Shortcut, host: XmbGameHost): XmbMenu =
     XmbMenu(com.winlator.star.ui.simple.T("Remove shortcut?"), Icons.Filled.Delete, initialKey = "cancel") {
         listOf(
-            XmbRow.Info("msg", com.winlator.star.ui.simple.T("Remove “%1$s”?", s.name), Icons.Filled.Info),
+            XmbRow.Info("msg", com.winlator.star.ui.simple.T("Remove “%1\$s”?", s.name), Icons.Filled.Info),
             XmbRow.Action("remove", com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, danger = true) {
                 val ok = host.remove(s)
                 xmb.toast(if (ok) "快捷方式已移除。" else com.winlator.star.ui.simple.T("Failed to remove shortcut."))

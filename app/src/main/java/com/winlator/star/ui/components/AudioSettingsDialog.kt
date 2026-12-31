@@ -359,7 +359,7 @@ fun AudioSettingsDialog(
                         }
                         TextButton(onClick = onDismiss) { Text("✕", color = cs.onSurface, fontSize = 16.sp) }
                     }
-                    Text(com.winlator.star.ui.simple.T("Balance crackle-free vs low delay  ·  %1$s", scopeLabel),
+                    Text(com.winlator.star.ui.simple.T("Balance crackle-free vs low delay  ·  %1\$s", scopeLabel),
                         color = cs.onSurfaceVariant, fontSize = 12.5.sp,
                         modifier = Modifier.padding(16.dp, 0.dp, 16.dp, 10.dp))
 
@@ -407,7 +407,7 @@ fun AudioSettingsDialog(
                                             // Inside the card, but its own click target - tapping "?" explains the
                                             // preset without selecting it, which matters when you are deciding.
                                             IconButton(onClick = { helpRes = p.helpRes }, modifier = Modifier.size(30.dp)) {
-                                                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1$s\"?", p.name),
+                                                Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1\$s\"?", p.name),
                                                      tint = cs.onSurfaceVariant, modifier = Modifier.size(17.dp))
                                             }
                                         }
@@ -468,7 +468,7 @@ fun AudioSettingsDialog(
                                     // to set, so say that rather than leaving a live-looking slider that does
                                     // nothing.
                                     if (!latencyUsed) com.winlator.star.ui.simple.T("not used by ALSA — set the buffer rows below")
-                                    else (if (directBuffer) com.winlator.star.ui.simple.T("≈%1$s ms total · %2$s ms buffer", shown.latencyMsec + ANDROID_OUTPUT_MS, shown.latencyMsec)
+                                    else (if (directBuffer) com.winlator.star.ui.simple.T("≈%1\$s ms total · %2\$s ms buffer", shown.latencyMsec + ANDROID_OUTPUT_MS, shown.latencyMsec)
                                           else "winepulse · ${shown.latencyMsec} ms") +
                                         if (!latencyLive) com.winlator.star.ui.simple.T("  · next launch") else "", cs,
                                     onHelp = { helpRes = when {
@@ -524,7 +524,7 @@ private fun FtRow(name: String, hint: String, cs: ColorScheme, onHelp: (() -> Un
         // The "?" stays enabled while the row is greyed out: not being allowed to change a setting is
         // the moment you most want to know what it does.
         if (onHelp != null) IconButton(onClick = onHelp, modifier = Modifier.size(30.dp)) {
-            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1$s\"?", name),
+            Icon(Icons.Default.Help, contentDescription = com.winlator.star.ui.simple.T("What is \"%1\$s\"?", name),
                  tint = cs.onSurfaceVariant, modifier = Modifier.size(17.dp))
         }
         control()

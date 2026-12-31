@@ -357,7 +357,7 @@ private fun Badge(row: ControllerToastRow) {
     }
     when (row.badge) {
         ToastBadgeType.PLAYER -> SolidBadge("P${row.slot + 1}", playerColor, BadgeText)
-        ToastBadgeType.SHARE -> OutlineBadge(com.winlator.star.ui.simple.T("P%1$s · share", row.slot + 1), playerColor, playerColor.copy(alpha = 0.55f))
+        ToastBadgeType.SHARE -> OutlineBadge(com.winlator.star.ui.simple.T("P%1\$s · share", row.slot + 1), playerColor, playerColor.copy(alpha = 0.55f))
         ToastBadgeType.IGNORED -> OutlineBadge(com.winlator.star.ui.simple.T("Ignored"), TxtDim, StrokeSoft)
         ToastBadgeType.DETECTED -> OutlineBadge(com.winlator.star.ui.simple.T("Detected"), TxtDim, StrokeSoft)
     }

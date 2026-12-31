@@ -61,6 +61,6 @@ object StoreDownloadTier {
             DownloadSpeedConfig.TIER_BLAZING -> com.winlator.star.ui.simple.T("Blazing")
             else -> com.winlator.star.ui.simple.T("Fast")
         }
-        return com.winlator.star.ui.simple.T("%1$s (%2$s in flight)", name, window)
+        return com.winlator.star.ui.simple.T("%1\$s (%2\$s in flight)", name, window)
     }
 }

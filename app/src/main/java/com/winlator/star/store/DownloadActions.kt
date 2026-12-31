@@ -238,8 +238,8 @@ internal class DownloadActions(
                 // The folder was kept for safety (a library container, another game, or a folder this app did not create): the
                 // record is gone, the files are not.
                 ok && kept -> activity.getString(R.string.xmb_dl_uninstall_files_kept, entry.name)
-                ok -> com.winlator.star.ui.simple.T("%1$s uninstalled", entry.name)
-                else -> com.winlator.star.ui.simple.T("Couldn't fully remove %1$s", entry.name)
+                ok -> com.winlator.star.ui.simple.T("%1\$s uninstalled", entry.name)
+                else -> com.winlator.star.ui.simple.T("Couldn't fully remove %1\$s", entry.name)
             }
         }
     }
@@ -407,7 +407,7 @@ private fun ExePickerDialogDm(
 ) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(com.winlator.star.ui.simple.T("Select executable for \"%1$s\"", gameName)) },
+        title = { Text(com.winlator.star.ui.simple.T("Select executable for \"%1\$s\"", gameName)) },
         text = {
             // Cap at ~half the screen height so a long bin/*.exe list still scrolls to the
             // real game exe (same treatment as the Steam screens' exe pickers).

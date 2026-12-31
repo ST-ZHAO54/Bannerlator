@@ -188,7 +188,7 @@ fun VisualControllerBinder(
                     .padding(horizontal = 10.dp, vertical = 8.dp)
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(com.winlator.star.ui.simple.T("Remapping is ON — %1$s of %2$s mapped", boundN, BIND_TARGETS.size), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = WARN)
+                    Text(com.winlator.star.ui.simple.T("Remapping is ON — %1\$s of %2\$s mapped", boundN, BIND_TARGETS.size), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = WARN)
                     Text(com.winlator.star.ui.simple.T("Unbound buttons go SILENT in-game (they no longer act as native Xbox)."), fontSize = 11.sp, color = cs.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -256,7 +256,7 @@ fun VisualControllerBinder(
 private fun BindSummary(labels: Map<String, String?>, boundN: Int, onSelect: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
-        Text(com.winlator.star.ui.simple.T("Bindings · %1$s of %2$s mapped", boundN, BIND_TARGETS.size), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
+        Text(com.winlator.star.ui.simple.T("Bindings · %1\$s of %2\$s mapped", boundN, BIND_TARGETS.size), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
         Spacer(Modifier.height(6.dp))
         BIND_TARGETS.forEach { t ->
             val label = labels[t.id]
@@ -356,7 +356,7 @@ private fun BindEditor(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             if (t?.native != null) {
                 OutlinedButton(onClick = onNative, shape = RoundedCornerShape(9.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
-                    Text(com.winlator.star.ui.simple.T("Native (%1$s)", t.name), fontSize = 11.sp)
+                    Text(com.winlator.star.ui.simple.T("Native (%1\$s)", t.name), fontSize = 11.sp)
                 }
             }
             Button(

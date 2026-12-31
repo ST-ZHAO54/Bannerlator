@@ -278,7 +278,7 @@ private fun SteamGameSections(state: XServerDrawerState, appId: Int, ach: SteamP
     if (achOpen) {
         if (message != null) Text(message, color = cs.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(4.dp))
         else {
-            AchievementProgress(ach.done, ach.total, com.winlator.star.ui.simple.T("%1$s of %2$s achievements", ach.done, ach.total), barHeight = 6.dp)
+            AchievementProgress(ach.done, ach.total, com.winlator.star.ui.simple.T("%1\$s of %2\$s achievements", ach.done, ach.total), barHeight = 6.dp)
             steamPageNote(ach)?.let {
                 Text(it, color = cs.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
             }
@@ -339,7 +339,7 @@ private fun ClassicGuideRow(g: SteamGuide, onOpen: () -> Unit) {
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(g.title, color = cs.onSurface, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            val line = listOf(guideStars(g.stars), if (g.author.isNotEmpty()) com.winlator.star.ui.simple.T("by %1$s", g.author) else "").filter { it.isNotEmpty() }.joinToString("  ")
+            val line = listOf(guideStars(g.stars), if (g.author.isNotEmpty()) com.winlator.star.ui.simple.T("by %1\$s", g.author) else "").filter { it.isNotEmpty() }.joinToString("  ")
             if (line.isNotEmpty()) Text(line, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

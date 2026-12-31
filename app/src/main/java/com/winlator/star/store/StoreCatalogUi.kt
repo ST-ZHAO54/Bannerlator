@@ -349,7 +349,7 @@ fun CatalogActionButton(
         ) {
             Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(13.dp))
             Spacer(Modifier.width(4.dp))
-            Text(com.winlator.star.ui.simple.T("View on %1$s", storeLabel), style = style, maxLines = 1)
+            Text(com.winlator.star.ui.simple.T("View on %1\$s", storeLabel), style = style, maxLines = 1)
         }
     }
 }

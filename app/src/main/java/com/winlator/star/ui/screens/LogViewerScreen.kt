@@ -301,7 +301,7 @@ fun LogViewerScreen(entry: LogInventory.Entry, onClose: () -> Unit) {
                 }
                 ViewerAction(com.winlator.star.ui.simple.T("Copy"), modifier = Modifier.weight(1f)) {
                     clipboard.setText(AnnotatedString(shown.joinToString("\n")))
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("Copied %1$s lines", shown.size), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Copied %1\$s lines", shown.size), Toast.LENGTH_SHORT).show()
                 }
                 ViewerAction(com.winlator.star.ui.simple.T("Share"), primary = true, modifier = Modifier.weight(1f)) {
                     selected?.let { shareLogFile(context, it) }
@@ -408,7 +408,7 @@ private fun ReportDialog(entry: LogInventory.Entry, runDir: File, onDismiss: () 
 /** After the report zip is built: says where it went, then opens GitHub's new-issue form filled in (Classic and Lab). */
 internal fun openLogReportIssue(context: Context, bundle: LogReport.Bundle, title: String, description: String) {
     Toast.makeText(
-        context, com.winlator.star.ui.simple.T("Saved %1$s to Downloads", bundle.zip.name), Toast.LENGTH_LONG
+        context, com.winlator.star.ui.simple.T("Saved %1\$s to Downloads", bundle.zip.name), Toast.LENGTH_LONG
     ).show()
     try {
         context.startActivity(
@@ -476,8 +476,8 @@ internal fun runLabel(millis: Long): String {
     val mins = (System.currentTimeMillis() - millis) / 60000
     return when {
         mins < 1 -> com.winlator.star.ui.simple.T("just now")
-        mins < 60 -> com.winlator.star.ui.simple.T("%1$s min ago", mins)
-        mins < 60 * 24 -> com.winlator.star.ui.simple.T("%1$s hr ago", mins / 60)
+        mins < 60 -> com.winlator.star.ui.simple.T("%1\$s min ago", mins)
+        mins < 60 * 24 -> com.winlator.star.ui.simple.T("%1\$s hr ago", mins / 60)
         mins < 60 * 48 -> com.winlator.star.ui.simple.T("yesterday")
         else -> java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.US)
             .format(java.util.Date(millis))
@@ -518,7 +518,7 @@ internal fun readTail(f: File): Pair<List<String>, Long> {
         val capped = if (all.size > MAX_LINES) all.subList(all.size - MAX_LINES, all.size) else all
         capped to (if (from > 0) len else 0L)
     } catch (e: Exception) {
-        listOf(com.winlator.star.ui.simple.T("Could not read this file: %1$s", e.message)) to 0L
+        listOf(com.winlator.star.ui.simple.T("Could not read this file: %1\$s", e.message)) to 0L
     }
 }
 

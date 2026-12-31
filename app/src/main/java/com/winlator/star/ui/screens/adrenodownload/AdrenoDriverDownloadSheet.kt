@@ -279,7 +279,7 @@ fun ColumnScope.AdrenoDriverListPane(
                         Text(entry.displayName, style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            com.winlator.star.ui.simple.T("Source: %1$s", entry.source),
+                            com.winlator.star.ui.simple.T("Source: %1\$s", entry.source),
                             style = MaterialTheme.typography.bodySmall,
                             color = cs.onSurfaceVariant,
                         )

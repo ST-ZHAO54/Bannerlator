@@ -175,8 +175,8 @@ internal class FmOps(
             }
             if (cut) clipboard = emptyList()
             val msg = when {
-                failed > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s failed", done, failed)
-                skipped > 0 -> com.winlator.star.ui.simple.T("%1$s done, %2$s skipped", done, skipped)
+                failed > 0 -> com.winlator.star.ui.simple.T("%1\$s done, %2\$s failed", done, failed)
+                skipped > 0 -> com.winlator.star.ui.simple.T("%1\$s done, %2\$s skipped", done, skipped)
                 sources.size > 1 -> "已${if (cut) "移动" else "复制"} $done 个项目"
                 else -> null
             }
@@ -188,17 +188,17 @@ internal class FmOps(
         runOp(com.winlator.star.ui.simple.T("Deleting…")) {
             var failed = 0
             targets.forEachIndexed { i, f ->
-                opLabel = com.winlator.star.ui.simple.T("Deleting %1$s/%2$s — %3$s", i + 1, targets.size, f.name)
+                opLabel = com.winlator.star.ui.simple.T("Deleting %1\$s/%2\$s — %3\$s", i + 1, targets.size, f.name)
                 opProgress = i.toFloat() / targets.size
                 if (!withContext(Dispatchers.IO) { FileUtils.delete(f) }) failed++
             }
-            if (failed > 0) toast(com.winlator.star.ui.simple.T("%1$s couldn't be deleted", failed))
+            if (failed > 0) toast(com.winlator.star.ui.simple.T("%1\$s couldn't be deleted", failed))
         }
     }
 
     fun rename(file: File, newName: String) {
         val target = File(file.parentFile, newName)
-        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", newName)); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1\$s\" already exists", newName)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { file.renameTo(target) }
             if (!ok) toast(com.winlator.star.ui.simple.T("Rename failed"))
@@ -208,7 +208,7 @@ internal class FmOps(
 
     fun createFolder(parent: File, name: String) {
         val target = File(parent, name)
-        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1\$s\" already exists", name)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { target.mkdirs() }
             if (!ok) toast(com.winlator.star.ui.simple.T("Couldn't create the folder"))
@@ -218,7 +218,7 @@ internal class FmOps(
 
     fun createFile(parent: File, name: String) {
         val target = File(parent, name)
-        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)); return }
+        if (target.exists()) { toast(com.winlator.star.ui.simple.T("\"%1\$s\" already exists", name)); return }
         scope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { target.createNewFile() }.getOrDefault(false) }
             refreshAll()
@@ -229,7 +229,7 @@ internal class FmOps(
 
     fun compress(files: List<File>, dir: File, name: String, format: PackFormat) {
         val out = uniqueDestination(dir, "$name.${format.ext}")
-        runOp(com.winlator.star.ui.simple.T("Compressing %1$s…", out.name)) {
+        runOp(com.winlator.star.ui.simple.T("Compressing %1\$s…", out.name)) {
             val ok = withContext(Dispatchers.IO) {
                 runCatching {
                     val args = listOf("a", "-t${format.sevenZipType}", "-bsp1", "-bso0", "-y", "--", out.absolutePath) + files.map { it.name }
@@ -254,7 +254,7 @@ internal class FmOps(
                     }
                 }.getOrDefault(false)
             }
-            if (!ok) { out.delete(); toast(com.winlator.star.ui.simple.T("Couldn't create %1$s", out.name)) } else toast(com.winlator.star.ui.simple.T("Created %1$s", out.name))
+            if (!ok) { out.delete(); toast(com.winlator.star.ui.simple.T("Couldn't create %1\$s", out.name)) } else toast(com.winlator.star.ui.simple.T("Created %1\$s", out.name))
         }
     }
 
@@ -275,8 +275,8 @@ internal class FmOps(
                 }
             }.getOrElse { t -> toast(t.message ?: com.winlator.star.ui.simple.T("Extraction failed")); -1 }
             when {
-                failed == 0 -> toast(com.winlator.star.ui.simple.T("Extracted to %1$s", dest.name))
-                failed > 0 -> toast(com.winlator.star.ui.simple.T("%1$s couldn't be extracted", failed))
+                failed == 0 -> toast(com.winlator.star.ui.simple.T("Extracted to %1\$s", dest.name))
+                failed > 0 -> toast(com.winlator.star.ui.simple.T("%1\$s couldn't be extracted", failed))
             }
         }
     }
@@ -335,7 +335,7 @@ internal class FmOps(
                     ExeShortcutImporter.addToShortcuts(context, container, file, display, id?.appId).nameWithoutExtension
                 }.getOrNull()
             }
-            toast(if (name == null) com.winlator.star.ui.simple.T("Couldn't add %1$s to Games", file.name) else com.winlator.star.ui.simple.T("Added \"%1$s\" to Games", name))
+            toast(if (name == null) com.winlator.star.ui.simple.T("Couldn't add %1\$s to Games", file.name) else com.winlator.star.ui.simple.T("Added \"%1\$s\" to Games", name))
         }
     }
 
@@ -351,7 +351,7 @@ internal class FmOps(
     fun fastExtract(file: File) {
         scope.launch {
             when (val o = FastExtract.start(context, file)) {
-                is FastExtract.Outcome.Started -> toast(com.winlator.star.ui.simple.T("Unpacking %1$s…", o.name))
+                is FastExtract.Outcome.Started -> toast(com.winlator.star.ui.simple.T("Unpacking %1\$s…", o.name))
                 FastExtract.Outcome.Busy -> toast(com.winlator.star.ui.simple.T("Another unpack is already running"))
                 is FastExtract.Outcome.NotArchive -> toast(com.winlator.star.ui.simple.T("Not an archive this can unpack"))
                 is FastExtract.Outcome.OpenScreen -> {
@@ -403,12 +403,12 @@ internal class FmOps(
             is FmItem.Entry -> {
                 if (item.isDir) { p.open(FmLoc.InArchive(item.archive, item.entry.path)); return }
                 val idx = p.index ?: return
-                runOp(com.winlator.star.ui.simple.T("Opening %1$s…", item.name)) {
+                runOp(com.winlator.star.ui.simple.T("Opening %1\$s…", item.name)) {
                     val got = runCatching {
                         ArchiveExtract.toViewCache(context, idx, listOf(item.entry), ArchivePasswords.get(item.archive) ?: "") { pct -> opProgress = pct / 100f }
                     }
                     got.onSuccess { files -> files.firstOrNull()?.let { openCached(p, it, item.name) } }
-                        .onFailure { toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s", item.name)) }
+                        .onFailure { toast(it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1\$s", item.name)) }
                 }
             }
         }

@@ -163,7 +163,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
         loaded = Loaded.Loading
         loaded = withContext(Dispatchers.IO) {
             runCatching { Loaded.Ready(TextDoc.open(file)) as Loaded }
-                .getOrElse { Loaded.Failed(it.message ?: com.winlator.star.ui.simple.T("Couldn't read %1$s", file.name)) }
+                .getOrElse { Loaded.Failed(it.message ?: com.winlator.star.ui.simple.T("Couldn't read %1\$s", file.name)) }
         }
     }
 
@@ -181,7 +181,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
             }
             saving = false
             if (error != null) {
-                Toast.makeText(context, error.message ?: com.winlator.star.ui.simple.T("Couldn't save %1$s", file.name), Toast.LENGTH_LONG).show()
+                Toast.makeText(context, error.message ?: com.winlator.star.ui.simple.T("Couldn't save %1\$s", file.name), Toast.LENGTH_LONG).show()
             } else {
                 Toast.makeText(context, com.winlator.star.ui.simple.T("Saved"), Toast.LENGTH_SHORT).show()
                 then?.invoke()
@@ -199,7 +199,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
         scope.launch {
             val st = withContext(Dispatchers.IO) { runCatching { EditorState.open(file, d.encoding) } }
             st.onSuccess { editor = it; findOpen = false }
-                .onFailure { Toast.makeText(context, it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s for editing", file.name), Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(context, it.message ?: com.winlator.star.ui.simple.T("Couldn't open %1\$s for editing", file.name), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -256,7 +256,7 @@ fun TextEditorScreen(file: File, readOnly: Boolean = false, title: String? = nul
                         if (readOnly) append(com.winlator.star.ui.simple.T(" · read-only"))
                         else if (doc.truncated || file.length() > EditorState.MAX_BYTES) append(com.winlator.star.ui.simple.T(" · view only"))
                     }
-                    editor?.let { st -> val (l, c) = st.cursor(); append(com.winlator.star.ui.simple.T(" · Ln %1$s, Col %2$s", l, c)) }
+                    editor?.let { st -> val (l, c) = st.cursor(); append(com.winlator.star.ui.simple.T(" · Ln %1\$s, Col %2\$s", l, c)) }
                 }
                 if (info.isNotEmpty()) {
                     Text(info, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

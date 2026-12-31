@@ -318,7 +318,7 @@ fun ControllerTestPanel(
                 modifier = Modifier.weight(1f)
             )
             val batt = snapshot?.batteryPct ?: -1
-            if (batt in 0..100) Text(com.winlator.star.ui.simple.T("Battery %1$s%", batt), fontSize = 11.sp, color = cs.onSurfaceVariant)
+            if (batt in 0..100) Text(com.winlator.star.ui.simple.T("Battery %1\$s%", batt), fontSize = 11.sp, color = cs.onSurfaceVariant)
         }
         Spacer(Modifier.height(8.dp))
 
@@ -374,8 +374,8 @@ fun ControllerTestPanel(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
             val done = seen.count { it in elements }
             Text(
-                if (done >= elements.size) com.winlator.star.ui.simple.T("All inputs registering (%1$s tested)", elements.size)
-                else com.winlator.star.ui.simple.T("%1$s / %2$s inputs verified", done, elements.size),
+                if (done >= elements.size) com.winlator.star.ui.simple.T("All inputs registering (%1\$s tested)", elements.size)
+                else com.winlator.star.ui.simple.T("%1\$s / %2\$s inputs verified", done, elements.size),
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (done >= elements.size) Color(0xFF57C777) else cs.onSurfaceVariant,

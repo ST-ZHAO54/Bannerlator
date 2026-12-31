@@ -329,7 +329,7 @@ fun BigPictureScreen(navController: NavController) {
     fun runSteamMaintenance(s: Shortcut, verify: Boolean) {
         val appId = steamAppIdOf(s)
         steamUpdateTitle = if (verify) com.winlator.star.ui.simple.T("Verifying game files") else com.winlator.star.ui.simple.T("Updating game")
-        steamUpdateLabel = if (verify) com.winlator.star.ui.simple.T("Verifying %1$s…", s.name) else com.winlator.star.ui.simple.T("Checking %1$s for updates…", s.name)
+        steamUpdateLabel = if (verify) com.winlator.star.ui.simple.T("Verifying %1\$s…", s.name) else com.winlator.star.ui.simple.T("Checking %1\$s for updates…", s.name)
         steamUpdateProgress = -1f
         steamUpdateFor = s
         val progress = SteamGameUpdater.ProgressCallback { frac, label ->
@@ -353,7 +353,7 @@ fun BigPictureScreen(navController: NavController) {
     fun checkForUpdatesThenOffer(s: Shortcut) {
         val appId = steamAppIdOf(s)
         steamUpdateTitle = com.winlator.star.ui.simple.T("Checking for updates")
-        steamUpdateLabel = com.winlator.star.ui.simple.T("Checking %1$s…", s.name)
+        steamUpdateLabel = com.winlator.star.ui.simple.T("Checking %1\$s…", s.name)
         steamUpdateProgress = -1f   // opens in the animated indeterminate state, never a static 0%.
         steamUpdateFor = s
         steamUpdateHandle = SteamGameUpdater.checkForUpdate(context, appId) { status ->
@@ -361,11 +361,11 @@ fun BigPictureScreen(navController: NavController) {
             steamUpdateHandle = null
             when (status.state) {
                 SteamGameUpdater.State.UP_TO_DATE -> {
-                    val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1$s)", status.installedBuild) else ""
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1$s is up to date%2$s", s.name, b), Toast.LENGTH_LONG).show()
+                    val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1\$s)", status.installedBuild) else ""
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1\$s is up to date%2\$s", s.name, b), Toast.LENGTH_LONG).show()
                 }
                 SteamGameUpdater.State.NOT_INSTALLED ->
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1$s isn't installed", s.name), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("%1\$s isn't installed", s.name), Toast.LENGTH_LONG).show()
                 SteamGameUpdater.State.UPDATE_AVAILABLE, SteamGameUpdater.State.UNKNOWN ->
                     steamUpdateOffer = s to status
             }
@@ -763,7 +763,7 @@ fun BigPictureScreen(navController: NavController) {
                                 Spacer(Modifier.height(4.dp))
                                 val stats = playtimeStats(context, selected?.name ?: "")
                                 Text(
-                                    com.winlator.star.ui.simple.T("Played %1$s×  ·  %2$s", stats.first, stats.second),
+                                    com.winlator.star.ui.simple.T("Played %1\$s×  ·  %2\$s", stats.first, stats.second),
                                     color = Color.White.copy(alpha = 0.85f),
                                     fontSize = 13.sp,
                                 )
@@ -986,7 +986,7 @@ fun BigPictureScreen(navController: NavController) {
                 Column {
                     Text(res.message, color = Color.White.copy(alpha = 0.85f))
                     if (res.ok) Text(
-                        com.winlator.star.ui.simple.T("Applied to \"%1$s\".", selected?.name.orEmpty()),
+                        com.winlator.star.ui.simple.T("Applied to \"%1\$s\".", selected?.name.orEmpty()),
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                     )
@@ -999,7 +999,7 @@ fun BigPictureScreen(navController: NavController) {
                             val wanted = mc.wanted.ifBlank { mc.label }
                             val detail = if (mc.wanted.isBlank()) "" else " ($wanted)"
                             Text(
-                                com.winlator.star.ui.simple.T("Needs %1$s%2$s", mc.label, detail),
+                                com.winlator.star.ui.simple.T("Needs %1\$s%2\$s", mc.label, detail),
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
                             androidx.compose.material3.TextButton(onClick = { bpInstallFor = mc }) { Text("安装") }
@@ -1009,7 +1009,7 @@ fun BigPictureScreen(navController: NavController) {
                         Spacer(Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                com.winlator.star.ui.simple.T("Needs GPU driver %1$s", md.wanted),
+                                com.winlator.star.ui.simple.T("Needs GPU driver %1\$s", md.wanted),
                                 color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
                             )
                             androidx.compose.material3.TextButton(onClick = { bpDriverFor = md }) { Text("安装") }
@@ -1150,7 +1150,7 @@ fun BigPictureScreen(navController: NavController) {
         OutlinedAlertDialog(
             onDismissRequest = { /* keep up until the download finishes */ },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text(com.winlator.star.ui.simple.T("Downloading %1$s", componentDownloadLabel), color = MaterialTheme.colorScheme.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Downloading %1\$s", componentDownloadLabel), color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Column {
                     LinearProgressIndicator(
@@ -1161,7 +1161,7 @@ fun BigPictureScreen(navController: NavController) {
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        com.winlator.star.ui.simple.T("%1$s% — the game launches when this finishes.", (componentDownloadProgress.coerceIn(0f, 1f) * 100).toInt()),
+                        com.winlator.star.ui.simple.T("%1\$s% — the game launches when this finishes.", (componentDownloadProgress.coerceIn(0f, 1f) * 100).toInt()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1221,10 +1221,10 @@ fun BigPictureScreen(navController: NavController) {
         val available = status.state == SteamGameUpdater.State.UPDATE_AVAILABLE
         val title = if (available) {
             if (status.installedBuild > 0L && status.liveBuild > 0L)
-                com.winlator.star.ui.simple.T("Update available — build %1$s → %2$s", status.installedBuild, status.liveBuild)
-            else com.winlator.star.ui.simple.T("Update available for %1$s", s.name)
+                com.winlator.star.ui.simple.T("Update available — build %1\$s → %2\$s", status.installedBuild, status.liveBuild)
+            else com.winlator.star.ui.simple.T("Update available for %1\$s", s.name)
         } else {
-            com.winlator.star.ui.simple.T("Couldn't check %1$s from cached data — check online?", s.name)
+            com.winlator.star.ui.simple.T("Couldn't check %1\$s from cached data — check online?", s.name)
         }
         BpSheetScaffold(
             title = title,
@@ -1521,7 +1521,7 @@ private fun GameCommunitySheet(
                             type = "application/json"
                             putExtra(Intent.EXTRA_STREAM, uri)
                             putExtra(Intent.EXTRA_SUBJECT, res.game)
-                            putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1$s", res.game))
+                            putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1\$s", res.game))
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
                         context.startActivity(Intent.createChooser(send, com.winlator.star.ui.simple.T("Share config")))
@@ -1688,7 +1688,7 @@ private fun GameCommunitySheet(
                     // Search results (touch-select) replace the match list while a query is active.
                     searching -> {
                         if (searchResults.isEmpty()) {
-                            Text(com.winlator.star.ui.simple.T("No games match \"%1$s\".", search), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(com.winlator.star.ui.simple.T("No games match \"%1\$s\".", search), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         } else {
                             searchResults.forEach { cg ->
                                 CommunityCard(onClick = {
@@ -1711,8 +1711,8 @@ private fun GameCommunitySheet(
                             }
                         }
                     }
-                    matchLoading -> Text(com.winlator.star.ui.simple.T("Matching \"%1$s\"…", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    game == null -> Text(com.winlator.star.ui.simple.T("No auto-match for \"%1$s\" — search above to pick one.", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    matchLoading -> Text(com.winlator.star.ui.simple.T("Matching \"%1\$s\"…", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    game == null -> Text(com.winlator.star.ui.simple.T("No auto-match for \"%1\$s\" — search above to pick one.", shortcut.name), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> {
                         // Genuine tie (e.g. "Dragon Age" → Inquisition vs Veilguard): offer the alternatives
                         // so the user picks the right game instead of silently trusting the top candidate.
@@ -1757,7 +1757,7 @@ private fun GameCommunitySheet(
                             CommunityStoreBadge(isSteam = game.isSteam)
                         }
                         Text(CanonicalGame.countsLine(game, match?.userGpu), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
-                        Text(com.winlator.star.ui.simple.T("Your device: %1$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), match?.userHardwareLabel)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Text(com.winlator.star.ui.simple.T("Your device: %1\$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), match?.userHardwareLabel)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         Spacer(Modifier.height(6.dp))
                         FilterChip(
                             selected = matchesMine,
@@ -1818,7 +1818,7 @@ private fun GameCommunitySheet(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = dismissReplace,
             title = { Text(com.winlator.star.ui.simple.T("Replace your shared config?")) },
-            text = { Text(com.winlator.star.ui.simple.T("You've already shared a config for \"%1$s\". Replace it with this one?", existing.game)) },
+            text = { Text(com.winlator.star.ui.simple.T("You've already shared a config for \"%1\$s\". Replace it with this one?", existing.game)) },
             confirmButton = { DeckDialogBars(); TextButton(onClick = { replacePrompt = null; proceed() }) { Text(com.winlator.star.ui.simple.T("Replace")) } },
             dismissButton = { TextButton(onClick = dismissReplace) { Text("取消") } },
         )

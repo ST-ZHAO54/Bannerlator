@@ -191,11 +191,11 @@ internal class FirstContainerSetup(private val app: Application) {
                         (!bionic || it.label.endsWith("Bionic", true))
                 }
 
-                val bundled = app.resources.getStringArray(R.array.box64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1$s (built in)", it), builtIn = it) }
+                val bundled = app.resources.getStringArray(R.array.box64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1\$s (built in)", it), builtIn = it) }
                 val box64s = bundled + choices(merged(ContentProfile.ContentType.CONTENT_TYPE_BOX64))
                 box64.fill(box64s, latestHybrid(box64s, bionic = true) ?: bundled.firstOrNull())
 
-                val bundledWow = app.resources.getStringArray(R.array.wowbox64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1$s (built in)", it), builtIn = it) }
+                val bundledWow = app.resources.getStringArray(R.array.wowbox64_version_entries).map { FcChoice(com.winlator.star.ui.simple.T("%1\$s (built in)", it), builtIn = it) }
                 val wows = bundledWow + choices(merged(ContentProfile.ContentType.CONTENT_TYPE_WOWBOX64))
                 wowbox64.fill(wows, latestHybrid(wows, bionic = false) ?: bundledWow.firstOrNull())
 
@@ -285,7 +285,7 @@ internal class FirstContainerSetup(private val app: Application) {
     private suspend fun install(row: ContentProfile, label: String): ContentProfile {
         val type = row.type
         val before = withContext(Dispatchers.IO) { installed(type).map { ContentsManager.getEntryName(it) }.toSet() }
-        status = com.winlator.star.ui.simple.T("Downloading %1$s…", label)
+        status = com.winlator.star.ui.simple.T("Downloading %1\$s…", label)
         fraction = 0f
         val key = ContentsManager.getEntryName(row)
         startContentDownload(app, row)
@@ -302,7 +302,7 @@ internal class FirstContainerSetup(private val app: Application) {
         return after.firstOrNull { ContentsManager.getEntryName(it) !in before }
             ?: after.firstOrNull { it.verName.equals(row.versionName ?: row.verName, true) && it.verCode == row.verCode }
             ?: after.firstOrNull { row.verName.contains(it.verName, true) && it.verCode == row.verCode }
-            ?: throw IllegalStateException(com.winlator.star.ui.simple.T("%1$s wasn't found after installing", label))
+            ?: throw IllegalStateException(com.winlator.star.ui.simple.T("%1\$s wasn't found after installing", label))
     }
 
     /** Downloads one driver zip and installs it (or finds it installed); returns its adrenotools id. */
@@ -481,7 +481,7 @@ internal fun FirstContainerStep(fc: FirstContainerSetup, scope: CoroutineScope) 
         }
         if (fc.driver.options.isNotEmpty()) {
             DeckRowDivider()
-            PickField(fc.driver, !locked, title = fc.gpuLabel?.let { com.winlator.star.ui.simple.T("Graphics driver (%1$s)", it) })
+            PickField(fc.driver, !locked, title = fc.gpuLabel?.let { com.winlator.star.ui.simple.T("Graphics driver (%1\$s)", it) })
         }
     }
     Spacer(Modifier.height(18.dp))

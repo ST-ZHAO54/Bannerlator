@@ -123,7 +123,7 @@ private fun PlayerSlotEditorRowItem(row: PlayerSlotEditorRow, onChange: (Int) ->
     val options = remember {
         buildList {
             add(com.winlator.star.ui.simple.T("Auto") to SLOT_AUTO)
-            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1\$s", i + 1) to i)
             add(com.winlator.star.ui.simple.T("Ignore") to SLOT_IGNORE)
         }
     }
@@ -131,7 +131,7 @@ private fun PlayerSlotEditorRowItem(row: PlayerSlotEditorRow, onChange: (Int) ->
 
     val status = when {
         row.override == SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
-        row.override >= 0 -> com.winlator.star.ui.simple.T("Pinned to Player %1$s", row.override + 1)
+        row.override >= 0 -> com.winlator.star.ui.simple.T("Pinned to Player %1\$s", row.override + 1)
         else -> com.winlator.star.ui.simple.T("Auto (assigned by launch order)")
     }
     val suffix = when {

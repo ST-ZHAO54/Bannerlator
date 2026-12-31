@@ -876,7 +876,7 @@ private fun WineChannelGroup(
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            label = { Text(com.winlator.star.ui.simple.T("Search all %1$s channels", all.size)) },
+            label = { Text(com.winlator.star.ui.simple.T("Search all %1\$s channels", all.size)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
         )
@@ -901,7 +901,7 @@ private fun WineChannelGroup(
                 AssistChip(
                     onClick = { browseAll = true },
                     modifier = Modifier.xmbBtn(RoundedCornerShape(8.dp)),
-                    label = { Text(com.winlator.star.ui.simple.T("Browse all %1$s…", all.size), fontSize = 11.sp) },
+                    label = { Text(com.winlator.star.ui.simple.T("Browse all %1\$s…", all.size), fontSize = 11.sp) },
                     leadingIcon = {
                         Icon(Icons.Default.ListAlt, null, modifier = Modifier.size(14.dp))
                     },
@@ -909,7 +909,7 @@ private fun WineChannelGroup(
             }
         }
         if (query.isNotBlank() && shown.isEmpty()) {
-            Text(com.winlator.star.ui.simple.T("No channel matches \"%1$s\".", query),
+            Text(com.winlator.star.ui.simple.T("No channel matches \"%1\$s\".", query),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
         }
 

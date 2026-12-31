@@ -258,7 +258,7 @@ private fun PlayerCard(
     val cs = MaterialTheme.colorScheme
     val accent = cs.primary
     val subtitle = when {
-        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1$s", row.currentSlot + 1)
+        row.currentSlot >= 0 -> com.winlator.star.ui.simple.T("Currently Player %1\$s", row.currentSlot + 1)
         row.override == XServerDialogState.SLOT_IGNORE -> com.winlator.star.ui.simple.T("Ignored")
         else -> com.winlator.star.ui.simple.T("Unassigned")
     } + if (row.isOnScreen) com.winlator.star.ui.simple.T(" · on-screen") else ""
@@ -316,7 +316,7 @@ private fun SlotPicker(row: XServerDialogState.PlayerSlotRow, state: XServerDial
     val options = remember {
         buildList {
             add(com.winlator.star.ui.simple.T("Auto") to XServerDialogState.SLOT_AUTO)
-            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1$s", i + 1) to i)
+            for (i in 0 until 4) add(com.winlator.star.ui.simple.T("Player %1\$s", i + 1) to i)
             add(com.winlator.star.ui.simple.T("Ignore") to XServerDialogState.SLOT_IGNORE)
         }
     }
@@ -328,7 +328,7 @@ private fun SlotPicker(row: XServerDialogState.PlayerSlotRow, state: XServerDial
             onClick = { expanded = true },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(9.dp),
-        ) { Text(com.winlator.star.ui.simple.T("Slot: %1$s", selectedLabel), fontSize = 12.sp) }
+        ) { Text(com.winlator.star.ui.simple.T("Slot: %1\$s", selectedLabel), fontSize = 12.sp) }
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },

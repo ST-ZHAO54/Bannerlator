@@ -273,7 +273,7 @@ private fun ScaleSlider(
                 onClick = { onValueChange((value - SCALE_STEP).coerceIn(SCALE_MIN, SCALE_MAX)) },
                 enabled = value > SCALE_MIN,
             ) {
-                Icon(Icons.Filled.Remove, contentDescription = com.winlator.star.ui.simple.T("Decrease %1$s", label), tint = OnSurface)
+                Icon(Icons.Filled.Remove, contentDescription = com.winlator.star.ui.simple.T("Decrease %1\$s", label), tint = OnSurface)
             }
             Slider(
                 value = value,
@@ -285,7 +285,7 @@ private fun ScaleSlider(
                 onClick = { onValueChange((value + SCALE_STEP).coerceIn(SCALE_MIN, SCALE_MAX)) },
                 enabled = value < SCALE_MAX,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = com.winlator.star.ui.simple.T("Increase %1$s", label), tint = OnSurface)
+                Icon(Icons.Filled.Add, contentDescription = com.winlator.star.ui.simple.T("Increase %1\$s", label), tint = OnSurface)
             }
         }
     }

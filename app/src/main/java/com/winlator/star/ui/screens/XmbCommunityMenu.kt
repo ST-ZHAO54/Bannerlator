@@ -313,7 +313,7 @@ private fun MutableList<XmbRow>.addApplyNotes(r: CommunityConfigApply.ConfigAppl
         addAll(
             xmbBullets(
                 "md",
-                r.missingDrivers.map { md -> "Turnip ${md.wanted}" + (md.current?.let { c -> com.winlator.star.ui.simple.T(" (you have %1$s)", c) } ?: "") },
+                r.missingDrivers.map { md -> "Turnip ${md.wanted}" + (md.current?.let { c -> com.winlator.star.ui.simple.T(" (you have %1\$s)", c) } ?: "") },
                 Icons.Filled.Memory, context,
             )
         )
@@ -463,7 +463,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
             }
             uploading = false
             uploadStarted = false
-            xmb.toast(if (ok) com.winlator.star.ui.simple.T("Shared \"%1$s\" with the community.", res.game) else failed)
+            xmb.toast(if (ok) com.winlator.star.ui.simple.T("Shared \"%1\$s\" with the community.", res.game) else failed)
         }
     }
 
@@ -500,7 +500,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
                 menu.selKey = "search"
             }
             if (searchResults.isEmpty()) {
-                rows += XmbRow.Info("noresults", com.winlator.star.ui.simple.T("No games match \"%1$s\".", search), Icons.Filled.Info)
+                rows += XmbRow.Info("noresults", com.winlator.star.ui.simple.T("No games match \"%1\$s\".", search), Icons.Filled.Info)
             } else {
                 searchResults.forEach { cg ->
                     rows += XmbRow.Action(
@@ -514,12 +514,12 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
 
         val r = result
         if (r == null) {
-            rows += XmbRow.Info(K_MATCHING, com.winlator.star.ui.simple.T("Matching \"%1$s\"…", s.name), Icons.Filled.HourglassEmpty)
+            rows += XmbRow.Info(K_MATCHING, com.winlator.star.ui.simple.T("Matching \"%1\$s\"…", s.name), Icons.Filled.HourglassEmpty)
             return rows
         }
         val game = r.match
         if (game == null) {
-            rows += XmbTools.para("nomatch", com.winlator.star.ui.simple.T("No auto-match for \"%1$s\" — search above to pick one.", s.name), Icons.Filled.Info, ctx)
+            rows += XmbTools.para("nomatch", com.winlator.star.ui.simple.T("No auto-match for \"%1\$s\" — search above to pick one.", s.name), Icons.Filled.Info, ctx)
             return rows
         }
         // A genuine tie: ask which game this is (remembered, so only once).
@@ -534,7 +534,7 @@ internal fun xmbCommunityConfigsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu
             "game", game.name, xmbStoreIcon(game.isSteam),
             value = xmbStoreLabel(game.isSteam), subtitle = "${game.configCount} 份配置 · ${game.devices.size} 台设备",
         )
-        rows += XmbRow.Info("you", com.winlator.star.ui.simple.T("Your device: %1$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), r.userHardwareLabel)), Icons.Filled.PhoneAndroid)
+        rows += XmbRow.Info("you", com.winlator.star.ui.simple.T("Your device: %1\$s", deviceHeaderLabel(DeviceIdentity.deviceModel(), r.userHardwareLabel)), Icons.Filled.PhoneAndroid)
         // "Matches my device" filters by SoC/GPU; only offered when we detected one to compare against.
         val uSoc = r.userSoc
         val uGpu = r.userGpu
@@ -707,7 +707,7 @@ private fun xmbCommunityDetailMenu(xmb: XmbScope, s: Shortcut, pick: CommunityPi
         val soc = meta?.soc ?: provDevice.soc.ifBlank { null }
         val hw = listOfNotNull(dev, provDevice.gpu.ifBlank { null }, soc).distinct().joinToString(" · ")
         if (hw.isNotEmpty()) rows += XmbRow.Info("hw", hw, Icons.Filled.PhoneAndroid)
-        meta?.uploadedDate?.let { rows += XmbRow.Info("date", com.winlator.star.ui.simple.T("Uploaded %1$s", it), Icons.Filled.Schedule) }
+        meta?.uploadedDate?.let { rows += XmbRow.Info("date", com.winlator.star.ui.simple.T("Uploaded %1\$s", it), Icons.Filled.Schedule) }
         if (meta != null) {
             rows += XmbRow.Info("source", "来源：${communitySourceLabel(meta.appSource)}" + (meta.bhVersion?.let { " $it" } ?: ""), Icons.Filled.Public)
             rows += XmbRow.Info("by", meta.uploaderName?.let { "作者：$it" } ?: com.winlator.star.ui.simple.T("Anonymous user"), Icons.Filled.Person)
@@ -888,7 +888,7 @@ private fun xmbCommunityExportMenu(xmb: XmbScope, res: ShortcutExporter.ExportRe
                     type = "application/json"
                     putExtra(Intent.EXTRA_STREAM, uri)
                     putExtra(Intent.EXTRA_SUBJECT, res.game)
-                    putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1$s", res.game))
+                    putExtra(Intent.EXTRA_TEXT, com.winlator.star.ui.simple.T("Bannerlator config for %1\$s", res.game))
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 XmbTools.start(ctx, Intent.createChooser(send, com.winlator.star.ui.simple.T("Share config")))

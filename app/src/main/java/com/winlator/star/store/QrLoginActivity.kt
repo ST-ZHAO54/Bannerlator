@@ -164,7 +164,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
 
     override fun onSuccess(username: String, refreshToken: String) {
         SteamRepository.getInstance().loginWithToken(username, refreshToken)
-        statusText = com.winlator.star.ui.simple.T("Signed in as %1$s", username)
+        statusText = com.winlator.star.ui.simple.T("Signed in as %1\$s", username)
         isLoading = false
         isError = false
         // Back to the store-first host (singleTop + CLEAR_TOP reuses the instance that launched
@@ -177,7 +177,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
     }
 
     override fun onFailure(reason: String) {
-        statusText = com.winlator.star.ui.simple.T("Failed: %1$s", reason)
+        statusText = com.winlator.star.ui.simple.T("Failed: %1\$s", reason)
         isLoading = false
         isError = true
         qrBitmap = null
@@ -197,7 +197,7 @@ class QrLoginActivity : ComponentActivity(), SteamQrAuthManager.QrAuthListener {
             }
             qrBitmap = bmp
         } catch (e: Exception) {
-            statusText = com.winlator.star.ui.simple.T("QR error \u2014 open in browser:\n%1$s", url)
+            statusText = com.winlator.star.ui.simple.T("QR error \u2014 open in browser:\n%1\$s", url)
             isError = true
         }
     }

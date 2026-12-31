@@ -260,7 +260,7 @@ fun SteamPreflightDialog(
         if (offer != null && !clientUpdating) {
             clientUpdating = true
             clientProgress = 0f
-            states[Step.CLIENT] = StepState.RUNNING to com.winlator.star.ui.simple.T("Downloading SteamLite v%1$s…", offer.latestVersion)
+            states[Step.CLIENT] = StepState.RUNNING to com.winlator.star.ui.simple.T("Downloading SteamLite v%1\$s…", offer.latestVersion)
             SteamLiteComponent.downloadAsync(
                 context,
                 { f -> clientProgress = f },
@@ -268,11 +268,11 @@ fun SteamPreflightDialog(
                     if (alive.get()) {
                         clientUpdating = false
                         if (ok) {
-                            states[Step.CLIENT] = StepState.DONE to com.winlator.star.ui.simple.T("Updated to v%1$s", offer.latestVersion)
+                            states[Step.CLIENT] = StepState.DONE to com.winlator.star.ui.simple.T("Updated to v%1\$s", offer.latestVersion)
                         } else {
                             val installed = SteamLiteComponent.versionLabel(offer.installed)
-                            states[Step.CLIENT] = StepState.WARN to com.winlator.star.ui.simple.T("Update failed — launching installed %1$s", installed)
-                            Toast.makeText(context, com.winlator.star.ui.simple.T("SteamLite update failed — launching installed %1$s", installed), Toast.LENGTH_LONG).show()
+                            states[Step.CLIENT] = StepState.WARN to com.winlator.star.ui.simple.T("Update failed — launching installed %1\$s", installed)
+                            Toast.makeText(context, com.winlator.star.ui.simple.T("SteamLite update failed — launching installed %1\$s", installed), Toast.LENGTH_LONG).show()
                         }
                         clientOffer = null
                         launching = true
@@ -518,8 +518,8 @@ private fun failCardFor(
         updateOffer != null -> FailCardModel(
             com.winlator.star.ui.simple.T("Update available"),
             if (updateOffer.installedBuild > 0L && updateOffer.liveBuild > 0L)
-                com.winlator.star.ui.simple.T("Build %1$s → %2$s. Real Steam may refuse an out-of-date build online.", updateOffer.installedBuild, updateOffer.liveBuild)
-            else com.winlator.star.ui.simple.T("A newer build of %1$s is available.", shortcut.name),
+                com.winlator.star.ui.simple.T("Build %1\$s → %2\$s. Real Steam may refuse an out-of-date build online.", updateOffer.installedBuild, updateOffer.liveBuild)
+            else com.winlator.star.ui.simple.T("A newer build of %1\$s is available.", shortcut.name),
             red = false,
             help = HELP_UPDATE_OFFER,
             actions = listOf(
@@ -531,7 +531,7 @@ private fun failCardFor(
             TextButton(onClick = onUpdate) { Text(com.winlator.star.ui.simple.T("Update"), color = cs.primary) }
         }
         clientOffer != null && !clientUpdating -> {
-            val size = if (clientOffer.downloadMb > 0) com.winlator.star.ui.simple.T(" (~%1$s MB)", clientOffer.downloadMb) else ""
+            val size = if (clientOffer.downloadMb > 0) com.winlator.star.ui.simple.T(" (~%1\$s MB)", clientOffer.downloadMb) else ""
             val installed = SteamLiteComponent.versionLabel(clientOffer.installed)
             FailCardModel(
                 if (clientOffer.required) com.winlator.star.ui.simple.T("SteamLite update required") else com.winlator.star.ui.simple.T("SteamLite update available"),

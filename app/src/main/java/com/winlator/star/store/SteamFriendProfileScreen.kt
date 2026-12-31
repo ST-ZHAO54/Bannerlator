@@ -323,7 +323,7 @@ private fun ProfileHero(
                     modifier = Modifier.padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    profile?.level?.let { Chip(com.winlator.star.ui.simple.T("★ Level %1$s", it)) }
+                    profile?.level?.let { Chip(com.winlator.star.ui.simple.T("★ Level %1\$s", it)) }
                     profile?.memberSince?.let { Chip(it) }
                 }
             }
@@ -590,7 +590,7 @@ private fun RecentGameCard(game: SteamFriendsStore.RecentGame) {
             modifier = Modifier.padding(top = 5.dp),
         )
         Text(
-            text = com.winlator.star.ui.simple.T("%1$s hrs", game.hours.roundToInt()),
+            text = com.winlator.star.ui.simple.T("%1\$s hrs", game.hours.roundToInt()),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,

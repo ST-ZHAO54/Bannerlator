@@ -145,10 +145,10 @@ fun ScreenEffectsDialog(state: XServerDialogState) {
                 Text(com.winlator.star.ui.simple.T("Color Adjustment"), style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.height(4.dp))
 
-                LabeledSlider(com.winlator.star.ui.simple.T("Brightness: %1$s", brightness.toInt()), brightness, -100f..100f) { brightness = it }
-                LabeledSlider(com.winlator.star.ui.simple.T("Contrast: %1$s", contrast.toInt()),     contrast,   -100f..100f) { contrast   = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Brightness: %1\$s", brightness.toInt()), brightness, -100f..100f) { brightness = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Contrast: %1\$s", contrast.toInt()),     contrast,   -100f..100f) { contrast   = it }
                 LabeledSlider("伽马：${"%.2f".format(gamma)}",    gamma,      0.5f..3.0f)  { gamma      = it }
-                LabeledSlider(com.winlator.star.ui.simple.T("Saturation: %1$s", saturation.toInt()), saturation, 0f..200f)    { saturation = it }
+                LabeledSlider(com.winlator.star.ui.simple.T("Saturation: %1\$s", saturation.toInt()), saturation, 0f..200f)    { saturation = it }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 

@@ -761,13 +761,13 @@ private fun EnvVarRow(
             IconButton(onClick = { showHelp = true }) {
                 Icon(
                     Icons.Outlined.HelpOutline,
-                    contentDescription = com.winlator.star.ui.simple.T("About %1$s", row.name),
+                    contentDescription = com.winlator.star.ui.simple.T("About %1\$s", row.name),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         IconButton(onClick = onRemove) {
-            Icon(Icons.Default.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove %1$s", row.name))
+            Icon(Icons.Default.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove %1\$s", row.name))
         }
     }
     if (showHelp && help != null) HelpTextDialog(help) { showHelp = false }
@@ -814,7 +814,7 @@ private fun EnvValueField(
     val arrow: (@Composable () -> Unit)? = if (presets.isEmpty()) null else {
         @Composable {
             IconButton(onClick = { expanded = true }) {
-                Icon(Icons.Default.ArrowDropDown, contentDescription = com.winlator.star.ui.simple.T("Presets for %1$s", name))
+                Icon(Icons.Default.ArrowDropDown, contentDescription = com.winlator.star.ui.simple.T("Presets for %1\$s", name))
             }
         }
     }
@@ -901,7 +901,7 @@ private fun MultiSelectGroup(
                 )
                 Icon(
                     if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) "收起 $name" else com.winlator.star.ui.simple.T("Expand %1$s", name),
+                    contentDescription = if (expanded) "收起 $name" else com.winlator.star.ui.simple.T("Expand %1\$s", name),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
@@ -1000,9 +1000,9 @@ private fun AddEnvVarPicker(
     val previewMsg: Pair<String, Boolean>? = when {
         rawName.isEmpty() && valueQuery.isBlank() -> null
         name.isEmpty() -> com.winlator.star.ui.simple.T("Won't be saved — enter a variable name") to true
-        alreadyExists -> com.winlator.star.ui.simple.T("\"%1$s\" is already in the list", name) to true
-        value.isEmpty() -> com.winlator.star.ui.simple.T("Saves as  %1$s=  (empty value)", name) to false
-        else -> com.winlator.star.ui.simple.T("Saves as  %1$s = %2$s", name, value) to false
+        alreadyExists -> com.winlator.star.ui.simple.T("\"%1\$s\" is already in the list", name) to true
+        value.isEmpty() -> com.winlator.star.ui.simple.T("Saves as  %1\$s=  (empty value)", name) to false
+        else -> com.winlator.star.ui.simple.T("Saves as  %1\$s = %2\$s", name, value) to false
     }
     // If the user typed "=" in the Name box we still split it correctly (name before, value after) —
     // reassure them rather than error: we roll with it AND teach the two-box way.
@@ -1059,7 +1059,7 @@ private fun AddEnvVarPicker(
                     if (showAddTyped) {
                         TextButton(onClick = { onAdd(combined(name)) }, modifier = Modifier.fillMaxWidth()) {
                             Text(if (value.isNotEmpty()) {
-                                com.winlator.star.ui.simple.T("Add  %1$s, name) = %2$s", name, value)
+                                com.winlator.star.ui.simple.T("Add  %1\$s, name) = %2\$s", name, value)
                             } else {
                                 com.winlator.star.ui.simple.T("Add")
                             },
@@ -1084,7 +1084,7 @@ private fun AddEnvVarPicker(
                                 IconButton(onClick = { pickerHelp = candidateHelp }) {
                                     Icon(
                                         Icons.Outlined.HelpOutline,
-                                        contentDescription = com.winlator.star.ui.simple.T("About %1$s", known),
+                                        contentDescription = com.winlator.star.ui.simple.T("About %1\$s", known),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }

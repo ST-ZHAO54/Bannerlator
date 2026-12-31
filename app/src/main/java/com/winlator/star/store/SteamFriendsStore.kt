@@ -724,7 +724,7 @@ object SteamFriendsStore {
         if (!repo.isRustEngine) return
         try {
             if (eresult != 1) {
-                _addFeedback.value = com.winlator.star.ui.simple.T("Couldn't send request (%1$s)", SteamRepository.eresultName(eresult))
+                _addFeedback.value = com.winlator.star.ui.simple.T("Couldn't send request (%1\$s)", SteamRepository.eresultName(eresult))
                 return
             }
             if (steamId != 0L) {
@@ -1047,7 +1047,7 @@ object SteamFriendsStore {
                     _addFeedback.value = when {
                         !ok -> com.winlator.star.ui.simple.T("Not connected to Steam")
                         id64 != null && id64 > STEAMID64_BASE -> com.winlator.star.ui.simple.T("Friend request sent")
-                        else -> com.winlator.star.ui.simple.T("Looking up “%1$s”…", q)
+                        else -> com.winlator.star.ui.simple.T("Looking up “%1\$s”…", q)
                     }
                     return@execute
                 }
@@ -1055,7 +1055,7 @@ object SteamFriendsStore {
                 if (id64 != null && id64 > STEAMID64_BASE) {
                     sf.addFriend(SteamID(id64)); _addFeedback.value = com.winlator.star.ui.simple.T("Friend request sent")
                 } else {
-                    sf.addFriend(q); _addFeedback.value = com.winlator.star.ui.simple.T("Looking up “%1$s”…", q)
+                    sf.addFriend(q); _addFeedback.value = com.winlator.star.ui.simple.T("Looking up “%1\$s”…", q)
                 }
             } catch (t: Throwable) {
                 Log.w(TAG, "addFriend failed", t)

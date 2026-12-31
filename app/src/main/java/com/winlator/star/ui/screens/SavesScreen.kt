@@ -480,7 +480,7 @@ private fun TransferSaveDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    com.winlator.star.ui.simple.T("Transfer \"%1$s\" to:", save.getTitle()),
+                    com.winlator.star.ui.simple.T("Transfer \"%1\$s\" to:", save.getTitle()),
                     fontSize = 13.sp,
                     color = OnSurfaceVariant,
                 )

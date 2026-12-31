@@ -424,7 +424,7 @@ internal fun DeckComponentsDialogs(state: DeckComponentsState) {
                 TextButton(onClick = { state.confirmExec = null; state.runExecInstall(c) }) { Text(com.winlator.star.ui.simple.T("Continue")) }
             },
             dismissButton = { TextButton(onClick = { state.confirmExec = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
-            title = { Text(com.winlator.star.ui.simple.T("Run the %1$s installer", name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Run the %1\$s installer", name)) },
             text = {
                 Text(
                     if (state.forGame) "This installs $name into this game's container (shared by every game in it). The container opens to a " +

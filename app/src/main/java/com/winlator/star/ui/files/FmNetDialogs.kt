@@ -204,17 +204,17 @@ internal fun NetAddGameDialog(net: FmNetOps, req: FmNetOps.AddReq, containers: L
                 if (!req.stream) {
                     Heading(com.winlator.star.ui.simple.T("Copy to"))
                     targets.forEach { (label, dir) ->
-                        Choice(req.target == dir, "$label · Winlator/Games", com.winlator.star.ui.simple.T("%1$s free", StringUtils.formatBytes(net.freeSpace(dir)))) { req.target = dir }
+                        Choice(req.target == dir, "$label · Winlator/Games", com.winlator.star.ui.simple.T("%1\$s free", StringUtils.formatBytes(net.freeSpace(dir)))) { req.target = dir }
                     }
                     val custom = req.target?.takeIf { t -> targets.none { it.second == t } }
-                    if (custom != null) Choice(true, custom.name.ifBlank { custom.absolutePath }, com.winlator.star.ui.simple.T("%1$s · %2$s free", custom.absolutePath, StringUtils.formatBytes(net.freeSpace(custom)))) { }
+                    if (custom != null) Choice(true, custom.name.ifBlank { custom.absolutePath }, com.winlator.star.ui.simple.T("%1\$s · %2\$s free", custom.absolutePath, StringUtils.formatBytes(net.freeSpace(custom)))) { }
                     TextButton(onClick = { chooseFolder(com.winlator.star.ui.simple.T("Copy the game to")) { req.target = it } }) { Text(com.winlator.star.ui.simple.T("Choose a folder…")) }
                 } else {
                     Heading(com.winlator.star.ui.simple.T("Keep on this device"))
                     com.winlator.star.netdrive.NetStream.Mode.values().forEach { m ->
                         Choice(req.streamMode == m, m.label, streamModeHint(m)) { req.streamMode = m }
                     }
-                    Text(com.winlator.star.ui.simple.T("Kept in app storage (internal): %1$s free", StringUtils.formatBytes(net.appFree())), color = cs.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                    Text(com.winlator.star.ui.simple.T("Kept in app storage (internal): %1\$s free", StringUtils.formatBytes(net.appFree())), color = cs.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
                 }
                 Heading(com.winlator.star.ui.simple.T("Game folder"))
                 Choice(true, req.name, addSizeText(req.size) + if (req.levels.size > 1) (if (req.levelsOpen) com.winlator.star.ui.simple.T(" · tap to close") else com.winlator.star.ui.simple.T(" · tap to change")) else "") {
@@ -296,7 +296,7 @@ internal fun NetStreamsDialog(net: FmNetOps) {
         title = { Text(com.winlator.star.ui.simple.T("Streamed games")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(com.winlator.star.ui.simple.T("%1$s used of %2$s", StringUtils.formatBytes(hub.streamsTotal), net.limitLabel(limit)), fontSize = 14.sp)
+                Text(com.winlator.star.ui.simple.T("%1\$s used of %2\$s", StringUtils.formatBytes(hub.streamsTotal), net.limitLabel(limit)), fontSize = 14.sp)
                 Text(com.winlator.star.ui.simple.T("Size limit"), color = cs.primary, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
                 Row(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                     net.limitChoices.forEach { b ->
@@ -329,7 +329,7 @@ internal fun FmNetDialogs(net: FmNetOps, containers: List<com.winlator.star.cont
     net.removeStreamReq?.let { g ->
         OutlinedAlertDialog(
             onDismissRequest = { net.removeStreamReq = null },
-            title = { Text(com.winlator.star.ui.simple.T("Remove \"%1$s\"?", g.name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Remove \"%1\$s\"?", g.name)) },
             text = { Text(com.winlator.star.ui.simple.T("Removes it from Games and deletes what it keeps on this device. Nothing on the network drive is touched."), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp) },
             confirmButton = { TextButton(onClick = { net.removeStream(g) }) { Text("移除", color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { net.removeStreamReq = null }) { Text("取消") } },
@@ -341,7 +341,7 @@ internal fun FmNetDialogs(net: FmNetOps, containers: List<com.winlator.star.cont
     net.removeReq?.let { d ->
         OutlinedAlertDialog(
             onDismissRequest = { net.removeReq = null },
-            title = { Text(com.winlator.star.ui.simple.T("Remove \"%1$s\"?", d.name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Remove \"%1\$s\"?", d.name)) },
             text = { Text(com.winlator.star.ui.simple.T("Only the saved drive is removed; nothing on it is deleted."), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp) },
             confirmButton = { TextButton(onClick = { net.remove(d) }) { Text("移除", color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { net.removeReq = null }) { Text("取消") } },

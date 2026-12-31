@@ -573,7 +573,7 @@ internal fun DeckSettingsEditor(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(def.help ?: def.hint ?: "")
                     def.tech?.let {
-                        Text(com.winlator.star.ui.simple.T("Also called: %1$s", it), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("Also called: %1\$s", it), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             },
@@ -2302,7 +2302,7 @@ private fun SearchPane(
         Spacer(Modifier.height(12.dp))
         when {
             words.isEmpty() -> Text(com.winlator.star.ui.simple.T("Type to search every setting, at every level."), color = cs.onSurfaceVariant, fontSize = 14.sp)
-            results.isEmpty() && handoffResults.isEmpty() -> Text(com.winlator.star.ui.simple.T("Nothing matches “%1$s”.", query), color = cs.onSurfaceVariant, fontSize = 14.sp)
+            results.isEmpty() && handoffResults.isEmpty() -> Text(com.winlator.star.ui.simple.T("Nothing matches “%1\$s”.", query), color = cs.onSurfaceVariant, fontSize = 14.sp)
         }
         // XMB: the result cards cast a shadow ~10 dp round them, so they sit 12 dp apart and inside the list's edges.
         val xmbList = rememberXmbHome()

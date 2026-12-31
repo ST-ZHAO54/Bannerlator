@@ -237,7 +237,7 @@ private fun DeckSearchPanel(
                             }
                         }
                         if (places.isNotEmpty()) {
-                            item(key = "h-places") { DeckSectionLabel(com.winlator.star.ui.simple.T("Screens and tools · %1$s", places.size), Modifier.padding(top = 8.dp)) }
+                            item(key = "h-places") { DeckSectionLabel(com.winlator.star.ui.simple.T("Screens and tools · %1\$s", places.size), Modifier.padding(top = 8.dp)) }
                             items(places, key = { "d:" + it.title }) { d ->
                                 SearchResultRow(d.title, d.path, d.icon, null) { openDestination(d, onOpenRoute, onLaunchStore, onAbout) }
                             }
@@ -245,7 +245,7 @@ private fun DeckSearchPanel(
                         if (q.isNotEmpty() && games.isEmpty() && places.isEmpty()) {
                             item(key = "none") {
                                 Text(
-                                    com.winlator.star.ui.simple.T("Nothing matches \"%1$s\".", query.trim()),
+                                    com.winlator.star.ui.simple.T("Nothing matches \"%1\$s\".", query.trim()),
                                     color = cs.onSurfaceVariant,
                                     fontSize = 14.sp,
                                     modifier = Modifier.padding(12.dp),

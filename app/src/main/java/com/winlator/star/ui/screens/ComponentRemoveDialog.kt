@@ -38,7 +38,7 @@ internal fun ComponentRemoveDialog(
         OutlinedAlertDialog(
             onDismissRequest = onDismiss,
             containerColor = containerColor,
-            title = { Text(com.winlator.star.ui.simple.T("Can't remove %1$s", name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Can't remove %1\$s", name)) },
             text = { Text(blocked) },
             confirmButton = {
                 if (reinstall != null) TextButton(onClick = reinstall) { Text(com.winlator.star.ui.simple.T("Reinstall")) }
@@ -66,7 +66,7 @@ internal fun ComponentRemoveDialog(
                 )
                 if (forGame) {
                     Spacer(Modifier.height(8.dp))
-                    Text(com.winlator.star.ui.simple.T("Every game in %1$s loses it, not just this one.", containerName))
+                    Text(com.winlator.star.ui.simple.T("Every game in %1\$s loses it, not just this one.", containerName))
                 }
                 if (plan.dependents.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))

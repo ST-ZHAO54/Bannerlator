@@ -288,7 +288,7 @@ fun UnpackArchiveScreen(
             abandoning = false
             android.widget.Toast.makeText(
                 context,
-                if (r.exitCode == 0) com.winlator.star.ui.simple.T("Put back: %1$s holds the rest again", spaceTarget.name) else SpaceSaver.explain(r.errorCode, r.message),
+                if (r.exitCode == 0) com.winlator.star.ui.simple.T("Put back: %1\$s holds the rest again", spaceTarget.name) else SpaceSaver.explain(r.errorCode, r.message),
                 android.widget.Toast.LENGTH_LONG,
             ).show()
             planTick++
@@ -363,7 +363,7 @@ fun UnpackArchiveScreen(
                 if (innoExtract) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        com.winlator.star.ui.simple.T("innoextract will unpack the game files from %1$s.", archive.name),
+                        com.winlator.star.ui.simple.T("innoextract will unpack the game files from %1\$s.", archive.name),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                     )
@@ -371,8 +371,8 @@ fun UnpackArchiveScreen(
                 if (innoFreeArc) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        if (innoLayers) com.winlator.star.ui.simple.T("unarc will decode the FreeArc data in %1$s, with the bundled decoders for its extra layers.", jobArchive.name)
-                        else com.winlator.star.ui.simple.T("unarc will decode the FreeArc data (%1$s + its Setup-*.bin volumes) directly.", jobArchive.name),
+                        if (innoLayers) com.winlator.star.ui.simple.T("unarc will decode the FreeArc data in %1\$s, with the bundled decoders for its extra layers.", jobArchive.name)
+                        else com.winlator.star.ui.simple.T("unarc will decode the FreeArc data (%1\$s + its Setup-*.bin volumes) directly.", jobArchive.name),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                     )
@@ -440,7 +440,7 @@ fun UnpackArchiveScreen(
                 if (powerMode == PowerMode.MANUAL) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        com.winlator.star.ui.simple.T("%1$s of %2$s cores", manualCores, cores),
+                        com.winlator.star.ui.simple.T("%1\$s of %2\$s cores", manualCores, cores),
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 12.sp,
                     )
@@ -669,8 +669,8 @@ fun UnpackArchiveScreen(
                     Text(com.winlator.star.ui.simple.T("Can't unpack this repack in-app"), color = MaterialTheme.colorScheme.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        if (missing.isNotEmpty()) com.winlator.star.ui.simple.T("This %1$s archive uses a layer that can't be decoded in-app:", comp)
-                        else com.winlator.star.ui.simple.T("This is a %1$s repack whose data can't be decoded in-app.", comp),
+                        if (missing.isNotEmpty()) com.winlator.star.ui.simple.T("This %1\$s archive uses a layer that can't be decoded in-app:", comp)
+                        else com.winlator.star.ui.simple.T("This is a %1\$s repack whose data can't be decoded in-app.", comp),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     if (layerInfo != null && layerInfo.layers.isNotEmpty()) {
@@ -679,7 +679,7 @@ fun UnpackArchiveScreen(
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        com.winlator.star.ui.simple.T("Install it by running %1$s inside a container, or unpack it on a PC.", archive.name),
+                        com.winlator.star.ui.simple.T("Install it by running %1\$s inside a container, or unpack it on a PC.", archive.name),
                         color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(10.dp))
@@ -814,7 +814,7 @@ fun UnpackArchiveScreen(
                     title = { Text(com.winlator.star.ui.simple.T("Delete the download while unpacking?")) },
                     text = {
                         Text(
-                            com.winlator.star.ui.simple.T("%1$s will be deleted bit by bit while it unpacks, and is gone at the end. ", spaceTarget.name) +
+                            com.winlator.star.ui.simple.T("%1\$s will be deleted bit by bit while it unpacks, and is gone at the end. ", spaceTarget.name) +
                                 (if (spacePlan?.stream == true) "。" else com.winlator.star.ui.simple.T(", or to put what's left back as a smaller archive.")),
                         )
                     },
@@ -847,11 +847,11 @@ fun UnpackArchiveScreen(
                             if (state.speedBps > 0) append("${StringUtils.formatBytes(state.speedBps)}/s")
                             if (state.etaSeconds >= 0) {
                                 if (isNotEmpty()) append("  •  ")
-                                append(com.winlator.star.ui.simple.T("ETA %1$s", humanDuration(state.etaSeconds * 1000)))
+                                append(com.winlator.star.ui.simple.T("ETA %1\$s", humanDuration(state.etaSeconds * 1000)))
                             }
                             if (state.filesExtracted > 0) {
                                 if (isNotEmpty()) append("  •  ")
-                                append(com.winlator.star.ui.simple.T("%1$s files", state.filesExtracted))
+                                append(com.winlator.star.ui.simple.T("%1\$s files", state.filesExtracted))
                             }
                         },
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
@@ -886,7 +886,7 @@ fun UnpackArchiveScreen(
                             Text("完成", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                com.winlator.star.ui.simple.T("%1$s files • %2$s in %3$s", state.filesExtracted, StringUtils.formatBytes(state.archiveSize), humanDuration(state.elapsedMs)),
+                                com.winlator.star.ui.simple.T("%1\$s files • %2\$s in %3\$s", state.filesExtracted, StringUtils.formatBytes(state.archiveSize), humanDuration(state.elapsedMs)),
                                 color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp,
                             )
                             if (state.engine == SpaceSaver.ENGINE) {
@@ -957,12 +957,12 @@ private fun RunSetupInContainer(exe: File) {
 
     when {
         containers.isEmpty() -> Text(
-            com.winlator.star.ui.simple.T("Create a container first, then run %1$s from the File Manager.", exe.name),
+            com.winlator.star.ui.simple.T("Create a container first, then run %1\$s from the File Manager.", exe.name),
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
         )
         else -> Box {
             Button(onClick = { if (containers.size == 1) launch(containers.first()) else menu = true }) {
-                Text(com.winlator.star.ui.simple.T("Run %1$s in a container", exe.name))
+                Text(com.winlator.star.ui.simple.T("Run %1\$s in a container", exe.name))
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 containers.forEach { c ->
@@ -1045,7 +1045,7 @@ private fun SpaceSaverCard(
         val need = if (plan.totalOut >= 0) StringUtils.formatBytes(plan.totalOut + SpaceSaver.KEEP_FREE) else null
         if (!plan.fitsNormal && need != null) {
             Text(
-                com.winlator.star.ui.simple.T("Not enough space to unpack normally: that needs about %1$s free (with 2 GB spare), %2$s is free.", need, StringUtils.formatBytes(plan.free)),
+                com.winlator.star.ui.simple.T("Not enough space to unpack normally: that needs about %1\$s free (with 2 GB spare), %2\$s is free.", need, StringUtils.formatBytes(plan.free)),
                 color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
             )
             Spacer(Modifier.height(4.dp))
@@ -1074,7 +1074,7 @@ private fun SpaceSaverCard(
         }
         if (plan.sameStorage && !plan.fits) {
             Spacer(Modifier.height(4.dp))
-            Text(com.winlator.star.ui.simple.T("Even this way it's %1$s short. Free some space first.", StringUtils.formatBytes(plan.short)), color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+            Text(com.winlator.star.ui.simple.T("Even this way it's %1\$s short. Free some space first.", StringUtils.formatBytes(plan.short)), color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
         }
     }
     Spacer(Modifier.height(12.dp))

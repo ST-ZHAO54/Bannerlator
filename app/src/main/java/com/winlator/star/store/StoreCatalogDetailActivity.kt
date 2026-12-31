@@ -137,8 +137,8 @@ private fun CatalogDetailScreen(
 
     val tabs = listOf(com.winlator.star.ui.simple.T("Details"), com.winlator.star.ui.simple.T("Media"))
     val primaryLabel = when {
-        item.isFree -> com.winlator.star.ui.simple.T("Get for free on %1$s", storeLabel)
-        else -> com.winlator.star.ui.simple.T("View on %1$s", storeLabel)
+        item.isFree -> com.winlator.star.ui.simple.T("Get for free on %1\$s", storeLabel)
+        else -> com.winlator.star.ui.simple.T("View on %1\$s", storeLabel)
     }
 
     StoreDetailScaffold(
@@ -176,7 +176,7 @@ private fun CatalogDetailScreen(
             StoreGearItem("🌐", com.winlator.star.ui.simple.T("Open in browser"), enabled = item.storeUrl.isNotBlank()) { onOpenBrowser(item.storeUrl) },
         ),
         infoLine = if (item.isFree) com.winlator.star.ui.simple.T("Free claims go through the store's own checkout — you'll be signed in there.")
-        else com.winlator.star.ui.simple.T("Purchases go through %1$s. Owned titles appear in your Library after a sync.", storeLabel),
+        else com.winlator.star.ui.simple.T("Purchases go through %1\$s. Owned titles appear in your Library after a sync.", storeLabel),
         tabs = tabs,
         selectedTab = tab,
         onSelectTab = { tab = it },
@@ -223,7 +223,7 @@ private fun CatalogDetailScreen(
                 Spacer(Modifier.height(16.dp))
                 StoreSection(title = com.winlator.star.ui.simple.T("About this page")) {
                     StoreStatusText(
-                        com.winlator.star.ui.simple.T("This title isn't in your %1$s library yet. Get it on the store page and it ", storeLabel) +
+                        com.winlator.star.ui.simple.T("This title isn't in your %1\$s library yet. Get it on the store page and it ", storeLabel) +
                             com.winlator.star.ui.simple.T("will show up under Library with install, DLC and cloud-save controls."),
                     )
                 }

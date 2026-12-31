@@ -544,7 +544,7 @@ internal fun FriendsListBody(
                     if (shownFriends.isEmpty()) {
                         item(key = "no_match") {
                             Text(
-                                text = if (q.isNotEmpty()) com.winlator.star.ui.simple.T("No friends match “%1$s”.", q)
+                                text = if (q.isNotEmpty()) com.winlator.star.ui.simple.T("No friends match “%1\$s”.", q)
                                 else when (presenceFilter) {
                                     FriendPresenceFilter.ONLINE -> "目前没有好友在线。"
                                     FriendPresenceFilter.IN_GAME -> "目前没有好友在游戏中。"
@@ -671,7 +671,7 @@ private fun RequestsHeader(count: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = com.winlator.star.ui.simple.T("Friend requests — %1$s", count),
+            text = com.winlator.star.ui.simple.T("Friend requests — %1\$s", count),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
@@ -1186,7 +1186,7 @@ internal fun SectionHeader(
             )
             Icon(
                 imageVector = Icons.Filled.KeyboardArrowDown,
-                contentDescription = if (collapsed) com.winlator.star.ui.simple.T("Expand %1$s", label) else com.winlator.star.ui.simple.T("Collapse %1$s", label),
+                contentDescription = if (collapsed) com.winlator.star.ui.simple.T("Expand %1\$s", label) else com.winlator.star.ui.simple.T("Collapse %1\$s", label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .size(20.dp)

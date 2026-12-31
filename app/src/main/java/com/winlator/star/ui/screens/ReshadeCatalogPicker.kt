@@ -194,7 +194,7 @@ private fun ReshadeCatalogSheet(
                 installed = installed + entry.id
                 onCatalogChanged()      // parent rescans → params seed
                 onToggle(entry.id, true) // auto-add the freshly installed effect to the loadout
-            } else errorMsg = com.winlator.star.ui.simple.T("Failed to download %1$s.", entry.name)
+            } else errorMsg = com.winlator.star.ui.simple.T("Failed to download %1\$s.", entry.name)
         }
     }
 
@@ -260,7 +260,7 @@ private fun ReshadeCatalogSheet(
                     Box(Modifier.fillMaxWidth().weight(1f)) {
                         LazyColumn(Modifier.fillMaxSize()) {
                             if (installedRows.isNotEmpty()) {
-                                item("__installed_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Installed (%1$s)", installedRows.size)) }
+                                item("__installed_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Installed (%1\$s)", installedRows.size)) }
                                 items(installedRows, key = { "i_${it.id}" }) { entry ->
                                     CatalogRowItem(entry, installed, ::isSelected, downloadingId, phaseLabel, progress, offline, cs,
                                         onToggle, { startDownload(it) }, { pendingDelete = entry }) { errorMsg = it }
@@ -269,7 +269,7 @@ private fun ReshadeCatalogSheet(
                             }
 
                             if (availableRows.isNotEmpty()) {
-                                item("__available_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Available (%1$s)", availableRows.size)) }
+                                item("__available_hdr__") { GroupHeader(com.winlator.star.ui.simple.T("Available (%1\$s)", availableRows.size)) }
                                 items(availableRows, key = { "a_${it.id}" }) { entry ->
                                     CatalogRowItem(entry, installed, ::isSelected, downloadingId, phaseLabel, progress, offline, cs,
                                         onToggle, { startDownload(it) }, { pendingDelete = entry }) { errorMsg = it }
@@ -280,7 +280,7 @@ private fun ReshadeCatalogSheet(
                             if (installedRows.isEmpty() && availableRows.isEmpty()) {
                                 item("__empty__") {
                                     Text(
-                                        if (query.isNotBlank()) com.winlator.star.ui.simple.T("No effects match \"%1$s\".", query)
+                                        if (query.isNotBlank()) com.winlator.star.ui.simple.T("No effects match \"%1\$s\".", query)
                                         else com.winlator.star.ui.simple.T("No effects available. Connect to the internet to browse the catalog."),
                                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
                                         modifier = Modifier.padding(24.dp),
@@ -302,7 +302,7 @@ private fun ReshadeCatalogSheet(
     pendingDelete?.let { entry ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text(com.winlator.star.ui.simple.T("Delete %1$s?", entry.name)) },
+            title = { Text(com.winlator.star.ui.simple.T("Delete %1\$s?", entry.name)) },
             text = { Text(com.winlator.star.ui.simple.T("This removes the downloaded effect from storage and takes it out of your loadout. You can re-download it any time.")) },
             confirmButton = {
                 DeckDialogBars()
@@ -316,7 +316,7 @@ private fun ReshadeCatalogSheet(
                                 installed = installed - id      // row drops back to the "Available" group
                                 onToggle(id, false)             // and out of the current loadout
                                 onCatalogChanged()              // parent rescans the drop-in folder
-                            } else errorMsg = com.winlator.star.ui.simple.T("Couldn't delete %1$s.", entry.name)
+                            } else errorMsg = com.winlator.star.ui.simple.T("Couldn't delete %1\$s.", entry.name)
                         }
                     }) { Text("删除", color = cs.error) }
                 }

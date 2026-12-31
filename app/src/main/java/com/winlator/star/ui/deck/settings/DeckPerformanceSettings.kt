@@ -523,7 +523,7 @@ internal class DeckPerformanceSection(
                         system.launch(arrayOf("*/*"))
                     }) { Text(L("Pick via system…")) }
                 },
-                title = { Text(com.winlator.star.ui.simple.T("Import a %1$s preset", kindLabel(kind))) },
+                title = { Text(com.winlator.star.ui.simple.T("Import a %1\$s preset", kindLabel(kind))) },
                 text = { Text(L("A .wbp preset file. It joins the preset list every container and game picks from.")) },
             )
         }
@@ -807,7 +807,7 @@ private fun VarLine(spec: VarSpec, value: String, onValue: (String) -> Unit, onH
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(30.dp).deckFocusRing(CircleShape, scaleTo = 1f).clip(CircleShape).clickable(onClick = onHelp),
             ) {
-                Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = com.winlator.star.ui.simple.T("About %1$s", spec.name), tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = com.winlator.star.ui.simple.T("About %1\$s", spec.name), tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
             }
         } else {
             Spacer(Modifier.width(30.dp))

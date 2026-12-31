@@ -243,7 +243,7 @@ private fun FriendsTabHeader(
             )
             Spacer(Modifier.weight(1f))
             Text(
-                text = com.winlator.star.ui.simple.T("%1$s total · %2$s online", total, online),
+                text = com.winlator.star.ui.simple.T("%1\$s total · %2\$s online", total, online),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

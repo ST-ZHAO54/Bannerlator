@@ -438,7 +438,7 @@ private fun ProfileDetailCard(s: InputControlsDeckState) {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    if (s.binds > 0) CtlChip(com.winlator.star.ui.simple.T("%1$s bindings", s.binds), CTL_GREEN)
+                    if (s.binds > 0) CtlChip(com.winlator.star.ui.simple.T("%1\$s bindings", s.binds), CTL_GREEN)
                 }
                 if (s.hasLayout) {
                     // The preview's tap-catcher opens the editor on a tap; the D-pad uses the Edit layout button instead.
@@ -517,7 +517,7 @@ private fun ctlPadLine(pad: CtlPad, bindings: Int): String {
     val parts = ArrayList<String>()
     if (!pad.connected) parts.add(com.winlator.star.ui.simple.T("Not connected"))
     parts.add(if (bindings > 0) "$bindings 项绑定" else com.winlator.star.ui.simple.T("No bindings"))
-    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1$s%", pad.battery))
+    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1\$s%", pad.battery))
     return parts.joinToString(" · ")
 }
 
@@ -628,7 +628,7 @@ private fun DeckControllerTab(s: InputControlsDeckState, selId: String, onSelId:
                                             if (other.getId() == target.getId() || other.getControllerBindingCount() == 0) continue
                                             MenuItemDivider()
                                             DropdownMenuItem(
-                                                text = { Text(com.winlator.star.ui.simple.T("From %1$s", other.getName())) },
+                                                text = { Text(com.winlator.star.ui.simple.T("From %1\$s", other.getName())) },
                                                 onClick = { copyOpen = false; s.copyBindings(target, other.getId()) },
                                             )
                                         }

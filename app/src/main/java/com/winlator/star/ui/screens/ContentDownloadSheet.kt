@@ -441,7 +441,7 @@ fun ContentDownloadSheet(
                                     // Compact single line: "<type>   active: <ver>  ·  <role>".
                                     val role = roleFor(selectedType)
                                     val sub = buildString {
-                                        if (activeVer != null) append(com.winlator.star.ui.simple.T("active: %1$s", activeVer))
+                                        if (activeVer != null) append(com.winlator.star.ui.simple.T("active: %1\$s", activeVer))
                                         if (role.isNotEmpty()) { if (isNotEmpty()) append("  ·  "); append(role) }
                                     }
                                     Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {

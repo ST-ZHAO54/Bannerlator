@@ -241,7 +241,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
         statusText = ""
         guardDialog = GuardDialogData(
             title     = if (codeWrong) com.winlator.star.ui.simple.T("Incorrect code — try again") else "Steam Guard",
-            message   = com.winlator.star.ui.simple.T("Enter the code Steam sent to your email ending in \u2026%1$s", emailDomain),
+            message   = com.winlator.star.ui.simple.T("Enter the code Steam sent to your email ending in \u2026%1\$s", emailDomain),
             isNumeric = false,
         )
     }
@@ -278,7 +278,7 @@ class SteamLoginActivity : ComponentActivity(), SteamAuthManager.AuthListener {
 
     override fun onFailure(reason: String) {
         isLoading = false
-        statusText = com.winlator.star.ui.simple.T("Sign-in failed: %1$s", reason)
+        statusText = com.winlator.star.ui.simple.T("Sign-in failed: %1\$s", reason)
         isStatusError = true
     }
 

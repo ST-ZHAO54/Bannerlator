@@ -251,7 +251,7 @@ fun RecommendedComponentsSection(
         OutlinedAlertDialog(
             onDismissRequest = { confirmExec = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text(com.winlator.star.ui.simple.T("Install %1$s", c.name), color = cs.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Install %1\$s", c.name), color = cs.onSurface) },
             text = {
                 Text(
                     "This installs ${c.name} into this game's container (shared by every shortcut on it). " +

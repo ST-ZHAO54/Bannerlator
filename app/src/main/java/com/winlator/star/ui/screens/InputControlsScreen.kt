@@ -1094,7 +1094,7 @@ fun InputControlsScreen(deckHost: (@Composable (InputControlsDeckState) -> Unit)
                                             for (other in controllers) {
                                                 if (other.getId() == controller.getId() || other.getControllerBindingCount() == 0) continue
                                                 MenuItemDivider()
-                                                DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("From %1$s", other.getName())) }, onClick = {
+                                                DropdownMenuItem(text = { Text(com.winlator.star.ui.simple.T("From %1\$s", other.getName())) }, onClick = {
                                                     currentProfile?.loadControllers()
                                                     val src = currentProfile?.getController(other.getId())
                                                     if (src != null && src.getControllerBindingCount() > 0) {
@@ -1665,7 +1665,7 @@ internal fun MenuButtonSection() {
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
         )
         Spacer(Modifier.height(8.dp))
-        Text(com.winlator.star.ui.simple.T("Current: %1$s", prefs.menuButtonName(keyCode)), color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
+        Text(com.winlator.star.ui.simple.T("Current: %1\$s", prefs.menuButtonName(keyCode)), color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(

@@ -93,7 +93,7 @@ fun StoreViewButton(modifier: Modifier = Modifier) {
 /** "37% · 24.6 MB/s · ~12 min left" for a download in any store, or its queued / paused state. */
 fun storeDownloadLine(e: DownloadEntry): String = when (e.state) {
     DownloadState.QUEUED -> com.winlator.star.ui.simple.T("Queued")
-    DownloadState.PAUSED -> com.winlator.star.ui.simple.T("Paused · %1$s%", e.pct)
+    DownloadState.PAUSED -> com.winlator.star.ui.simple.T("Paused · %1\$s%", e.pct)
     else -> listOf("${e.pct}%", formatDownloadSpeed(e.speedBps), formatEta(e.etaSeconds)).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 

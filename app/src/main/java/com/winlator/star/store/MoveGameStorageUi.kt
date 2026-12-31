@@ -56,7 +56,7 @@ internal fun MoveStorageDialog(
             Text(
                 when {
                     toSd -> com.winlator.star.ui.simple.T("Move to SD card")
-                    toLibrary -> com.winlator.star.ui.simple.T("Move to %1$s", plan.to.label)
+                    toLibrary -> com.winlator.star.ui.simple.T("Move to %1\$s", plan.to.label)
                     else -> com.winlator.star.ui.simple.T("Move to internal storage")
                 }
             )
@@ -70,8 +70,8 @@ internal fun MoveStorageDialog(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = com.winlator.star.ui.simple.T("Size: %1$s   ·   ", SteamSdInstall.fmtBytes(plan.sizeBytes)) +
-                        com.winlator.star.ui.simple.T("Free there: %1$s", SteamSdInstall.fmtBytes(plan.to.freeBytes)),
+                    text = com.winlator.star.ui.simple.T("Size: %1\$s   ·   ", SteamSdInstall.fmtBytes(plan.sizeBytes)) +
+                        com.winlator.star.ui.simple.T("Free there: %1\$s", SteamSdInstall.fmtBytes(plan.to.freeBytes)),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (!plan.fitsOnTarget) {
@@ -87,7 +87,7 @@ internal fun MoveStorageDialog(
                 // front rather than making them find out.
                 Text(
                     text = com.winlator.star.ui.simple.T("Your saves, cloud saves and achievements are kept — they don't live in ") +
-                        (if (plan.shortcuts.size == 1) "快捷方式" else com.winlator.star.ui.simple.T("s (%1$s) are", plan.shortcuts.size)) +
+                        (if (plan.shortcuts.size == 1) "快捷方式" else com.winlator.star.ui.simple.T("s (%1\$s) are", plan.shortcuts.size)) +
                         com.winlator.star.ui.simple.T(" updated to the new location, so launching works exactly as before."),
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -215,7 +215,7 @@ internal fun MoveProgressDialog(
             Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface) {
                 Column(modifier = Modifier.padding(22.dp)) {
                     Text(
-                        text = com.winlator.star.ui.simple.T("Moving %1$s", gameName),
+                        text = com.winlator.star.ui.simple.T("Moving %1\$s", gameName),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,

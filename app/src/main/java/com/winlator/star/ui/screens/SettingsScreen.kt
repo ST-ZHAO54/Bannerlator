@@ -409,9 +409,9 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
         if (!(lsfgDllFile.isFile && lsfgDllFile.length() > 0)) return com.winlator.star.ui.simple.T("Not set — LSFG Native will stay off")
         val mb = lsfgDllFile.length() / (1024 * 1024)
         return when (prefs.getString("lsfg_dll_source", null)) {
-            "store"  -> com.winlator.star.ui.simple.T("Imported from Steam store (Lossless Scaling) — %1$s MB", mb)
-            "manual" -> com.winlator.star.ui.simple.T("Imported manually — %1$s MB", mb)
-            else     -> com.winlator.star.ui.simple.T("Imported (%1$s MB)", mb)
+            "store"  -> com.winlator.star.ui.simple.T("Imported from Steam store (Lossless Scaling) — %1\$s MB", mb)
+            "manual" -> com.winlator.star.ui.simple.T("Imported manually — %1\$s MB", mb)
+            else     -> com.winlator.star.ui.simple.T("Imported (%1\$s MB)", mb)
         }
     }
     var lsfgDllStatus by remember { mutableStateOf(lsfgDllStatusText()) }
@@ -518,7 +518,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                             com.winlator.star.core.AppDataBackup.archive(dataDir, backupFile)
                             (context as? Activity)?.runOnUiThread {
                                 isBackingUp = false
-                                AppUtils.showToast(context, com.winlator.star.ui.simple.T("Backup completed: %1$s", backupFile.path))
+                                AppUtils.showToast(context, com.winlator.star.ui.simple.T("Backup completed: %1\$s", backupFile.path))
                             }
                         } catch (_: Exception) {
                             (context as? Activity)?.runOnUiThread {
@@ -567,8 +567,8 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
             val latest = updateInfo
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    com.winlator.star.ui.simple.T("Installed: V %1$s", UpdateManager.installedVersionName()) +
-                        (latest?.let { com.winlator.star.ui.simple.T("   ·   Latest: V %1$s", it.versionName) } ?: ""),
+                    com.winlator.star.ui.simple.T("Installed: V %1\$s", UpdateManager.installedVersionName()) +
+                        (latest?.let { com.winlator.star.ui.simple.T("   ·   Latest: V %1\$s", it.versionName) } ?: ""),
                     color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.weight(1f)
                 )
                 if (checkingUpdate) {
@@ -606,7 +606,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                     onClick = { activity?.let { UpdateManager.downloadAndInstall(it, latest) {} } },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // intentional: green = success/safe action (install/backup/restore), distinct from accent
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                ) { Text(com.winlator.star.ui.simple.T("Download & install V %1$s", latest.versionName), color = Color.White) } // intentional: high-contrast label on green fill
+                ) { Text(com.winlator.star.ui.simple.T("Download & install V %1\$s", latest.versionName), color = Color.White) } // intentional: high-contrast label on green fill
             } else if (latest != null) {
                 Text("已是最新版本。", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
@@ -1494,7 +1494,7 @@ fun SettingsScreen(onSaved: () -> Unit = {}) {
                 )
             } else if (diagLogPath != null) {
                 Text(
-                    com.winlator.star.ui.simple.T("Saved to %1$s — share this file with us.", diagLogPath),
+                    com.winlator.star.ui.simple.T("Saved to %1\$s — share this file with us.", diagLogPath),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 2.dp)
                 )

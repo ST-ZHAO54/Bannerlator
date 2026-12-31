@@ -321,7 +321,7 @@ class FmPane(
                                 error = t.message ?: com.winlator.star.ui.simple.T("7-Zip can't list this file")
                                 unlistable = target.archive
                             }
-                            else -> error = t.message ?: com.winlator.star.ui.simple.T("Couldn't open %1$s", target.archive.name)
+                            else -> error = t.message ?: com.winlator.star.ui.simple.T("Couldn't open %1\$s", target.archive.name)
                         }
                     }
                 }

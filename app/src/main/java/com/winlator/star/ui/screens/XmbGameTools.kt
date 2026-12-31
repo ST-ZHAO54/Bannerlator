@@ -376,7 +376,7 @@ internal fun xmbChangeExeMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                 "该文件不在容器可访问的驱动器上。请将游戏放在容器映射的存储（内部存储/SD 卡或 C 盘）中。"
             )
         } else {
-            xmb.toast(com.winlator.star.ui.simple.T("\"%1$s\" now launches %2$s", shortcut.name, win))
+            xmb.toast(com.winlator.star.ui.simple.T("\"%1\$s\" now launches %2\$s", shortcut.name, win))
             // Like the original (the editor closed): the open columns hold the old exe path.
             xmb.popToRoot()
         }
@@ -440,7 +440,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
     val exe = info.exeAndroid
     if (info.onDriveC || exe == null) {
         // The dialog's short-circuit: toast and stop. The column repeats it so it isn't empty.
-        val msg = if (info.onDriveC) com.winlator.star.ui.simple.T("\"%1$s\" already runs from Drive C.", name) else com.winlator.star.ui.simple.T("Couldn't locate this game's files on disk.")
+        val msg = if (info.onDriveC) com.winlator.star.ui.simple.T("\"%1\$s\" already runs from Drive C.", name) else com.winlator.star.ui.simple.T("Couldn't locate this game's files on disk.")
         xmb.toast(msg)
         return XmbMenu(title = com.winlator.star.ui.simple.T("Copy to Drive C"), icon = Icons.Filled.DriveFileMove) {
             XmbTools.para("msg", msg, Icons.Filled.Info, ctx)
@@ -524,7 +524,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                     },
                 ) + XmbTools.para(
                     "msg",
-                    com.winlator.star.ui.simple.T("\"%1$s\" now runs from Drive C. Delete the original folder to free ", name) +
+                    com.winlator.star.ui.simple.T("\"%1\$s\" now runs from Drive C. Delete the original folder to free ", name) +
                         "${sourceSize?.let { fmt(it) } ?: "空间com.winlator.star.ui.simple.T("}, or keep it as a backup?"),
                     Icons.Filled.Info, ctx,
                 )
@@ -608,7 +608,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                 },
             ) + XmbTools.para(
                 "msg",
-                com.winlator.star.ui.simple.T("A folder named \"%1$s\" already exists under C:\\%2$s. ", sourceRoot.name, CopyGameToDriveC.GAMES_SUBDIR) +
+                com.winlator.star.ui.simple.T("A folder named \"%1\$s\" already exists under C:\\%2$s. ", sourceRoot.name, CopyGameToDriveC.GAMES_SUBDIR) +
                     com.winlator.star.ui.simple.T("Overwrite it, or keep both by copying to a new folder?"),
                 Icons.Filled.Info, ctx,
             )
@@ -685,7 +685,7 @@ internal fun xmbCopyToDriveCMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                         when {
                             err != null -> com.winlator.star.ui.simple.T("Size —")
                             size == null -> com.winlator.star.ui.simple.T("Calculating size…")
-                            else -> com.winlator.star.ui.simple.T("Size: %1$s", fmt(size))
+                            else -> com.winlator.star.ui.simple.T("Size: %1\$s", fmt(size))
                         },
                         Icons.Filled.Storage,
                     )
@@ -775,7 +775,7 @@ internal fun xmbScrapeCoverMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
             covers.forEachIndexed { i, (thumb, url) ->
                 add(
                     XmbRow.Action(
-                        key = "c:$url", label = com.winlator.star.ui.simple.T("Cover %1$s", i + 1), icon = Icons.Filled.Image, thumbnail = thumb,
+                        key = "c:$url", label = com.winlator.star.ui.simple.T("Cover %1\$s", i + 1), icon = Icons.Filled.Image, thumbnail = thumb,
                         thumbnailLarge = true,
                         disabledReason = if (saving) com.winlator.star.ui.simple.T("Saving cover…") else null,
                     ) { useCover(url) }
@@ -826,7 +826,7 @@ internal fun xmbBackupSavesMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                 xmb.toast(com.winlator.star.ui.simple.T("No per-game saves detected — backed up the whole container."))
             }
             xmb.toast(
-                if (r.ok) com.winlator.star.ui.simple.T("Backed up %1$s files → %2$s", r.fileCount, r.path?.substringAfterLast('/'))
+                if (r.ok) com.winlator.star.ui.simple.T("Backed up %1\$s files → %2\$s", r.fileCount, r.path?.substringAfterLast('/'))
                 else "备份失败：${r.error ?: "未知错误"}"
             )
             me.close(xmb)
@@ -940,7 +940,7 @@ private fun xmbBackupLabel(context: Context, f: File): String {
     }
 }
 
-private fun xmbContainerLabel(c: Container): String = c.name?.takeIf { it.isNotEmpty() } ?: com.winlator.star.ui.simple.T("Container %1$s", c.id)
+private fun xmbContainerLabel(c: Container): String = c.name?.takeIf { it.isNotEmpty() } ?: com.winlator.star.ui.simple.T("Container %1\$s", c.id)
 
 /** The dialog's container picker as a column; [parent] (the Restore column) closes with it on success. */
 private fun xmbRestoreContainerMenu(xmb: XmbScope, zip: File, parent: XmbOpen): XmbMenu {
@@ -994,7 +994,7 @@ private fun xmbRestoreContainerMenu(xmb: XmbScope, zip: File, parent: XmbOpen): 
                             xmb.confirm(
                                 XmbConfirm(
                                     title = com.winlator.star.ui.simple.T("Restore saves"),
-                                    message = com.winlator.star.ui.simple.T("Restore %1$s into \"%2$s\"? Save files already there with the same names are replaced.", zip.name, cname),
+                                    message = com.winlator.star.ui.simple.T("Restore %1\$s into \"%2\$s\"? Save files already there with the same names are replaced.", zip.name, cname),
                                     okLabel = com.winlator.star.ui.simple.T("Restore"),
                                 )
                             ) { restore(c) }

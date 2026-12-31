@@ -256,7 +256,7 @@ fun ContainersScreen(
                         onExport = {
                             vm.exportContainer(container) { path ->
                                 val msg = if (path != null)
-                                    com.winlator.star.ui.simple.T("Exported to %1$s", path)
+                                    com.winlator.star.ui.simple.T("Exported to %1\$s", path)
                                 else
                                     com.winlator.star.ui.simple.T("Export failed or already exists")
                                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -338,7 +338,7 @@ fun ContainersScreen(
                     ) {
                         layerBackups.forEach { b ->
                             val oldLabel = ContainerLayerUpdater.layerLabel(b.snapshot.oldEntry, b.container.wineVersion)
-                            Text(com.winlator.star.ui.simple.T("%1$s: back to %2$s", b.container.name, oldLabel), style = MaterialTheme.typography.bodyMedium)
+                            Text(com.winlator.star.ui.simple.T("%1\$s: back to %2\$s", b.container.name, oldLabel), style = MaterialTheme.typography.bodyMedium)
                             Text(
                                 "${layerBackupDate(b.snapshot.time)} · ${ContainerLayerUpdater.formatSize(b.size)}",
                                 style = MaterialTheme.typography.bodySmall,
@@ -386,7 +386,7 @@ fun ContainersScreen(
                                 onClick = {
                                     showImportPicker = false
                                     vm.importContainer(dir) {
-                                        Toast.makeText(context, com.winlator.star.ui.simple.T("Container imported: %1$s", dir.name), Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, com.winlator.star.ui.simple.T("Container imported: %1\$s", dir.name), Toast.LENGTH_SHORT).show()
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth().xmbStop(CircleShape),
@@ -410,7 +410,7 @@ fun ContainersScreen(
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
                     title = { Text("确定复制此容器？") },
-                    text = { Text(com.winlator.star.ui.simple.T("Duplicate \"%1$s\"?", action.container.name)) },
+                    text = { Text(com.winlator.star.ui.simple.T("Duplicate \"%1\$s\"?", action.container.name)) },
                     confirmButton = {
                         TextButton(onClick = {
                             confirmDialog = null
@@ -426,7 +426,7 @@ fun ContainersScreen(
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
                     title = { Text("确定移除此容器？") },
-                    text = { Text(com.winlator.star.ui.simple.T("Remove \"%1$s\" permanently?", action.container.name)) },
+                    text = { Text(com.winlator.star.ui.simple.T("Remove \"%1\$s\" permanently?", action.container.name)) },
                     confirmButton = {
                         TextButton(onClick = {
                             confirmDialog = null
@@ -444,12 +444,12 @@ fun ContainersScreen(
                 val remote = action.remote
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text(if (remote != null) com.winlator.star.ui.simple.T("Download and update layer to %1$s?", newLabel) else com.winlator.star.ui.simple.T("Update layer to %1$s?", newLabel)) },
+                    title = { Text(if (remote != null) com.winlator.star.ui.simple.T("Download and update layer to %1\$s?", newLabel) else com.winlator.star.ui.simple.T("Update layer to %1\$s?", newLabel)) },
                     text = {
                         Text(
-                            com.winlator.star.ui.simple.T("\"%1$s\" moves from %2$s to %3$s.\n\n", action.container.name, action.container.wineVersion, action.target) +
+                            com.winlator.star.ui.simple.T("\"%1\$s\" moves from %2\$s to %3\$s.\n\n", action.container.name, action.container.wineVersion, action.target) +
                                 (if (remote != null)
-                                    com.winlator.star.ui.simple.T("The %1$s layer is not on this device yet: it is downloaded from the catalog", newLabel) +
+                                    com.winlator.star.ui.simple.T("The %1\$s layer is not on this device yet: it is downloaded from the catalog", newLabel) +
                                         layerSizeHint(remote) + com.winlator.star.ui.simple.T(" and installed first, then the container is updated.\n\n")
                                 else "") +
                                 com.winlator.star.ui.simple.T("What changes: the Wine/Proton layer files (system32/syswow64 builtin DLLs are refreshed; ") +
@@ -461,10 +461,10 @@ fun ContainersScreen(
                                     "本机已未安装 $oldLabel 兼容层，因此本次更新后无法回退（仍会备份注册表）。") +
                                 com.winlator.star.ui.simple.T("Make sure nothing is running in this container.") +
                                 (if (action.removableOldSize != null)
-                                    com.winlator.star.ui.simple.T("\n\n\"Update & remove %1$s\" also deletes the %2$s layer after the update ", oldLabel, oldLabel) +
-                                        com.winlator.star.ui.simple.T("(frees ~%1$s). That one cannot be reverted.", ContainerLayerUpdater.formatSize(action.removableOldSize))
+                                    com.winlator.star.ui.simple.T("\n\n\"Update & remove %1\$s\" also deletes the %2\$s layer after the update ", oldLabel, oldLabel) +
+                                        com.winlator.star.ui.simple.T("(frees ~%1\$s). That one cannot be reverted.", ContainerLayerUpdater.formatSize(action.removableOldSize))
                                 else if (action.oldShared)
-                                    com.winlator.star.ui.simple.T("\n\nThe %1$s layer stays installed because other containers still use it.", oldLabel)
+                                    com.winlator.star.ui.simple.T("\n\nThe %1\$s layer stays installed because other containers still use it.", oldLabel)
                                 else "")
                         )
                     },
@@ -473,7 +473,7 @@ fun ContainersScreen(
                             if (action.removableOldSize != null) {
                                 TextButton(onClick = {
                                     confirmDialog = ConfirmAction.UpdateLayerRemoveOld(action, action.removableOldSize)
-                                }) { Text(com.winlator.star.ui.simple.T("Update & remove %1$s", oldLabel)) }
+                                }) { Text(com.winlator.star.ui.simple.T("Update & remove %1\$s", oldLabel)) }
                             }
                             TextButton(onClick = {
                                 confirmDialog = null
@@ -493,11 +493,11 @@ fun ContainersScreen(
                 val oldLabel = ContainerLayerUpdater.layerLabel(up.container.wineVersion, up.target)
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text(com.winlator.star.ui.simple.T("Update and delete %1$s?", oldLabel)) },
+                    title = { Text(com.winlator.star.ui.simple.T("Update and delete %1\$s?", oldLabel)) },
                     text = {
                         Text(
-                            com.winlator.star.ui.simple.T("\"%1$s\" is updated to %2$s, then the %3$s layer ", up.container.name, newLabel, oldLabel) +
-                                com.winlator.star.ui.simple.T("(%1$s) is deleted. This frees ~%2$s.\n\n", up.container.wineVersion, ContainerLayerUpdater.formatSize(action.oldSize)) +
+                            com.winlator.star.ui.simple.T("\"%1\$s\" is updated to %2\$s, then the %3\$s layer ", up.container.name, newLabel, oldLabel) +
+                                com.winlator.star.ui.simple.T("(%1\$s) is deleted. This frees ~%2\$s.\n\n", up.container.wineVersion, ContainerLayerUpdater.formatSize(action.oldSize)) +
                                 "删除后无法回退：此容器以及此前从 $oldLabel 更新过来的其他容器都将无法再回退到该版本。日后重新安装 $oldLabel 只能恢复兼容层文件，不会恢复回退快照。\n\n" +
                                 com.winlator.star.ui.simple.T("Make sure nothing is running in this container.")
                         )
@@ -520,7 +520,7 @@ fun ContainersScreen(
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
                     title = { Text("确定删除此兼容层备份？") },
-                    text = { Text(com.winlator.star.ui.simple.T("\"%1$s\" can no longer be reverted to %2$s with this backup.", b.container.name, oldLabel)) },
+                    text = { Text(com.winlator.star.ui.simple.T("\"%1\$s\" can no longer be reverted to %2\$s with this backup.", b.container.name, oldLabel)) },
                     confirmButton = {
                         TextButton(onClick = { confirmDialog = null; vm.deleteLayerBackup(b) }) { Text("删除") }
                     },
@@ -538,10 +538,10 @@ fun ContainersScreen(
                         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                             Text(
                                 com.winlator.star.ui.simple.T("A layer is the set of Wine/Proton files a container runs on. ") +
-                                    com.winlator.star.ui.simple.T("\"%1$s\" runs on %2$s; ", action.container.name, action.container.wineVersion) +
+                                    com.winlator.star.ui.simple.T("\"%1\$s\" runs on %2\$s; ", action.container.name, action.container.wineVersion) +
                                     (if (newLabel == ContainerLayerUpdater.codeLabel(action.target)) com.winlator.star.ui.simple.T("a newer build of the same layer, ")
                                     else com.winlator.star.ui.simple.T("a newer version of the same layer, ")) + "${action.target} " +
-                                    (if (action.remote != null) com.winlator.star.ui.simple.T("available in the catalog. The %1$s layer will be ", newLabel) +
+                                    (if (action.remote != null) com.winlator.star.ui.simple.T("available in the catalog. The %1\$s layer will be ", newLabel) +
                                         layerSizeHint(action.remote) + "。"
                                     else com.winlator.star.ui.simple.T("installed.")) + "\n\n" +
                                     com.winlator.star.ui.simple.T("What the update changes: only Wine's own files inside the container are refreshed to ") +
@@ -568,7 +568,7 @@ fun ContainersScreen(
                                 removableOldSize = layerRemovableOld[action.container.id],
                                 oldShared = action.container.id in layerOldShared,
                             )
-                        }) { Text(if (action.remote != null) com.winlator.star.ui.simple.T("Download & update to %1$s…", newLabel) else com.winlator.star.ui.simple.T("Update to %1$s…", newLabel)) }
+                        }) { Text(if (action.remote != null) com.winlator.star.ui.simple.T("Download & update to %1\$s…", newLabel) else com.winlator.star.ui.simple.T("Update to %1\$s…", newLabel)) }
                     },
                     dismissButton = {
                         TextButton(onClick = { confirmDialog = null }) { Text("关闭") }
@@ -579,10 +579,10 @@ fun ContainersScreen(
                 val oldLabel = ContainerLayerUpdater.layerLabel(action.snapshot.oldEntry, action.container.wineVersion)
                 OutlinedAlertDialog(
                     onDismissRequest = { confirmDialog = null },
-                    title = { Text(com.winlator.star.ui.simple.T("Revert layer to %1$s?", oldLabel)) },
+                    title = { Text(com.winlator.star.ui.simple.T("Revert layer to %1\$s?", oldLabel)) },
                     text = {
                         Text(
-                            com.winlator.star.ui.simple.T("\"%1$s\" goes back from %2$s to ", action.container.name, action.container.wineVersion) +
+                            com.winlator.star.ui.simple.T("\"%1\$s\" goes back from %2\$s to ", action.container.name, action.container.wineVersion) +
                                 "${action.snapshot.oldEntry}。\n\n" +
                                 "注册表将从更新前的备份恢复（更新之后对注册表的更改将被丢弃），并从 $oldLabel 兼容层刷新内置 DLL。" +
                                 "游戏、存档、快捷方式及容器设置均会保留。此操作要求 $oldLabel 兼容层仍安装在本机。"
@@ -675,8 +675,8 @@ fun ContainersScreen(
             title = { Text("确定还原游戏存档？") },
             text = {
                 Text(
-                    com.winlator.star.ui.simple.T("Restore the GameHub backup of \"%1$s\" into container ", flow.gameName) +
-                        com.winlator.star.ui.simple.T("\"%1$s\"?\n\nThis may overwrite existing save data.", flow.container.name)
+                    com.winlator.star.ui.simple.T("Restore the GameHub backup of \"%1\$s\" into container ", flow.gameName) +
+                        com.winlator.star.ui.simple.T("\"%1\$s\"?\n\nThis may overwrite existing save data.", flow.container.name)
                 )
             },
             confirmButton = {
@@ -685,10 +685,10 @@ fun ContainersScreen(
                     val uri = flow.uri
                     val name = flow.gameName
                     saveFlow = null
-                    busyMessage = com.winlator.star.ui.simple.T("Restoring %1$s…", name)
+                    busyMessage = com.winlator.star.ui.simple.T("Restoring %1\$s…", name)
                     GameSaveBackup.restore(context, uri, c) { r ->
                         busyMessage = null
-                        resultMessage = if (r.ok) com.winlator.star.ui.simple.T("Restored %1$s files to \"%2$s\"", r.filesWritten, c.name)
+                        resultMessage = if (r.ok) com.winlator.star.ui.simple.T("Restored %1\$s files to \"%2\$s\"", r.filesWritten, c.name)
                         else "还原失败：${r.error ?: "未知错误"}"
                         emuConflicts = r.emuConflicts
                     }
@@ -910,7 +910,7 @@ private fun ContainerItem(
                                 Spacer(Modifier.width(4.dp))
                             }
                             Text(
-                                text = com.winlator.star.ui.simple.T("Update layer \u2192 %1$s", ContainerLayerUpdater.layerLabel(layerTarget, container.wineVersion)),
+                                text = com.winlator.star.ui.simple.T("Update layer \u2192 %1\$s", ContainerLayerUpdater.layerLabel(layerTarget, container.wineVersion)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
@@ -1013,7 +1013,7 @@ private fun ContainerItem(
                         DropdownMenuItem(
                             text = {
                                 val label = ContainerLayerUpdater.layerLabel(menuTarget, container.wineVersion)
-                                Text(if (layerNeedsDownload) com.winlator.star.ui.simple.T("Download & update layer to %1$s…", label) else com.winlator.star.ui.simple.T("Update layer to %1$s…", label))
+                                Text(if (layerNeedsDownload) com.winlator.star.ui.simple.T("Download & update layer to %1\$s…", label) else com.winlator.star.ui.simple.T("Update layer to %1\$s…", label))
                             },
                             leadingIcon = { Icon(if (layerNeedsDownload) Icons.Filled.CloudDownload else Icons.Filled.Upgrade, null) },
                             onClick = { menuExpanded = false; onUpdateLayer(menuTarget) },
@@ -1022,7 +1022,7 @@ private fun ContainerItem(
                     if (layerSnapshot != null) {
                         MenuItemDivider()
                         DropdownMenuItem(
-                            text = { Text(com.winlator.star.ui.simple.T("Revert layer to %1$s…", ContainerLayerUpdater.layerLabel(layerSnapshot.oldEntry, container.wineVersion))) },
+                            text = { Text(com.winlator.star.ui.simple.T("Revert layer to %1\$s…", ContainerLayerUpdater.layerLabel(layerSnapshot.oldEntry, container.wineVersion))) },
                             leadingIcon = { Icon(Icons.Filled.SettingsBackupRestore, null) },
                             onClick = { menuExpanded = false; onRevertLayer(layerSnapshot) },
                         )
@@ -1125,11 +1125,11 @@ internal fun runScopedBackup(
 ) {
     val name = flow.gameName ?: flow.container.name
     dismiss()
-    setBusy(com.winlator.star.ui.simple.T("Backing up %1$s…", name))
+    setBusy(com.winlator.star.ui.simple.T("Backing up %1\$s…", name))
     GameSaveBackup.backup(context, flow.container, flow.roots, flow.gameName, layout, flow.appId) { r ->
         setBusy(null)
         setResult(
-            if (r.ok) com.winlator.star.ui.simple.T("Saved %1$s files → %2$s", r.fileCount, r.path?.substringAfterLast('/'))
+            if (r.ok) com.winlator.star.ui.simple.T("Saved %1\$s files → %2\$s", r.fileCount, r.path?.substringAfterLast('/'))
             else "备份失败：${r.error ?: "未知错误"}"
         )
     }

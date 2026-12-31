@@ -673,7 +673,7 @@ internal fun ShortcutsXmbView(
                     Modifier.align(Alignment.TopEnd).padding(end = 16.dp * hs, top = 8.dp * hs),
                     horizontalArrangement = Arrangement.spacedBy(12.dp * hs),
                 ) {
-                    Text(if (onAll) com.winlator.star.ui.simple.T("All / %1$s", allTotal) else "${target + 1} / $n", color = Color(0xFFAAAAAA), fontSize = 12.sp * hs)
+                    Text(if (onAll) com.winlator.star.ui.simple.T("All / %1\$s", allTotal) else "${target + 1} / $n", color = Color(0xFFAAAAAA), fontSize = 12.sp * hs)
                     Text(clock, color = Color(0xFFDDDDDD), fontSize = 12.sp * hs, fontWeight = FontWeight.Light)
                 }
 
@@ -1323,7 +1323,7 @@ private fun xmbPlaytime(context: Context, name: String): String? {
     val ms = context.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE).getLong("${name}_playtime", 0L)
     if (ms <= 0L) return null
     val mins = ms / 60_000L
-    return if (mins >= 60) com.winlator.star.ui.simple.T("%1$sh %2$sm", mins / 60, mins % 60) else com.winlator.star.ui.simple.T("%1$sm", mins)
+    return if (mins >= 60) com.winlator.star.ui.simple.T("%1\$sh %2\$sm", mins / 60, mins % 60) else com.winlator.star.ui.simple.T("%1\$sm", mins)
 }
 
 internal fun xmbInitials(name: String): String {

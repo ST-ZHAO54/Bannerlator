@@ -669,7 +669,7 @@ private fun ActiveContent(
         text = when (entry.state) {
             DownloadState.PAUSED -> pausedStatusText(pct, sizePart, entry.error)
             DownloadState.QUEUED -> com.winlator.star.ui.simple.T("Queued…")
-            else -> com.winlator.star.ui.simple.T("Downloading… %1$s%%2$s%3$s", pct, sizePart, speedEta)
+            else -> com.winlator.star.ui.simple.T("Downloading… %1\$s%%2\$s%3\$s", pct, sizePart, speedEta)
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -788,7 +788,7 @@ private fun QueuedCardBody(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = com.winlator.star.ui.simple.T("Queued · #%1$s", position),
+                text = com.winlator.star.ui.simple.T("Queued · #%1\$s", position),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -110,7 +110,7 @@ object ContentsInstaller {
                 ContentDownloadRegistry.update(key) {
                     it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = 0f)
                 }
-                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing", versionName))
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Installing", versionName))
 
                 val driver = if (isDriver) {
                     DriverInstaller.install(ctx, Uri.fromFile(temp), fileName, replace, sourceUrl = downloadUrl)
@@ -212,7 +212,7 @@ object ContentsInstaller {
                 ContentDownloadRegistry.update(key) {
                     it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = 0f)
                 }
-                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Saving to My Files", versionName))
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Saving to My Files", versionName))
                 ok = library.saveRaw(type, fileName, temp!!, saveOnly = true)
 
                 ContentDownloadRegistry.update(key) {
@@ -220,8 +220,8 @@ object ContentsInstaller {
                     else it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Save failed."))
                 }
                 if (ok) runCatching { onChanged() }
-                toast(ctx, if (ok) com.winlator.star.ui.simple.T("Saved to %1$s%2$s/%3$s — see My Files", library.baseDisplay(), type, fileName)
-                           else com.winlator.star.ui.simple.T("Save failed — %1$s", versionName))
+                toast(ctx, if (ok) com.winlator.star.ui.simple.T("Saved to %1\$s%2\$s/%3\$s — see My Files", library.baseDisplay(), type, fileName)
+                           else com.winlator.star.ui.simple.T("Save failed — %1\$s", versionName))
             } catch (c: CancellationException) {
                 throw c // user Cancel — requestCancel already set the cancelled-terminal state; keep it.
             } catch (e: Exception) {
@@ -229,7 +229,7 @@ object ContentsInstaller {
                 ContentDownloadRegistry.update(key) {
                     it.copy(phase = ContentDownloadPhase.ERROR, error = com.winlator.star.ui.simple.T("Save failed."))
                 }
-                toast(ctx, com.winlator.star.ui.simple.T("Save failed — %1$s", versionName))
+                toast(ctx, com.winlator.star.ui.simple.T("Save failed — %1\$s", versionName))
             } finally {
                 // A moved temp no longer exists; a copied/cancelled/failed one is cleaned up here.
                 temp?.let { runCatching { if (it.exists()) it.delete() } }
@@ -270,7 +270,7 @@ object ContentsInstaller {
             ),
         )
         DownloadForegroundService.start(ctx)
-        DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing", displayName))
+        DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Installing", displayName))
 
         val job = DownloadScope.io.launch {
             var ok = false

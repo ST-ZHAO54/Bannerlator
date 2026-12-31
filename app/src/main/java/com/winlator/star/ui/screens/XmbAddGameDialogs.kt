@@ -354,7 +354,7 @@ internal fun XmbFolderReviewDialog(
                         // Flagged rows name the exe, because that is what the user is asked to judge.
                         note = when {
                             c.alreadyAdded -> com.winlator.star.ui.simple.T("Already added")
-                            flagged -> com.winlator.star.ui.simple.T("Check this one: %1$s", c.exe.name)
+                            flagged -> com.winlator.star.ui.simple.T("Check this one: %1\$s", c.exe.name)
                             else -> c.exe.name
                         },
                         noteColor = if (flagged) warn else Color.Unspecified,
@@ -375,7 +375,7 @@ internal fun XmbFolderReviewDialog(
 @Composable
 internal fun XmbScanComponents(count: Int, open: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(start = 12.dp, top = 4.dp)) {
-        XmbChoiceChip(text = (if (open) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Components (%1$s)", count), selected = open, onClick = onToggle)
+        XmbChoiceChip(text = (if (open) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Components (%1\$s)", count), selected = open, onClick = onToggle)
         if (open) Box(Modifier.padding(top = 6.dp)) { content() }
     }
 }
@@ -573,7 +573,7 @@ internal fun XmbWindowsSteamDialog(
             XmbProgressCard(
                 title = com.winlator.star.ui.simple.T("Downloading Steam…"),
                 progress = progress / 100f,
-                detail = places.getOrNull(pick)?.let { com.winlator.star.ui.simple.T("Saving to %1$s", it.label) },
+                detail = places.getOrNull(pick)?.let { com.winlator.star.ui.simple.T("Saving to %1\$s", it.label) },
             )
         } else if (places.isEmpty()) {
             XmbProgressCard(com.winlator.star.ui.simple.T("Checking the storage…"))
@@ -588,7 +588,7 @@ internal fun XmbWindowsSteamDialog(
                         subtitle = when {
                             place.hasClient -> com.winlator.star.ui.simple.T("Steam is already here")
                             place.fits -> "可用 ${SteamSdInstall.fmtBytes(place.freeBytes)}"
-                            else -> com.winlator.star.ui.simple.T("Not enough space (%1$s free)", SteamSdInstall.fmtBytes(place.freeBytes))
+                            else -> com.winlator.star.ui.simple.T("Not enough space (%1\$s free)", SteamSdInstall.fmtBytes(place.freeBytes))
                         },
                         modifier = if (i == pick) Modifier.xmbInitialFocus() else Modifier,
                     )
@@ -620,7 +620,7 @@ internal fun XmbSteamUninstallDialog(
             XmbProgressCard(if (running) com.winlator.star.ui.simple.T("Uninstalling Steam…") else com.winlator.star.ui.simple.T("Checking Steam's folder…"))
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                XmbDialogText(com.winlator.star.ui.simple.T("Deletes Steam from %1$s (%2$s).", plan.where, SteamSdInstall.fmtBytes(plan.bytes)))
+                XmbDialogText(com.winlator.star.ui.simple.T("Deletes Steam from %1\$s (%2\$s).", plan.where, SteamSdInstall.fmtBytes(plan.bytes)))
                 if (plan.games > 0) {
                     XmbDialogText(
                         "包含安装于 Steam 文件夹内的 ${plan.games} 款游戏。",

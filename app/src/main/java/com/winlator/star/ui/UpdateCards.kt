@@ -170,7 +170,7 @@ fun UpdateHighlightsDialog(info: UpdateInfo, onLater: () -> Unit, onUpdate: () -
         UpdateCardSurface {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 CardHeader(
-                    title = com.winlator.star.ui.simple.T("What's new in %1$s", info.versionName),
+                    title = com.winlator.star.ui.simple.T("What's new in %1\$s", info.versionName),
                     subtitle = listOf(
                         "V ${BuildConfig.VERSION_NAME} → V ${info.versionName}",
                         sizeLine(info),
@@ -269,7 +269,7 @@ private fun UpdateDownloadCard(s: DownloadState.Downloading) {
         UpdateCardSurface {
             Column {
                 CardHeader(
-                    title = com.winlator.star.ui.simple.T("Updating to V %1$s", s.info.versionName),
+                    title = com.winlator.star.ui.simple.T("Updating to V %1\$s", s.info.versionName),
                     subtitle = if (s.small) com.winlator.star.ui.simple.T("Downloading a small update…") else com.winlator.star.ui.simple.T("Downloading the update…"),
                 )
                 Spacer(Modifier.height(14.dp))
@@ -296,7 +296,7 @@ private fun UpdateDownloadCard(s: DownloadState.Downloading) {
                     Text(done + left + speed, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.weight(1f))
                     if (known && s.bytesPerSec > 0) {
                         val remainMs = (s.total - s.bytes) * 1000 / s.bytesPerSec
-                        Text(com.winlator.star.ui.simple.T("about %1$s left", StringUtils.humanDuration(remainMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                        Text(com.winlator.star.ui.simple.T("about %1\$s left", StringUtils.humanDuration(remainMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -347,7 +347,7 @@ private fun UpdateFailedCard(s: DownloadState.Failed, onRetry: () -> Unit, onRel
     Dialog(onDismissRequest = onClose) {
         UpdateCardSurface {
             Column {
-                CardHeader(title = com.winlator.star.ui.simple.T("Update to V %1$s failed", s.info.versionName), subtitle = s.reason, tint = MaterialTheme.colorScheme.error)
+                CardHeader(title = com.winlator.star.ui.simple.T("Update to V %1\$s failed", s.info.versionName), subtitle = s.reason, tint = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     CardButton(com.winlator.star.ui.simple.T("Release page"), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface, onReleasePage, Modifier.weight(1f))

@@ -453,7 +453,7 @@ fun FileManagerRoot(
                         if (barDir == null) 0L else runCatching { barDir.usableSpace }.getOrDefault(0L)
                     }
                     val sizeText: String? = when {
-                        barDir != null && barFree > 0 -> com.winlator.star.ui.simple.T("%1$s free", StringUtils.formatBytes(barFree))
+                        barDir != null && barFree > 0 -> com.winlator.star.ui.simple.T("%1\$s free", StringUtils.formatBytes(barFree))
                         barLoc is FmLoc.InArchive -> pane.index?.formatLabel
                         else -> null
                     }
@@ -751,7 +751,7 @@ private fun PaneView(
             val dir = pane.currentDir
             if (dir != null) {
                 val free = remember(dir.absolutePath, pane.listingTick) { runCatching { dir.usableSpace }.getOrDefault(0L) }
-                if (free > 0) Text(com.winlator.star.ui.simple.T("%1$s free", StringUtils.formatBytes(free)), color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1)
+                if (free > 0) Text(com.winlator.star.ui.simple.T("%1\$s free", StringUtils.formatBytes(free)), color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1)
             } else if (loc is FmLoc.InArchive) {
                 pane.index?.let { Text(it.formatLabel, color = cs.onSurfaceVariant, fontSize = 11.sp, maxLines = 1) }
             }

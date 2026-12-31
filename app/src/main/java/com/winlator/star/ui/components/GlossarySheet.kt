@@ -267,7 +267,7 @@ fun ContainerGlossarySheet(onDismiss: () -> Unit, initialQuery: String = "") {
                     if (sections.isEmpty()) {
                         item {
                             Text(
-                                com.winlator.star.ui.simple.T("No terms match \"%1$s\".", q),
+                                com.winlator.star.ui.simple.T("No terms match \"%1\$s\".", q),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = cs.onSurfaceVariant,
                                 modifier = Modifier.padding(vertical = 16.dp)

@@ -308,7 +308,7 @@ internal fun DeckGamePage(
                 remembered?.let { how ->
                     DeckCard {
                         DeckRow(
-                            title = com.winlator.star.ui.simple.T("Starts with %1$s every time", how),
+                            title = com.winlator.star.ui.simple.T("Starts with %1\$s every time", how),
                             subtitle = com.winlator.star.ui.simple.T("The launch choice is remembered for this game."),
                             icon = Icons.Filled.RocketLaunch,
                             trailing = {

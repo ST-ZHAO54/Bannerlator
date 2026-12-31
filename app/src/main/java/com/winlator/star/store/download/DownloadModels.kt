@@ -32,10 +32,10 @@ fun formatDownloadSpeed(bytesPerSec: Long): String =
 fun formatEta(seconds: Long): String = when {
     seconds < 0L    -> ""
     seconds < 60L   -> com.winlator.star.ui.simple.T("<1 min left")
-    seconds < 3600L -> com.winlator.star.ui.simple.T("~%1$s min left", seconds / 60)
+    seconds < 3600L -> com.winlator.star.ui.simple.T("~%1\$s min left", seconds / 60)
     else            -> {
         val h = seconds / 3600L; val m = (seconds % 3600L) / 60L
-        if (m == 0L) com.winlator.star.ui.simple.T("~%1$s h left", h) else com.winlator.star.ui.simple.T("~%1$s h %2$s m left", h, m)
+        if (m == 0L) com.winlator.star.ui.simple.T("~%1\$s h left", h) else com.winlator.star.ui.simple.T("~%1\$s h %2\$s m left", h, m)
     }
 }
 

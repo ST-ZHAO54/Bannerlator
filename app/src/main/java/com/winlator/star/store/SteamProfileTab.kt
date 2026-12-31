@@ -180,7 +180,7 @@ fun SteamProfileTab(
         if (trimmed.isNotBlank() && trimmed != displayName) {
             if (setPersonaName(trimmed, personaState)) {
                 StorefrontLog.i(StorefrontLog.PROFILE, "persona name changed (${trimmed.length} chars)")
-                onMessage(com.winlator.star.ui.simple.T("Persona name changed to %1$s", trimmed))
+                onMessage(com.winlator.star.ui.simple.T("Persona name changed to %1\$s", trimmed))
             } else {
                 StorefrontLog.w(StorefrontLog.PROFILE, "setPersonaName FAILED — neither engine nor JavaSteam handler is live")
                 onMessage(com.winlator.star.ui.simple.T("Couldn't change your persona name — not connected to Steam."))
@@ -547,7 +547,7 @@ private fun LevelChip(level: Int) {
             .background(LocalAccentDim.current)
             .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
             .padding(horizontal = 7.dp, vertical = 2.dp)
-            .semantics { contentDescription = com.winlator.star.ui.simple.T("Steam account level %1$s", level) },
+            .semantics { contentDescription = com.winlator.star.ui.simple.T("Steam account level %1\$s", level) },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -689,7 +689,7 @@ private fun StatTiles(c: ProfileTabContent, columns: Int = 4) {
             label = com.winlator.star.ui.simple.T("Games"),
         ),
         ProfileStat(
-            value = c.profile?.hoursTotal?.let { com.winlator.star.ui.simple.T("%1$sh", fmtCount(it.roundToInt())) } ?: "—",
+            value = c.profile?.hoursTotal?.let { com.winlator.star.ui.simple.T("%1\$sh", fmtCount(it.roundToInt())) } ?: "—",
             label = com.winlator.star.ui.simple.T("Played"),
         ),
         ProfileStat(
@@ -831,7 +831,7 @@ private fun BadgesRail(c: ProfileTabContent) {
                     // different number from the account level in the chip beside the persona name.
                     // The device build showed "Level 22" here next to an account level of 12 and
                     // read as a contradiction.
-                    sub = if (badge.level > 0) com.winlator.star.ui.simple.T("Badge level %1$s", badge.level) else null,
+                    sub = if (badge.level > 0) com.winlator.star.ui.simple.T("Badge level %1\$s", badge.level) else null,
                     onClick = { c.onOpenApp(badge.appId) },
                 )
             }

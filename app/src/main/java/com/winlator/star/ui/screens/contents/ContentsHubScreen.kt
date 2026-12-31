@@ -434,7 +434,7 @@ private fun SourceListPane(
                     }
                     if (searchResults.isEmpty()) {
                         item(key = "results-none") {
-                            Text(com.winlator.star.ui.simple.T("No components match “%1$s”.", query), color = cs.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp))
+                            Text(com.winlator.star.ui.simple.T("No components match “%1\$s”.", query), color = cs.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp))
                         }
                     } else {
                         itemsIndexed(searchResults, key = { i, it -> "$i-${it.sourceName}-${it.type}-${it.downloadUrl}" }) { _, item ->
@@ -484,7 +484,7 @@ private fun SearchResultsPane(vm: ContentsHubViewModel, modifier: Modifier = Mod
             Spacer(Modifier.height(8.dp))
             if (searchResults.isEmpty()) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text(com.winlator.star.ui.simple.T("No components match “%1$s”.", query), color = cs.onSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("No components match “%1\$s”.", query), color = cs.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = xmbListPadding()) {
@@ -758,7 +758,7 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
             Spacer(Modifier.height(10.dp))
             // A save-only run shares the key with an install; only the wording differs.
             val label = when (state.phase) {
-                ContentDownloadPhase.DOWNLOADING -> com.winlator.star.ui.simple.T("Downloading %1$s%", (state.fraction * 100).toInt())
+                ContentDownloadPhase.DOWNLOADING -> com.winlator.star.ui.simple.T("Downloading %1\$s%", (state.fraction * 100).toInt())
                 ContentDownloadPhase.INSTALLING -> if (state.saveOnly) com.winlator.star.ui.simple.T("Saving to My Files") else com.winlator.star.ui.simple.T("Installing")
                 ContentDownloadPhase.DONE -> if (state.saveOnly) com.winlator.star.ui.simple.T("Saved") else state.note ?: com.winlator.star.ui.simple.T("Installed")
                 ContentDownloadPhase.ERROR -> state.error ?: com.winlator.star.ui.simple.T("Failed")
@@ -798,7 +798,7 @@ private fun ComponentRow(vm: ContentsHubViewModel, item: ContentsHubViewModel.Ca
                 saved = saved, enabled = !busy,
                 onClick = {
                     if (saved) {
-                        Toast.makeText(context, com.winlator.star.ui.simple.T("Already saved to %1$s%2$s/. Long-press to re-download.", baseDisplay, item.type), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Already saved to %1\$s%2\$s/. Long-press to re-download.", baseDisplay, item.type), Toast.LENGTH_SHORT).show()
                     } else vm.saveArchive(item)
                 },
                 onLongClick = { vm.saveArchive(item, force = true) },
@@ -975,7 +975,7 @@ private fun FolderCard(
                             maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                         // Only the library can tell a save-only archive from one kept on install.
                         Text(
-                            if (f.savedOnly) com.winlator.star.ui.simple.T("%1$s · saved only, not installed", RemoteSourceRepository.formatFileSize(f.sizeBytes))
+                            if (f.savedOnly) com.winlator.star.ui.simple.T("%1\$s · saved only, not installed", RemoteSourceRepository.formatFileSize(f.sizeBytes))
                             else RemoteSourceRepository.formatFileSize(f.sizeBytes),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (f.savedOnly) SavedBlue else cs.onSurfaceVariant,
@@ -1007,7 +1007,7 @@ internal fun shareArchive(context: Context, f: ComponentLibrary.SavedFile) {
             putExtra(Intent.EXTRA_STREAM, shareUri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, com.winlator.star.ui.simple.T("Share %1$s", f.name)))
+        context.startActivity(Intent.createChooser(intent, com.winlator.star.ui.simple.T("Share %1\$s", f.name)))
     }
 }
 
@@ -1086,10 +1086,10 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { waylandManager.installDriver(uri, name) } }
                     r.onSuccess { id ->
-                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Wayland game driver: %1$s", waylandManager.getDriverName(id)), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Wayland game driver: %1\$s", waylandManager.getDriverName(id)), Toast.LENGTH_LONG).show()
                         refreshKey++
                     }.onFailure { e ->
-                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1\$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -1105,10 +1105,10 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { linuxDriverManager.installDriver(uri, name) } }
                     r.onSuccess { id ->
-                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Linux runtime driver: %1$s", linuxDriverManager.getDriverName(id)), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Imported Linux runtime driver: %1\$s", linuxDriverManager.getDriverName(id)), Toast.LENGTH_LONG).show()
                         refreshKey++
                     }.onFailure { e ->
-                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, com.winlator.star.ui.simple.T("Not imported: %1\$s", e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -1270,7 +1270,7 @@ private fun InstalledTab(vm: ContentsHubViewModel) {
             onDismissRequest = { confirmRemoveWaylandDriver = null },
             containerColor = cs.surfaceContainerHigh,
             title = { Text("确定移除 Wayland 游戏驱动？", color = cs.onSurface) },
-            text = { Text(com.winlator.star.ui.simple.T("Remove \"%1$s\"? Containers using it switch to Auto.", waylandManager.getDriverName(id)), color = cs.onSurface) },
+            text = { Text(com.winlator.star.ui.simple.T("Remove \"%1\$s\"? Containers using it switch to Auto.", waylandManager.getDriverName(id)), color = cs.onSurface) },
             confirmButton = {
                 TextButton(onClick = {
                     waylandManager.removeDriver(id); confirmRemoveWaylandDriver = null; refreshKey++
@@ -1392,7 +1392,7 @@ private fun InstalledComponentFolder(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(p.verName, style = MaterialTheme.typography.bodySmall, color = cs.onSurface,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
-                        Text(com.winlator.star.ui.simple.T("Code %1$s", p.verCode), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("Code %1\$s", p.verCode), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
                         DefaultBadges(defaultArchs(p))
                     }
                     setDefault?.let { SetDefaultMenuButton(it, first = true) }

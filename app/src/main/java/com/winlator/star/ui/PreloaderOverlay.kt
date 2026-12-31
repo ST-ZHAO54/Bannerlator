@@ -922,7 +922,7 @@ private fun FailureCard(failure: Failure?) {
             if (failure.warning) return@Column
             if (failure.loggingEnabled && !failure.logDir.isNullOrEmpty()) {
                 Text(
-                    text = com.winlator.star.ui.simple.T("Log saved to %1$s", failure.logDir),
+                    text = com.winlator.star.ui.simple.T("Log saved to %1\$s", failure.logDir),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -431,7 +431,7 @@ private fun StepBody(
 ) {
     val cs = MaterialTheme.colorScheme
     Text(
-        text = com.winlator.star.ui.simple.T("STEP %1$s OF %2$s", step + 1, ONBOARDING_STEPS.size),
+        text = com.winlator.star.ui.simple.T("STEP %1\$s OF %2\$s", step + 1, ONBOARDING_STEPS.size),
         color = cs.primary,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 13.sp,
@@ -552,7 +552,7 @@ private fun StepBody(
                     subtitle = when {
                         !installing -> com.winlator.star.ui.simple.T("Everything the games need is already on this device.")
                         installReady -> com.winlator.star.ui.simple.T("Done. Continue to finish setting up.")
-                        else -> com.winlator.star.ui.simple.T("%1$s% — this runs once and takes about a minute.", installProgress)
+                        else -> com.winlator.star.ui.simple.T("%1\$s% — this runs once and takes about a minute.", installProgress)
                     },
                     trailing = { if (installReady) GrantedMark() },
                 )

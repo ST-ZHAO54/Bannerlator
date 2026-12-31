@@ -193,12 +193,12 @@ private fun OpenExeFlow(uri: Uri?, onDone: () -> Unit) {
             } else null
             when {
                 shortcut != null -> {
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("Added \"%1$s\" to Shortcuts", shortcut.name), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Added \"%1\$s\" to Shortcuts", shortcut.name), Toast.LENGTH_SHORT).show()
                     state = OpenExeState.Working   // nothing over the setup question, if there is one
                     launcher.launchWithUbisoftGate(shortcut, onDone = onDone) { launchShortcutNow(context, shortcut) }
                 }
                 finished == false -> {
-                    Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't add %1$s to Shortcuts", exe.name), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.winlator.star.ui.simple.T("Couldn't add %1\$s to Shortcuts", exe.name), Toast.LENGTH_SHORT).show()
                     runOnce(exe, container)
                 }
                 else -> runOnce(exe, container)   // still naming it in the background: play it now regardless
@@ -253,7 +253,7 @@ private fun OpenExeFlow(uri: Uri?, onDone: () -> Unit) {
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     CircularProgressIndicator(modifier = Modifier.size(28.dp))
-                    Text(com.winlator.star.ui.simple.T("Looking up \"%1$s\" — the game starts in a moment.", s.name))
+                    Text(com.winlator.star.ui.simple.T("Looking up \"%1\$s\" — the game starts in a moment.", s.name))
                 }
             },
             confirmButton = {},
@@ -317,7 +317,7 @@ private fun ChooseDialog(
                 if (libraryEntry != null) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        com.winlator.star.ui.simple.T("Already in your library as \"%1$s\".", libraryEntry.name),
+                        com.winlator.star.ui.simple.T("Already in your library as \"%1\$s\".", libraryEntry.name),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.primary,
                     )

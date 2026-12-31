@@ -75,7 +75,7 @@ fun SteamImportGamesFlow(onClose: () -> Unit) {
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.padding(end = 12.dp))
-                    Text(com.winlator.star.ui.simple.T("Looking for your games in %1$s…", dir.name))
+                    Text(com.winlator.star.ui.simple.T("Looking for your games in %1\$s…", dir.name))
                 }
             },
         )
@@ -136,12 +136,12 @@ private fun ImportList(dir: File, r: SteamFolderAdopt.Result, onClose: () -> Uni
         title = { Text(com.winlator.star.ui.simple.T("Import game library")) },
         text = {
             if (r.found.isEmpty()) {
-                Text(com.winlator.star.ui.simple.T("No game folders found in %1$s.", dir.name))
+                Text(com.winlator.star.ui.simple.T("No game folders found in %1\$s.", dir.name))
             } else {
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
-                    if (matched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Found · %1$s", matched.size)) }
+                    if (matched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Found · %1\$s", matched.size)) }
                     items(matched, key = { "m" + it.folder.path }) { f -> FolderRow(f.folder, chosen[f.folder.path], ticked[f.folder.path] == true, { ticked[f.folder.path] = it }, null) }
-                    if (unmatched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Not matched · %1$s", unmatched.size)) }
+                    if (unmatched.isNotEmpty()) item { Heading(com.winlator.star.ui.simple.T("Not matched · %1\$s", unmatched.size)) }
                     items(unmatched, key = { "u" + it.folder.path }) { f ->
                         FolderRow(f.folder, chosen[f.folder.path], ticked[f.folder.path] == true, { ticked[f.folder.path] = it }) { choosingFor = f.folder }
                     }

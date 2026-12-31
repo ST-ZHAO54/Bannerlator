@@ -103,7 +103,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                 is ComponentExecInstaller.Result.Launched -> { /* session launched; return target consumed after restart */ }
                 is ComponentExecInstaller.Result.Done -> { markInstalled(c.name); ComponentInstallReturn.clear(context) }
                 is ComponentExecInstaller.Result.Error -> {
-                    message = com.winlator.star.ui.simple.T("Couldn't install %1$s: %2$s", c.name, res.message)
+                    message = com.winlator.star.ui.simple.T("Couldn't install %1\$s: %2\$s", c.name, res.message)
                     ComponentInstallReturn.clear(context)
                 }
             }
@@ -135,7 +135,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                 }
                 // Its own uninstaller is running in the container; the app restarts when that closes.
                 is ComponentUninstaller.Outcome.Launched -> installed = installed - setOf(plan.name, "${plan.name}_dll")
-                is ComponentUninstaller.Outcome.Failed -> message = com.winlator.star.ui.simple.T("Couldn't remove %1$s: %2$s", plan.name, out.message)
+                is ComponentUninstaller.Outcome.Failed -> message = com.winlator.star.ui.simple.T("Couldn't remove %1\$s: %2\$s", plan.name, out.message)
             }
         }
     }
@@ -166,7 +166,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
         OutlinedAlertDialog(
             onDismissRequest = { confirmExec = null },
             containerColor = cs.surfaceContainerHigh,
-            title = { Text(com.winlator.star.ui.simple.T("Run %1$s installer", c.name), color = cs.onSurface) },
+            title = { Text(com.winlator.star.ui.simple.T("Run %1\$s installer", c.name), color = cs.onSurface) },
             text = {
                 Text(
                     "此操作将打开容器的 Windows 桌面并运行 ${c.name} 安装程序。请按弹窗提示完成安装，结束后关闭容器即可自动返回。",
@@ -269,7 +269,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                                             // Components it bundled were recorded as they went in.
                                             installed = installed + (installsPrefs.getStringSet(installKey, emptySet()) ?: emptySet())
                                             markInstalled(c.name)
-                                        } else message = com.winlator.star.ui.simple.T("Couldn't install %1$s: %2$s", c.name, err)
+                                        } else message = com.winlator.star.ui.simple.T("Couldn't install %1\$s: %2\$s", c.name, err)
                                     }
                                 }
                             }
@@ -313,7 +313,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                                 if (inFolder.isNotEmpty()) {
                                     item(key = "h-folder") {
                                         SectionHeader(
-                                            (if (showFolder) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Also in the game's folder (%1$s)", inFolder.size),
+                                            (if (showFolder) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Also in the game's folder (%1\$s)", inFolder.size),
                                             Modifier.clickable { showFolder = !showFolder },
                                         )
                                     }
@@ -340,7 +340,7 @@ fun ComponentsSheet(container: Container, onDismiss: () -> Unit, exeFile: File? 
                                 if (session.isNotEmpty()) {
                                     item(key = "h-session") {
                                         SectionHeader(
-                                            (if (showSession) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Open the container to install (%1$s)", session.size),
+                                            (if (showSession) "▾ " else "▸ ") + com.winlator.star.ui.simple.T("Open the container to install (%1\$s)", session.size),
                                             Modifier.clickable { showSession = !showSession },
                                         )
                                     }
@@ -401,7 +401,7 @@ private fun ComponentRow(
                 val sub = when {
                     (isInstalling || isRemoving) && stage.isNotEmpty() -> stage
                     isRemoving -> com.winlator.star.ui.simple.T("Removing…")
-                    isInstalled && note != null -> com.winlator.star.ui.simple.T("Installed · %1$s", note)
+                    isInstalled && note != null -> com.winlator.star.ui.simple.T("Installed · %1\$s", note)
                     isInstalled -> com.winlator.star.ui.simple.T("Installed")
                     note != null -> note
                     !installable -> reason ?: ""
@@ -420,7 +420,7 @@ private fun ComponentRow(
                     Icon(Icons.Filled.CheckCircle, contentDescription = com.winlator.star.ui.simple.T("Installed"),
                         tint = installedBlue, modifier = Modifier.size(22.dp))
                     IconButton(onClick = onRemove, enabled = enabled) {
-                        Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove %1$s", c.name),
+                        Icon(Icons.Filled.Delete, contentDescription = com.winlator.star.ui.simple.T("Remove %1\$s", c.name),
                             tint = if (enabled) cs.onSurfaceVariant else cs.onSurfaceVariant.copy(alpha = 0.38f))
                     }
                 }

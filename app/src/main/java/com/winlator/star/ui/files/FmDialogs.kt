@@ -72,14 +72,14 @@ internal fun DeleteDialog(names: List<String>, onDismiss: () -> Unit, onConfirm:
     val cs = MaterialTheme.colorScheme
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (names.size == 1) com.winlator.star.ui.simple.T("Delete \"%1$s\"?", names[0]) else com.winlator.star.ui.simple.T("Delete %1$s items?", names.size)) },
+        title = { Text(if (names.size == 1) com.winlator.star.ui.simple.T("Delete \"%1\$s\"?", names[0]) else com.winlator.star.ui.simple.T("Delete %1\$s items?", names.size)) },
         text = {
             Column {
                 Text("此操作无法撤销。", color = cs.onSurfaceVariant, fontSize = 13.sp)
                 if (names.size > 1) {
                     Spacer(Modifier.height(6.dp))
                     names.take(5).forEach { Text("• $it", color = cs.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    if (names.size > 5) Text(com.winlator.star.ui.simple.T("…and %1$s more", names.size - 5), color = cs.onSurfaceVariant, fontSize = 12.sp)
+                    if (names.size > 5) Text(com.winlator.star.ui.simple.T("…and %1\$s more", names.size - 5), color = cs.onSurfaceVariant, fontSize = 12.sp)
                 }
             }
         },
@@ -94,7 +94,7 @@ internal fun ConflictDialog(name: String, isDir: Boolean, batch: Boolean, onAnsw
     var all by remember { mutableStateOf(false) }
     OutlinedAlertDialog(
         onDismissRequest = { onAnswer(null, false) },
-        title = { Text(com.winlator.star.ui.simple.T("\"%1$s\" already exists", name)) },
+        title = { Text(com.winlator.star.ui.simple.T("\"%1\$s\" already exists", name)) },
         text = {
             Column {
                 if (batch) {
@@ -232,8 +232,8 @@ internal fun ExtractDialog(
                         modifier = Modifier.fillMaxWidth().clickable { onPick(target) }.padding(vertical = 10.dp),
                     )
                 }
-                option(com.winlator.star.ui.simple.T("Here, next to %1$s", archiveName), ExtractTarget.NEXT_TO_ARCHIVE)
-                option(com.winlator.star.ui.simple.T("Into a new folder \"%1$s\"", folderName), ExtractTarget.NEW_FOLDER)
+                option(com.winlator.star.ui.simple.T("Here, next to %1\$s", archiveName), ExtractTarget.NEXT_TO_ARCHIVE)
+                option(com.winlator.star.ui.simple.T("Into a new folder \"%1\$s\"", folderName), ExtractTarget.NEW_FOLDER)
                 if (otherPane != null) option("解压到另一窗格（${otherPane.name.ifBlank { otherPane.absolutePath }}）", ExtractTarget.OTHER_PANE)
                 option(com.winlator.star.ui.simple.T("Choose a folder…"), ExtractTarget.CHOOSE)
             }

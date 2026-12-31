@@ -155,8 +155,8 @@ object LabLang {
 }
 
 /**
- * Lab text in the picked language. [english] is the English text, with %1$s, %2$d … where [args] go
- * ("Removed %1$s", name). Missing translations show the English.
+ * Lab text in the picked language. [english] is the English text, with %1\$s, %2\$d … where [args] go
+ * ("Removed %1\$s", name). Missing translations show the English.
  */
 fun L(english: String, vararg args: Any?): String = LabLang.lookup(english, args)
 

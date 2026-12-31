@@ -89,7 +89,7 @@ internal fun xmbLogsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
             "尚未捕获到 $name 的日志。日志会在游戏运行时写入——先游玩一次，再回来查看。"
         }
         return XmbMenu(title = com.winlator.star.ui.simple.T("Logs"), icon = Icons.Filled.Description) {
-            XmbTools.para("title", com.winlator.star.ui.simple.T("No logs for %1$s", name), Icons.Filled.Info, ctx) +
+            XmbTools.para("title", com.winlator.star.ui.simple.T("No logs for %1\$s", name), Icons.Filled.Info, ctx) +
                 XmbTools.para("msg", msg, XmbTools.blankIcon, ctx)
         }
     }
@@ -124,7 +124,7 @@ internal fun xmbLogsMenu(xmb: XmbScope, shortcut: Shortcut): XmbMenu {
                         XmbRow.Link(
                             key = "f:${f.name}", label = f.name, icon = Icons.Filled.InsertDriveFile,
                             value = LogInventory.humanBytes(f.length()),
-                            subtitle = com.winlator.star.ui.simple.T("Updated %1$s", runLabel(f.lastModified())),
+                            subtitle = com.winlator.star.ui.simple.T("Updated %1\$s", runLabel(f.lastModified())),
                         ) { xmbLogFileMenu(xmb, f) }
                     )
                 }
@@ -227,7 +227,7 @@ private fun xmbLogFileMenu(xmb: XmbScope, file: File): XmbMenu {
                     cm?.setPrimaryClip(ClipData.newPlainText(file.name, lines.joinToString("\n")))
                     cm != null
                 }.getOrDefault(false)
-                if (copied) xmb.toast(com.winlator.star.ui.simple.T("Copied %1$s lines", lines.size))
+                if (copied) xmb.toast(com.winlator.star.ui.simple.T("Copied %1\$s lines", lines.size))
             },
             XmbRow.External(key = "share", label = com.winlator.star.ui.simple.T("Share"), icon = Icons.Filled.Share) { shareLogFile(ctx, file) },
         )
@@ -286,7 +286,7 @@ private class XmbLogPanel(private val v: XmbLogView, private val xmb: XmbScope) 
                         if (v.truncatedFrom > 0) {
                             item(key = "note") {
                                 Text(
-                                    com.winlator.star.ui.simple.T("… showing the last %1$s of ", LogInventory.humanBytes(TAIL_BYTES)) +
+                                    com.winlator.star.ui.simple.T("… showing the last %1\$s of ", LogInventory.humanBytes(TAIL_BYTES)) +
                                         LogInventory.humanBytes(v.truncatedFrom) + "）",
                                     color = XMB_LOG_MUTED, fontSize = 10.5.sp, fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.padding(bottom = 4.dp),
@@ -356,7 +356,7 @@ private fun xmbLogReportMenu(xmb: XmbScope, entry: LogInventory.Entry, runDir: F
                 return@launch
             }
             me.close(xmb)
-            xmb.toast(com.winlator.star.ui.simple.T("Saved %1$s to Downloads", bundle.zip.name))
+            xmb.toast(com.winlator.star.ui.simple.T("Saved %1\$s to Downloads", bundle.zip.name))
             try {
                 XmbTools.start(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(LogReport.issueUrl(title, description, bundle.facts))))
             } catch (e: Exception) {

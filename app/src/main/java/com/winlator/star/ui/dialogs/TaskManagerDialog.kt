@@ -89,7 +89,7 @@ fun TaskManagerDialog(state: XServerDialogState) {
                 Text(com.winlator.star.ui.simple.T("Task Manager"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = com.winlator.star.ui.simple.T("Processes: %1$s", count),
+                    text = com.winlator.star.ui.simple.T("Processes: %1\$s", count),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

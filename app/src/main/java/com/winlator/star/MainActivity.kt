@@ -1051,7 +1051,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                         // Read from BuildConfig so it tracks the gradle versionName automatically
                         // and never drifts from the real app version again.
                         text = "V ${BuildConfig.VERSION_NAME}" +
-                            (newer?.let { com.winlator.star.ui.simple.T(" · latest V %1$s", it.versionName) } ?: ""),
+                            (newer?.let { com.winlator.star.ui.simple.T(" · latest V %1\$s", it.versionName) } ?: ""),
                         fontSize = 13.sp,
                         color = com.winlator.star.ui.theme.OnSurfaceVariant
                     )

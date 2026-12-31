@@ -177,7 +177,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
     // Bring up the shared FGS (keeps the process alive past the sheet/Activity) and post the
     // first shade line. start() is idempotent and uses the application context.
     DownloadForegroundService.start(ctx)
-    DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Downloading 0%", title))
+    DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Downloading 0%", title))
 
     val job = DownloadScope.io.launch {
         try {
@@ -187,7 +187,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
                 ContentDownloadRegistry.update(key) {
                     it.copy(phase = ContentDownloadPhase.DOWNLOADING, fraction = f)
                 }
-                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Downloading %2$s%", title, (f * 100).toInt()))
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Downloading %2\$s%", title, (f * 100).toInt()))
             }
             // A Cancel during the download ends here, before anything is unpacked or installed.
             ensureActive()
@@ -202,7 +202,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
             ContentDownloadRegistry.update(key) {
                 it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = 0f)
             }
-            DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing 0%", title))
+            DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Installing 0%", title))
 
             val installed = installContentBlocking(ctx, uri) { frac ->
                 // Monotonic: ignore the brief XZ-probe reset before the ZSTD pass.
@@ -210,7 +210,7 @@ fun startContentDownload(appContext: Context, profile: ContentProfile) {
                     val next = maxOf(it.fraction, frac.coerceIn(0f, 1f))
                     it.copy(phase = ContentDownloadPhase.INSTALLING, fraction = next)
                 }
-                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1$s — Installing %2$s%", title, (frac * 100).toInt()))
+                DownloadForegroundService.setProgress(key, com.winlator.star.ui.simple.T("%1\$s — Installing %2\$s%", title, (frac * 100).toInt()))
             }
 
             // Tidy the resumable temp file now that install has consumed it.

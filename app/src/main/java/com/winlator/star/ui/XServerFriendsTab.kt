@@ -183,7 +183,7 @@ internal fun FriendsContent(state: XServerDrawerState) {
         // (or keep their last-known state), never "Offline".
         if (src.kind == InGameFriendsSource.Kind.AGENT_RELAY && !relayPresence.complete) {
             Text(
-                com.winlator.star.ui.simple.T("presence: %1$s of %2$s known", relayPresence.known, relayPresence.total),
+                com.winlator.star.ui.simple.T("presence: %1\$s of %2\$s known", relayPresence.known, relayPresence.total),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 10.sp,
                 modifier = Modifier.align(Alignment.End),

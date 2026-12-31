@@ -150,7 +150,7 @@ internal fun DeckAssignTab(s: InputControlsDeckState) {
                 Spacer(Modifier.height(4.dp))
                 for (slot in 0 until 4) {
                     if (slot > 0) DeckRowDivider()
-                    SlotRow(com.winlator.star.ui.simple.T("Player %1$s", slot + 1), slot, rows) { d, sl -> pin(d, sl) }
+                    SlotRow(com.winlator.star.ui.simple.T("Player %1\$s", slot + 1), slot, rows) { d, sl -> pin(d, sl) }
                 }
                 DeckRowDivider()
                 SlotRow(com.winlator.star.ui.simple.T("Ignored"), SLOT_IGNORE, rows) { d, sl -> pin(d, sl) }
@@ -322,7 +322,7 @@ private fun deviceLine(pad: CtlPad): String {
     )
     if (Build.VERSION.SDK_INT >= 29) parts.add(if (dev.isExternal) com.winlator.star.ui.simple.T("External") else com.winlator.star.ui.simple.T("Built-in"))
     parts.add("%04X:%04X".format(dev.vendorId, dev.productId))
-    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1$s%", pad.battery))
+    if (pad.battery >= 0) parts.add(com.winlator.star.ui.simple.T("battery %1\$s%", pad.battery))
     return parts.joinToString(" · ")
 }
 

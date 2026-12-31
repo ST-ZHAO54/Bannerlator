@@ -108,11 +108,11 @@ object SteamSessionManager {
                     )
                 }
                 if (st == SteamRepository.SteamStatus.SIGNED_OUT) {
-                    return SessionResult.NeedsSignIn(com.winlator.star.ui.simple.T("Steam rejected the saved sign-in (%1$s)", repo.lastSessionStatus))
+                    return SessionResult.NeedsSignIn(com.winlator.star.ui.simple.T("Steam rejected the saved sign-in (%1\$s)", repo.lastSessionStatus))
                 }
                 try { Thread.sleep(200) } catch (_: InterruptedException) { break }
             }
-            return SessionResult.Offline(com.winlator.star.ui.simple.T("Couldn't reach Steam in %1$ss (%2$s)", timeoutMs / 1000, repo.status))
+            return SessionResult.Offline(com.winlator.star.ui.simple.T("Couldn't reach Steam in %1\$ss (%2\$s)", timeoutMs / 1000, repo.status))
         } catch (t: Throwable) {
             Log.w(TAG, "ensureSession errored", t)
             return SessionResult.Offline("${t.javaClass.simpleName}: ${t.message}")
@@ -326,15 +326,15 @@ object SteamSessionManager {
                     if (handle.isCancelled) { post { listener.onCancelled() }; return@Thread }
                     when (status?.state) {
                         SteamGameUpdater.State.UP_TO_DATE -> {
-                            val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1$s)", status.installedBuild) else ""
-                            step(Step.UPDATE, StepState.DONE, com.winlator.star.ui.simple.T("Up to date%1$s", b))
+                            val b = if (status.installedBuild > 0L) com.winlator.star.ui.simple.T(" (build %1\$s)", status.installedBuild) else ""
+                            step(Step.UPDATE, StepState.DONE, com.winlator.star.ui.simple.T("Up to date%1\$s", b))
                         }
                         SteamGameUpdater.State.NOT_INSTALLED ->
                             step(Step.UPDATE, StepState.WARN, com.winlator.star.ui.simple.T("Game files not found on disk"))
                         SteamGameUpdater.State.UPDATE_AVAILABLE -> {
                             step(Step.UPDATE, StepState.WARN,
                                 if (status.installedBuild > 0L && status.liveBuild > 0L)
-                                    com.winlator.star.ui.simple.T("Update available: build %1$s → %2$s", status.installedBuild, status.liveBuild)
+                                    com.winlator.star.ui.simple.T("Update available: build %1\$s → %2\$s", status.installedBuild, status.liveBuild)
                                 else com.winlator.star.ui.simple.T("A newer build is available"))
                             post { listener.onUpdateAvailable(status) }
                             return@Thread
@@ -362,13 +362,13 @@ object SteamSessionManager {
                         val installed = SteamHostComponent.versionLabel(check.installed)
                         when {
                             !check.installedVerified ->
-                                step(Step.CLIENT, StepState.WARN, com.winlator.star.ui.simple.T("Installed Valve client (%1$s) isn't verified for this app — re-download it", installed))
-                            !check.checked -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check Valve's manifest — using installed %1$s", installed))
+                                step(Step.CLIENT, StepState.WARN, com.winlator.star.ui.simple.T("Installed Valve client (%1\$s) isn't verified for this app — re-download it", installed))
+                            !check.checked -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check Valve's manifest — using installed %1\$s", installed))
                             check.available && check.manifestVerified ->
-                                step(Step.CLIENT, StepState.NOTICE, com.winlator.star.ui.simple.T("Valve has build %1$s (%2$s installed) — update from the launch popup", check.manifest?.version, installed))
+                                step(Step.CLIENT, StepState.NOTICE, com.winlator.star.ui.simple.T("Valve has build %1\$s (%2\$s installed) — update from the launch popup", check.manifest?.version, installed))
                             check.available ->
-                                step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Valve moved to build %1$s; this app stays on %2$s", check.manifest?.version, installed))
-                            else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1$s)", installed))
+                                step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Valve moved to build %1\$s; this app stays on %2\$s", check.manifest?.version, installed))
+                            else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1\$s)", installed))
                         }
                     }
                 } else if (!SteamLiteComponent.isInstalled(app)) {
@@ -380,7 +380,7 @@ object SteamSessionManager {
                     val installed = SteamLiteComponent.versionLabel(check.installed)
                     when {
                         !check.checked ->
-                            step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check for SteamLite updates — using installed %1$s", installed))
+                            step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Couldn't check for SteamLite updates — using installed %1\$s", installed))
                         check.available -> {
                             step(Step.CLIENT, StepState.WARN,
                                 (if (check.required) com.winlator.star.ui.simple.T("Update required") else com.winlator.star.ui.simple.T("Update available")) +
@@ -388,7 +388,7 @@ object SteamSessionManager {
                             post { listener.onClientUpdateAvailable(check) }
                             return@Thread
                         }
-                        else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1$s)", installed))
+                        else -> step(Step.CLIENT, StepState.DONE, com.winlator.star.ui.simple.T("Up to date (%1\$s)", installed))
                     }
                 }
                 post { listener.onReady() }
