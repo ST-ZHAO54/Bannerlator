@@ -14286,7 +14286,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         if (renderer != null) {
             AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
-
+        }
+        if (renderer != null || waylandMode || xppMode) {
             // Initialize inline tab states (Graphics, Controls, HUD)
             initInlineTabStates(renderer);
         }
