@@ -2518,7 +2518,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         // Wire Compose in-game drawer
         boolean enableLogs = preferences.getBoolean("enable_wine_debug", false) || preferences.getBoolean("enable_box64_logs", false);
-        boolean allowMagnifier = !XrActivity.isEnabled(this);
+        boolean allowMagnifier = true;
         XServerDrawerState state = XServerDrawerState.INSTANCE;
         state.reset();
         state.setShowLogs(enableLogs);
@@ -2567,13 +2567,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // The drawer toggle is hidden on GL, but guard here too so it can never engage on GL.
             if (xppMode || xServerView == null || xServerView.getRenderer() == null) {
                 showToast(this, "X++ 模式下不支持切换原生渲染");
-                return;
-            }
-            // ASR (SurfaceFlinger renderer) is inherently native/passthrough and can't be live-switched to
-            // a compositor mode — keep the flag on and no-op the toggle (change it via the container setting).
-            if (xServerView.getRenderer() instanceof com.winlator.star.renderer.ASurfaceRenderer) {
-                XServerDrawerState.INSTANCE.setNativeRenderingEnabled(true);
-                showToast(this, "Native Rendering is always on under the SurfaceFlinger renderer");
                 return;
             }
             boolean next = !XServerDrawerState.INSTANCE.getNativeRenderingEnabled();
@@ -13726,19 +13719,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // ASR is unsupported we fall through to the old Vulkan FLIP native path (nativeOn) below.
         // The user-facing "Native backend" pref gates the reroute: "auto"/"asr" reroute (as above),
         // while "flip" opts out and keeps the leaner Vulkan FLIP direct-scanout path.
-        if ("vulkan".equalsIgnoreCase(rendererType)
-                && resolvedRendererNative()
-                && resolveScalingMode() < 3
-                && !resolvedRendererSwapRB()
-                && !"flip".equalsIgnoreCase(resolvedNativeBackend())
-                && com.winlator.star.renderer.ASurfaceRenderer.isSupported()) {
-            rendererType = "surfaceflinger";
-        }
-        // SurfaceFlinger (ASR) requires API 29+; fall back to Vulkan if unsupported.
-        if ("surfaceflinger".equalsIgnoreCase(rendererType)
-                && !com.winlator.star.renderer.ASurfaceRenderer.isSupported()) {
-            rendererType = "vulkan";
-        }
+        if ("surfaceflinger".equalsIgnoreCase(rendererType)) rendererType = "vulkan";
         boolean useVulkan = "vulkan".equals(rendererType);
         // Gate the drawer's live Present Mode selector: it only exists on the Vulkan host renderer
         // (OpenGL/SurfaceFlinger have no present-mode control).
@@ -13898,24 +13879,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             // drives it). driveHudFrameTick gates on the FPS window (self-healing onto the real
             // presenting window for GL/Zink) so we only count game frames.
             vkRenderer.setHudFrameTick(this::driveHudFrameTick);
-        }
-
-        // ASR has no compositor copyArea path either, so drive the perf HUD per present (same as
-        // the Vulkan tick above) — otherwise the HUD shows no FPS under the SurfaceFlinger renderer.
-        if (renderer instanceof com.winlator.star.renderer.ASurfaceRenderer) {
-            com.winlator.star.renderer.ASurfaceRenderer asr =
-                    (com.winlator.star.renderer.ASurfaceRenderer) renderer;
-            // BGRA->RGBA colour correction (GN #1620): apply the resolved per-game/container flag before
-            // the surface is created. Mirrors the Vulkan/GL setSwapRB launch seeds; ASR-only, independent
-            // of swapRB. Default TRUE = correct colours.
-            asr.setSfCompatMode(resolvedSfCompatMode());
-            asr.setHudFrameTick(this::driveHudFrameTick);
-            // ASR IS the native/passthrough path (a per-window SurfaceControl SurfaceFlinger composites);
-            // there is no non-native mode to switch to, and the renderer can't be swapped mid-session. So
-            // reflect Native Rendering as ON and hide the in-game live toggle (turning it "off" would need
-            // a renderer re-init) — changing it is a container setting + relaunch, like any renderer choice.
-            XServerDrawerState.INSTANCE.setNativeRenderingEnabled(true);
-            XServerDrawerState.INSTANCE.setNativeRenderingSupported(false);
         }
 
         if (shortcut != null) {
@@ -14519,8 +14482,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
      *  repeated toast) when native is already off, since screen-effect sliders fire continuously. */
     private void disableNativeRenderingForPreset() {
         if (!XServerDrawerState.INSTANCE.getNativeRenderingEnabled()) return;
-        // ASR bypasses the compositor entirely and can't be switched to a preset mode live; leave it on.
-        if (xServerView == null || xServerView.getRenderer() instanceof com.winlator.star.renderer.ASurfaceRenderer) return;
+        if (xServerView == null) return;
         HostRenderer r = xServerView.getRenderer();
         if (r == null) return;
         if (r instanceof com.winlator.star.renderer.vulkan.VulkanRenderer)

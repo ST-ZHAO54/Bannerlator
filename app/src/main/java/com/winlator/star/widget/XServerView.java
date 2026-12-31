@@ -9,7 +9,6 @@ import android.view.SurfaceView;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-import com.winlator.star.renderer.ASurfaceRenderer;
 import com.winlator.star.renderer.HostRenderer;
 import com.winlator.star.renderer.vulkan.VulkanRenderer;
 import com.winlator.star.xserver.XServer;
@@ -46,54 +45,27 @@ public class XServerView extends FrameLayout {
     }
 
     public void initRenderer(String rendererType) {
-        boolean surfaceFlinger = "surfaceflinger".equalsIgnoreCase(rendererType);
-        // ASR needs every Drawable backed by a composer-compatible AHardwareBuffer. Global flag —
-        // set before any window content Drawable is created (and clear it for Vulkan).
-        com.winlator.star.xserver.Drawable.setAsrMode(surfaceFlinger);
-        if (surfaceFlinger) {
-            vulkanSurfaceView = new SurfaceView(getContext());
-            vulkanSurfaceView.setLayoutParams(new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            addView(vulkanSurfaceView);
-            final ASurfaceRenderer asrRenderer = new ASurfaceRenderer(this, xServer);
-            renderer = asrRenderer;
-            vulkanSurfaceView.getHolder().addCallback(new SurfaceHolder.Callback() {
-                @Override
-                public void surfaceCreated(SurfaceHolder holder) {
-                    asrRenderer.onSurfaceCreated(holder.getSurface());
-                }
-                @Override
-                public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
-                    asrRenderer.onSurfaceChanged(holder.getSurface(), width, height);
-                    reassertFrameRate();
-                }
-                @Override
-                public void surfaceDestroyed(SurfaceHolder holder) {
-                    asrRenderer.onSurfaceDestroyed();
-                }
-            });
-        } else {
-            vulkanSurfaceView = new SurfaceView(getContext());
-            vulkanSurfaceView.setLayoutParams(new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            addView(vulkanSurfaceView);
-            renderer = new VulkanRenderer(this, xServer);
-            vulkanSurfaceView.getHolder().addCallback(new SurfaceHolder.Callback() {
-                @Override
-                public void surfaceCreated(SurfaceHolder holder) {
-                    ((VulkanRenderer)renderer).onSurfaceCreated(holder.getSurface());
-                }
-                @Override
-                public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
-                    ((VulkanRenderer)renderer).onSurfaceChanged(width, height);
-                    reassertFrameRate();
-                }
-                @Override
-                public void surfaceDestroyed(SurfaceHolder holder) {
-                    ((VulkanRenderer)renderer).onSurfaceDestroyed();
-                }
-            });
-        }
+        com.winlator.star.xserver.Drawable.setAsrMode(false);
+        vulkanSurfaceView = new SurfaceView(getContext());
+        vulkanSurfaceView.setLayoutParams(new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        addView(vulkanSurfaceView);
+        renderer = new VulkanRenderer(this, xServer);
+        vulkanSurfaceView.getHolder().addCallback(new SurfaceHolder.Callback() {
+            @Override
+            public void surfaceCreated(SurfaceHolder holder) {
+                ((VulkanRenderer)renderer).onSurfaceCreated(holder.getSurface());
+            }
+            @Override
+            public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
+                ((VulkanRenderer)renderer).onSurfaceChanged(width, height);
+                reassertFrameRate();
+            }
+            @Override
+            public void surfaceDestroyed(SurfaceHolder holder) {
+                ((VulkanRenderer)renderer).onSurfaceDestroyed();
+            }
+        });
     }
 
     public HostRenderer getRenderer() {
