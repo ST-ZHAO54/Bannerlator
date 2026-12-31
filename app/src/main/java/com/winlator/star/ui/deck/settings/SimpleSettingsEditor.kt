@@ -449,7 +449,7 @@ internal fun SimpleSettingsEditor(
     helpFor?.let { def ->
         OutlinedAlertDialog(
             onDismissRequest = { helpFor = null },
-            confirmButton = { TextButton(onClick = { helpFor = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { helpFor = null }) { Text(com.winlator.star.ui.simple.T("OK")) } },
             title = { Text(def.label) },
             text = {
                 Text(

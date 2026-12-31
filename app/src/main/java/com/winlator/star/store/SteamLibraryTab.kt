@@ -729,7 +729,7 @@ fun SteamLibraryTab(
                     TextButton(onClick = {
                         languageNoticeHidden = true
                         runCatching { SteamPrefs.setLanguageNoticeDismissed(StoreLang.steam()) }
-                    }) { Text("OK") }
+                    }) { Text(com.winlator.star.ui.simple.T("OK")) }
                 }
             }
 
@@ -1235,7 +1235,7 @@ private fun LibraryDetailBody(
                             shape = deckShape(8.dp),
                             modifier = Modifier.height(32.dp).steamFocusRing(deckShape(8.dp)).xmbInner(),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
-                        ) { Text("Launch / Add", style = MaterialTheme.typography.labelSmall) }
+                        ) { Text(com.winlator.star.ui.simple.T("Launch / Add"), style = MaterialTheme.typography.labelSmall) }
                         OutlinedButton(
                             onClick = onUninstall,
                             shape = deckShape(8.dp),
@@ -1325,9 +1325,9 @@ internal fun SteamSignOutDialog(
 ) {
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Sign out of Steam?") },
-        text = { Text("Your saved login will be removed. You will need to sign in again.") },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Sign Out") } },
+        title = { Text(com.winlator.star.ui.simple.T("Sign out of Steam?")) },
+        text = { Text(com.winlator.star.ui.simple.T("Your saved login will be removed. You will need to sign in again.")) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(com.winlator.star.ui.simple.T("Sign Out")) } },
         // "Change account" is the non-destructive way out: it keeps every saved login (this one too).
         dismissButton = {
             Row {

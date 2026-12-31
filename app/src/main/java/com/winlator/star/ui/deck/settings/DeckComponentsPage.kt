@@ -412,7 +412,7 @@ internal fun DeckComponentsDialogs(state: DeckComponentsState) {
     state.message?.let { m ->
         OutlinedAlertDialog(
             onDismissRequest = { state.message = null },
-            confirmButton = { TextButton(onClick = { state.message = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { state.message = null }) { Text(com.winlator.star.ui.simple.T("OK")) } },
             text = { Text(m) },
         )
     }
@@ -424,7 +424,7 @@ internal fun DeckComponentsDialogs(state: DeckComponentsState) {
                 TextButton(onClick = { state.confirmExec = null; state.runExecInstall(c) }) { Text(com.winlator.star.ui.simple.T("Continue")) }
             },
             dismissButton = { TextButton(onClick = { state.confirmExec = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
-            title = { Text("Run the $name installer") },
+            title = { Text(com.winlator.star.ui.simple.T("Run the %1$s installer", name)) },
             text = {
                 Text(
                     if (state.forGame) "This installs $name into this game's container (shared by every game in it). The container opens to a " +

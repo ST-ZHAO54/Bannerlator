@@ -345,7 +345,7 @@ internal fun SimpleOneMenuSettings(
     helpFor?.let { def ->
         OutlinedAlertDialog(
             onDismissRequest = { helpFor = null },
-            confirmButton = { TextButton(onClick = { helpFor = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { helpFor = null }) { Text(com.winlator.star.ui.simple.T("OK")) } },
             title = { Text(L(def.label)) },
             text = { Text(listOfNotNull(def.disabled(env, values), def.help ?: def.hint).map { L(it) }.joinToString("\n\n")) },
         )

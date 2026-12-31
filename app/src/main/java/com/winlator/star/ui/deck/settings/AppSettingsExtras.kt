@@ -745,7 +745,7 @@ internal class AppSettingsExtras(
                 title = { Text(com.winlator.star.ui.simple.T("Backup Data")) },
                 text = { Text(com.winlator.star.ui.simple.T("Do you want to create a backup of the app's data directory?")) },
                 confirmButton = { TextButton(onClick = { runBackup() }) { Text(com.winlator.star.ui.simple.T("Yes")) } },
-                dismissButton = { TextButton(onClick = { showBackup = false }) { Text("No") } },
+                dismissButton = { TextButton(onClick = { showBackup = false }) { Text(com.winlator.star.ui.simple.T("No")) } },
             )
         }
         if (backingUp) {
@@ -765,7 +765,7 @@ internal class AppSettingsExtras(
         restoreUri?.let { uri ->
             OutlinedAlertDialog(
                 onDismissRequest = { restoreUri = null },
-                title = { Text("Restore Data") },
+                title = { Text(com.winlator.star.ui.simple.T("Restore Data")) },
                 text = { Text(com.winlator.star.ui.simple.T("This will restart the app. Continue?")) },
                 confirmButton = {
                     TextButton(onClick = {

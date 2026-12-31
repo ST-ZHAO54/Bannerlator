@@ -579,7 +579,7 @@ private fun EnvRawDialog(s: DeckEnvVarsSection) {
                 s.setRaw(text)
                 s.rawText = false
                 if (malformed.isNotEmpty()) Toast.makeText(context, L("Saved. Entries without NAME=VALUE do nothing."), Toast.LENGTH_SHORT).show()
-            }) { Text("OK") }
+            }) { Text(com.winlator.star.ui.simple.T("OK")) }
         },
         dismissButton = { TextButton(onClick = { s.rawText = false }) { Text(L("Cancel")) } },
     )

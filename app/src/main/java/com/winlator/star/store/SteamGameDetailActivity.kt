@@ -1971,7 +1971,7 @@ private fun SteamGameDetailScreen(
             true -> LaunchedEffect(folder) { start() }
             false -> OutlinedAlertDialog(
                 onDismissRequest = { adoptFolder = null },
-                confirmButton = { TextButton(onClick = { start() }) { Text("Use it") } },
+                confirmButton = { TextButton(onClick = { start() }) { Text(com.winlator.star.ui.simple.T("Use it")) } },
                 dismissButton = { TextButton(onClick = { adoptFolder = null }) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
                 title = { Text(nameText) },
                 text = { Text("\"${folder.name}\" doesn't look like this game's folder. Use it anyway? The game's files will be added there.") },

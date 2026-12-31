@@ -646,7 +646,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(12.dp))
-                        Text("Downloading Steam… $p%", color = OnSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("Downloading Steam… %1$s%%", p), color = OnSurfaceVariant)
                     }
                 } else {
                     Column {
@@ -877,7 +877,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
             },
             title = {
                 Column {
-                    Text("Found ${importable.size} game${if (importable.size == 1) "" else "s"}")
+                    Text(com.winlator.star.ui.simple.T("Found %1$s games", importable.size))
                     val skipped = folderScanResults.size - importable.size
                     if (skipped > 0) {
                         Text(
@@ -1314,7 +1314,7 @@ fun GameActionsHost(vm: ShortcutsViewModel, actions: ShortcutActions) {
                                 SteamResultThumbnail(hit.appId)
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(hit.name, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    Text("App ID: ${hit.appId}", fontSize = 11.sp, color = OnSurfaceVariant)
+                                    Text(com.winlator.star.ui.simple.T("App ID: %1$s", hit.appId), fontSize = 11.sp, color = OnSurfaceVariant)
                                 }
                                 if (hit.appId == linkedHit) {
                                     Text(com.winlator.star.ui.simple.T("✓ Linked"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
@@ -1421,7 +1421,7 @@ private fun WindowsSteamUninstallDialog(offer: WindowsSteamClient.UninstallOffer
                 }
             } else {
                 Column {
-                    Text("Deletes Steam from ${p.where} (${SteamSdInstall.fmtBytes(p.bytes)}).", color = OnSurfaceVariant)
+                    Text(com.winlator.star.ui.simple.T("Deletes Steam from %1$s (%2$s).", p.where, SteamSdInstall.fmtBytes(p.bytes)), color = OnSurfaceVariant)
                     if (p.games > 0) {
                         Spacer(Modifier.height(6.dp))
                         Text(

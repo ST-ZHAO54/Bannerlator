@@ -567,13 +567,13 @@ internal fun DeckSettingsEditor(
     helpFor?.let { def ->
         OutlinedAlertDialog(
             onDismissRequest = { helpFor = null },
-            confirmButton = { TextButton(onClick = { helpFor = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { helpFor = null }) { Text(com.winlator.star.ui.simple.T("OK")) } },
             title = { Text(def.label) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(def.help ?: def.hint ?: "")
                     def.tech?.let {
-                        Text("Also called: $it", fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(com.winlator.star.ui.simple.T("Also called: %1$s", it), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             },
@@ -694,7 +694,7 @@ private fun EditorTop(
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(38.dp)) {
                         Icon(Icons.Filled.AccountTree, contentDescription = null, tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Inherits from", color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                        Text(com.winlator.star.ui.simple.T("Inherits from"), color = cs.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     }
                 }
                 header.chain.forEachIndexed { i, link ->
@@ -2056,7 +2056,7 @@ internal fun ChecklistDialog(control: Control.Checklist, all: List<String>, off:
     }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onDone(picked) }) { Text("OK") } },
+        confirmButton = { TextButton(onClick = { onDone(picked) }) { Text(com.winlator.star.ui.simple.T("OK")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(com.winlator.star.ui.simple.T("Cancel")) } },
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2105,7 +2105,7 @@ internal fun ChecklistDialog(control: Control.Checklist, all: List<String>, off:
     if (helpOpen && control.help != null) {
         OutlinedAlertDialog(
             onDismissRequest = { helpOpen = false },
-            confirmButton = { TextButton(onClick = { helpOpen = false }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { helpOpen = false }) { Text(com.winlator.star.ui.simple.T("OK")) } },
             title = { Text(control.title) },
             text = { Text(control.help, modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) },
         )
@@ -2286,7 +2286,7 @@ private fun SearchPane(
             value = query,
             onValueChange = onQuery,
             singleLine = true,
-            placeholder = { Text("Search every setting") },
+            placeholder = { Text(com.winlator.star.ui.simple.T("Search every setting")) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = {
                 Box(
@@ -2301,8 +2301,8 @@ private fun SearchPane(
         )
         Spacer(Modifier.height(12.dp))
         when {
-            words.isEmpty() -> Text("Type to search every setting, at every level.", color = cs.onSurfaceVariant, fontSize = 14.sp)
-            results.isEmpty() && handoffResults.isEmpty() -> Text("Nothing matches \"$query\".", color = cs.onSurfaceVariant, fontSize = 14.sp)
+            words.isEmpty() -> Text(com.winlator.star.ui.simple.T("Type to search every setting, at every level."), color = cs.onSurfaceVariant, fontSize = 14.sp)
+            results.isEmpty() && handoffResults.isEmpty() -> Text(com.winlator.star.ui.simple.T("Nothing matches “%1$s”.", query), color = cs.onSurfaceVariant, fontSize = 14.sp)
         }
         // XMB: the result cards cast a shadow ~10 dp round them, so they sit 12 dp apart and inside the list's edges.
         val xmbList = rememberXmbHome()

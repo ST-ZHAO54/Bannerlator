@@ -530,6 +530,7 @@
     <string name="lab_17311b9c">%1$s, copied</string>
     <string name="lab_17318c5e">…and %1$s more</string>
     <string name="lab_1733297c">Couldn\'t refresh the community index.</string>
+    <string name="lab_174d8c31">Your saved login will be removed. You will need to sign in again.</string>
     <string name="lab_17517c35">On for all</string>
     <string name="lab_17524d6a">Owned — no separate download</string>
     <string name="lab_1767b87a">Auto · </string>
@@ -892,6 +893,7 @@
     <string name="lab_26045823">Test regions and the network; pick a datacenter by its ping.</string>
     <string name="lab_2628443c">mailbox = newest frame, lowest latency; fifo = vsync, even pacing. Default follows the </string>
     <string name="lab_263613b9">Disable present wait</string>
+    <string name="lab_26404ae4">Run the %1$s installer</string>
     <string name="lab_2645c3bd">Settings other players tuned for this game on their devices.</string>
     <string name="lab_2652688c">Microphone</string>
     <string name="lab_26569c24">Steam menus</string>
@@ -1571,6 +1573,7 @@
     <string name="lab_4500ffeb">The %1$s defaults profile, </string>
     <string name="lab_45079850">No internet connection detected.</string>
     <string name="lab_450be1c5">Steam shader caches</string>
+    <string name="lab_45137c99">Also called: %1$s</string>
     <string name="lab_451815fd">Game Details</string>
     <string name="lab_452013a2">Export</string>
     <string name="lab_452a03cf">Done. Continue to finish setting up.</string>
@@ -1765,6 +1768,7 @@
     <string name="lab_4d5cf684">Open the container to install (%1$s)</string>
     <string name="lab_4d67c83d">Explain toggles</string>
     <string name="lab_4d681963">Invert up/down</string>
+    <string name="lab_4d8289e1">Sign Out</string>
     <string name="lab_4d8c7321">Contents</string>
     <string name="lab_4da26719">Tap with four fingers</string>
     <string name="lab_4daa7349">Yes</string>
@@ -2225,6 +2229,7 @@
     <string name="lab_62dccb0f">Off: the compositor copies each frame into its own swapchain.</string>
     <string name="lab_62e77a27">For debugging a win-fg freeze: turn this and the diagnostic log on, reproduce the freeze, then share the saved log.</string>
     <string name="lab_62eb9388">Counting…</string>
+    <string name="lab_63033a1e">Launch / Add</string>
     <string name="lab_630877c4">The game\'s Documents, AppData and Saved Games folders are the ones its container uses. Don\'t run the same game in both at once.</string>
     <string name="lab_630a112d">Off: HDR frames shown tone-mapped to SDR.</string>
     <string name="lab_63105202">Remove driver?</string>
@@ -2269,6 +2274,7 @@
     <string name="lab_64da5a0f">Sharpness</string>
     <string name="lab_64e28d94">Set Max FPS to %1$s</string>
     <string name="lab_64e7d0c4">Select SoundFont</string>
+    <string name="lab_64f57086">Search every setting</string>
     <string name="lab_64fd0170">Signed in to Steam — launching the game…</string>
     <string name="lab_651f0f69">Emulator</string>
     <string name="lab_6522f3b7">reading…</string>
@@ -2704,6 +2710,7 @@
     <string name="lab_77968233">Container created</string>
     <string name="lab_77bbba92">Exit reasons (needs Android 11+)</string>
     <string name="lab_77c01d06">Copied to Drive C</string>
+    <string name="lab_77cfc8bc">Type to search every setting, at every level.</string>
     <string name="lab_77d10736">No profile yet</string>
     <string name="lab_77d92e40">Opens the full game menu from the touch screen.</string>
     <string name="lab_77e8bb85">Download to</string>
@@ -2976,6 +2983,7 @@
     <string name="lab_83f0742a">Games folders</string>
     <string name="lab_84060efb">Sign in to your account</string>
     <string name="lab_840cb6c6"> · Linux client</string>
+    <string name="lab_841186e2">Use it</string>
     <string name="lab_841200ad">Turnip Vulkan driver</string>
     <string name="lab_8429d942">Install runtimes and libraries into the container, and pick Wine\'s or Microsoft\'s DLLs.</string>
     <string name="lab_8429e4e7">Update &amp; remove %1$s</string>
@@ -4290,6 +4298,7 @@
     <string name="lab_bec1ccfe"> It applies the next time a game starts.</string>
     <string name="lab_bed0286f">Hide this repository</string>
     <string name="lab_bed8713c">Menu sounds</string>
+    <string name="lab_bedce256">Found %1$s games</string>
     <string name="lab_beec7890">Choose the backup source.</string>
     <string name="lab_bef10a2e">Move to another container</string>
     <string name="lab_bef4def6">This game isn\'t here anymore. It was moved to another container or removed.</string>
@@ -4396,6 +4405,7 @@
     <string name="lab_c34f4640"> · Kept from before the Sync setting; Performance › Sync reads them and clears them when you set it.</string>
     <string name="lab_c36c4b3f">Display</string>
     <string name="lab_c37184f7">  · next launch</string>
+    <string name="lab_c37a6d62">Nothing matches “%1$s”.</string>
     <string name="lab_c3861d24">Drive C:</string>
     <string name="lab_c3875246">Install it by running %1$s inside a container, or unpack it on a PC.</string>
     <string name="lab_c38f757a">FPS</string>
@@ -4483,6 +4493,7 @@
     <string name="lab_c6b029f9">Each theme shows its background, surface, panel and accent colours. Picking one applies it at once.</string>
     <string name="lab_c6b844a1">Select a config .json</string>
     <string name="lab_c6c391e6">Looking for an installed Turnip that can import the game\'s frames…</string>
+    <string name="lab_c6ce1a64">Sign out of Steam?</string>
     <string name="lab_c6d53f15">never the games it launches: those have the list below. Steam holds its own interface renderer to a subset of the cores by default, </string>
     <string name="lab_c6dc3c38">Desktop</string>
     <string name="lab_c706f155">   ·   Latest: V %1$s</string>
@@ -5405,6 +5416,7 @@
     <string name="lab_efd8ebf8">Select config file</string>
     <string name="lab_efdeb1c6">The preset list is shared by every container and game.</string>
     <string name="lab_efdfc7e5">FPS limiter</string>
+    <string name="lab_eff756f3">Import a %1$s preset</string>
     <string name="lab_f026f644">No save folders found for this game</string>
     <string name="lab_f04c78b9">Audio settings · this game</string>
     <string name="lab_f04ef536">Caps presentation rate (D3D9).</string>
@@ -5460,6 +5472,7 @@
     <string name="lab_f226e62c">%1$s on</string>
     <string name="lab_f22813ad">Custom</string>
     <string name="lab_f22c0df7">Enables pooled descriptor heap allocation.</string>
+    <string name="lab_f22e0cbd">No</string>
     <string name="lab_f22e7b22">Help improve Bannerlator\'s open frame generation. When on, the win-fg frame-gen layer </string>
     <string name="lab_f231d162">Processor Affinity (32-bit apps) (cpuListWoW64)</string>
     <string name="lab_f23c40a6">Enter a valid Friend Code</string>
@@ -5519,6 +5532,7 @@
     <string name="lab_f3f9668e">Pick a rate to lock the display, or turn Auto on to follow your FPS.</string>
     <string name="lab_f407bf19">For this game only: no other game or container changes. </string>
     <string name="lab_f40ccd04">Enable</string>
+    <string name="lab_f4295062">Inherits from</string>
     <string name="lab_f432db18">Forces legacy discard behavior.</string>
     <string name="lab_f44d5610">Rumble on / off and per-slot switches</string>
     <string name="lab_f4537cb4">Reconnecting the controller…</string>
@@ -5698,6 +5712,7 @@
     <string name="lab_fd4406cf">NEW</string>
     <string name="lab_fd5460f8">Colour</string>
     <string name="lab_fd6645e1">Couldn\'t build the report.</string>
+    <string name="lab_fd66d57d">Restore Data</string>
     <string name="lab_fd6a8d7c">Compressing %1$s…</string>
     <string name="lab_fd81577a">Can\'t unpack this repack in-app</string>
     <string name="lab_fda0727e">192.168.1.20 or nas.local</string>

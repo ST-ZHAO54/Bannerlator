@@ -168,7 +168,7 @@ private fun NameDialog(title: String, initial: String, onDismiss: () -> Unit, on
     var text by remember { mutableStateOf(initial) }
     OutlinedAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onDone(text.trim()) }, enabled = text.isNotBlank()) { Text("OK") } },
+        confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onDone(text.trim()) }, enabled = text.isNotBlank()) { Text(com.winlator.star.ui.simple.T("OK")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L("Cancel")) } },
         title = { Text(title) },
         text = { OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true) },

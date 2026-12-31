@@ -530,6 +530,7 @@
     <string name="lab_17311b9c">%1$s，复制</string>
     <string name="lab_17318c5e">…以及其余 %1$s 项</string>
     <string name="lab_1733297c">无法刷新社区索引。</string>
+    <string name="lab_174d8c31">已保存的登录信息将被移除，之后需要重新登录。</string>
     <string name="lab_17517c35">全部开启</string>
     <string name="lab_17524d6a">已拥有 — 无需单独下载</string>
     <string name="lab_1767b87a">自动 · </string>
@@ -892,6 +893,7 @@
     <string name="lab_26045823">测试地区和网络；按延迟选择数据中心。</string>
     <string name="lab_2628443c">mailbox = 最新帧、延迟最低；fifo = 垂直同步、帧间隔更平稳。默认跟随方案，</string>
     <string name="lab_263613b9">禁用呈现等待</string>
+    <string name="lab_26404ae4">运行 %1$s 安装程序</string>
     <string name="lab_2645c3bd">其他玩家在其设备上为此游戏调优的配置。</string>
     <string name="lab_2652688c">麦克风</string>
     <string name="lab_26569c24">Steam 菜单</string>
@@ -1571,6 +1573,7 @@
     <string name="lab_4500ffeb">%1$s 默认配置文件</string>
     <string name="lab_45079850">未检测到网络连接。</string>
     <string name="lab_450be1c5">Steam 着色器缓存</string>
+    <string name="lab_45137c99">也称为：%1$s</string>
     <string name="lab_451815fd">游戏详情</string>
     <string name="lab_452013a2">导出</string>
     <string name="lab_452a03cf">已完成。点击「继续」完成设置。</string>
@@ -1765,6 +1768,7 @@
     <string name="lab_4d5cf684">需打开容器安装（%1$s）</string>
     <string name="lab_4d67c83d">解释开关</string>
     <string name="lab_4d681963">反转上下</string>
+    <string name="lab_4d8289e1">退出登录</string>
     <string name="lab_4d8c7321">组件</string>
     <string name="lab_4da26719">四指轻点</string>
     <string name="lab_4daa7349">是</string>
@@ -2225,6 +2229,7 @@
     <string name="lab_62dccb0f">关：合成器会将每帧拷贝至自身交换链。</string>
     <string name="lab_62e77a27">用于调试 win-fg 卡死：开启此项和诊断日志，重现卡死，然后分享保存的日志。</string>
     <string name="lab_62eb9388">统计中…</string>
+    <string name="lab_63033a1e">启动 / 添加</string>
     <string name="lab_630877c4">游戏的 Documents、AppData 和 Saved Games 文件夹与其容器使用的相同。不要同时在两处运行同一个游戏。</string>
     <string name="lab_630a112d">关：HDR 画面已色调映射为 SDR 显示。</string>
     <string name="lab_63105202">移除驱动？</string>
@@ -2269,6 +2274,7 @@
     <string name="lab_64da5a0f">锐度</string>
     <string name="lab_64e28d94">设帧率上限为 %1$s</string>
     <string name="lab_64e7d0c4">选择 SoundFont</string>
+    <string name="lab_64f57086">搜索所有设置项</string>
     <string name="lab_64fd0170">已登录 Steam，正在启动游戏…</string>
     <string name="lab_651f0f69">模拟器</string>
     <string name="lab_6522f3b7">读取中…</string>
@@ -2704,6 +2710,7 @@
     <string name="lab_77968233">容器已创建</string>
     <string name="lab_77bbba92">退出原因（需要 Android 11+）</string>
     <string name="lab_77c01d06">已复制到 C 盘</string>
+    <string name="lab_77cfc8bc">输入内容可搜索各层级中的所有设置项。</string>
     <string name="lab_77d10736">尚无配置文件</string>
     <string name="lab_77d92e40">从触摸屏打开完整的游戏菜单。</string>
     <string name="lab_77e8bb85">下载到</string>
@@ -2976,6 +2983,7 @@
     <string name="lab_83f0742a">游戏文件夹</string>
     <string name="lab_84060efb">登录您的账号</string>
     <string name="lab_840cb6c6"> · Linux 客户端</string>
+    <string name="lab_841186e2">使用此项</string>
     <string name="lab_841200ad">Turnip Vulkan 驱动</string>
     <string name="lab_8429d942">将运行库和库安装到容器中，并选择使用 Wine 还是 Microsoft 的 DLL。</string>
     <string name="lab_8429e4e7">更新并删除 %1$s</string>
@@ -4290,6 +4298,7 @@
     <string name="lab_bec1ccfe">将在下次启动游戏时生效。</string>
     <string name="lab_bed0286f">隐藏此仓库</string>
     <string name="lab_bed8713c">菜单音效</string>
+    <string name="lab_bedce256">找到 %1$s 个游戏</string>
     <string name="lab_beec7890">选择备份来源。</string>
     <string name="lab_bef10a2e">移到其他容器</string>
     <string name="lab_bef4def6">此游戏已不存在，可能已移至其他容器或被移除。</string>
@@ -4396,6 +4405,7 @@
     <string name="lab_c34f4640"> · 来自“同步”设置推出之前的旧值；设置“性能 › 同步”时会读取并清除它们。</string>
     <string name="lab_c36c4b3f">显示</string>
     <string name="lab_c37184f7">  · 下次启动生效</string>
+    <string name="lab_c37a6d62">没有匹配“%1$s”的项目。</string>
     <string name="lab_c3861d24">C 盘</string>
     <string name="lab_c3875246">请在容器中运行 %1$s 安装，或在 PC 上解压。</string>
     <string name="lab_c38f757a">FPS</string>
@@ -4483,6 +4493,7 @@
     <string name="lab_c6b029f9">每个主题都会显示其背景、表面、面板和强调色。选择后立即应用。</string>
     <string name="lab_c6b844a1">选择配置 .json 文件</string>
     <string name="lab_c6c391e6">正在查找可导入游戏画面的已安装 Turnip 驱动…</string>
+    <string name="lab_c6ce1a64">要退出 Steam 登录吗？</string>
     <string name="lab_c6d53f15">绝不作用于它启动的游戏：游戏使用下方的列表。Steam 默认会将其界面渲染器限制在部分核心上，</string>
     <string name="lab_c6dc3c38">桌面</string>
     <string name="lab_c706f155">   ·   最新：V %1$s</string>
@@ -5405,6 +5416,7 @@
     <string name="lab_efd8ebf8">选择配置文件</string>
     <string name="lab_efdeb1c6">预设列表由所有容器和游戏共用。</string>
     <string name="lab_efdfc7e5">FPS 限制器</string>
+    <string name="lab_eff756f3">导入 %1$s 预设</string>
     <string name="lab_f026f644">未找到此游戏的存档目录</string>
     <string name="lab_f04c78b9">音频设置 · 此游戏</string>
     <string name="lab_f04ef536">限制呈递帧率上限（D3D9）。</string>
@@ -5460,6 +5472,7 @@
     <string name="lab_f226e62c">%1$s 个已开启</string>
     <string name="lab_f22813ad">自定义</string>
     <string name="lab_f22c0df7">启用池化描述符堆分配。</string>
+    <string name="lab_f22e0cbd">否</string>
     <string name="lab_f22e7b22">帮助改进 Bannerlator 的开源帧生成模型。开启后，win-fg 帧生成层会在你游玩时录制原始游戏画面并保存到 Download/win-fg 供你分享。</string>
     <string name="lab_f231d162">处理器相关性（32 位应用）（cpuListWoW64）</string>
     <string name="lab_f23c40a6">请输入有效的好友代码</string>
@@ -5519,6 +5532,7 @@
     <string name="lab_f3f9668e">选择刷新率以锁定屏幕，或开启自动以跟随 FPS。</string>
     <string name="lab_f407bf19">仅用于此游戏：其他游戏或容器不受影响。</string>
     <string name="lab_f40ccd04">启用</string>
+    <string name="lab_f4295062">继承自</string>
     <string name="lab_f432db18">强制采用旧版丢弃行为。</string>
     <string name="lab_f44d5610">震动开 / 关和各玩家槽位的开关</string>
     <string name="lab_f4537cb4">正在重新连接手柄…</string>
@@ -5698,6 +5712,7 @@
     <string name="lab_fd4406cf">新</string>
     <string name="lab_fd5460f8">颜色</string>
     <string name="lab_fd6645e1">无法生成反馈包。</string>
+    <string name="lab_fd66d57d">恢复数据</string>
     <string name="lab_fd6a8d7c">正在压缩 %1$s…</string>
     <string name="lab_fd81577a">无法在应用内解包此整合包</string>
     <string name="lab_fda0727e">192.168.1.20 或 nas.local</string>
