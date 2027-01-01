@@ -486,15 +486,46 @@ fun ShortcutsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // XMB options column = a card's ⋮ menu, reordered for a D-pad (common first, Remove last). Items with
-    // a `menu` open as nested XMB columns (XmbGameSettings.kt / XmbGameTools*.kt); Settings opens the Shortcut Settings page
-    // (or the classic dialog outside the Deck shell) and the three that hand off to Android or a full screen keep their handlers.
-    val xmbHost = XmbGameHost(
-        remove = { vm.remove(it, context) },
-        containers = { vm.containers() },
-    )
+    // Per-game frosted submenu entries: open the exact same classic per-game dialogs/panels used
+    // by the other layouts (clear Cancel/Close/Save straight back to the main XMB screen) instead of
+    // full-screen nested XMB columns.
     val xmbActionsFor: (Shortcut) -> List<XmbAction> = { shortcut ->
-        xmbGameActions(context, shortcut, xmbHost, openSettings = { settingsShortcut = it })
+        buildList {
+            if (AndroidGames.isAndroidEntry(shortcut)) {
+                add(XmbAction(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, com.winlator.star.ui.simple.T("Name, genres, year, description")) { gameDetailsShortcut = shortcut })
+                add(XmbAction(com.winlator.star.ui.simple.T("Scrape cover"), Icons.Filled.Search) { scrapeCoverFor(shortcut) })
+                add(XmbAction(com.winlator.star.ui.simple.T("Add to home screen"), Icons.Filled.AddToHomeScreen, com.winlator.star.ui.simple.T("Android's pin prompt")) { addToHomeScreen(context, shortcut) })
+                add(XmbAction(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, com.winlator.star.ui.simple.T("Asks to confirm first"), danger = true) { confirmRemove = shortcut })
+            } else {
+                val wineOnly = isWineEntry(shortcut)
+                add(XmbAction(com.winlator.star.ui.simple.T("Settings"), Icons.Filled.Settings, com.winlator.star.ui.simple.T("Display, graphics, controller…")) { settingsShortcut = shortcut })
+                add(XmbAction(com.winlator.star.ui.simple.T("Game Details"), Icons.Filled.Edit, com.winlator.star.ui.simple.T("Name, genres, year, description")) { gameDetailsShortcut = shortcut })
+                if (wineOnly && isSteamOriginShortcut(shortcut)) {
+                    add(XmbAction(com.winlator.star.ui.simple.T("Cloud Saves"), Icons.Filled.CloudSync, com.winlator.star.ui.simple.T("Steam Cloud sync — opens its own screen")) { launchSaveManager(context, steamAppIdOf(shortcut)) })
+                }
+                if (isCustomShortcut(shortcut)) {
+                    add(XmbAction(com.winlator.star.ui.simple.T("Back up saves"), Icons.Filled.Archive) { startSaveBackup(shortcut) })
+                    add(XmbAction(com.winlator.star.ui.simple.T("Restore saves"), Icons.Filled.Unarchive) { startSaveRestore(shortcut) })
+                }
+                if (wineOnly) {
+                    add(XmbAction(com.winlator.star.ui.simple.T("Community configs"), Icons.Filled.Public, com.winlator.star.ui.simple.T("Shared settings for this game")) { communityConfigsFor(shortcut) })
+                }
+                add(XmbAction(com.winlator.star.ui.simple.T("Scrape cover"), Icons.Filled.Search) { scrapeCoverFor(shortcut) })
+                if (wineOnly) {
+                    add(XmbAction(com.winlator.star.ui.simple.T("View logs"), Icons.Filled.Description) { logsShortcut = shortcut })
+                    add(XmbAction(com.winlator.star.ui.simple.T("Share logs"), Icons.Filled.Share) { shareGameLogs(context, shortcut.name) })
+                    add(XmbAction(com.winlator.star.ui.simple.T("Clone to container"), Icons.Filled.ContentCopy) { cloneTarget = shortcut })
+                    add(XmbAction(com.winlator.star.ui.simple.T("Copy to Drive C…"), Icons.Filled.DriveFileMove) { copyToDriveCTarget = shortcut })
+                    add(XmbAction(com.winlator.star.ui.simple.T("Change executable…"), Icons.Filled.SwapHoriz) { changeExeTarget = shortcut })
+                }
+                add(XmbAction(com.winlator.star.ui.simple.T("Add to home screen"), Icons.Filled.AddToHomeScreen, com.winlator.star.ui.simple.T("Android's pin prompt")) { addToHomeScreen(context, shortcut) })
+                if (wineOnly) {
+                    add(XmbAction(com.winlator.star.ui.simple.T("Export"), Icons.Filled.Upload) { exportShortcut(context, shortcut) })
+                }
+                add(XmbAction(com.winlator.star.ui.simple.T("Properties"), Icons.Filled.Info, com.winlator.star.ui.simple.T("Times played, playtime")) { propertiesShortcut = shortcut })
+                add(XmbAction(com.winlator.star.ui.simple.T("Remove"), Icons.Filled.Delete, com.winlator.star.ui.simple.T("Asks to confirm first"), danger = true) { confirmRemove = shortcut })
+            }
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
