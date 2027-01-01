@@ -53,14 +53,20 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -264,13 +270,19 @@ internal fun ShortcutsXmbView(
     var settleJob by remember { mutableStateOf<Job?>(null) }
     // Centred home: whether the focused game's options are showing. They belong to one game, so moving closes them.
     var optsOpen by rememberSaveable { mutableStateOf(false) }
+    // Unified XMB games screen: per-game classic frosted-glass submenu toggled by the single "设置" entry.
+    var gameMenuOpen by rememberSaveable { mutableStateOf(false) }
+    var gameMenuIdx by rememberSaveable { mutableIntStateOf(0) }
     com.winlator.star.sound.MoveSound(act)
+    com.winlator.star.sound.MoveSound(gameMenuIdx)
     com.winlator.star.sound.SoundOnChange(optsOpen) { _, open -> if (open) com.winlator.star.sound.UiCue.OPTIONS else null }
+    com.winlator.star.sound.SoundOnChange(gameMenuOpen) { _, open -> if (open) com.winlator.star.sound.UiCue.OPTIONS else null }
     // Steam home: the card the options opened on. The row glides to its options layout around this card, and goes back from it even
     // when the cursor has moved on meanwhile (which is what closes the options), so it only changes when they open.
     var liftIdx by remember { mutableIntStateOf(target) }
     val centered = centeredHome && !optsOpen
     val steam = steamHome && centeredHome && allShortcuts == null
+    val useCompactGameMenu = !steam && !centeredHome
 
     LaunchedEffect(shortcuts, hasAll) {
         val i = slotOfPath(focusedPath)
@@ -299,7 +311,7 @@ internal fun ShortcutsXmbView(
             t != target -> com.winlator.star.sound.UiSounds.focusGained()
             i != t -> com.winlator.star.sound.UiSounds.cue(com.winlator.star.sound.UiCue.NAVIGATE_EDGE)
         }
-        if (t != target) { target = t; act = 0; optsOpen = false }
+        if (t != target) { target = t; act = 0; optsOpen = false; gameMenuOpen = false; gameMenuIdx = 0 }
         settleJob?.cancel()
         settleJob = scope.launch {
             animate(pos.floatValue, t.toFloat(), animationSpec = spring(dampingRatio = 0.9f, stiffness = 420f)) { v, _ ->
@@ -310,13 +322,26 @@ internal fun ShortcutsXmbView(
 
     val playtime = remember(focused) { focused?.let { xmbPlaytime(context, it.name) } }
     val isSelected = focused != null && focused.file.path in selectedPaths
-    // The All Games card offers just "Open".
+    val gameActions = if (focused != null) actionsFor(focused) else emptyList()
+    // The All Games card offers just "Open". On the unified XMB games screen, each game shows only
+    // "启动" and a single "设置" entry that expands that game's own frosted-glass classic submenu.
     val actions = if (focused == null) listOf(XmbAction(allLabel, Icons.Filled.GridView, allCount) { allOpen = true }) else buildList<XmbAction> {
         add(
             if (selectionMode) XmbAction(if (isSelected) com.winlator.star.ui.simple.T("Deselect") else com.winlator.star.ui.simple.T("Select"), Icons.Filled.Checklist) { onToggleSelect(focused) }
             else XmbAction("启动", Icons.Filled.PlayArrow, playtime?.let { "已玩 $it" } ?: com.winlator.star.ui.simple.T("Not played yet")) { onPlay(focused) }
         )
-        addAll(actionsFor(focused))
+        if (useCompactGameMenu && !selectionMode) {
+            add(
+                XmbAction(
+                    label = "设置",
+                    icon = Icons.Filled.Settings,
+                    subtitle = "${gameActions.size} 项",
+                    onClick = { gameMenuOpen = !gameMenuOpen; gameMenuIdx = 0 },
+                )
+            )
+        } else {
+            addAll(gameActions)
+        }
     }
     val actIdx = act.coerceIn(0, actions.lastIndex)
 
@@ -344,9 +369,19 @@ internal fun ShortcutsXmbView(
         }
     }
     fun runAction(a: XmbAction) { val mk = a.menu; if (mk != null) nav.push(mk(xmbScope)) else a.onClick() }
-    // The All Games page counts as nested for the host: the Games tab's floating + button would sit on the page's last row.
-    LaunchedEffect(nested, allOpen) { onNestedChange(nested || allOpen) }
+    fun runGameMenuAction(a: XmbAction) {
+        val mk = a.menu
+        if (mk != null) {
+            nav.push(mk(xmbScope))
+        } else {
+            gameMenuOpen = false
+            a.onClick()
+        }
+    }
+    // The All Games page and the per-game settings submenu count as nested for the host so the floating + button stays hidden.
+    LaunchedEffect(nested, allOpen, gameMenuOpen) { onNestedChange(nested || allOpen || gameMenuOpen) }
     DisposableEffect(Unit) { onDispose { onNestedChange(false) } }
+    BackHandler(enabled = gameMenuOpen && !nested) { gameMenuOpen = false }
     BackHandler(enabled = nested) { nav.pop() }
 
     // Steam home: the text tabs under the title are the host's tabs page peeking. The one it last showed is highlighted (none until it
@@ -491,7 +526,7 @@ internal fun ShortcutsXmbView(
             val p = (pos.floatValue - delta / pitchPx).coerceIn(-0.45f, slots - 1 + 0.45f)
             pos.floatValue = p
             val r = p.roundToInt().coerceIn(0, slots - 1)
-            if (r != target) { target = r; act = 0; optsOpen = false }
+            if (r != target) { target = r; act = 0; optsOpen = false; gameMenuOpen = false; gameMenuIdx = 0 }
         }
         val swipePx = with(density) { XMB_SWIPE_DP.dp.toPx() }
         var vAcc by remember { mutableFloatStateOf(0f) }
@@ -575,6 +610,18 @@ internal fun ShortcutsXmbView(
                             // The All Games card has no options to show: A opens its page.
                             Key.ButtonA, Key.Enter, Key.NumPadEnter, Key.DirectionCenter -> { if (onAll) allOpen = true else openOpts(); true }
                             Key.ButtonB -> if (selectionMode) { onExitSelection(); true } else false
+                            else -> false
+                        }
+                    }
+                    if (gameMenuOpen && !nested && gameActions.isNotEmpty()) {
+                        val safeIdx = gameMenuIdx.coerceIn(0, gameActions.lastIndex)
+                        return@onPreviewKeyEvent when (e.key) {
+                            Key.DirectionUp -> { gameMenuIdx = (safeIdx - 1).coerceAtLeast(0); true }
+                            Key.DirectionDown -> { gameMenuIdx = (safeIdx + 1).coerceAtMost(gameActions.lastIndex); true }
+                            Key.ButtonA, Key.Enter, Key.NumPadEnter, Key.DirectionCenter -> {
+                                runGameMenuAction(gameActions[safeIdx]); true
+                            }
+                            Key.ButtonB, Key.Escape, Key.DirectionLeft -> { gameMenuOpen = false; true }
                             else -> false
                         }
                     }
@@ -825,7 +872,7 @@ internal fun ShortcutsXmbView(
                 }
 
                 // Nothing about a game to show on the All Games card.
-                if (infoW >= 120f && infoH >= (if (steam) 24f else 40f) && focused != null) {
+                if (infoW >= 120f && infoH >= (if (steam) 24f else 40f) && focused != null && !(useCompactGameMenu && gameMenuOpen && !m.port)) {
                     Column(
                         Modifier.offset(infoX.dp, infoY.dp).width(infoW.dp).height(infoH.dp).graphicsLayer { alpha = optsA() }.clipToBounds(),
                     ) {
@@ -834,9 +881,21 @@ internal fun ShortcutsXmbView(
                         else XmbInfo(focused, playtime, infoLines, storeBadges)
                     }
                 }
+                if (useCompactGameMenu && gameMenuOpen && focused != null && !selectionMode) {
+                    XmbPerGameSettingsMenu(
+                        gameName = focused.name,
+                        actions = gameActions,
+                        selectedIndex = gameMenuIdx.coerceIn(0, (gameActions.size - 1).coerceAtLeast(0)),
+                        accent = accent,
+                        m = m,
+                        onSelectIndex = { gameMenuIdx = it },
+                        onAction = { runGameMenuAction(it) },
+                        onClose = { gameMenuOpen = false },
+                    )
+                }
                 }
                 if (nested) {
-                    XmbNestedLayer(nav, xmbScope, m.w, m.h, m.port, accent, focused?.name.orEmpty(), focused?.icon, actions.map { it.icon }, actIdx)
+                    XmbNestedLayer(nav, xmbScope, m.w, m.h, m.port, accent, focused?.name.orEmpty(), focused?.icon, gameActions.map { it.icon }, actIdx)
                 }
             }
         }
@@ -850,21 +909,20 @@ internal fun ShortcutsXmbView(
 /** All XMB geometry in dp, from the content box. Portrait = taller than wide. */
 private class XmbMetrics(val w: Float, val h: Float) {
     val port = h > w * 1.05f
-    val fH = if (port) min(w * 0.52f, h * 0.29f) else (h * 0.36f).coerceIn(96f, 280f)
+    // Larger covers in landscape while preserving clean space below for "启动" and "设置 ›".
+    val fH = if (port) min(w * 0.52f, h * 0.29f) else (h * 0.54f).coerceIn(124f, 340f)
     val fW = fH * 2f / 3f                  // 2:3, same as the grid covers
     val sH = fH * 0.62f
     val sW = sH * 2f / 3f
     val gap = (fH * 0.09f).roundToInt().toFloat()
     val pitch = sW + gap
     val grow = fW - sW
-    // Landscape: the row of games sits three quarters up the screen (its middle a quarter down),
-    // never so low that fewer than three option rows fit under the focused cover. Portrait keeps it
-    // at the top.
-    val top = if (port) 34f else (h * 0.25f - sH / 2f).coerceAtMost(h - fH - 12f - 3 * 40f - 6f - 12f).coerceAtLeast(34f)
-    val cross = if (port) 16f + sW * 0.42f + gap else max(16f + pitch, w * 0.13f)
+    // Landscape: keep the larger cover row prominently positioned with room below for the 2-row action bar.
+    val top = if (port) 34f else (h * 0.09f).coerceAtMost(h - fH - 108f).coerceAtLeast(22f)
+    val cross = if (port) 16f + sW * 0.42f + gap else max(16f + pitch * 0.9f, w * 0.11f)
     val iconBox = 34f
     val headerScale = if (port) 1f else 1.4f   // the top line; landscape has room above the row
-    val rowH = if (port) 46f else 40f
+    val rowH = if (port) 46f else 42f
     val extra = 6f
     val colX = cross + fW / 2f - iconBox / 2f
     val colTop = top + fH + 12f
@@ -880,6 +938,209 @@ private class XmbMetrics(val w: Float, val h: Float) {
     val titleH = fH - sH - 8f
     val titleLines = if (titleH > 58f) 2 else 1
     val titleSize = (if (titleLines == 2) (titleH - 18f) / 2.4f else titleH - 22f).coerceIn(15f, 26f)
+}
+
+/**
+ * Per-game classic frosted-glass submenu opened by the single "设置" entry in the XMB layout.
+ * - Landscape: floats directly to the right of the focused cover with a subtle emerald guide line.
+ * - Portrait: sits cleanly below the focused cover and "启动 / 设置" rows.
+ * All game-specific actions remain accessible here without losing any entry.
+ */
+@Composable
+private fun XmbPerGameSettingsMenu(
+    gameName: String,
+    actions: List<XmbAction>,
+    selectedIndex: Int,
+    accent: Color,
+    m: XmbMetrics,
+    onSelectIndex: (Int) -> Unit,
+    onAction: (XmbAction) -> Unit,
+    onClose: () -> Unit,
+) {
+    val scroll = rememberScrollState()
+    val panelW = if (m.port) (m.w - 32f).coerceAtLeast(220f) else min(332f, m.w * 0.40f).coerceAtLeast(240f)
+    val panelMaxH = if (m.port) (m.h - (m.colTop + 2 * m.rowH + m.extra + 30f)).coerceIn(180f, m.h * 0.56f) else (m.h - 48f).coerceAtLeast(220f)
+    val panelX = if (m.port) 16f else (m.w - panelW - 24f).coerceAtLeast(m.cross + m.fW + 16f)
+    val panelY = if (m.port) (m.colTop + 2 * m.rowH + m.extra + 14f).coerceAtMost(m.h - panelMaxH - 16f) else ((m.h - panelMaxH) / 2f).coerceAtLeast(16f)
+    val shape = RoundedCornerShape(16.dp)
+    val backdropSrc = remember { MutableInteractionSource() }
+    val panelSrc = remember { MutableInteractionSource() }
+
+    Box(Modifier.fillMaxSize().zIndex(8f)) {
+        // Subtle scrim that dismisses the per-game submenu when tapped outside.
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.22f))
+                .xmbClick(backdropSrc) { onClose() },
+        )
+
+        if (!m.port) {
+            // Subtle emerald guide line tying the submenu to the focused game's "设置" row.
+            val guideX = m.colX + m.iconBox + 84f
+            val guideY = m.colTop + m.rowH + m.extra + 20f
+            val guideW = (panelX - guideX).coerceAtLeast(12f)
+            Box(
+                Modifier
+                    .offset(guideX.dp, guideY.dp)
+                    .width(guideW.dp)
+                    .height(1.5.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(accent.copy(alpha = 0.75f), accent.copy(alpha = 0.25f))
+                        )
+                    ),
+            )
+        }
+
+        Column(
+            Modifier
+                .offset(panelX.dp, panelY.dp)
+                .width(panelW.dp)
+                .height(panelMaxH.dp)
+                .clip(shape)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF101B17).copy(alpha = 0.78f),
+                            Color(0xFF0A110E).copy(alpha = 0.84f),
+                        )
+                    )
+                )
+                .border(1.dp, accent.copy(alpha = 0.34f), shape)
+                // Swallow taps on the panel body so they don't close via the backdrop.
+                .xmbClick(panelSrc) {},
+        ) {
+            val backSrc = remember { MutableInteractionSource() }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .background(Color.White.copy(alpha = 0.04f))
+                    .xmbClick(backSrc) { onClose() }
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.ChevronLeft,
+                    contentDescription = "返回",
+                    tint = accent,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = "返回",
+                    color = accent,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = "$gameName · 游戏设置",
+                    color = Color.White.copy(alpha = 0.92f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            HorizontalDivider(color = Color.White.copy(alpha = 0.10f), thickness = 1.dp)
+
+            Column(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(scroll)
+                    .padding(vertical = 4.dp),
+            ) {
+                actions.forEachIndexed { i, action ->
+                    val isSelected = i == selectedIndex
+                    val showDangerDivider = action.danger && i > 0 && !actions[i - 1].danger
+                    if (showDangerDivider) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                            color = Color.White.copy(alpha = 0.10f),
+                            thickness = 1.dp,
+                        )
+                    }
+                    val rowSrc = remember { MutableInteractionSource() }
+                    val fg = when {
+                        action.danger -> DangerRed
+                        isSelected -> Color.White
+                        else -> Color.White.copy(alpha = 0.88f)
+                    }
+                    val iconTint = when {
+                        action.danger -> DangerRed
+                        isSelected -> accent
+                        else -> Color.White.copy(alpha = 0.78f)
+                    }
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                if (isSelected) accent.copy(alpha = 0.16f) else Color.Transparent
+                            )
+                            .xmbClick(rowSrc) {
+                                onSelectIndex(i)
+                                onAction(action)
+                            }
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier
+                                .width(3.dp)
+                                .height(18.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(if (isSelected) (if (action.danger) DangerRed else accent) else Color.Transparent),
+                        )
+                        Spacer(Modifier.width(9.dp))
+                        Icon(
+                            imageVector = action.icon,
+                            contentDescription = null,
+                            tint = iconTint,
+                            modifier = Modifier.size(19.dp),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                text = action.label,
+                                color = fg,
+                                fontSize = 14.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (!action.subtitle.isNullOrBlank()) {
+                                Text(
+                                    text = action.subtitle,
+                                    color = Color.White.copy(alpha = 0.56f),
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        if (action.menu != null) {
+                            Icon(
+                                imageVector = Icons.Filled.ChevronRight,
+                                contentDescription = null,
+                                tint = Color.White.copy(alpha = 0.45f),
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    }
+                    if (!action.danger && i < actions.lastIndex && !actions[i + 1].danger) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(start = 52.dp, end = 12.dp),
+                            color = Color.White.copy(alpha = 0.05f),
+                            thickness = 0.5.dp,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

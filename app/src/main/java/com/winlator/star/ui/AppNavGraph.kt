@@ -89,7 +89,11 @@ fun AppNavGraph(
         composable(Screen.Games.route) {
             // The main library is the phone-grid ShortcutsScreen again. The landscape couch "games wall"
             // (GamesWallScreen) is opt-in behind enable_big_picture_mode and renders on the BigPicture route.
-            ShortcutsScreen()
+            ShortcutsScreen(
+                onOpenSettings = {
+                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                },
+            )
         }
 
         composable(Screen.Contents.route) {

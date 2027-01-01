@@ -71,7 +71,7 @@ enum class ShortcutSortOrder { NAME_ASC, NAME_DESC, CONTAINER }
  * columns so more covers fit at once; XMB is the PS3-style cross media bar (games across, that
  * game's options down). Ordinals are persisted — append, never reorder.
  */
-enum class ShortcutViewMode { LIST, GRID, GRID_COMPACT, XMB }
+enum class ShortcutViewMode { XMB }
 
 sealed class ImportResult {
     /** [appId] = the Steam appId identified on disk (if any), so the confirm dialog can seed
@@ -180,17 +180,7 @@ class ShortcutsViewModel(app: Application) : AndroidViewModel(app) {
     )
     val sortOrder: StateFlow<ShortcutSortOrder> = _sortOrder
 
-    // Three layouts now, so the old is_grid_view boolean cannot express it. Read the boolean once
-    // to seed the new key, so anyone already on grid stays on grid instead of being reset to list.
-    private val _viewMode = MutableStateFlow(
-        ShortcutViewMode.entries[
-            prefs.getInt(
-                "view_mode",
-                if (prefs.getBoolean("is_grid_view", false)) ShortcutViewMode.GRID.ordinal
-                else ShortcutViewMode.LIST.ordinal
-            ).coerceIn(0, ShortcutViewMode.entries.size - 1)
-        ]
-    )
+    private val _viewMode = MutableStateFlow(ShortcutViewMode.XMB)
     val viewMode: StateFlow<ShortcutViewMode> = _viewMode
 
     val shortcuts: kotlinx.coroutines.flow.Flow<List<Shortcut>> =
@@ -972,14 +962,11 @@ class ShortcutsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setViewMode(mode: ShortcutViewMode) {
-        _viewMode.value = mode
-        prefs.edit().putInt("view_mode", mode.ordinal).apply()
+        _viewMode.value = ShortcutViewMode.XMB
     }
 
-    /** Cycles list → grid → compact grid → XMB → list, driven by the single header button. */
     fun cycleViewMode() {
-        val next = ShortcutViewMode.entries[(_viewMode.value.ordinal + 1) % ShortcutViewMode.entries.size]
-        setViewMode(next)
+        _viewMode.value = ShortcutViewMode.XMB
     }
 
     // Only containers still present on disk (with a ".container" config). A deleted container can

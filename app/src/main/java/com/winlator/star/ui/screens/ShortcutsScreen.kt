@@ -341,10 +341,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 @Composable
-fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
+fun ShortcutsScreen(
+    vm: ShortcutsViewModel = viewModel(),
+    onOpenSettings: () -> Unit = {},
+) {
     val shortcuts by vm.shortcuts.collectAsState(initial = emptyList())
     val sortOrder by vm.sortOrder.collectAsState()
-    val viewMode by vm.viewMode.collectAsState()
     val context = LocalContext.current
     val activity = context as Activity
 
@@ -385,8 +387,8 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
     // The XMB view draws its own backdrop, so it asks for a see-through top bar (MainActivity only
     // honours that on the Games route). Dropped when leaving XMB or this screen.
     val topBarTransparent = LocalTopBarTransparent.current
-    LaunchedEffect(viewMode, shortcuts.isEmpty()) {
-        topBarTransparent.value = viewMode == ShortcutViewMode.XMB && shortcuts.isNotEmpty()
+    LaunchedEffect(shortcuts.isEmpty()) {
+        topBarTransparent.value = shortcuts.isNotEmpty()
     }
     DisposableEffect(Unit) { onDispose { topBarTransparent.value = false } }
     // LaunchedEffect — not SideEffect — so this runs in the same dispatcher queue as
@@ -394,7 +396,7 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
     // first and runs first (clears); we enqueue second and run after (sets). A
     // SideEffect would run synchronously during commit, getting steamrolled by the
     // parent's clear when it fires post-commit.
-    LaunchedEffect(viewMode, selectionMode, selectedPaths) {
+    LaunchedEffect(selectionMode, selectedPaths) {
         topBarActions.value = {
             // Steam friends + chat — only renders when signed in to Steam (login-gated internally).
             SteamFriendsAction()
@@ -434,22 +436,10 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
                     tint = androidx.compose.ui.graphics.Color.White,
                 )
             }
-            // One button cycling list → grid → compact grid → XMB. The icon shows what you get NEXT,
-            // matching how the two-state version behaved.
-            IconButton(onClick = { vm.cycleViewMode() }) {
+            IconButton(onClick = onOpenSettings) {
                 Icon(
-                    imageVector = when (viewMode) {
-                        ShortcutViewMode.LIST -> Icons.Filled.GridView
-                        ShortcutViewMode.GRID -> Icons.Filled.Apps
-                        ShortcutViewMode.GRID_COMPACT -> Icons.Filled.ViewCarousel
-                        ShortcutViewMode.XMB -> Icons.Filled.ViewList
-                    },
-                    contentDescription = when (viewMode) {
-                        ShortcutViewMode.LIST -> com.winlator.star.ui.simple.T("Grid view")
-                        ShortcutViewMode.GRID -> com.winlator.star.ui.simple.T("Compact grid view")
-                        ShortcutViewMode.GRID_COMPACT -> com.winlator.star.ui.simple.T("XMB view")
-                        ShortcutViewMode.XMB -> com.winlator.star.ui.simple.T("List view")
-                    },
+                    imageVector = com.winlator.star.ui.theme.PocketDeckIcons.Settings,
+                    contentDescription = com.winlator.star.ui.simple.T("Settings"),
                     tint = androidx.compose.ui.graphics.Color.White,
                 )
             }
@@ -512,128 +502,28 @@ fun ShortcutsScreen(vm: ShortcutsViewModel = viewModel()) {
                     modifier = Modifier.align(Alignment.Center),
                 )
             } else {
-                AnimatedContent(targetState = viewMode, label = "layout") { mode ->
-                    if (mode == ShortcutViewMode.XMB) {
-                        // The row holds the latest XMB_ROW_LIMIT games (the rest are on the All Games page); picking games to
-                        // select needs them all.
-                        val xmbRow = remember(shortcuts, selectionMode) {
-                            if (selectionMode) shortcuts else xmbRowOf(xmbRecentFirst(context, shortcuts))
-                        }
-                        ShortcutsXmbView(
-                            shortcuts = xmbRow,
-                            allShortcuts = shortcuts,
-                            selectionMode = selectionMode,
-                            selectedPaths = selectedPaths,
-                            onToggleSelect = { selectedPaths = selectedPaths.toggle(it.file.path) },
-                            onExitSelection = { selectionMode = false; selectedPaths = emptySet() },
-                            onPlay = { requestLaunch(it) },
-                            actionsFor = xmbActionsFor,
-                            storeBadges = { XmbStoreBadges(it) },
-                            sdBadge = { XmbSdBadge(it) },
-                            onReloadGames = { vm.refresh() },
-                            onNestedChange = { xmbNested = it },
-                        )
-                    } else if (mode != ShortcutViewMode.LIST) {
-                        // Compact keeps a CONSTANT tile size across orientation: derive the column
-                        // count from the shortest screen edge so portrait resolves to exactly 4 and
-                        // landscape flows to more columns of the SAME width (was Fixed(4) → tiles
-                        // ballooned to giants in landscape). The original grid stays adaptive.
-                        val cfg = LocalConfiguration.current
-                        val compactCols = (cfg.screenWidthDp.toFloat() /
-                            (minOf(cfg.screenWidthDp, cfg.screenHeightDp) / 4f)).roundToInt().coerceAtLeast(4)
-                        LazyVerticalGrid(
-                            columns = if (mode == ShortcutViewMode.GRID_COMPACT) GridCells.Fixed(compactCols)
-                                      else GridCells.Adaptive(minSize = 120.dp),
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            items(shortcuts, key = { it.file.path }) { shortcut ->
-                                // Android games keep only what makes sense outside Wine: no settings, container moves, exe,
-                                // export, community configs, logs or saves.
-                                val wine = remember(shortcut) { !AndroidGames.isAndroidEntry(shortcut) }
-                                val wineOnly = remember(shortcut) { isWineEntry(shortcut) }
-                                ShortcutGridItem(
-                                    shortcut = shortcut,
-                                    selectionMode = selectionMode,
-                                    selected = shortcut.file.path in selectedPaths,
-                                    onRun = {
-                                        if (selectionMode) selectedPaths = selectedPaths.toggle(shortcut.file.path)
-                                        else requestLaunch(shortcut)
-                                    },
-                                    onSettings = if (wine) ({ settingsShortcut = shortcut }) else null,
-                                    onRemove = { confirmRemove = shortcut },
-                                    onClone = if (wineOnly) ({ cloneTarget = shortcut }) else null,
-                                    onCopyToDriveC = if (wineOnly) ({ copyToDriveCTarget = shortcut }) else null,
-                                    onChangeExe = if (wineOnly) ({ changeExeTarget = shortcut }) else null,
-                                    onAddToHome = { addToHomeScreen(context, shortcut) },
-                                    onExport = if (wineOnly) ({ exportShortcut(context, shortcut) }) else null,
-                                    onProperties = { propertiesShortcut = shortcut },
-                                    onScrapeCover = { scrapeCoverFor(shortcut) },
-                                    onCommunityConfigs = if (wineOnly) ({ communityConfigsFor(shortcut) }) else null,
-                                    onGameDetails = { gameDetailsShortcut = shortcut },
-                                    onViewLogs = if (wineOnly) ({ logsShortcut = shortcut }) else null,
-                                    onShareLogs = if (wineOnly) ({ shareGameLogs(context, shortcut.name) }) else null,
-                                    onCloudSaves = if (wineOnly && isSteamOriginShortcut(shortcut))
-                                        ({ launchSaveManager(context, steamAppIdOf(shortcut)) }) else null,
-                                    onBackupSaves = if (wine && isCustomShortcut(shortcut))
-                                        ({ startSaveBackup(shortcut) }) else null,
-                                    onRestoreSaves = if (wine && isCustomShortcut(shortcut))
-                                        ({ startSaveRestore(shortcut) }) else null,
-                                )
-                            }
-                        }
-                    } else {
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            items(shortcuts, key = { it.file.path }) { shortcut ->
-                                val itemRun = {
-                                    if (selectionMode) selectedPaths = selectedPaths.toggle(shortcut.file.path)
-                                    else requestLaunch(shortcut)
-                                }
-                                val itemSettings = { settingsShortcut = shortcut }
-                                val itemRemove = { confirmRemove = shortcut }
-                                val itemClone = { cloneTarget = shortcut }
-                                val itemCopyToDriveC = { copyToDriveCTarget = shortcut }
-                                val itemChangeExe = { changeExeTarget = shortcut }
-                                val itemAddToHome = { addToHomeScreen(context, shortcut) }
-                                val itemExport = { exportShortcut(context, shortcut) }
-                                val itemProperties = { propertiesShortcut = shortcut }
-                                val wine = remember(shortcut) { !AndroidGames.isAndroidEntry(shortcut) }
-                                val wineOnly = remember(shortcut) { isWineEntry(shortcut) }
-                                ShortcutItemLayoutL(
-                                    shortcut = shortcut,
-                                    selectionMode = selectionMode,
-                                    selected = shortcut.file.path in selectedPaths,
-                                    onRun = itemRun,
-                                    onSettings = if (wine) itemSettings else null,
-                                    onRemove = itemRemove,
-                                    onClone = if (wineOnly) itemClone else null,
-                                    onCopyToDriveC = if (wineOnly) itemCopyToDriveC else null,
-                                    onChangeExe = if (wineOnly) itemChangeExe else null,
-                                    onAddToHome = itemAddToHome,
-                                    onExport = if (wineOnly) itemExport else null,
-                                    onProperties = itemProperties,
-                                    onScrapeCover = { scrapeCoverFor(shortcut) },
-                                    onCommunityConfigs = if (wineOnly) ({ communityConfigsFor(shortcut) }) else null,
-                                    onGameDetails = { gameDetailsShortcut = shortcut },
-                                    onViewLogs = if (wineOnly) ({ logsShortcut = shortcut }) else null,
-                                    onShareLogs = if (wineOnly) ({ shareGameLogs(context, shortcut.name) }) else null,
-                                    onCloudSaves = if (wineOnly && isSteamOriginShortcut(shortcut))
-                                        ({ launchSaveManager(context, steamAppIdOf(shortcut)) }) else null,
-                                    onBackupSaves = if (wine && isCustomShortcut(shortcut))
-                                        ({ startSaveBackup(shortcut) }) else null,
-                                    onRestoreSaves = if (wine && isCustomShortcut(shortcut))
-                                        ({ startSaveRestore(shortcut) }) else null,
-                                )
-                            }
-                        }
-                    }
+                // Only the unified XMB layout is kept on the Games screen.
+                val xmbRow = remember(shortcuts, selectionMode) {
+                    if (selectionMode) shortcuts else xmbRowOf(xmbRecentFirst(context, shortcuts))
                 }
+                ShortcutsXmbView(
+                    shortcuts = xmbRow,
+                    allShortcuts = shortcuts,
+                    selectionMode = selectionMode,
+                    selectedPaths = selectedPaths,
+                    onToggleSelect = { selectedPaths = selectedPaths.toggle(it.file.path) },
+                    onExitSelection = { selectionMode = false; selectedPaths = emptySet() },
+                    onPlay = { requestLaunch(it) },
+                    actionsFor = xmbActionsFor,
+                    storeBadges = { XmbStoreBadges(it) },
+                    sdBadge = { XmbSdBadge(it) },
+                    onReloadGames = { vm.refresh() },
+                    onNestedChange = { xmbNested = it },
+                )
             }
             // Long-press and slide along the bottom to move it off a card's buttons. Hidden while an XMB
             // menu is open (it would sit on top of the menu's rows).
-            if (!(viewMode == ShortcutViewMode.XMB && xmbNested)) DraggableAddButton(
+            if (!xmbNested) DraggableAddButton(
                 prefKey = "games",
                 onClick = { GamesScreenRequests.pending = GamesScreenRequests.Request(GameMenuAction.ADD_GAME) },
                 outerPadding = 16.dp,
