@@ -6704,6 +6704,20 @@ internal fun ShortcutSettingsDialogScreen(
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         DeckDialogBars()
+        val dialogWindow = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        LaunchedEffect(dialogWindow) {
+            if (dialogWindow != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                runCatching {
+                    dialogWindow.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                    dialogWindow.attributes = dialogWindow.attributes.apply {
+                        blurBehindRadius = 64
+                    }
+                    dialogWindow.setBackgroundBlurRadius(48)
+                }
+            }
+        }
+        val dialogAccent = MaterialTheme.colorScheme.primary
+        val dialogShape = RoundedCornerShape(16.dp)
         DeckDialogScaled {
             Surface(
                 // A DEFINITE height (not fillMaxHeight fraction): inside a Dialog the window height is
@@ -6713,10 +6727,20 @@ internal fun ShortcutSettingsDialogScreen(
                 // inner Column fills it and the footer pins flush to the bottom, mirroring the top bar.
                 modifier = Modifier.fillMaxWidth(0.95f)
                     .height((LocalConfiguration.current.screenHeightDp * 0.92f).dp)
+                    .clip(dialogShape)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(
+                                androidx.compose.ui.graphics.Color(0xFF101B17).copy(alpha = 0.78f),
+                                androidx.compose.ui.graphics.Color(0xFF0A110E).copy(alpha = 0.85f),
+                            )
+                        )
+                    )
+                    .border(1.dp, dialogAccent.copy(alpha = 0.34f), dialogShape)
                     .settingsDpad(dp, { dpadIds }, requestClose),
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 6.dp
+                shape = dialogShape,
+                color = androidx.compose.ui.graphics.Color.Transparent,
+                tonalElevation = 0.dp
             ) {
                 // Fill the fixed-height Surface so the weighted content region actually expands and the
                 // footer pins to the real bottom edge. Without this the Column wrapped its content and
