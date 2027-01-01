@@ -203,6 +203,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -343,7 +345,7 @@ import org.json.JSONObject
 @Composable
 fun ShortcutsScreen(
     vm: ShortcutsViewModel = viewModel(),
-    onOpenSettings: () -> Unit = {},
+    onNavigateRoute: (String) -> Unit = {},
 ) {
     val shortcuts by vm.shortcuts.collectAsState(initial = emptyList())
     val sortOrder by vm.sortOrder.collectAsState()
@@ -369,6 +371,8 @@ fun ShortcutsScreen(
     var showCommunityBrowser by actions::showCommunityBrowser
     // XMB view: a nested menu is open (hides the + button).
     var xmbNested by remember { mutableStateOf(false) }
+    var showGlobalMenu by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = showGlobalMenu) { showGlobalMenu = false }
     // The launch flow (EA checks, launch-method sheet, SteamLite pre-flight, Goldberg, component downloads, Steam update/verify) lives in ShortcutLauncher.
     // The Deck home shares it verbatim.
     val launcher = rememberShortcutLauncher()
@@ -436,11 +440,11 @@ fun ShortcutsScreen(
                     tint = androidx.compose.ui.graphics.Color.White,
                 )
             }
-            IconButton(onClick = onOpenSettings) {
+            IconButton(onClick = { showGlobalMenu = !showGlobalMenu }) {
                 Icon(
                     imageVector = com.winlator.star.ui.theme.PocketDeckIcons.Settings,
                     contentDescription = com.winlator.star.ui.simple.T("Settings"),
-                    tint = androidx.compose.ui.graphics.Color.White,
+                    tint = if (showGlobalMenu) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.White,
                 )
             }
             Box {
@@ -523,7 +527,7 @@ fun ShortcutsScreen(
             }
             // Long-press and slide along the bottom to move it off a card's buttons. Hidden while an XMB
             // menu is open (it would sit on top of the menu's rows).
-            if (!xmbNested) DraggableAddButton(
+            if (!xmbNested && !showGlobalMenu) DraggableAddButton(
                 prefKey = "games",
                 onClick = { GamesScreenRequests.pending = GamesScreenRequests.Request(GameMenuAction.ADD_GAME) },
                 outerPadding = 16.dp,
@@ -538,6 +542,15 @@ fun ShortcutsScreen(
                     contentDescription = com.winlator.star.ui.simple.T("Add Shortcut"),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(28.dp),
+                )
+            }
+            if (showGlobalMenu) {
+                XmbGlobalSettingsMenu(
+                    onNavigate = { route ->
+                        showGlobalMenu = false
+                        onNavigateRoute(route)
+                    },
+                    onClose = { showGlobalMenu = false },
                 )
             }
         }
@@ -11375,4 +11388,137 @@ private fun StoreOptionRows(
     }
 
     if (xboxShipsRuntime) XboxRuntimeRow(xboxNexusRuntime, onXboxNexusRuntime)
+}
+
+
+/**
+ * Top-right global emulator settings menu using the exact same frosted dark-emerald glass style
+ * as the per-game XMB submenu (`XmbPerGameSettingsMenu`).
+ */
+@Composable
+private fun XmbGlobalSettingsMenu(
+    onNavigate: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val topInset = com.winlator.star.ui.LocalTopBarOverlayInset.current
+    val shape = RoundedCornerShape(16.dp)
+    val items = listOf(
+        Triple(com.winlator.star.ui.Screen.Settings.route, "系统设置", com.winlator.star.ui.theme.PocketDeckIcons.Settings),
+        Triple(com.winlator.star.ui.Screen.Appearance.route, "外观与主题", com.winlator.star.ui.theme.PocketDeckIcons.Palette),
+        Triple(com.winlator.star.ui.Screen.Containers.route, "容器管理", com.winlator.star.ui.theme.PocketDeckIcons.Container),
+        Triple(com.winlator.star.ui.Screen.Contents.route, "组件与驱动", com.winlator.star.ui.theme.PocketDeckIcons.Contents),
+        Triple(com.winlator.star.ui.Screen.InputControls.route, "输入控制", com.winlator.star.ui.theme.PocketDeckIcons.Input),
+        Triple(com.winlator.star.ui.Screen.SaveManager.route, "存档管理", com.winlator.star.ui.theme.PocketDeckIcons.Save),
+        Triple(com.winlator.star.ui.Screen.FileManager.route, "文件管理", com.winlator.star.ui.theme.PocketDeckIcons.Folder),
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.22f))
+            .clickable(
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = null,
+                onClick = onClose,
+            ),
+    ) {
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = topInset + 6.dp, end = 12.dp)
+                .width(236.dp)
+                .clip(shape)
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        listOf(
+                            androidx.compose.ui.graphics.Color(0xFF101B17).copy(alpha = 0.80f),
+                            androidx.compose.ui.graphics.Color(0xFF0A110E).copy(alpha = 0.86f),
+                        )
+                    )
+                )
+                .border(1.dp, accent.copy(alpha = 0.34f), shape)
+                .clickable(
+                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                    indication = null,
+                    onClick = {},
+                ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))
+                    .clickable(onClick = onClose)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = com.winlator.star.ui.theme.PocketDeckIcons.Settings,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = "模拟器设置",
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.94f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = "关闭",
+                    tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.55f),
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+            HorizontalDivider(color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f), thickness = 1.dp)
+            Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                items.forEachIndexed { i, (route, label, icon) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onNavigate(route) }
+                            .padding(horizontal = 14.dp, vertical = 11.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = if (i == 0) accent else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.80f),
+                            modifier = Modifier.size(19.dp),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            text = label,
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f),
+                            fontSize = 14.sp,
+                            fontWeight = if (i == 0) FontWeight.SemiBold else FontWeight.Normal,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            imageVector = Icons.Filled.ChevronRight,
+                            contentDescription = null,
+                            tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.42f),
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    if (i == 1) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 3.dp),
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f),
+                            thickness = 1.dp,
+                        )
+                    } else if (i < items.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(start = 45.dp, end = 12.dp),
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.05f),
+                            thickness = 0.5.dp,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
